@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf34fcd3b9afb84cab357a9a322c55d, type: 3}
+  m_Name: Cards
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Cards.CardTheme
+  cardFace: {fileID: 21300000, guid: 09054070a466afb40b174854b4388239, type: 3}
+  cardShadow: {fileID: 21300000, guid: 87d84ce6f2092df49877debd7978758c, type: 3}
+  heart: {fileID: 21300000, guid: 0918300f06d3c9744831a3ae37c139f5, type: 3}
+  diamond: {fileID: 21300000, guid: 4e3f480b5fa7aa0459acea244e3641bb, type: 3}
+  club: {fileID: 21300000, guid: f0c39e94f35139b4a849f2d0f5a0f60e, type: 3}
+  spade: {fileID: 21300000, guid: f349f7c8fa8e037428c0e6464f7e2840, type: 3}
+  font: {fileID: 11400000, guid: 08961471f48ae034390bc40357c236a8, type: 2}
+  redRankColor: {r: 0.7764706, g: 0.18039216, b: 0.15294118, a: 1}
+  blackRankColor: {r: 0.16470589, g: 0.16470589, b: 0.16470589, a: 1}

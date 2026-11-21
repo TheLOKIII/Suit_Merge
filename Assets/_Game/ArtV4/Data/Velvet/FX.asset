@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db224a2e33717449a7de549dc052501, type: 3}
+  m_Name: FX
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Animation.FxTheme
+  ring: {fileID: 21300000, guid: 0e470477592a7324a8c6706f29159a1f, type: 3}
+  glow: {fileID: 21300000, guid: a367b9b86cb87a445b814ff44a14ca0d, type: 3}
+  spark: {fileID: 21300000, guid: d937583b119d5124a82f80e392071e62, type: 3}
+  flash: {fileID: 21300000, guid: 47acfe37b2d62444eb1ebee3c263bb9d, type: 3}
+  rays: {fileID: 21300000, guid: 32450a87350e4f6488ae1e8053c2b69c, type: 3}
+  edgeGlow: {fileID: 21300000, guid: 2c25b83c8c62687478cbcefd77a8adae, type: 3}
+  overlayValid: {fileID: 21300000, guid: 41c8dec69d93ae742938205c5d2bea89, type: 3}
+  overlayMerge: {fileID: 21300000, guid: 76bf5208c676244419c2f6947bd00e35, type: 3}
+  overlaySpade: {fileID: 21300000, guid: 9f29cb2a9f326e847ad6718a414f46e7, type: 3}
+  overlayClub: {fileID: 21300000, guid: ed751fb28a173294893faa7fd1e828dc, type: 3}
+  overlayHint: {fileID: 21300000, guid: e3271fbac809f4e40bea541bc5417b54, type: 3}
+  overlayInvalid: {fileID: 21300000, guid: 6da4c88b741994a41a4d5943e005a93a, type: 3}
+  badgeDiamond: {fileID: 21300000, guid: 279dbce10cf534b43a75558b702a3207, type: 3}
+  badgeHeart: {fileID: 21300000, guid: b8b3a2a4daa2cf941ac772c6a840471f, type: 3}
+  badgeClub: {fileID: 21300000, guid: aa7959e20348ce944b7f065961120143, type: 3}
+  badgeSpade: {fileID: 21300000, guid: 815d884d4ddc2634583ac2e0a29591f4, type: 3}
+  handPairH: {fileID: 21300000, guid: 2d35db4d5703f0048821970cd515120a, type: 3}
+  handPairV: {fileID: 21300000, guid: b60e39655a1a0574b8804b49b2abc093, type: 3}
+  rotateArrow: {fileID: 21300000, guid: 1b968c74cf72e184780fd5378a24b8dd, type: 3}
+  diamondColor: {r: 0.9647059, g: 0.83137256, b: 0.46666667, a: 1}
+  heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}
+  clubColor: {r: 0.30980393, g: 0.6392157, b: 0.96862745, a: 1}
+  spadeColor: {r: 0.84705883, g: 0.28235295, b: 0.24705882, a: 1}
+  stamp: {fileID: 8300000, guid: 70a4b87621282174598318871cef86ea, type: 3}
+  diamond: {fileID: 8300000, guid: e6ec73cca77304345b587469fa9d7f60, type: 3}
+  heartStep: {fileID: 8300000, guid: ecf62277a66b70641879265ff032b061, type: 3}
+  club: {fileID: 8300000, guid: e38ae610e61e6d8479402b8808861f04, type: 3}
+  spade: {fileID: 8300000, guid: 5a9a7fdb94484394b85757f9e6f43daf, type: 3}
+  volume: 0.8

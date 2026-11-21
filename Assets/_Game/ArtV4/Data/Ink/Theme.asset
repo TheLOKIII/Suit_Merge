@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c4785da376d9734cb318a35df9b8698, type: 3}
+  m_Name: Theme
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.ArtV4.ArtV4ThemeData
+  displayName: "Th\u1EE7y M\u1EB7c"
+  coinPrice: 500
+  cards: {fileID: 11400000, guid: 104835a2cf5c9d84fa0c54f8e25e3ae3, type: 2}
+  ui: {fileID: 11400000, guid: 6754bef527054a14c9d2bc30a8ebb285, type: 2}
+  fx: {fileID: 11400000, guid: d916ff79d115766489b4746adfca6352, type: 2}
+  audio: {fileID: 11400000, guid: d7a25716783a4c8488ca4c65ab7d0925, type: 2}
+  background: {fileID: 21300000, guid: 7c307c3c8e22df54b9495986a2925acf, type: 3}
+  victory: {fileID: 21300000, guid: ad883a54eb5d192468f37f5770015d13, type: 3}
+  defeat: {fileID: 21300000, guid: 5da41f9c4a4522e47b828075702dc3a0, type: 3}
+  logo: {fileID: 21300000, guid: 1e7b88054f3d2774da714bbba7ec6c3d, type: 3}
+  royalFace: {fileID: 21300000, guid: bbfc6cd009aea3b49abfe97b195bc7b5, type: 3}
+  boosters:
+  - {fileID: 21300000, guid: 558ff7feef95a4144bcc1942fe22b723, type: 3}
+  - {fileID: 21300000, guid: 91fd78b255769de49b2f1d038728e911, type: 3}
+  - {fileID: 21300000, guid: b1cd96c898aaf7943946161a06451972, type: 3}
+  - {fileID: 21300000, guid: f31935e597d39254797f8c7bf6ab30ad, type: 3}
+  stones:
+  - {fileID: 21300000, guid: 16afd68ad6562f9479ca1b8f3d70b9b7, type: 3}
+  - {fileID: 21300000, guid: 603c6de4efa92d048bbd8bee5321e307, type: 3}
+  - {fileID: 21300000, guid: f9057955ebbf7194c8062b54fe605abb, type: 3}
+  ice:
+  - {fileID: 21300000, guid: 453f44b808a9e4146a16b236e577446a, type: 3}
+  - {fileID: 21300000, guid: 6c32da66d868da04099a243174da5d53, type: 3}
+  bomb: {fileID: 21300000, guid: a0ea0a23810e75b448ac0ac4052f5677, type: 3}
+  backWarm: {fileID: 21300000, guid: 599b2c4188d288b4888193ac764238e7, type: 3}
+  backCool: {fileID: 21300000, guid: e0706448a6e99fa4cacbb601e52f4e67, type: 3}
+  safeBombOverlay: {fileID: 21300000, guid: 9c345786f6c82364a8a119527062041f, type: 3}
+  homeHero: {fileID: 21300000, guid: 39f813991d9faa94cba1c9a927b1a12f, type: 3}
+  sigils:
+  - {fileID: 21300000, guid: 0d4f1efcde15afe4e8d366cfa1c0d459, type: 3}
+  - {fileID: 21300000, guid: 9853ea7f5b02efb44ac90f3198e1ed6f, type: 3}
+  - {fileID: 21300000, guid: 24c1e868101b54f449af06bc670a7465, type: 3}
+  - {fileID: 21300000, guid: d4c1f31733c871d449fd4f2b85eded32, type: 3}
+  progressTrack: {fileID: 21300000, guid: 59c1663110e96954d937c27264330b47, type: 3}
+  progressFill: {fileID: 21300000, guid: f9058c08da28480479e7495b2dfc4433, type: 3}
+  hudPanel: {fileID: 21300000, guid: 73859c1ef9a01274f814001421fb2df7, type: 3}
+  coinIcon: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
+  settingsIcon: {fileID: 21300000, guid: e04910715b397534c82a42290756458b, type: 3}
+  navigationIcons:
+  - {fileID: 21300000, guid: 5042f0fbf3340b64db199fa17dcad4fe, type: 3}
+  - {fileID: 21300000, guid: 51787dbab2a97bd4e9aae5cf9908b840, type: 3}
+  - {fileID: 21300000, guid: b587e748de7496649a8adc5673a98d9b, type: 3}

@@ -1,0 +1,172 @@
+{
+  "sprites": [
+    {
+      "path": "Assets/_Game/ArtV4/Images/stone3Final.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/stone2Final.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/stone1Final.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/backWarm.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/backCool.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/ice2Readable.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/ice1ReadableFinal.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/VelvetBombSafe.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/bomb.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/VelvetSigilH.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/VelvetSigilD.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/VelvetSigilC.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/VelvetSigilS.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkStone.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkStone2.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkStone1.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkBackWarm.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkBack.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkBackCool.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkIce2Readable.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkIce1Readable.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkBombSafe.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkBomb.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkSigilH.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkSigilD.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkSigilC.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/InkSigilS.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonStone.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonStone2.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonStone1.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonBackWarm.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonBack.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonBackCool.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonIce2Readable.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonIce1Readable.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonBombSafe.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonBomb.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonSigilH.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonSigilD.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonSigilC.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/NeonSigilS.png",
+      "pixelsPerUnit": 400
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/logoFrame.png",
+      "pixelsPerUnit": 200
+    }
+  ]
+}

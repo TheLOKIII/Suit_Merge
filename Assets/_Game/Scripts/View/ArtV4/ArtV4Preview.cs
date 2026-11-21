@@ -1,0 +1,163 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SuitMerge.View.ArtV4
+{
+    // Independent asset preview. Home buttons do not implement game economy or level logic.
+    public sealed class ArtV4Preview : MonoBehaviour
+    {
+        public ArtV4ThemeData[] themes;
+        public bool animateLoadingDemo = true;
+        private int selected, mode = 1;
+        private RectTransform canvasHost, canvasRoot;
+        private AudioSource music;
+        private Coroutine motion;
+        private Image loadingFill;
+        private TextMeshProUGUI loadingPercent;
+        private Color Ink => selected == 1 ? new Color(.26f,.33f,.24f) : new Color(1,.97f,.89f);
+        private Color Muted => selected == 1 ? new Color(.41f,.45f,.35f) : new Color(.85f,.76f,.89f);
+        private ArtV4ThemeData Theme => themes[selected];
+
+        private void Start() { music = gameObject.AddComponent<AudioSource>(); music.loop = true; Build(0); }
+        private RectTransform Rect(string label, Transform parent, float x, float y, float w, float h)
+        {
+            var go = new GameObject(label, typeof(RectTransform));
+            var rt = (RectTransform)go.transform; rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1);
+            rt.anchoredPosition = new Vector2(x, -y); rt.sizeDelta = new Vector2(w, h); return rt;
+        }
+        private Image Image(string label, Transform parent, Sprite sprite, float x, float y, float w, float h, bool preserve = true)
+        {
+            var im = Rect(label, parent, x, y, w, h).gameObject.AddComponent<Image>();
+            im.sprite = sprite; im.raycastTarget = false; im.preserveAspect = preserve; return im;
+        }
+        private TextMeshProUGUI Text(string value, Transform parent, float x, float y, float w, float h, int size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
+        {
+            var t = Rect(value, parent, x, y, w, h).gameObject.AddComponent<TextMeshProUGUI>();
+            t.font = Theme.cards.font; t.text = value; t.fontSize = size; t.color = color;
+            t.alignment = align; t.raycastTarget = false; t.textWrappingMode = TextWrappingModes.NoWrap; return t;
+        }
+        private Image Plate(string label, Transform parent, Sprite sprite, float x, float y, float w, float h)
+        {
+            var im = Image(label,parent,sprite,x,y,w,h,false); im.type = UnityEngine.UI.Image.Type.Sliced; return im;
+        }
+        private void Mode(int next) { mode = next; Build(selected); }
+        public void ShowPreview(int themeIndex, int viewMode)
+        {
+            mode = Mathf.Clamp(viewMode,0,2); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+        }
+        private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
+        {
+            var im = Plate(title,parent,Theme.ui.buttonPurple,x,y,w,h); im.raycastTarget=true;
+            im.gameObject.AddComponent<Button>().onClick.AddListener(()=>action());
+            Text(title,im.transform,4,0,w-8,h,14,Ink);
+        }
+        private RectTransform Card(Transform parent, int suit, string rank, float x, float y, float size=80)
+        {
+            var rt=Rect("Card "+rank,parent,x,y,size,size*1.05f);
+            Image("Face",rt,rank=="J"||rank=="Q"||rank=="K"?Theme.royalFace:Theme.cards.cardFace,0,0,size,size,false);
+            Image("Suit",rt,new[]{Theme.cards.heart,Theme.cards.diamond,Theme.cards.club,Theme.cards.spade}[suit],size*.075f,size*.055f,size*.31f,size*.31f);
+            Text(rank,rt,size*.20f,size*.24f,size*.73f,size*.70f,Mathf.RoundToInt(size*(rank=="10"?.55f:.60f)),suit<2?Theme.cards.redRankColor:Theme.cards.blackRankColor,TextAlignmentOptions.BottomRight);
+            return rt;
+        }
+        private void Build(int index)
+        {
+            selected=index; if(motion!=null)StopCoroutine(motion);
+            if(canvasHost!=null)Destroy(canvasHost.gameObject);
+            loadingFill=null; loadingPercent=null;
+            var go=new GameObject("Art v4 — visual preview",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
+            canvasHost=(RectTransform)go.transform; go.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
+            var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
+            for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
+            Control("Loading",canvasHost,10,53,153,30,()=>Mode(0));Control("Home",canvasHost,173,53,153,30,()=>Mode(1));Control("Blocker / Bài",canvasHost,336,53,153,30,()=>Mode(2));
+            canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.9f;
+            Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else DrawBoard();
+            if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
+        }
+        private void DrawLoading()
+        {
+            Image("Marked card-fan brand",canvasRoot,Theme.logo,70,250,360,197);
+            var cards=new[]{Card(canvasRoot,1,"J",136,548,68),Card(canvasRoot,3,"Q",216,548,68),Card(canvasRoot,0,"K",296,548,68)};
+            Plate("Load track",canvasRoot,Theme.progressTrack,60,778,380,14);
+            loadingFill=Image("Live progress",canvasRoot,Theme.progressFill,62,780,376,10,false);
+            loadingFill.type=UnityEngine.UI.Image.Type.Filled;loadingFill.fillMethod=UnityEngine.UI.Image.FillMethod.Horizontal;loadingFill.fillOrigin=0;
+            Text("Đang chuẩn bị bàn chơi…",canvasRoot,60,815,380,25,19,Ink);
+            loadingPercent=Text("0%",canvasRoot,60,850,380,23,15,Muted);
+            SetLoadingProgress(0);motion=StartCoroutine(LoadingWave(cards));
+        }
+        public void SetLoadingProgress(float value)
+        {
+            float p=Mathf.Clamp01(value);if(loadingFill!=null)loadingFill.fillAmount=p;
+            if(loadingPercent!=null)loadingPercent.text=Mathf.RoundToInt(p*100)+"%";
+        }
+        private IEnumerator LoadingWave(RectTransform[] cards)
+        {
+            float elapsed=0;
+            while(mode==0)
+            {
+                elapsed+=Time.unscaledDeltaTime;
+                for(int i=0;i<cards.Length;i++){float wave=Mathf.Sin(elapsed/1.2f*Mathf.PI*2-i*Mathf.PI*2/3)*8;
+                    cards[i].anchoredPosition=new Vector2(136+i*80,-548-wave);cards[i].localRotation=Quaternion.Euler(0,0,wave*.16f);}
+                if(animateLoadingDemo){SetLoadingProgress(elapsed/2.4f);if(elapsed>=2.65f){motion=null;Mode(1);yield break;}}
+                yield return null;
+            }
+        }
+        private void DrawHome()
+        {
+            Image("Settings",canvasRoot,Theme.settingsIcon,25,40,43,43);
+            Plate("Wallet",canvasRoot,Theme.hudPanel,330,34,145,45);Image("Coin",canvasRoot,Theme.coinIcon,315,33,42,42);
+            Text("640",canvasRoot,365,40,100,30,19,Ink);
+            Image("Marked brand",canvasRoot,Theme.logo,125,95,250,137);
+            Plate("Chapter badge",canvasRoot,Theme.hudPanel,120,242,260,38);
+            Text("CHƯƠNG 1 · SỨC MẠNH CHẤT",canvasRoot,128,247,244,29,14,Ink);
+            var scene=Rect("Animated card table",canvasRoot,0,293,500,334);
+            Image("Home diorama",scene,Theme.homeHero,0,0,500,334);
+            for(int i=0;i<3;i++){var card=Card(scene,new[]{1,3,0}[i],"8",145+i*72,155-(i==1?12:0),68);card.localRotation=Quaternion.Euler(0,0,i==0?8:i==2?-8:0);}
+            Text("GHÉP 3 LÁ CÙNG HẠNG",canvasRoot,60,630,380,19,14,Muted);
+            var play=Plate("Play level preview",canvasRoot,Theme.ui.buttonTeal,70,650,360,74);
+            play.raycastTarget=true;play.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(2));
+            Text("CHƠI · MÀN 09",play.transform,8,9,344,50,27,Color.white);
+            Plate("Chapter progress",canvasRoot,Theme.hudPanel,70,746,360,78);
+            Text("ĐÃ VƯỢT QUA",canvasRoot,86,757,210,26,13,Muted,TextAlignmentOptions.Left);
+            Text("8 / 10 MÀN",canvasRoot,287,757,126,26,14,Ink,TextAlignmentOptions.Right);
+            Plate("Track",canvasRoot,Theme.progressTrack,86,795,328,9);Plate("Completed",canvasRoot,Theme.progressFill,86,795,262,9);
+            var endless=Plate("Endless preview",canvasRoot,Theme.hudPanel,70,853,360,85);
+            endless.raycastTarget=true;endless.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(2));
+            Text("∞",endless.transform,15,5,60,65,45,Ink);Text("CHẾ ĐỘ VÔ TẬN",endless.transform,85,10,250,35,19,Ink,TextAlignmentOptions.Left);
+            Text("Kỷ lục · 2.800",endless.transform,85,46,250,26,15,Muted,TextAlignmentOptions.Left);
+            Plate("Navigation",canvasRoot,Theme.hudPanel,24,978,452,80);
+            string[] labels={"Home","Shop","Bộ sưu tập"};
+            for(int i=0;i<3;i++){Image(labels[i],canvasRoot,Theme.navigationIcons[i],57+i*155,983,52,48);Text(labels[i],canvasRoot,35+i*155,1033,100,19,12,Ink);}
+            motion=StartCoroutine(HomeFloat(scene));
+        }
+        private IEnumerator HomeFloat(RectTransform scene)
+        {
+            while(true){float t=Time.unscaledTime;scene.anchoredPosition=new Vector2(0,-293+Mathf.Sin(t*2.6f)*3);yield return null;}
+        }
+        private void DrawBoard()
+        {
+            Text("BỘ ASSET · XEM THỬ",canvasRoot,25,70,450,45,28,Ink);
+            Text("Blocker cùng mặt phẳng với lá bài",canvasRoot,25,125,450,35,17,Muted);
+            for(int row=0;row<5;row++)for(int col=0;col<5;col++)
+            {
+                int n=row*5+col;float x=24+col*91,y=200+row*85;
+                if(row==0&&col<3){Image("Stone HP"+(3-col),canvasRoot,Theme.stones[col],x,y,84,88);continue;}
+                if(n==6){Image("Warm back",canvasRoot,Theme.backWarm,x,y,84,88);continue;}
+                if(n==11){Image("Cool back",canvasRoot,Theme.backCool,x,y,84,88);continue;}
+                if(n==22){Image("Sigil floor",canvasRoot,Theme.sigils[1],x,y,84,88);Card(canvasRoot,n%4,"J",x+5,y+4,74);continue;}
+                var card=Card(canvasRoot,n%4,n%7==0?"K":n%3==0?"10":"8",x,y,80);
+                if(n==7||n==8)Image("Frozen surface",card,Theme.ice[n-7],0,0,80,84);
+                if(n==9||n==4){Image("Countdown frame",card,n==9?Theme.bomb:Theme.safeBombOverlay,0,0,80,84);Text(n==9?"3":"8",card,46,3,29,25,19,Color.white);}
+            }
+            string[] labels={"HOÀN TÁC","ĐỔI NEXT","BÚA","JOKER"};int[] prices={60,80,120,150};
+            for(int i=0;i<4;i++){var face=Plate(labels[i],canvasRoot,Theme.ui.buttonPurple,22+i*121,665,105,66);Image("Generated booster",face.transform,Theme.boosters[i],22,0,60,60);
+                Text(labels[i],canvasRoot,20+i*121,738,110,25,13,Ink);Text(prices[i]+" coin",canvasRoot,20+i*121,766,110,25,14,Muted);}
+            Image("Victory banner",canvasRoot,Theme.victory,65,805,370,210);
+            Text("CHIẾN THẮNG!",canvasRoot,105,954,290,40,24,selected==1?Ink:Color.white);
+        }
+    }
+}

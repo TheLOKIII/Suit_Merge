@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: aebdd23dc0a783448b2622c2e3bc78df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3935451572371373677
+    second: Velvet-UI_0
+  - first:
+      213: -7808432754250158448
+    second: Velvet-UI_1
+  - first:
+      213: -8989250881673884799
+    second: Velvet-UI_2
+  - first:
+      213: 7140821888180643172
+    second: Velvet-UI_3
+  - first:
+      213: 8559087320434471205
+    second: Velvet-UI_4
+  - first:
+      213: 6820044139694616170
+    second: Velvet-UI_5
+  - first:
+      213: 6455407182845993966
+    second: Velvet-UI_6
+  - first:
+      213: -6792304621498473197
+    second: Velvet-UI_7
+  - first:
+      213: 5837797268331340151
+    second: Velvet-UI_8
+  - first:
+      213: -4531204778757933858
+    second: Velvet-UI_9
+  - first:
+      213: -904178920604573989
+    second: Velvet-UI_10
+  - first:
+      213: 1013483980807388489
+    second: Velvet-UI_11
+  - first:
+      213: -1284281432559150238
+    second: Velvet-UI_12
+  - first:
+      213: 4620572798694593384
+    second: Velvet-UI_13
+  - first:
+      213: 8238948834094359082
+    second: Velvet-UI_14
+  - first:
+      213: -3005536888888191375
+    second: Velvet-UI_15
+  - first:
+      213: 6827933559714487874
+    second: Velvet-UI_16
+  - first:
+      213: -3335867722062290386
+    second: Velvet-UI_17
+  - first:
+      213: 3992728277968826936
+    second: Velvet-UI_18
+  - first:
+      213: -2755206949817354984
+    second: Velvet-UI_19
+  - first:
+      213: 1388046315671799563
+    second: Velvet-UI_20
+  - first:
+      213: -1745730027595848462
+    second: Velvet-UI_21
+  - first:
+      213: -3685821468894396235
+    second: Velvet-UI_22
+  - first:
+      213: 8721387479273164191
+    second: Velvet-UI_23
+  - first:
+      213: 655895039477984828
+    second: Velvet-UI_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Velvet-UI_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1823
+        width: 202
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6eb2f9aa588d9630800000000000000
+      internalID: 3935451572371373677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_1
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1823
+        width: 202
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ee466e7cfd2a390800000000000000
+      internalID: -7808432754250158448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_2
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1815
+        width: 202
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b06f043f3cf3380800000000000000
+      internalID: -8989250881673884799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_3
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 1875
+        width: 140
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46567517cab491360800000000000000
+      internalID: 7140821888180643172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_4
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 1864
+        width: 136
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521fb08e19cf7c670800000000000000
+      internalID: 8559087320434471205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_5
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 1866
+        width: 129
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e6bfac20aa5ae50800000000000000
+      internalID: 6820044139694616170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_6
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 1866
+        width: 140
+        height: 142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee36a0e61a6369950800000000000000
+      internalID: 6455407182845993966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_7
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1577
+        width: 842
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315e6551fe2ecb1a0800000000000000
+      internalID: -6792304621498473197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_8
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 1467
+        width: 1002
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771a2a18fa5040150800000000000000
+      internalID: 5837797268331340151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_9
+      rect:
+        serializedVersion: 2
+        x: 2205
+        y: 1533
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4b495d24ded11c0800000000000000
+      internalID: -4531204778757933858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_10
+      rect:
+        serializedVersion: 2
+        x: 2485
+        y: 1533
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bded7ffef06b373f0800000000000000
+      internalID: -904178920604573989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_11
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1377
+        width: 842
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94db2959f4e901e00800000000000000
+      internalID: 1013483980807388489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_12
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 511
+        width: 1002
+        height: 898
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b9eac67d05d2ee0800000000000000
+      internalID: -1284281432559150238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_13
+      rect:
+        serializedVersion: 2
+        x: 2205
+        y: 1253
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8631605ca729f1040800000000000000
+      internalID: 4620572798694593384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_14
+      rect:
+        serializedVersion: 2
+        x: 2485
+        y: 1253
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2220d21050a65270800000000000000
+      internalID: 8238948834094359082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_15
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1177
+        width: 842
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1769c72af103a46d0800000000000000
+      internalID: -3005536888888191375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_16
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 943
+        width: 162
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e10c88561b1ce50800000000000000
+      internalID: 6827933559714487874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_17
+      rect:
+        serializedVersion: 2
+        x: 2205
+        y: 973
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2229c02bfd94b1d0800000000000000
+      internalID: -3335867722062290386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_18
+      rect:
+        serializedVersion: 2
+        x: 2485
+        y: 973
+        width: 190
+        height: 190
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8323df4e635096730800000000000000
+      internalID: 3992728277968826936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_19
+      rect:
+        serializedVersion: 2
+        x: 2209
+        y: 617
+        width: 182
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815f27970e983c9d0800000000000000
+      internalID: -2755206949817354984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_20
+      rect:
+        serializedVersion: 2
+        x: 2489
+        y: 617
+        width: 182
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b07486915c4534310800000000000000
+      internalID: 1388046315671799563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_21
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 399
+        width: 1002
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4aa670acbe5c7e0800000000000000
+      internalID: -1745730027595848462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_22
+      rect:
+        serializedVersion: 2
+        x: 2209
+        y: 337
+        width: 182
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b08a0107e459dcc0800000000000000
+      internalID: -3685821468894396235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_23
+      rect:
+        serializedVersion: 2
+        x: 2489
+        y: 337
+        width: 182
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9dcd9a54b7980970800000000000000
+      internalID: 8721387479273164191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Velvet-UI_24
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 299
+        width: 1002
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ea60630153a1900800000000000000
+      internalID: 655895039477984828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Velvet-UI_0: 3935451572371373677
+      Velvet-UI_1: -7808432754250158448
+      Velvet-UI_10: -904178920604573989
+      Velvet-UI_11: 1013483980807388489
+      Velvet-UI_12: -1284281432559150238
+      Velvet-UI_13: 4620572798694593384
+      Velvet-UI_14: 8238948834094359082
+      Velvet-UI_15: -3005536888888191375
+      Velvet-UI_16: 6827933559714487874
+      Velvet-UI_17: -3335867722062290386
+      Velvet-UI_18: 3992728277968826936
+      Velvet-UI_19: -2755206949817354984
+      Velvet-UI_2: -8989250881673884799
+      Velvet-UI_20: 1388046315671799563
+      Velvet-UI_21: -1745730027595848462
+      Velvet-UI_22: -3685821468894396235
+      Velvet-UI_23: 8721387479273164191
+      Velvet-UI_24: 655895039477984828
+      Velvet-UI_3: 7140821888180643172
+      Velvet-UI_4: 8559087320434471205
+      Velvet-UI_5: 6820044139694616170
+      Velvet-UI_6: 6455407182845993966
+      Velvet-UI_7: -6792304621498473197
+      Velvet-UI_8: 5837797268331340151
+      Velvet-UI_9: -4531204778757933858
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89e6a039f45fa19479c1a97805363ce9, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Popups.UiTheme
+  font: {fileID: 11400000, guid: 08961471f48ae034390bc40357c236a8, type: 2}
+  cardPrefab: {fileID: 2248357269061557776, guid: 0bf20d88e01d3b244b3498dcc4ef9134, type: 3}
+  cardBlank: {fileID: 21300000, guid: 09054070a466afb40b174854b4388239, type: 3}
+  goalScore: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
+  goalCheck: {fileID: 21300000, guid: 9e424e64628e20148acbc333f74293d9, type: 3}
+  goalDiamond: {fileID: 21300000, guid: 4e3f480b5fa7aa0459acea244e3641bb, type: 3}
+  goalClub: {fileID: 21300000, guid: f0c39e94f35139b4a849f2d0f5a0f60e, type: 3}
+  goalSpade: {fileID: 21300000, guid: f349f7c8fa8e037428c0e6464f7e2840, type: 3}
+  goalHeart: {fileID: 21300000, guid: 0918300f06d3c9744831a3ae37c139f5, type: 3}
+  buttonTeal: {fileID: 21300000, guid: b2c67b95176e1c947bec74271b47a4e5, type: 3}
+  buttonPink: {fileID: 21300000, guid: 86cc15b78581a3d4784cb7bd2af86649, type: 3}
+  buttonGold: {fileID: 21300000, guid: 4eff3c4246e566045a15e0eee3333239, type: 3}
+  buttonPurple: {fileID: 21300000, guid: 86cc15b78581a3d4784cb7bd2af86649, type: 3}

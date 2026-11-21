@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 39666bb1a2c28644b9c562decedb7020
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 793943882010433275
+    second: NeonIce2Readable_0
+  - first:
+      213: -6753598048958940776
+    second: NeonIce2Readable_1
+  - first:
+      213: 831381211594007685
+    second: NeonIce2Readable_2
+  - first:
+      213: -1856576104139368769
+    second: NeonIce2Readable_3
+  - first:
+      213: -5147060247650634785
+    second: NeonIce2Readable_4
+  - first:
+      213: 5852956554772488050
+    second: NeonIce2Readable_5
+  - first:
+      213: -8330708121508223268
+    second: NeonIce2Readable_6
+  - first:
+      213: 7479679732197823538
+    second: NeonIce2Readable_7
+  - first:
+      213: 7757287718289118004
+    second: NeonIce2Readable_8
+  - first:
+      213: -1368664209752825624
+    second: NeonIce2Readable_9
+  - first:
+      213: -700230153460214338
+    second: NeonIce2Readable_10
+  - first:
+      213: 480134090451751932
+    second: NeonIce2Readable_11
+  - first:
+      213: -4548298157817064960
+    second: NeonIce2Readable_12
+  - first:
+      213: -4657743243450448671
+    second: NeonIce2Readable_13
+  - first:
+      213: 4114191929774027376
+    second: NeonIce2Readable_14
+  - first:
+      213: 265520778047528869
+    second: NeonIce2Readable_15
+  - first:
+      213: 8276185415582044102
+    second: NeonIce2Readable_16
+  - first:
+      213: -7258760119929475602
+    second: NeonIce2Readable_17
+  - first:
+      213: -3392659678784337587
+    second: NeonIce2Readable_18
+  - first:
+      213: 5808667957759554905
+    second: NeonIce2Readable_19
+  - first:
+      213: 5694312531792503973
+    second: NeonIce2Readable_20
+  - first:
+      213: -5707521097396579559
+    second: NeonIce2Readable_21
+  - first:
+      213: -4590438571639758410
+    second: NeonIce2Readable_22
+  - first:
+      213: -2679730585563607545
+    second: NeonIce2Readable_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NeonIce2Readable_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 570
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf693d211c7a40b00800000000000000
+      internalID: 793943882010433275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 546
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899f7084b566642a0800000000000000
+      internalID: -6753598048958940776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_2
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 722
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584aefd9ec8a98b00800000000000000
+      internalID: 831381211594007685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_3
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 497
+        width: 314
+        height: 717
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb65b4eaedd1c36e0800000000000000
+      internalID: -1856576104139368769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_4
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 519
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3ff3d99f7f198b0800000000000000
+      internalID: -5147060247650634785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_5
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 515
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f120de9f0e93150800000000000000
+      internalID: 5852956554772488050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 744
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd66a0af911636c80800000000000000
+      internalID: -8330708121508223268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_7
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 548
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234175f56192dc760800000000000000
+      internalID: 7479679732197823538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_8
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 843
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4339f15741c67ab60800000000000000
+      internalID: 7757287718289118004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_9
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 674
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e064e81727810de0800000000000000
+      internalID: -1368664209752825624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_10
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 0
+        width: 748
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb59cf9a2684846f0800000000000000
+      internalID: -700230153460214338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_11
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 584
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf39ee15967c9a600800000000000000
+      internalID: 480134090451751932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_12
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 672
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00210c26ce231e0c0800000000000000
+      internalID: -4548298157817064960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_13
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 664
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e40927a23f5c5fb0800000000000000
+      internalID: -4657743243450448671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_14
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 722
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072b5ff13cb881930800000000000000
+      internalID: 4114191929774027376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_15
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 505
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af1208adb15fa300800000000000000
+      internalID: 265520778047528869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_16
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 503
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf490f49caead270800000000000000
+      internalID: 8276185415582044102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_17
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 629
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eede4d52124b34b90800000000000000
+      internalID: -7258760119929475602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_18
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 626
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49c44a4ff9dae0d0800000000000000
+      internalID: -3392659678784337587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_19
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 602
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 955b3706bb88c9050800000000000000
+      internalID: 5808667957759554905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_20
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 607
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a42c81f313460f40800000000000000
+      internalID: 5694312531792503973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 588
+        height: 490
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91311a93dcfcac0b0800000000000000
+      internalID: -5707521097396579559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_22
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 200
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b12926b07c7b40c0800000000000000
+      internalID: -4590438571639758410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonIce2Readable_23
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 105
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e4bb1fa3fafcad0800000000000000
+      internalID: -2679730585563607545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NeonIce2Readable_0: 793943882010433275
+      NeonIce2Readable_1: -6753598048958940776
+      NeonIce2Readable_10: -700230153460214338
+      NeonIce2Readable_11: 480134090451751932
+      NeonIce2Readable_12: -4548298157817064960
+      NeonIce2Readable_13: -4657743243450448671
+      NeonIce2Readable_14: 4114191929774027376
+      NeonIce2Readable_15: 265520778047528869
+      NeonIce2Readable_16: 8276185415582044102
+      NeonIce2Readable_17: -7258760119929475602
+      NeonIce2Readable_18: -3392659678784337587
+      NeonIce2Readable_19: 5808667957759554905
+      NeonIce2Readable_2: 831381211594007685
+      NeonIce2Readable_20: 5694312531792503973
+      NeonIce2Readable_21: -5707521097396579559
+      NeonIce2Readable_22: -4590438571639758410
+      NeonIce2Readable_23: -2679730585563607545
+      NeonIce2Readable_3: -1856576104139368769
+      NeonIce2Readable_4: -5147060247650634785
+      NeonIce2Readable_5: 5852956554772488050
+      NeonIce2Readable_6: -8330708121508223268
+      NeonIce2Readable_7: 7479679732197823538
+      NeonIce2Readable_8: 7757287718289118004
+      NeonIce2Readable_9: -1368664209752825624
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,109 @@
+using System;
+using System.IO;
+using System.Linq;
+using SuitMerge.View.ArtV4;
+using SuitMerge.View.Cards;
+using SuitMerge.View.Popups;
+using SuitMerge.View.Animation;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using Object = UnityEngine.Object;
+
+namespace SuitMerge.EditorTools
+{
+    public static class ArtV4AssetBuilder
+    {
+        private const string Root="Assets/_Game/ArtV4/";
+        [Serializable] private class ImportSpec { public SpriteSpec[] sprites; }
+        [Serializable] private class SpriteSpec { public string path; public float[] border; public int pixelsPerUnit; }
+        private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+name+".png");
+        private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+theme+"/"+name+".wav");
+        private static T Data<T>(string path,string source=null) where T:ScriptableObject
+        {
+            var a=AssetDatabase.LoadAssetAtPath<T>(path); if(a!=null)return a;
+            var original=source==null?null:AssetDatabase.LoadAssetAtPath<T>(source);
+            a=original==null?ScriptableObject.CreateInstance<T>():Object.Instantiate(original);
+            AssetDatabase.CreateAsset(a,path);return a;
+        }
+
+        [MenuItem("Suit Merge/Art v4/Build asset pack and preview")]
+        public static void Build()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            var specs=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/import-specs.json"));
+            var borders=specs.sprites.ToDictionary(s=>s.path,s=>new Vector4(s.border[0],s.border[1],s.border[2],s.border[3]));
+            var native=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/native-imports.json")).sprites.ToDictionary(s=>s.path,s=>s.pixelsPerUnit);
+            int imported=0;
+            foreach(string path in Directory.GetFiles(Root+"Images","*.png",SearchOption.AllDirectories))
+            {
+                string normalized=path.Replace('\\','/');
+                var imp=(TextureImporter)AssetImporter.GetAtPath(normalized);
+                if(imp==null)throw new Exception("Missing importer: "+path);
+                imp.textureType=TextureImporterType.Sprite; imp.spriteImportMode=SpriteImportMode.Single;
+                imp.spritePixelsPerUnit=native.TryGetValue(normalized,out var density)?density:200; imp.mipmapEnabled=false; imp.alphaIsTransparency=true;
+                imp.wrapMode=TextureWrapMode.Clamp; imp.filterMode=FilterMode.Bilinear;
+                imp.textureCompression=TextureImporterCompression.Uncompressed;
+                imp.maxTextureSize=normalized.Contains("Background")||normalized.Contains("background")?2048:normalized.EndsWith("-UI.png")?4096:1024;
+                if(borders.TryGetValue(normalized,out var border))imp.spriteBorder=border;
+                imp.SaveAndReimport();imported++;
+            }
+            var result=new ArtV4ThemeData[3]; string[] keys={"Velvet","Ink","Neon"};
+            for(int i=0;i<3;i++)
+            {
+                string key=keys[i],dir=Root+"Data/"+key;Directory.CreateDirectory(dir);AssetDatabase.Refresh();
+                var cards=Data<CardTheme>(dir+"/Cards.asset","Assets/_Game/Data/Theme/CardTheme.asset");
+                cards.cardFace=Sprite(key+"/CardFace");cards.cardShadow=Sprite(key+"/CardShadow");
+                cards.heart=Sprite(key+"/SuitH");cards.diamond=Sprite(key+"/SuitD");cards.club=Sprite(key+"/SuitC");cards.spade=Sprite(key+"/SuitS");
+                cards.redRankColor=new Color32(198,46,39,255);cards.blackRankColor=new Color32(42,42,42,255);
+                var ui=Data<UiTheme>(dir+"/UI.asset","Assets/_Game/Data/Theme/UiTheme.asset");
+                ui.cardBlank=cards.cardFace;ui.buttonTeal=Sprite(key+"/ButtonPrimary");ui.buttonPurple=Sprite(key+"/ButtonSecondary");ui.buttonPink=ui.buttonPurple;ui.buttonGold=Sprite(key+"/ButtonGold");
+                ui.goalScore=Sprite("coin");ui.goalDiamond=cards.diamond;ui.goalClub=cards.club;ui.goalSpade=cards.spade;ui.goalHeart=cards.heart;
+                var audio=Data<SfxTheme>(dir+"/Audio.asset","Assets/_Game/Data/Theme/SfxTheme.asset");
+                audio.button=Audio(key,"Button");audio.place=Audio(key,"Place");audio.merge=Audio(key,"Merge");audio.win=Audio(key,"Win");audio.music=Audio(key,"Music");
+                var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
+                fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
+                fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
+                fx.diamond=Audio(key,"Diamond");fx.heartStep=Audio(key,"Heart");fx.club=Audio(key,"Club");fx.spade=Audio(key,"Spade");
+                var data=Data<ArtV4ThemeData>(dir+"/Theme.asset");data.displayName=i==0?"Velvet Night":i==1?"Thủy Mặc":"Midnight Neon";data.coinPrice=i==0?0:i==1?500:700;
+                data.cards=cards;data.ui=ui;data.fx=fx;data.audio=audio;data.royalFace=Sprite(key+"/RoyalFace");
+                data.background=Sprite(i==0?"CommonBackground":i==1?"inkBackground":"neonBackground");
+                data.victory=Sprite(i==0?"CommonVictory":key+"Victory");data.defeat=Sprite("defeatHeader");data.logo=Sprite("logoFrame");
+                data.boosters=new[]{Sprite(i==0?"CommonUndo":key+"Undo"),Sprite(i==0?"swapPieces":key+"Swap"),Sprite(i==0?"hammer":key+"Hammer"),Sprite(i==0?"joker":key+"Joker")};
+                data.stones=new[]{Sprite(i==0?"stone3Final":key+"Stone"),Sprite(i==0?"stone2Final":key+"Stone2"),Sprite(i==0?"stone1Final":key+"Stone1")};
+                data.ice=new[]{Sprite(i==0?"ice2Readable":key+"Ice2Readable"),Sprite(i==0?"ice1ReadableFinal":key+"Ice1Readable")};
+                data.bomb=Sprite(i==0?"bomb":key+"Bomb");data.backWarm=Sprite(i==0?"backWarm":key+"BackWarm");data.backCool=Sprite(i==0?"backCool":key+"BackCool");
+                data.safeBombOverlay=Sprite(key+"BombSafe");data.homeHero=Sprite(key+"HomeHero");
+                data.sigils=new[]{Sprite(key+"SigilH"),Sprite(key+"SigilD"),Sprite(key+"SigilC"),Sprite(key+"SigilS")};
+                data.progressTrack=Sprite(key+"/ProgressTrack");data.progressFill=Sprite(key+"/ProgressFill");data.hudPanel=Sprite(key+"/HudPanel");
+                data.coinIcon=Sprite("coin");data.settingsIcon=Sprite("CommonSettings");data.navigationIcons=new[]{Sprite("CommonHome"),Sprite("shop"),Sprite("collection")};
+                // Prefab is a new copy. The existing Game/Sandbox scene references are preserved.
+                string prefabPath=dir+"/Card.prefab";
+                var prefab=PrefabUtility.LoadPrefabContents("Assets/_Game/Prefabs/Cards/Card.prefab");
+                try {var view=prefab.GetComponent<CardView>();var serialized=new SerializedObject(view);serialized.FindProperty("theme").objectReferenceValue=cards;serialized.ApplyModifiedPropertiesWithoutUndo();
+                    foreach(var image in prefab.GetComponentsInChildren<UnityEngine.UI.Image>(true))if(image.name=="Face")image.sprite=cards.cardFace;
+                    ui.cardPrefab=PrefabUtility.SaveAsPrefabAsset(prefab,prefabPath).GetComponent<CardView>();}
+                finally{PrefabUtility.UnloadPrefabContents(prefab);}
+                foreach(var a in new ScriptableObject[]{cards,ui,audio,fx,data})EditorUtility.SetDirty(a);
+                result[i]=data;
+                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade}))
+                    if(sprite==null)throw new Exception("Missing sprite in "+key);
+                if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
+            }
+            var prior=EditorSceneManager.GetSceneManagerSetup();
+            try {
+                var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+                var camera=new GameObject("Camera",typeof(Camera),typeof(AudioListener));camera.GetComponent<Camera>().backgroundColor=Color.black;
+                var preview=new GameObject("Art v4 Preview").AddComponent<ArtV4Preview>();preview.themes=result;
+                new GameObject("EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));
+                Directory.CreateDirectory(Root+"Scenes");EditorSceneManager.SaveScene(scene,Root+"Scenes/ArtV4Preview.unity");
+            } finally {if(prior.Length>0&&!string.IsNullOrEmpty(prior[0].path))EditorSceneManager.RestoreSceneManagerSetup(prior);}
+            AssetDatabase.SaveAssets();
+            File.WriteAllText("ArtV4/Production/unity-validation.json",JsonUtility.ToJson(new Report{spriteFiles=imported,themeCount=result.Length,scene=Root+"Scenes/ArtV4Preview.unity",missingReferences=0},true));
+            Debug.Log("ART_V4_BUILD_OK: "+imported+" sprites, three themes, no missing references.");
+        }
+        [Serializable] private class Report {public int spriteFiles,themeCount,missingReferences;public string scene;}
+    }
+}

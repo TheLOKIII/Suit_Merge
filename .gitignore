@@ -60,3 +60,12 @@ Desktop.ini
 # Python cache của Tools/
 __pycache__/
 *.pyc
+
+# ===== ArtV4 workspace (Codex) — ban goc nam tren Figma, chi giu tai lieu/script =====
+/ArtV4/*
+!/ArtV4/*.md
+!/ArtV4/*.json
+!/ArtV4/*.js
+!/ArtV4/*.ps1
+/ArtV4/*-downloads.json
+/ArtV4/production-upload-*.json
