@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 3c16de4d63cff6348a3beea1b11982ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 315902298623938678
+    second: NeonHammer_0
+  - first:
+      213: 6618773149623114754
+    second: NeonHammer_1
+  - first:
+      213: -1969545944825320075
+    second: NeonHammer_2
+  - first:
+      213: -7439084305427477662
+    second: NeonHammer_3
+  - first:
+      213: -6174578992653388893
+    second: NeonHammer_4
+  - first:
+      213: 8636162593894217284
+    second: NeonHammer_5
+  - first:
+      213: -7141494061755910518
+    second: NeonHammer_6
+  - first:
+      213: -713595232952745305
+    second: NeonHammer_7
+  - first:
+      213: -2246999270735779716
+    second: NeonHammer_8
+  - first:
+      213: -3393380052984233364
+    second: NeonHammer_9
+  - first:
+      213: 8106215274284381408
+    second: NeonHammer_10
+  - first:
+      213: 8910475077450289675
+    second: NeonHammer_11
+  - first:
+      213: 8417906677766674792
+    second: NeonHammer_12
+  - first:
+      213: -8346370031038403877
+    second: NeonHammer_13
+  - first:
+      213: -2739394375577932278
+    second: NeonHammer_14
+  - first:
+      213: 2547982115335650446
+    second: NeonHammer_15
+  - first:
+      213: 2507153496614665110
+    second: NeonHammer_16
+  - first:
+      213: -1256941182754069023
+    second: NeonHammer_17
+  - first:
+      213: 8145939247244376102
+    second: NeonHammer_18
+  - first:
+      213: -8015644030327077736
+    second: NeonHammer_19
+  - first:
+      213: -6482092983299449456
+    second: NeonHammer_20
+  - first:
+      213: 3376353861437794753
+    second: NeonHammer_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 200
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NeonHammer_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 838
+        width: 169
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6709535877f426400800000000000000
+      internalID: 315902298623938678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_1
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 953
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20cdd20ac1b9adb50800000000000000
+      internalID: 6618773149623114754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_2
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 957
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d20e5f564caa4e0800000000000000
+      internalID: -1969545944825320075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 943
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26bcfc8fc3013c890800000000000000
+      internalID: -7439084305427477662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_4
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 15
+        width: 1275
+        height: 983
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a33e49de1d7f4aa0800000000000000
+      internalID: -6174578992653388893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_5
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 805
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446b49f6f10d9d770800000000000000
+      internalID: 8636162593894217284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_6
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 789
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a863a73fcf054ec90800000000000000
+      internalID: -7141494061755910518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_7
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 599
+        width: 85
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2807a9aecc816f0800000000000000
+      internalID: -713595232952745305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_8
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 559
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c786b31811e01d0e0800000000000000
+      internalID: -2246999270735779716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 203
+        height: 543
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c628af912da48e0d0800000000000000
+      internalID: -3393380052984233364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_10
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 542
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4f098e7df0f7070800000000000000
+      internalID: 8106215274284381408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_11
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 533
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02556b8fdd58ab70800000000000000
+      internalID: 8910475077450289675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_12
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 526
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869dba0068962d470800000000000000
+      internalID: 8417906677766674792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_13
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 495
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda6dff7dacbb2c80800000000000000
+      internalID: -8346370031038403877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_14
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 521
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e69ff4457bbf9d0800000000000000
+      internalID: -2739394375577932278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_15
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 481
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8c31aeeb304c5320800000000000000
+      internalID: 2547982115335650446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_16
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 466
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b781b52d23bc220800000000000000
+      internalID: 2507153496614665110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_17
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 471
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5626267a27e8ee0800000000000000
+      internalID: -1256941182754069023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_18
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 467
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 628f9e916903c0170800000000000000
+      internalID: 8145939247244376102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_19
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 464
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894cf5e1936b2c090800000000000000
+      internalID: -8015644030327077736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_20
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 399
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d526976cafa06a0800000000000000
+      internalID: -6482092983299449456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeonHammer_21
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 407
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9a403c2f73bde20800000000000000
+      internalID: 3376353861437794753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NeonHammer_0: 315902298623938678
+      NeonHammer_1: 6618773149623114754
+      NeonHammer_10: 8106215274284381408
+      NeonHammer_11: 8910475077450289675
+      NeonHammer_12: 8417906677766674792
+      NeonHammer_13: -8346370031038403877
+      NeonHammer_14: -2739394375577932278
+      NeonHammer_15: 2547982115335650446
+      NeonHammer_16: 2507153496614665110
+      NeonHammer_17: -1256941182754069023
+      NeonHammer_18: 8145939247244376102
+      NeonHammer_19: -8015644030327077736
+      NeonHammer_2: -1969545944825320075
+      NeonHammer_20: -6482092983299449456
+      NeonHammer_21: 3376353861437794753
+      NeonHammer_3: -7439084305427477662
+      NeonHammer_4: -6174578992653388893
+      NeonHammer_5: 8636162593894217284
+      NeonHammer_6: -7141494061755910518
+      NeonHammer_7: -713595232952745305
+      NeonHammer_8: -2246999270735779716
+      NeonHammer_9: -3393380052984233364
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
