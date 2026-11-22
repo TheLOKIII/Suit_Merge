@@ -40,6 +40,7 @@ MonoBehaviour:
   backCool: {fileID: 21300000, guid: 796263bb5ad47c140aa1912a4aee956e, type: 3}
   safeBombOverlay: {fileID: 21300000, guid: 86780c8738a43dd4ab5a9fb5359356a4, type: 3}
   homeHero: {fileID: 21300000, guid: b811ed33228f8ea48b77f95bc54dc399, type: 3}
+  heroHasCards: 1
   sigils:
   - {fileID: 21300000, guid: dc38334d6a52d79429ef3836c8cc3222, type: 3}
   - {fileID: 21300000, guid: bef93c50085af364d8dde64c6e66eb9d, type: 3}
