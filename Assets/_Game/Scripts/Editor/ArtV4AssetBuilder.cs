@@ -75,7 +75,7 @@ namespace SuitMerge.EditorTools
                 data.stones=new[]{Sprite(i==0?"stone3Final":key+"Stone"),Sprite(i==0?"stone2Final":key+"Stone2"),Sprite(i==0?"stone1Final":key+"Stone1")};
                 data.ice=new[]{Sprite(i==0?"ice2Readable":key+"Ice2Readable"),Sprite(i==0?"ice1ReadableFinal":key+"Ice1Readable")};
                 data.bomb=Sprite(i==0?"bomb":key+"Bomb");data.backWarm=Sprite(i==0?"backWarm":key+"BackWarm");data.backCool=Sprite(i==0?"backCool":key+"BackCool");
-                data.safeBombOverlay=Sprite(key+"BombSafe");data.homeHero=Sprite(key+"HomeHero");
+                data.safeBombOverlay=Sprite(key+"BombSafe");data.homeHero=Sprite(key+"HomeHero");data.heroHasCards=i==0;
                 data.sigils=new[]{Sprite(key+"SigilH"),Sprite(key+"SigilD"),Sprite(key+"SigilC"),Sprite(key+"SigilS")};
                 data.progressTrack=Sprite(key+"/ProgressTrack");data.progressFill=Sprite(key+"/ProgressFill");data.hudPanel=Sprite(key+"/HudPanel");
                 data.coinIcon=Sprite("coin");data.settingsIcon=Sprite("CommonSettings");data.navigationIcons=new[]{Sprite("CommonHome"),Sprite("shop"),Sprite("collection")};

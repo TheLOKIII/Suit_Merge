@@ -116,7 +116,7 @@ namespace SuitMerge.View.ArtV4
             Text("CHƯƠNG 1 · SỨC MẠNH CHẤT",canvasRoot,128,247,244,29,14,Ink);
             var scene=Rect("Animated card table",canvasRoot,0,293,500,334);
             Image("Home diorama",scene,Theme.homeHero,0,0,500,334);
-            for(int i=0;i<3;i++){var card=Card(scene,new[]{1,3,0}[i],"8",145+i*72,155-(i==1?12:0),68);card.localRotation=Quaternion.Euler(0,0,i==0?8:i==2?-8:0);}
+            if(!Theme.heroHasCards)for(int i=0;i<3;i++){var card=Card(scene,new[]{1,3,0}[i],"8",145+i*72,155-(i==1?12:0),68);card.localRotation=Quaternion.Euler(0,0,i==0?8:i==2?-8:0);}
             Text("GHÉP 3 LÁ CÙNG HẠNG",canvasRoot,60,630,380,19,14,Muted);
             var play=Plate("Play level preview",canvasRoot,Theme.ui.buttonTeal,70,650,360,74);
             play.raycastTarget=true;play.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(2));

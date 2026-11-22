@@ -20,6 +20,8 @@ namespace SuitMerge.View.ArtV4
         public Sprite[] ice; // 2 layers, 1 layer; opposite corners remain clear
         public Sprite bomb, backWarm, backCool;
         public Sprite safeBombOverlay, homeHero;
+        [Tooltip("Ảnh homeHero đã vẽ sẵn 3 lá bài trên bàn: màn Home không đặt thêm lá thật.")]
+        public bool heroHasCards;
         public Sprite[] sigils; // H, D, C, S. Floor layer, not blocking card.
         public Sprite progressTrack, progressFill, hudPanel, coinIcon, settingsIcon;
         public Sprite[] navigationIcons; // Home, Shop, Collection
