@@ -30,6 +30,6 @@ MonoBehaviour:
   goalFaceDown: {fileID: 21300000, guid: 630321952789464aa7c04d7b2fff1c3f, type: 3}
   goalBomb: {fileID: 21300000, guid: a840fa2d59734e16bd1dc0b9b08e79cd, type: 3}
   buttonTeal: {fileID: 21300000, guid: b2c67b95176e1c947bec74271b47a4e5, type: 3}
-  buttonPink: {fileID: 21300000, guid: 86cc15b78581a3d4784cb7bd2af86649, type: 3}
+  buttonPink: {fileID: 21300000, guid: 0fba31c1c53b4d839c5fbf016995e964, type: 3}
   buttonGold: {fileID: 21300000, guid: 4eff3c4246e566045a15e0eee3333239, type: 3}
   buttonPurple: {fileID: 21300000, guid: 86cc15b78581a3d4784cb7bd2af86649, type: 3}

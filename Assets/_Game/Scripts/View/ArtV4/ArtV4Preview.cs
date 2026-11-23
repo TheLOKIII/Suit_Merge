@@ -46,7 +46,7 @@ namespace SuitMerge.View.ArtV4
         private void Mode(int next) { mode = next; Build(selected); }
         public void ShowPreview(int themeIndex, int viewMode)
         {
-            mode = Mathf.Clamp(viewMode,0,3); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+            mode = Mathf.Clamp(viewMode,0,4); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
         }
         private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
         {
@@ -74,10 +74,10 @@ namespace SuitMerge.View.ArtV4
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
-            Control("Loading",canvasHost,10,53,114,30,()=>Mode(0));Control("Home",canvasHost,132,53,114,30,()=>Mode(1));Control("Blocker / Bài",canvasHost,254,53,114,30,()=>Mode(2));Control("Bàn chơi",canvasHost,376,53,114,30,()=>Mode(3));
+            string[] modes={"Loading","Home","Blocker / Bài","Bàn chơi","Popup"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*97,53,92,30,()=>Mode(pick));}
             canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.9f;
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
-            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else DrawPlay();
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else DrawPopup();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
         }
         private void DrawLoading()
@@ -168,6 +168,26 @@ namespace SuitMerge.View.ArtV4
             Text("Khối dọc",canvasRoot,20,820,106,20,12,Muted);
             Text("ACE",canvasRoot,380,808,90,20,12,Muted);Card(canvasRoot,1,"A",383,830,84);
             Image("Hint pointer",canvasRoot,Theme.handPointer,16+12+3*90+30,168+12+2*90+38,120,149);
+        }
+        // Đợt 5: nút 4 loại × 3 trạng thái, popup TẠM DỪNG ghép từ lớp, ô chọn màn, icon dùng chung
+        private void DrawPopup()
+        {
+            Text("NÚT · POPUP · CHỌN MÀN",canvasRoot,25,62,450,40,24,Ink);
+            var skins=new[]{Theme.buttonPrimary,Theme.buttonSecondary,Theme.buttonGold,Theme.buttonDanger};string[] names={"CHƠI","MUA","THỬ LẠI","THOÁT"};
+            for(int r=0;r<4;r++)for(int c=0;c<3;c++){var b=Plate(names[r],canvasRoot,c==0?skins[r].normal:c==1?skins[r].pressed:skins[r].disabled,25+c*152,112+r*40,144,34);
+                Text(names[r],b.transform,0,0,144,34,13,r==2?new Color(.25f,.16f,.05f,c==2?.55f:1):new Color(1,1,1,c==2?.55f:1));}
+            Plate("Popup body",canvasRoot,Theme.popupBody,40,300,420,370);
+            var rib=Plate("Popup ribbon",canvasRoot,Theme.popupRibbon,105,278,290,56);Text("TẠM DỪNG",rib.transform,0,4,290,44,22,Color.white);
+            var close=Image("Round close",canvasRoot,Theme.roundButton,412,282,48,48);Image("Close icon",close.transform,Theme.commonIcons[7],10,10,28,28);
+            string[] rows={"Âm thanh","Nhạc nền","Rung phản hồi"};int[] icons={3,4,5};
+            for(int i=0;i<3;i++){float y=356+i*52;Plate("Row",canvasRoot,Theme.hudPanel,70,y,360,44);Image("Row icon",canvasRoot,Theme.commonIcons[icons[i]],82,y+7,30,30);
+                Text(rows[i],canvasRoot,120,y,200,44,17,Ink,TextAlignmentOptions.Left);var pill=Plate("Pill",canvasRoot,i<2?Theme.pillOn:Theme.pillOff,334,y+9,84,26);Text(i<2?"BẬT":"TẮT",pill.transform,0,0,84,26,12,i<2?Color.white:Ink);}
+            var go=Plate("Continue",canvasRoot,Theme.buttonPrimary.normal,80,520,340,58);Text("TIẾP TỤC",go.transform,0,0,340,58,24,Color.white);
+            var quit=Plate("Quit",canvasRoot,Theme.buttonDanger.normal,80,592,340,58);Text("THOÁT",quit.transform,0,0,340,58,24,Color.white);
+            var nodes=new[]{Theme.levelDone,Theme.levelDone,Theme.levelCurrent,Theme.levelLocked};
+            for(int i=0;i<4;i++){var n=Plate("Level node",canvasRoot,nodes[i],38+i*110,700,96,96);Text("0"+(i+1),n.transform,0,10,96,46,30,selected==1?Ink:Color.white);
+                if(i==3)Image("Lock",n.transform,Theme.lockIcon,36,58,24,24);else Text(i==2?"ĐANG CHỌN":"HOÀN THÀNH",n.transform,0,58,96,24,10,selected==1?Ink:Color.white);}
+            for(int i=0;i<Theme.commonIcons.Length;i++)Image("Common icon",canvasRoot,Theme.commonIcons[i],28+i*45,830,38,38);
         }
         private void DrawBoard()
         {
