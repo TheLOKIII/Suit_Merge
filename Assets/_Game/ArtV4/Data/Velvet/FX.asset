@@ -28,8 +28,8 @@ MonoBehaviour:
   badgeHeart: {fileID: 21300000, guid: b8b3a2a4daa2cf941ac772c6a840471f, type: 3}
   badgeClub: {fileID: 21300000, guid: aa7959e20348ce944b7f065961120143, type: 3}
   badgeSpade: {fileID: 21300000, guid: 815d884d4ddc2634583ac2e0a29591f4, type: 3}
-  handPairH: {fileID: 21300000, guid: 2d35db4d5703f0048821970cd515120a, type: 3}
-  handPairV: {fileID: 21300000, guid: b60e39655a1a0574b8804b49b2abc093, type: 3}
+  handPairH: {fileID: 21300000, guid: f53967c4e7494d64a9f5d09298bd7ef6, type: 3}
+  handPairV: {fileID: 21300000, guid: 83f305c8f2704bebb3b0f75058795a25, type: 3}
   rotateArrow: {fileID: 21300000, guid: f16a5a3f76b943deb6ba09315e5601b4, type: 3}
   diamondColor: {r: 0.9647059, g: 0.83137256, b: 0.46666667, a: 1}
   heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}

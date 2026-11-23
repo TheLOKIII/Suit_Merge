@@ -46,7 +46,7 @@ namespace SuitMerge.View.ArtV4
         private void Mode(int next) { mode = next; Build(selected); }
         public void ShowPreview(int themeIndex, int viewMode)
         {
-            mode = Mathf.Clamp(viewMode,0,2); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+            mode = Mathf.Clamp(viewMode,0,3); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
         }
         private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
         {
@@ -72,10 +72,10 @@ namespace SuitMerge.View.ArtV4
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
-            Control("Loading",canvasHost,10,53,153,30,()=>Mode(0));Control("Home",canvasHost,173,53,153,30,()=>Mode(1));Control("Blocker / Bài",canvasHost,336,53,153,30,()=>Mode(2));
+            Control("Loading",canvasHost,10,53,114,30,()=>Mode(0));Control("Home",canvasHost,132,53,114,30,()=>Mode(1));Control("Blocker / Bài",canvasHost,254,53,114,30,()=>Mode(2));Control("Bàn chơi",canvasHost,376,53,114,30,()=>Mode(3));
             canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.9f;
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
-            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else DrawBoard();
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else DrawPlay();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
         }
         private void DrawLoading()
@@ -137,6 +137,33 @@ namespace SuitMerge.View.ArtV4
         private IEnumerator HomeFloat(RectTransform scene)
         {
             while(true){float t=Time.unscaledTime;scene.anchoredPosition=new Vector2(0,-293+Mathf.Sin(t*2.6f)*3);yield return null;}
+        }
+        // Đợt 1 · Bàn & tay: đúng toạ độ màn chơi (bàn 468 tại 16,168; ô 84, lề 12, khe 6; tay tại 184,676; Kế tiếp tại 374,690).
+        private void DrawPlay()
+        {
+            Text("BÀN & TAY · XEM THỬ",canvasRoot,25,70,450,45,28,Ink);
+            Text("Ô khuyết lộ nền bàn · khối đôi có cung xoay",canvasRoot,25,118,450,30,16,Muted);
+            Plate("Board panel (9-slice 44)",canvasRoot,Theme.boardPanel,16,168,468,468);
+            var voids=new[]{4,20};var cards=new System.Collections.Generic.Dictionary<int,(int,string)>{{2,(0,"8")},{6,(2,"6")},{7,(2,"6")},{9,(1,"5")},{11,(3,"7")},{13,(3,"7")},{15,(0,"5")}};
+            for(int row=0;row<5;row++)for(int col=0;col<5;col++)
+            {
+                int n=row*5+col;float x=16+12+col*90,y=168+12+row*90;
+                bool isVoid=System.Array.IndexOf(voids,n)>=0;
+                Image(isVoid?"Void cell":"Empty cell",canvasRoot,isVoid?Theme.cellVoid:Theme.cellEmpty,x,y,84,84,false);
+                if(cards.TryGetValue(n,out var c))Card(canvasRoot,c.Item1,c.Item2,x+2,y,80);
+            }
+            const float k=.88f;float cx=250,cy=742;
+            Image("Hand pair frame H",canvasRoot,Theme.fx.handPairH,cx-126*k,cy-66*k,252*k,132*k,false);
+            Card(canvasRoot,1,"9",cx-108*k,cy-56*k,104*k);Card(canvasRoot,3,"9",cx+4*k,cy-56*k,104*k);
+            Image("Rotate arc top",canvasRoot,Theme.fx.rotateArrow,cx-80*k,cy-88*k-20*k,160*k,40*k,false);
+            var arcB=Image("Rotate arc bottom",canvasRoot,Theme.fx.rotateArrow,cx-80*k,cy+88*k-20*k,160*k,40*k,false);
+            arcB.rectTransform.pivot=new Vector2(.5f,.5f);arcB.rectTransform.anchoredPosition+=new Vector2(80*k,-20*k);arcB.rectTransform.localRotation=Quaternion.Euler(0,0,180);
+            Text("KẾ TIẾP",canvasRoot,370,662,110,22,13,Muted);
+            Image("Next frame",canvasRoot,Theme.nextFrame,384,690,82,100,false);
+            Card(canvasRoot,2,"4",397,707,56);
+            Image("Vertical pair frame",canvasRoot,Theme.fx.handPairV,40,690,66*1f,126*1f,false);
+            Text("Khối dọc",canvasRoot,20,820,106,20,12,Muted);
+            Image("Hint pointer",canvasRoot,Theme.handPointer,16+12+3*90+30,168+12+2*90+38,120,149);
         }
         private void DrawBoard()
         {
