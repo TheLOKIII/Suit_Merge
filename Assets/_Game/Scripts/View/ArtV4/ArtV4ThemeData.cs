@@ -1,6 +1,7 @@
 using SuitMerge.View.Cards;
 using SuitMerge.View.Popups;
 using SuitMerge.View.Animation;
+using System;
 using UnityEngine;
 
 namespace SuitMerge.View.ArtV4
@@ -45,5 +46,27 @@ namespace SuitMerge.View.ArtV4
         public Sprite handStation;
         [Tooltip("Ổ khóa dùng chung 3 theme.")]
         public Sprite lockIcon;
+
+        [Serializable]
+        public sealed class ButtonSkin
+        {
+            [Tooltip("9-slice 44, 840×160.")] public Sprite normal, pressed, disabled;
+            public Sprite Get(bool interactable, bool isPressed) => !interactable && disabled != null ? disabled : isPressed && pressed != null ? pressed : normal;
+        }
+
+        [Header("Nút, popup, chọn màn (Đợt 5)")]
+        public ButtonSkin buttonPrimary, buttonSecondary, buttonGold, buttonDanger;
+        [Tooltip("Viên công tắc BẬT/TẮT, 9-slice ngang 34.")]
+        public Sprite pillOn, pillOff;
+        [Tooltip("Thân popup 1000×900, 9-slice 56; nút vuông Pause/Settings 160×168, 9-slice 36.")]
+        public Sprite popupBody, pauseFace;
+        [Tooltip("Ruy băng tiêu đề popup, 9-slice ngang 90.")]
+        public Sprite popupRibbon;
+        [Tooltip("Nền nút tròn (đóng/quay lại).")]
+        public Sprite roundButton, roundButtonPressed;
+        [Tooltip("Ô chọn màn 4 trạng thái, 9-slice 44.")]
+        public Sprite levelDone, levelCurrent, levelOpen, levelLocked;
+        [Tooltip("Icon dùng chung: Play, Pause, Home, Sound, Music, Vibrate, Settings, Close, Retry, Next.")]
+        public Sprite[] commonIcons;
     }
 }

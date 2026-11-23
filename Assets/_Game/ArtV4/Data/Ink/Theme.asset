@@ -69,3 +69,41 @@ MonoBehaviour:
   dockSurface: {fileID: 21300000, guid: e7dfc286e0e34ef0a76080f47f51f1b9, type: 3}
   handStation: {fileID: 21300000, guid: 7625c524e6034b52b912a786a0a31daa, type: 3}
   lockIcon: {fileID: 21300000, guid: 36eb0b33137d4e628afb208bf23f1a86, type: 3}
+  buttonPrimary:
+    normal: {fileID: 21300000, guid: bdb0b73b63e7df146aed54939079cb49, type: 3}
+    pressed: {fileID: 21300000, guid: 15b054b7415e4a5dbf0a3a33bd1b5a69, type: 3}
+    disabled: {fileID: 21300000, guid: 3966eba00ace41a6815f2a79890d01ae, type: 3}
+  buttonSecondary:
+    normal: {fileID: 21300000, guid: 83f960718c8d35e45b4a7a3b77c8b291, type: 3}
+    pressed: {fileID: 21300000, guid: d671b2dae2d64842a4b4bb3e89f5358b, type: 3}
+    disabled: {fileID: 21300000, guid: 0c328ffa1e4148a48d878a6776b175b2, type: 3}
+  buttonGold:
+    normal: {fileID: 21300000, guid: 8081407060aee504bb1cc5caf4b1362b, type: 3}
+    pressed: {fileID: 21300000, guid: ec26aaadc78848c4bc4c636e950fe263, type: 3}
+    disabled: {fileID: 21300000, guid: 60ead3ade8724c4e8450732fd4dda272, type: 3}
+  buttonDanger:
+    normal: {fileID: 21300000, guid: e3a6e5f3f92940a5926800e85308eed4, type: 3}
+    pressed: {fileID: 21300000, guid: 611933b9800f43818769427015ee6fce, type: 3}
+    disabled: {fileID: 21300000, guid: f45503e060ae454290ca283c50256027, type: 3}
+  popupBody: {fileID: 21300000, guid: 1f65220196762be4ca2b51f3dbe875d7, type: 3}
+  pauseFace: {fileID: 21300000, guid: 9600a1e75a9abe44c941da90beb9fa0c, type: 3}
+  pillOn: {fileID: 21300000, guid: 8d50588b02434fc9b1d88e82542cef6e, type: 3}
+  pillOff: {fileID: 21300000, guid: 0499f50f11b04f8bb0fdd26fb614fc74, type: 3}
+  popupRibbon: {fileID: 21300000, guid: 5eb7f370f59842308e4de92b521ca21b, type: 3}
+  roundButton: {fileID: 21300000, guid: 90b6f853b9ca42f8ade285356f14a2e0, type: 3}
+  roundButtonPressed: {fileID: 21300000, guid: 178b6e34909f49499f8657851b90e12a, type: 3}
+  levelDone: {fileID: 21300000, guid: 59c00f2094ad45688f5158c76adf1d49, type: 3}
+  levelCurrent: {fileID: 21300000, guid: 3a007294fcce49c6a52f8810b3362539, type: 3}
+  levelOpen: {fileID: 21300000, guid: ec99083dc8db4a3a8707b90802c520e8, type: 3}
+  levelLocked: {fileID: 21300000, guid: d7e750207d00408d9546cff781c194e6, type: 3}
+  commonIcons:
+  - {fileID: 21300000, guid: 23c0528334db46c8af39fc2810e61e6c, type: 3}
+  - {fileID: 21300000, guid: c80ba2a4409c479fa9e9a2230570037f, type: 3}
+  - {fileID: 21300000, guid: 8415e58228f44aef908593da6d6fe1bf, type: 3}
+  - {fileID: 21300000, guid: beedd332cea8493ab476f28e7e4ddc4f, type: 3}
+  - {fileID: 21300000, guid: 842718c59b15494bbd5f14930de9134e, type: 3}
+  - {fileID: 21300000, guid: 34c6676483d440498e607f8335ec1735, type: 3}
+  - {fileID: 21300000, guid: d9926bb6593a4a8aac9ca7c1a110eb6a, type: 3}
+  - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
+  - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
+  - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
