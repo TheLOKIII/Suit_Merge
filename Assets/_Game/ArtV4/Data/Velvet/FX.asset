@@ -31,6 +31,15 @@ MonoBehaviour:
   handPairH: {fileID: 21300000, guid: f53967c4e7494d64a9f5d09298bd7ef6, type: 3}
   handPairV: {fileID: 21300000, guid: 83f305c8f2704bebb3b0f75058795a25, type: 3}
   rotateArrow: {fileID: 21300000, guid: f16a5a3f76b943deb6ba09315e5601b4, type: 3}
+  debrisStone:
+  - {fileID: 21300000, guid: 1751be2ecaf44aa19e0cf5ce35979d5f, type: 3}
+  - {fileID: 21300000, guid: 854269d0a6b64804981a604c369f2f7e, type: 3}
+  - {fileID: 21300000, guid: 8b8de7289bce459db30c058b89d63bc0, type: 3}
+  debrisIce:
+  - {fileID: 21300000, guid: 6c86fae7a3ed4831832fb926ed9e0d73, type: 3}
+  - {fileID: 21300000, guid: 9b08b2d86cb6447a9985e22ce471c2d8, type: 3}
+  - {fileID: 21300000, guid: 05da1f4b69c24a1da3c626e712ca5eaa, type: 3}
+  debrisPuff: {fileID: 21300000, guid: 3276feefa4c548f2be5d3dcaf131a3a2, type: 3}
   diamondColor: {r: 0.9647059, g: 0.83137256, b: 0.46666667, a: 1}
   heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}
   clubColor: {r: 0.30980393, g: 0.6392157, b: 0.96862745, a: 1}

@@ -172,7 +172,10 @@ namespace SuitMerge.View.ArtV4
         private void DrawBoard()
         {
             Text("BỘ ASSET · XEM THỬ",canvasRoot,25,70,450,45,28,Ink);
-            Text("Blocker cùng mặt phẳng với lá bài",canvasRoot,25,125,450,35,17,Muted);
+            Text("Blocker cùng mặt phẳng với lá bài",canvasRoot,25,118,450,30,16,Muted);
+            // Đợt 4: 14 icon mục tiêu của theme
+            var goals=new[]{Theme.ui.goalScore,Theme.ui.goalCheck,Theme.ui.goalHeart,Theme.ui.goalDiamond,Theme.ui.goalClub,Theme.ui.goalSpade,Theme.ui.goalSigilHeart,Theme.ui.goalSigilDiamond,Theme.ui.goalSigilClub,Theme.ui.goalSigilSpade,Theme.ui.goalStone,Theme.ui.goalIce,Theme.ui.goalFaceDown,Theme.ui.goalBomb};
+            for(int g=0;g<goals.Length;g++)if(goals[g]!=null)Image("Goal icon",canvasRoot,goals[g],22+g*32.5f,152,30,30);
             for(int row=0;row<5;row++)for(int col=0;col<5;col++)
             {
                 int n=row*5+col;float x=24+col*91,y=200+row*85;
