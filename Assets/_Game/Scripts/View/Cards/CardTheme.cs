@@ -19,6 +19,16 @@ namespace SuitMerge.View.Cards
         public Sprite club;
         public Sprite spade;
 
+        [Header("Bậc lá (Figma Card/Playing): T1 = cardFace cho 2–5")]
+        [Tooltip("Mặt lá 6–10 (khung bạc), 9-slice 28. Trống = dùng cardFace.")]
+        public Sprite faceT2;
+        [Tooltip("Mặt lá J/Q/K (khung vàng), 9-slice 28. Trống = dùng cardFace.")]
+        public Sprite faceT3;
+        [Tooltip("Mặt lá Ace (bậc cao nhất), 9-slice 28. Trống = dùng faceT3.")]
+        public Sprite faceAce;
+        [Tooltip("Ký hiệu bậc góc trên-phải: 6–10, J, Q, K, A. Trống = không vẽ.")]
+        public Sprite ornT2, ornJ, ornQ, ornK, ornA;
+
         [Header("Chữ")]
         public TMP_FontAsset font;
         public Color redRankColor = new Color32(0xC6, 0x2E, 0x27, 0xFF);
@@ -33,6 +43,27 @@ namespace SuitMerge.View.Cards
                 case Suit.Club: return club;
                 case Suit.Spade: return spade;
                 default: return null;
+            }
+        }
+
+        /// <summary>Mặt lá theo bậc: 2–5 T1, 6–10 T2, J/Q/K T3, Ace riêng; thiếu ảnh thì lùi về bậc thấp hơn.</summary>
+        public Sprite GetFace(Rank rank)
+        {
+            if (rank == Rank.Ace && faceAce != null) return faceAce;
+            if (rank >= Rank.Jack && faceT3 != null) return faceT3;
+            if (rank >= Rank.Six && rank <= Rank.Ten && faceT2 != null) return faceT2;
+            return cardFace;
+        }
+
+        public Sprite GetOrnament(Rank rank)
+        {
+            switch (rank)
+            {
+                case Rank.Jack: return ornJ;
+                case Rank.Queen: return ornQ;
+                case Rank.King: return ornK;
+                case Rank.Ace: return ornA;
+                default: return rank >= Rank.Six ? ornT2 : null;
             }
         }
 

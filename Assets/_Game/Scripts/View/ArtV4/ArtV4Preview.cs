@@ -36,7 +36,7 @@ namespace SuitMerge.View.ArtV4
         private TextMeshProUGUI Text(string value, Transform parent, float x, float y, float w, float h, int size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
             var t = Rect(value, parent, x, y, w, h).gameObject.AddComponent<TextMeshProUGUI>();
-            t.font = Theme.cards.font; t.text = value; t.fontSize = size; t.color = color;
+            t.font = Theme.ui.font != null ? Theme.ui.font : Theme.cards.font; t.text = value; t.fontSize = size; t.color = color;
             t.alignment = align; t.raycastTarget = false; t.textWrappingMode = TextWrappingModes.NoWrap; return t;
         }
         private Image Plate(string label, Transform parent, Sprite sprite, float x, float y, float w, float h)
@@ -57,9 +57,11 @@ namespace SuitMerge.View.ArtV4
         private RectTransform Card(Transform parent, int suit, string rank, float x, float y, float size=80)
         {
             var rt=Rect("Card "+rank,parent,x,y,size,size*1.05f);
-            Image("Face",rt,rank=="J"||rank=="Q"||rank=="K"?Theme.royalFace:Theme.cards.cardFace,0,0,size,size,false);
+            var r=rank=="A"?SuitMerge.Core.Model.Rank.Ace:rank=="K"?SuitMerge.Core.Model.Rank.King:rank=="Q"?SuitMerge.Core.Model.Rank.Queen:rank=="J"?SuitMerge.Core.Model.Rank.Jack:(SuitMerge.Core.Model.Rank)int.Parse(rank);
+            Plate("Face",rt,Theme.cards.GetFace(r),0,0,size,size); // mặt lá theo bậc (Đợt 2)
+            var orn=Theme.cards.GetOrnament(r);if(orn!=null)Image("Tier ornament",rt,orn,size*.69f,size*.07f,size*.24f,size*.24f);
             Image("Suit",rt,new[]{Theme.cards.heart,Theme.cards.diamond,Theme.cards.club,Theme.cards.spade}[suit],size*.075f,size*.055f,size*.31f,size*.31f);
-            Text(rank,rt,size*.20f,size*.24f,size*.73f,size*.70f,Mathf.RoundToInt(size*(rank=="10"?.55f:.60f)),suit<2?Theme.cards.redRankColor:Theme.cards.blackRankColor,TextAlignmentOptions.BottomRight);
+            Text(rank,rt,size*.20f,size*.24f,size*.73f,size*.70f,Mathf.RoundToInt(size*(rank=="10"?.55f:.60f)),suit<2?Theme.cards.redRankColor:Theme.cards.blackRankColor,TextAlignmentOptions.BottomRight).font=Theme.cards.font; // font hạng riêng theme
             return rt;
         }
         private void Build(int index)
@@ -144,7 +146,7 @@ namespace SuitMerge.View.ArtV4
             Text("BÀN & TAY · XEM THỬ",canvasRoot,25,70,450,45,28,Ink);
             Text("Ô khuyết lộ nền bàn · khối đôi có cung xoay",canvasRoot,25,118,450,30,16,Muted);
             Plate("Board panel (9-slice 44)",canvasRoot,Theme.boardPanel,16,168,468,468);
-            var voids=new[]{4,20};var cards=new System.Collections.Generic.Dictionary<int,(int,string)>{{2,(0,"8")},{6,(2,"6")},{7,(2,"6")},{9,(1,"5")},{11,(3,"7")},{13,(3,"7")},{15,(0,"5")}};
+            var voids=new[]{4,20};var cards=new System.Collections.Generic.Dictionary<int,(int,string)>{{2,(0,"8")},{6,(2,"6")},{7,(2,"6")},{9,(1,"Q")},{11,(3,"10")},{13,(3,"J")},{15,(0,"5")},{17,(1,"K")}};
             for(int row=0;row<5;row++)for(int col=0;col<5;col++)
             {
                 int n=row*5+col;float x=16+12+col*90,y=168+12+row*90;
@@ -163,6 +165,7 @@ namespace SuitMerge.View.ArtV4
             Card(canvasRoot,2,"4",397,707,56);
             Image("Vertical pair frame",canvasRoot,Theme.fx.handPairV,40,690,66*1f,126*1f,false);
             Text("Khối dọc",canvasRoot,20,820,106,20,12,Muted);
+            Text("ACE",canvasRoot,380,808,90,20,12,Muted);Card(canvasRoot,1,"A",383,830,84);
             Image("Hint pointer",canvasRoot,Theme.handPointer,16+12+3*90+30,168+12+2*90+38,120,149);
         }
         private void DrawBoard()

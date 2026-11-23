@@ -57,7 +57,10 @@ namespace SuitMerge.EditorTools
                 var cards=Data<CardTheme>(dir+"/Cards.asset","Assets/_Game/Data/Theme/CardTheme.asset");
                 cards.cardFace=Sprite(key+"/CardFace");cards.cardShadow=Sprite(key+"/CardShadow");
                 cards.heart=Sprite(key+"/SuitH");cards.diamond=Sprite(key+"/SuitD");cards.club=Sprite(key+"/SuitC");cards.spade=Sprite(key+"/SuitS");
-                cards.redRankColor=new Color32(198,46,39,255);cards.blackRankColor=new Color32(42,42,42,255);
+                cards.faceT2=Sprite(key+"/CardFaceT2");cards.faceT3=Sprite(key+"/RoyalFace");cards.faceAce=Sprite(key+"/CardFaceAce");
+                cards.ornT2=Sprite(key+"/OrnT2");cards.ornJ=Sprite(key+"/OrnJ");cards.ornQ=Sprite(key+"/OrnQ");cards.ornK=Sprite(key+"/OrnK");cards.ornA=Sprite(key+"/OrnA");
+                // Màu rank theo Figma Đợt 2 (Thủy Mặc dùng son/mực riêng)
+                cards.redRankColor=i==1?new Color32(169,44,37,255):new Color32(189,41,36,255);cards.blackRankColor=i==1?new Color32(32,35,31,255):new Color32(36,35,38,255);
                 var ui=Data<UiTheme>(dir+"/UI.asset","Assets/_Game/Data/Theme/UiTheme.asset");
                 ui.cardBlank=cards.cardFace;ui.buttonTeal=Sprite(key+"/ButtonPrimary");ui.buttonPurple=Sprite(key+"/ButtonSecondary");ui.buttonPink=ui.buttonPurple;ui.buttonGold=Sprite(key+"/ButtonGold");
                 ui.goalScore=Sprite("coin");ui.goalDiamond=cards.diamond;ui.goalClub=cards.club;ui.goalSpade=cards.spade;ui.goalHeart=cards.heart;
@@ -90,7 +93,7 @@ namespace SuitMerge.EditorTools
                 finally{PrefabUtility.UnloadPrefabContents(prefab);}
                 foreach(var a in new ScriptableObject[]{cards,ui,audio,fx,data})EditorUtility.SetDirty(a);
                 result[i]=data;
-                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
+                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,cards.faceT2,cards.faceT3,cards.faceAce,cards.ornT2,cards.ornJ,cards.ornQ,cards.ornK,cards.ornA,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
                     if(sprite==null)throw new Exception("Missing sprite in "+key);
                 if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
             }

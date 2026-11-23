@@ -1013,6 +1013,84 @@
       "name": "BoardPanel",
       "width": 936,
       "height": 936
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFaceT2.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "CardFaceT2",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFaceAce.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "CardFaceAce",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CardFaceT2.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Ink",
+      "name": "CardFaceT2",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CardFaceAce.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Ink",
+      "name": "CardFaceAce",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CardFaceT2.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Neon",
+      "name": "CardFaceT2",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CardFaceAce.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Neon",
+      "name": "CardFaceAce",
+      "width": 200,
+      "height": 200
     }
   ]
 }
