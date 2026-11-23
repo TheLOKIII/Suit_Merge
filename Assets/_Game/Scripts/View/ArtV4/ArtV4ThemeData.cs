@@ -25,5 +25,14 @@ namespace SuitMerge.View.ArtV4
         public Sprite[] sigils; // H, D, C, S. Floor layer, not blocking card.
         public Sprite progressTrack, progressFill, hudPanel, coinIcon, settingsIcon;
         public Sprite[] navigationIcons; // Home, Shop, Collection
+        [Header("Bàn & tay (Đợt 1)")]
+        [Tooltip("Khung bàn 936×936, 9-slice lề 44.")]
+        public Sprite boardPanel;
+        [Tooltip("Ô trống và ô không tồn tại (ruột trong suốt, lộ nền bàn), 400×400.")]
+        public Sprite cellEmpty, cellVoid;
+        [Tooltip("Khung ô Kế tiếp 164×200, giữa trong suốt.")]
+        public Sprite nextFrame;
+        [Tooltip("Ngón tay hướng dẫn, dùng chung 3 theme.")]
+        public Sprite handPointer;
     }
 }

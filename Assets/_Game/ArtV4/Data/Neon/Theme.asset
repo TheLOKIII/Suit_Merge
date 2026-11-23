@@ -54,3 +54,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5042f0fbf3340b64db199fa17dcad4fe, type: 3}
   - {fileID: 21300000, guid: 51787dbab2a97bd4e9aae5cf9908b840, type: 3}
   - {fileID: 21300000, guid: b587e748de7496649a8adc5673a98d9b, type: 3}
+  boardPanel: {fileID: 21300000, guid: d3d2c5a2fd894765ba6957bd1687c952, type: 3}
+  cellEmpty: {fileID: 21300000, guid: 6de3b3fdea0144f3a22381f5d9bb8992, type: 3}
+  cellVoid: {fileID: 21300000, guid: cc8443e40d154146962328ac12cdb368, type: 3}
+  nextFrame: {fileID: 21300000, guid: 73da378692c84c7292b8995c05f3ffd1, type: 3}
+  handPointer: {fileID: 21300000, guid: be12bdb82bd64f288c81b0bc0f132197, type: 3}

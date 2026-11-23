@@ -66,6 +66,7 @@ namespace SuitMerge.EditorTools
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
                 fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
+                fx.handPairH=Sprite(key+"/HandPairH");fx.handPairV=Sprite(key+"/HandPairV");fx.rotateArrow=Sprite(key+"/FXRotateArc");
                 fx.diamond=Audio(key,"Diamond");fx.heartStep=Audio(key,"Heart");fx.club=Audio(key,"Club");fx.spade=Audio(key,"Spade");
                 var data=Data<ArtV4ThemeData>(dir+"/Theme.asset");data.displayName=i==0?"Velvet Night":i==1?"Thủy Mặc":"Midnight Neon";data.coinPrice=i==0?0:i==1?500:700;
                 data.cards=cards;data.ui=ui;data.fx=fx;data.audio=audio;data.royalFace=Sprite(key+"/RoyalFace");
@@ -78,6 +79,7 @@ namespace SuitMerge.EditorTools
                 data.safeBombOverlay=Sprite(key+"BombSafe");data.homeHero=Sprite(key+"HomeHero");data.heroHasCards=i==0;
                 data.sigils=new[]{Sprite(key+"SigilH"),Sprite(key+"SigilD"),Sprite(key+"SigilC"),Sprite(key+"SigilS")};
                 data.progressTrack=Sprite(key+"/ProgressTrack");data.progressFill=Sprite(key+"/ProgressFill");data.hudPanel=Sprite(key+"/HudPanel");
+                data.boardPanel=Sprite(key+"/BoardPanel");data.cellEmpty=Sprite(key+"/CellEmpty");data.cellVoid=Sprite(key+"/CellVoid");data.nextFrame=Sprite(key+"/NextFrame");data.handPointer=Sprite("CommonHandPointer");
                 data.coinIcon=Sprite("coin");data.settingsIcon=Sprite("CommonSettings");data.navigationIcons=new[]{Sprite("CommonHome"),Sprite("shop"),Sprite("collection")};
                 // Prefab is a new copy. The existing Game/Sandbox scene references are preserved.
                 string prefabPath=dir+"/Card.prefab";
@@ -88,7 +90,7 @@ namespace SuitMerge.EditorTools
                 finally{PrefabUtility.UnloadPrefabContents(prefab);}
                 foreach(var a in new ScriptableObject[]{cards,ui,audio,fx,data})EditorUtility.SetDirty(a);
                 result[i]=data;
-                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade}))
+                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
                     if(sprite==null)throw new Exception("Missing sprite in "+key);
                 if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
             }

@@ -974,6 +974,45 @@
       "name": "Rays",
       "width": 200,
       "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BoardPanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Velvet",
+      "name": "BoardPanel",
+      "width": 936,
+      "height": 936
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BoardPanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Ink",
+      "name": "BoardPanel",
+      "width": 936,
+      "height": 936
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BoardPanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Neon",
+      "name": "BoardPanel",
+      "width": 936,
+      "height": 936
     }
   ]
 }
