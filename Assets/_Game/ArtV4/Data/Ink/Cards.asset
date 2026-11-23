@@ -18,6 +18,14 @@ MonoBehaviour:
   diamond: {fileID: 21300000, guid: f454ea7a49db4cc4f90d59f2af3827dd, type: 3}
   club: {fileID: 21300000, guid: bfc568c6a81714c408c6bd91107b28a9, type: 3}
   spade: {fileID: 21300000, guid: 0de24b0a156da0c49a2325c9e291b5e5, type: 3}
-  font: {fileID: 11400000, guid: 08961471f48ae034390bc40357c236a8, type: 2}
-  redRankColor: {r: 0.7764706, g: 0.18039216, b: 0.15294118, a: 1}
-  blackRankColor: {r: 0.16470589, g: 0.16470589, b: 0.16470589, a: 1}
+  faceT2: {fileID: 21300000, guid: 76659a32da324ee1ad89a03266750994, type: 3}
+  faceT3: {fileID: 21300000, guid: bbfc6cd009aea3b49abfe97b195bc7b5, type: 3}
+  faceAce: {fileID: 21300000, guid: 05d79e0d88844e9fae96ba90a4e49fcd, type: 3}
+  ornT2: {fileID: 21300000, guid: 48ed926788f8447989091bf91f050ed8, type: 3}
+  ornJ: {fileID: 21300000, guid: b28f8b02395543ffbcf8c1029897a246, type: 3}
+  ornQ: {fileID: 21300000, guid: 890092494ef942839b30b44e6667d334, type: 3}
+  ornK: {fileID: 21300000, guid: 9088c9f0df984b189733d46b2bdfee99, type: 3}
+  ornA: {fileID: 21300000, guid: e73365545219449ca6283aa448500e97, type: 3}
+  font: {fileID: 11400000, guid: 62667ba80df88e24bacb95097f68160c, type: 2}
+  redRankColor: {r: 0.6627451, g: 0.17254902, b: 0.14509805, a: 1}
+  blackRankColor: {r: 0.1254902, g: 0.13725491, b: 0.12156863, a: 1}
