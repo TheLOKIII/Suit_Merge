@@ -60,3 +60,13 @@ MonoBehaviour:
   cellVoid: {fileID: 21300000, guid: 74b558010d534b39baea21bb9b9133ca, type: 3}
   nextFrame: {fileID: 21300000, guid: aa52b4b22fda43a29dad644cc2d331bf, type: 3}
   handPointer: {fileID: 21300000, guid: be12bdb82bd64f288c81b0bc0f132197, type: 3}
+  boosterTile: {fileID: 21300000, guid: 711f94f11bac4972b35a5821e8dbd24c, type: 3}
+  boosterTilePressed: {fileID: 21300000, guid: 659ed8e9abd34980b906a8da3ec30d63, type: 3}
+  boosterTileSelected: {fileID: 21300000, guid: d81e5462e80a4c18a7e3a9d1dbbac040, type: 3}
+  boosterTileDisabled: {fileID: 21300000, guid: 472143fbdf744cbe8ca157925736cc78, type: 3}
+  badgeCount: {fileID: 21300000, guid: caa43a5da9d749ff8f1472c8cade9bc3, type: 3}
+  badgeDim: {fileID: 21300000, guid: a527d1bdd91f46e8af82466d60f4a34d, type: 3}
+  badgeCancel: {fileID: 21300000, guid: 2642c7f1881d4956abdb619a3a9d178f, type: 3}
+  dockSurface: {fileID: 0}
+  handStation: {fileID: 21300000, guid: 53d01266e87f42318ddb97f8789e6c03, type: 3}
+  lockIcon: {fileID: 21300000, guid: 36eb0b33137d4e628afb208bf23f1a86, type: 3}

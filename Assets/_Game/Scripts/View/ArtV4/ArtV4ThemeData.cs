@@ -34,5 +34,16 @@ namespace SuitMerge.View.ArtV4
         public Sprite nextFrame;
         [Tooltip("Ngón tay hướng dẫn, dùng chung 3 theme.")]
         public Sprite handPointer;
+        [Header("Booster & khu tay (Đợt 3) · code ghép: nền ô + icon + huy hiệu + chữ")]
+        [Tooltip("Nền ô booster 4 trạng thái, cùng khuôn, 9-slice.")]
+        public Sprite boosterTile, boosterTilePressed, boosterTileSelected, boosterTileDisabled;
+        [Tooltip("Nền huy hiệu: số lượt / bản mờ (khóa, không dùng được) / HỦY.")]
+        public Sprite badgeCount, badgeDim, badgeCancel;
+        [Tooltip("Khay chứa 4 booster, 9-slice. Velvet không có (null = không vẽ).")]
+        public Sprite dockSurface;
+        [Tooltip("Khu tay bài giữ lá đang cầm, 9-slice (thay hand-frame Classic).")]
+        public Sprite handStation;
+        [Tooltip("Ổ khóa dùng chung 3 theme.")]
+        public Sprite lockIcon;
     }
 }

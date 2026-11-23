@@ -83,6 +83,9 @@ namespace SuitMerge.EditorTools
                 data.sigils=new[]{Sprite(key+"SigilH"),Sprite(key+"SigilD"),Sprite(key+"SigilC"),Sprite(key+"SigilS")};
                 data.progressTrack=Sprite(key+"/ProgressTrack");data.progressFill=Sprite(key+"/ProgressFill");data.hudPanel=Sprite(key+"/HudPanel");
                 data.boardPanel=Sprite(key+"/BoardPanel");data.cellEmpty=Sprite(key+"/CellEmpty");data.cellVoid=Sprite(key+"/CellVoid");data.nextFrame=Sprite(key+"/NextFrame");data.handPointer=Sprite("CommonHandPointer");
+                data.boosterTile=Sprite(key+"/BoosterTile");data.boosterTilePressed=Sprite(key+"/BoosterTilePressed");data.boosterTileSelected=Sprite(key+"/BoosterTileSelected");data.boosterTileDisabled=Sprite(key+"/BoosterTileDisabled");
+                data.badgeCount=Sprite(key+"/BadgeCount");data.badgeDim=Sprite(key+"/BadgeDim");data.badgeCancel=Sprite(key+"/BadgeCancel");
+                data.dockSurface=i==0?null:Sprite(key+"/DockSurface");data.handStation=Sprite(key+"/HandStation");data.lockIcon=Sprite("CommonLock");
                 data.coinIcon=Sprite("coin");data.settingsIcon=Sprite("CommonSettings");data.navigationIcons=new[]{Sprite("CommonHome"),Sprite("shop"),Sprite("collection")};
                 // Prefab is a new copy. The existing Game/Sandbox scene references are preserved.
                 string prefabPath=dir+"/Card.prefab";
@@ -93,7 +96,7 @@ namespace SuitMerge.EditorTools
                 finally{PrefabUtility.UnloadPrefabContents(prefab);}
                 foreach(var a in new ScriptableObject[]{cards,ui,audio,fx,data})EditorUtility.SetDirty(a);
                 result[i]=data;
-                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,cards.faceT2,cards.faceT3,cards.faceAce,cards.ornT2,cards.ornJ,cards.ornQ,cards.ornK,cards.ornA,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
+                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,cards.faceT2,cards.faceT3,cards.faceAce,cards.ornT2,cards.ornJ,cards.ornQ,cards.ornK,cards.ornA,data.boosterTile,data.boosterTilePressed,data.boosterTileSelected,data.boosterTileDisabled,data.badgeCount,data.badgeDim,data.badgeCancel,data.handStation,data.lockIcon,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
                     if(sprite==null)throw new Exception("Missing sprite in "+key);
                 if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
             }

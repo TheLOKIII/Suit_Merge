@@ -155,6 +155,7 @@ namespace SuitMerge.View.ArtV4
                 if(cards.TryGetValue(n,out var c))Card(canvasRoot,c.Item1,c.Item2,x+2,y,80);
             }
             const float k=.88f;float cx=250,cy=742;
+            if(Theme.handStation!=null){float hw=310,hh=hw*Theme.handStation.rect.height/Theme.handStation.rect.width;Plate("Hand station",canvasRoot,Theme.handStation,cx-hw/2,cy-hh/2,hw,hh);} // Đợt 3: khay tay bài
             Image("Hand pair frame H",canvasRoot,Theme.fx.handPairH,cx-126*k,cy-66*k,252*k,132*k,false);
             Card(canvasRoot,1,"9",cx-108*k,cy-56*k,104*k);Card(canvasRoot,3,"9",cx+4*k,cy-56*k,104*k);
             Image("Rotate arc top",canvasRoot,Theme.fx.rotateArrow,cx-80*k,cy-88*k-20*k,160*k,40*k,false);
@@ -184,7 +185,12 @@ namespace SuitMerge.View.ArtV4
                 if(n==9||n==4){Image("Countdown frame",card,n==9?Theme.bomb:Theme.safeBombOverlay,0,0,80,84);Text(n==9?"3":"8",card,46,3,29,25,19,Color.white);}
             }
             string[] labels={"HOÀN TÁC","ĐỔI NEXT","BÚA","JOKER"};int[] prices={60,80,120,150};
-            for(int i=0;i<4;i++){var face=Plate(labels[i],canvasRoot,Theme.ui.buttonPurple,22+i*121,665,105,66);Image("Generated booster",face.transform,Theme.boosters[i],22,0,60,60);
+            // Đợt 3: dock ghép theo lớp — Undo thường · Đổi đang chọn · Búa đang nhấn · Joker khóa
+            if(Theme.dockSurface!=null)Plate("Dock surface",canvasRoot,Theme.dockSurface,14,657,472,82);
+            var tiles=new[]{Theme.boosterTile,Theme.boosterTileSelected,Theme.boosterTilePressed,Theme.boosterTileDisabled};string[] counts={"3","2","1","L4"};
+            for(int i=0;i<4;i++){var face=Plate(labels[i],canvasRoot,tiles[i]!=null?tiles[i]:Theme.ui.buttonPurple,22+i*121,665,105,66);var icon=Image("Generated booster",face.transform,Theme.boosters[i],22,0,60,60);
+                if(i==3){icon.color=new Color(1,1,1,.45f);if(Theme.lockIcon!=null)Image("Lock",face.transform,Theme.lockIcon,80,-6,24,24);}
+                var badge=Image("Badge",face.transform,i==3?Theme.badgeDim:Theme.badgeCount,80,44,28,28);if(badge.sprite!=null)Text(counts[i],badge.transform,0,0,28,28,i==3?10:13,Color.white);
                 Text(labels[i],canvasRoot,20+i*121,738,110,25,13,Ink);Text(prices[i]+" coin",canvasRoot,20+i*121,766,110,25,14,Muted);}
             Image("Victory banner",canvasRoot,Theme.victory,65,805,370,210);
             Text("CHIẾN THẮNG!",canvasRoot,105,954,290,40,24,selected==1?Ink:Color.white);
