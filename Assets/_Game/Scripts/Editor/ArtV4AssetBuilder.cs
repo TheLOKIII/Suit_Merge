@@ -63,13 +63,16 @@ namespace SuitMerge.EditorTools
                 cards.redRankColor=i==1?new Color32(169,44,37,255):new Color32(189,41,36,255);cards.blackRankColor=i==1?new Color32(32,35,31,255):new Color32(36,35,38,255);
                 var ui=Data<UiTheme>(dir+"/UI.asset","Assets/_Game/Data/Theme/UiTheme.asset");
                 ui.cardBlank=cards.cardFace;ui.buttonTeal=Sprite(key+"/ButtonPrimary");ui.buttonPurple=Sprite(key+"/ButtonSecondary");ui.buttonPink=ui.buttonPurple;ui.buttonGold=Sprite(key+"/ButtonGold");
-                ui.goalScore=Sprite("coin");ui.goalDiamond=cards.diamond;ui.goalClub=cards.club;ui.goalSpade=cards.spade;ui.goalHeart=cards.heart;
+                ui.goalScore=Sprite(key+"/GoalScore");ui.goalCheck=Sprite(key+"/GoalCheck");ui.goalDiamond=Sprite(key+"/GoalSuitD");ui.goalClub=Sprite(key+"/GoalSuitC");ui.goalSpade=Sprite(key+"/GoalSuitS");ui.goalHeart=Sprite(key+"/GoalSuitH");
+                ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");
+                ui.goalStone=Sprite(key+"/GoalStone");ui.goalIce=Sprite(key+"/GoalIce");ui.goalFaceDown=Sprite(key+"/GoalFaceDown");ui.goalBomb=Sprite(key+"/GoalBomb");
                 var audio=Data<SfxTheme>(dir+"/Audio.asset","Assets/_Game/Data/Theme/SfxTheme.asset");
                 audio.button=Audio(key,"Button");audio.place=Audio(key,"Place");audio.merge=Audio(key,"Merge");audio.win=Audio(key,"Win");audio.music=Audio(key,"Music");
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
                 fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
                 fx.handPairH=Sprite(key+"/HandPairH");fx.handPairV=Sprite(key+"/HandPairV");fx.rotateArrow=Sprite(key+"/FXRotateArc");
+                fx.debrisStone=new[]{Sprite(key+"/DebrisStone1"),Sprite(key+"/DebrisStone2"),Sprite(key+"/DebrisStone3")};fx.debrisIce=new[]{Sprite(key+"/DebrisIce1"),Sprite(key+"/DebrisIce2"),Sprite(key+"/DebrisIce3")};fx.debrisPuff=Sprite(key+"/DebrisPuff");
                 fx.diamond=Audio(key,"Diamond");fx.heartStep=Audio(key,"Heart");fx.club=Audio(key,"Club");fx.spade=Audio(key,"Spade");
                 var data=Data<ArtV4ThemeData>(dir+"/Theme.asset");data.displayName=i==0?"Velvet Night":i==1?"Thủy Mặc":"Midnight Neon";data.coinPrice=i==0?0:i==1?500:700;
                 data.cards=cards;data.ui=ui;data.fx=fx;data.audio=audio;data.royalFace=Sprite(key+"/RoyalFace");
@@ -96,7 +99,7 @@ namespace SuitMerge.EditorTools
                 finally{PrefabUtility.UnloadPrefabContents(prefab);}
                 foreach(var a in new ScriptableObject[]{cards,ui,audio,fx,data})EditorUtility.SetDirty(a);
                 result[i]=data;
-                foreach(var sprite in data.boosters.Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,cards.faceT2,cards.faceT3,cards.faceAce,cards.ornT2,cards.ornJ,cards.ornQ,cards.ornK,cards.ornA,data.boosterTile,data.boosterTilePressed,data.boosterTileSelected,data.boosterTileDisabled,data.badgeCount,data.badgeDim,data.badgeCancel,data.handStation,data.lockIcon,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
+                foreach(var sprite in data.boosters.Concat(fx.debrisStone).Concat(fx.debrisIce).Concat(data.stones).Concat(data.ice).Concat(data.sigils).Concat(new[]{data.homeHero,data.safeBombOverlay,data.logo,data.background,data.victory,data.bomb,data.backWarm,data.backCool,cards.cardFace,cards.heart,cards.diamond,cards.club,cards.spade,cards.faceT2,cards.faceT3,cards.faceAce,cards.ornT2,cards.ornJ,cards.ornQ,cards.ornK,cards.ornA,ui.goalScore,ui.goalCheck,ui.goalHeart,ui.goalDiamond,ui.goalClub,ui.goalSpade,ui.goalSigilHeart,ui.goalSigilDiamond,ui.goalSigilClub,ui.goalSigilSpade,ui.goalStone,ui.goalIce,ui.goalFaceDown,ui.goalBomb,fx.debrisPuff,data.boosterTile,data.boosterTilePressed,data.boosterTileSelected,data.boosterTileDisabled,data.badgeCount,data.badgeDim,data.badgeCancel,data.handStation,data.lockIcon,data.boardPanel,data.cellEmpty,data.cellVoid,data.nextFrame,data.handPointer,fx.handPairH,fx.handPairV,fx.rotateArrow}))
                     if(sprite==null)throw new Exception("Missing sprite in "+key);
                 if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
             }

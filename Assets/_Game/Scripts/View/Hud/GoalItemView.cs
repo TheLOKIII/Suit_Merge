@@ -176,6 +176,12 @@ namespace SuitMerge.View.Hud
                 case GoalType.SuitTrigger:
                     Center(NewImage("Suit", root, theme.SuitCircle(goal.Suit)).rectTransform, size);
                     break;
+                case GoalType.SigilTrigger when theme.SigilIcon(goal.Suit) != null:
+                    Center(NewImage("Sigil", root, theme.SigilIcon(goal.Suit)).rectTransform, size);
+                    break;
+                case GoalType.ClearBlocker when theme.BlockerIcon(goal.Blocker) != null:
+                    Center(NewImage("Blocker", root, theme.BlockerIcon(goal.Blocker)).rectTransform, size);
+                    break;
                 default:
                     Center(NewImage("Star", root, theme.goalScore).rectTransform, inner);
                     break;

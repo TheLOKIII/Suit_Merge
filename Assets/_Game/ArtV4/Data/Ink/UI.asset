@@ -15,12 +15,20 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 08961471f48ae034390bc40357c236a8, type: 2}
   cardPrefab: {fileID: 1877701164853860294, guid: 5050f08e495fc884397dde07305fb65f, type: 3}
   cardBlank: {fileID: 21300000, guid: 4a8e84ed6390201449dfb82b77edd244, type: 3}
-  goalScore: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
-  goalCheck: {fileID: 21300000, guid: 9e424e64628e20148acbc333f74293d9, type: 3}
-  goalDiamond: {fileID: 21300000, guid: f454ea7a49db4cc4f90d59f2af3827dd, type: 3}
-  goalClub: {fileID: 21300000, guid: bfc568c6a81714c408c6bd91107b28a9, type: 3}
-  goalSpade: {fileID: 21300000, guid: 0de24b0a156da0c49a2325c9e291b5e5, type: 3}
-  goalHeart: {fileID: 21300000, guid: 2d1de809dce1c6f42ac66b15e9caf61e, type: 3}
+  goalScore: {fileID: 21300000, guid: ead0fc0eb608451bbf211a60afd211c9, type: 3}
+  goalCheck: {fileID: 21300000, guid: 44e613c61ad545db92e3031df5238d08, type: 3}
+  goalDiamond: {fileID: 21300000, guid: 9ea949b158b24b748d2147aa5f3587a3, type: 3}
+  goalClub: {fileID: 21300000, guid: 7eea0f2931f94ca9bc2479e514b7f525, type: 3}
+  goalSpade: {fileID: 21300000, guid: aa016fc1ffcd44a8baa293c8166c4e09, type: 3}
+  goalHeart: {fileID: 21300000, guid: 617984cc5b264d41aed34b7c41b4249e, type: 3}
+  goalSigilHeart: {fileID: 21300000, guid: 99eccc6988b94ce6b2edc89a92f59067, type: 3}
+  goalSigilDiamond: {fileID: 21300000, guid: 2f128f2f240547c693db0ece248cb5cc, type: 3}
+  goalSigilClub: {fileID: 21300000, guid: af38eaaef83248c9a5f9b3ba5e804c83, type: 3}
+  goalSigilSpade: {fileID: 21300000, guid: 9134e50ec943454ea6919e9b4b9e579c, type: 3}
+  goalStone: {fileID: 21300000, guid: 20c0d70603524ccf8c22db5d3bba1a2f, type: 3}
+  goalIce: {fileID: 21300000, guid: 225ca3bdeb954d76b9073253b59d3b8a, type: 3}
+  goalFaceDown: {fileID: 21300000, guid: e36c42222e4341b98bee342839017d2b, type: 3}
+  goalBomb: {fileID: 21300000, guid: 3ba6f089c4df4db79d526eecb81a3210, type: 3}
   buttonTeal: {fileID: 21300000, guid: bdb0b73b63e7df146aed54939079cb49, type: 3}
   buttonPink: {fileID: 21300000, guid: 83f960718c8d35e45b4a7a3b77c8b291, type: 3}
   buttonGold: {fileID: 21300000, guid: 8081407060aee504bb1cc5caf4b1362b, type: 3}

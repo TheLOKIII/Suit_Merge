@@ -1,3 +1,4 @@
+using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 using SuitMerge.View.Cards;
 using TMPro;
@@ -27,6 +28,10 @@ namespace SuitMerge.View.Popups
         public Sprite goalSpade;
         public Sprite goalHeart;
 
+        [Header("Icon mục tiêu ô ấn & phá blocker (Art v4 Đợt 4) · trống = dùng goalScore")]
+        public Sprite goalSigilHeart, goalSigilDiamond, goalSigilClub, goalSigilSpade;
+        public Sprite goalStone, goalIce, goalFaceDown, goalBomb;
+
         [Header("Nút (9-slice)")]
         public Sprite buttonTeal;
         public Sprite buttonPink;
@@ -45,6 +50,30 @@ namespace SuitMerge.View.Popups
         public static readonly Color TextWhite70 = new Color(1f, 1f, 1f, 0.7f);
         public static readonly Color HudPanel = new Color32(0x4A, 0x1C, 0x66, 0xFF);
         public static readonly Color LevelPill = new Color32(0xED, 0x4D, 0x8C, 0xFF);
+
+        public Sprite SigilIcon(Suit suit)
+        {
+            switch (suit)
+            {
+                case Suit.Heart: return goalSigilHeart;
+                case Suit.Diamond: return goalSigilDiamond;
+                case Suit.Club: return goalSigilClub;
+                case Suit.Spade: return goalSigilSpade;
+                default: return null;
+            }
+        }
+
+        public Sprite BlockerIcon(BlockerType blocker)
+        {
+            switch (blocker)
+            {
+                case BlockerType.Stone: return goalStone;
+                case BlockerType.Ice: return goalIce;
+                case BlockerType.FaceDown: return goalFaceDown;
+                case BlockerType.Bomb: return goalBomb;
+                default: return null;
+            }
+        }
 
         public Sprite SuitCircle(Suit suit)
         {

@@ -50,6 +50,12 @@ namespace SuitMerge.View.Animation
         [Tooltip("Mũi tên cong xoay 160×40 (chỉ sang phải).")]
         public Sprite rotateArrow;
 
+        [Header("Mảnh vỡ blocker (Art v4 Đợt 4) · code bắn 6–10 mảnh khi phá")]
+        public Sprite[] debrisStone;
+        public Sprite[] debrisIce;
+        [Tooltip("Cụm bụi mềm sau khi phá.")]
+        public Sprite debrisPuff;
+
         [Header("Màu từng chất")]
         public Color diamondColor = new Color32(0xF6, 0xD4, 0x77, 0xFF);
         public Color heartColor = new Color32(0xFF, 0x6B, 0x9A, 0xFF);
