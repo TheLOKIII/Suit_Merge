@@ -1091,6 +1091,193 @@
       "name": "CardFaceAce",
       "width": 200,
       "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/HandStation.png",
+      "border": [
+        100,
+        116,
+        100,
+        116
+      ],
+      "theme": "Velvet",
+      "name": "HandStation"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/HandStation.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Ink",
+      "name": "HandStation"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/DockSurface.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Ink",
+      "name": "DockSurface"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/HandStation.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Neon",
+      "name": "HandStation"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/DockSurface.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Neon",
+      "name": "DockSurface"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTile.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "BoosterTile"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTilePressed.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "BoosterTilePressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTileSelected.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "BoosterTileSelected"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTileDisabled.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "BoosterTileDisabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTile.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Ink",
+      "name": "BoosterTile"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTilePressed.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Ink",
+      "name": "BoosterTilePressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTileSelected.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Ink",
+      "name": "BoosterTileSelected"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTileDisabled.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Ink",
+      "name": "BoosterTileDisabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTile.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Neon",
+      "name": "BoosterTile"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTilePressed.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Neon",
+      "name": "BoosterTilePressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTileSelected.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Neon",
+      "name": "BoosterTileSelected"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTileDisabled.png",
+      "border": [
+        30,
+        30,
+        30,
+        30
+      ],
+      "theme": "Neon",
+      "name": "BoosterTileDisabled"
     }
   ]
 }
