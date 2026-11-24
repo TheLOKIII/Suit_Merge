@@ -159,6 +159,150 @@
     {
       "path": "Assets/_Game/ArtV4/Images/logoFrame.png",
       "pixelsPerUnit": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGold.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDanger.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGold.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDanger.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondary.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGold.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldDisabled.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDanger.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerPressed.png",
+      "pixelsPerUnit": 300
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerDisabled.png",
+      "pixelsPerUnit": 300
     }
   ]
 }

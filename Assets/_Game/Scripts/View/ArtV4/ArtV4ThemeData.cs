@@ -85,6 +85,14 @@ namespace SuitMerge.View.ArtV4
         [Tooltip("Khung UI khi theme này đang dùng: thẻ Shop (9-slice 48), ô Bộ sưu tập thường/đang chọn (26), khung ảnh lớn (44).")]
         public Sprite shopCard, collectionTile, collectionTileSelected, previewFrame;
 
+        [Header("UI v2 (Đợt 11)")]
+        [Tooltip("Nút tròn Đóng có X vẽ nổi (192²) thường/nhấn.")]
+        public Sprite roundClose, roundClosePressed;
+        [Tooltip("Toggle: rãnh bật/tắt (464×224) + núm (208²) — trạng thái đọc bằng vị trí núm và màu rãnh.")]
+        public Sprite toggleTrackOn, toggleTrackOff, toggleKnob;
+        [Tooltip("Hàng cài đặt lõm (9-slice 48), huy hiệu icon (152²), tab Shop bật/tắt (9-slice 40 ngang), ô số dư (48 ngang) + nút “+”.")]
+        public Sprite settingsRow, iconBadge, tabOn, tabOff, balancePill, plusButton;
+
         [Header("Shop gói IAP (Đợt 10)")]
         [Tooltip("Khung theo theme: thẻ gói (9-slice 48), thẻ gói nổi bật (56), ruy băng mục (40 ngang, tô màu theo mục), chip đếm giờ (26).")]
         public Sprite packCard, packCardFeatured, sectionRibbon, timerChip;
