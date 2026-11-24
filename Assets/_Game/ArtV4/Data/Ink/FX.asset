@@ -49,9 +49,9 @@ MonoBehaviour:
   heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}
   clubColor: {r: 0.30980393, g: 0.6392157, b: 0.96862745, a: 1}
   spadeColor: {r: 0.84705883, g: 0.28235295, b: 0.24705882, a: 1}
-  stamp: {fileID: 8300000, guid: 70a4b87621282174598318871cef86ea, type: 3}
-  diamond: {fileID: 8300000, guid: 003ff9d4655b08f45bf1df83778021c3, type: 3}
-  heartStep: {fileID: 8300000, guid: 271883832c9e88c4db58cd2985d46d60, type: 3}
-  club: {fileID: 8300000, guid: bf1c9c4fd6e6d254b8171b7c51dc1da1, type: 3}
-  spade: {fileID: 8300000, guid: a4978377fd3a1db4584c08e11f005f93, type: 3}
+  stamp: {fileID: 8300000, guid: 77ac7f9010944ec787e1ab49db3e3dc7, type: 3}
+  diamond: {fileID: 8300000, guid: cab52d2153374a7f8c3db104161fb24b, type: 3}
+  heartStep: {fileID: 8300000, guid: 8e1fd00b9b3d48d8ae64d38011865f2b, type: 3}
+  club: {fileID: 8300000, guid: 44f33986485147938efc4ec6e2416786, type: 3}
+  spade: {fileID: 8300000, guid: b2ec286221ba42a49ac0e5cea3a7f230, type: 3}
   volume: 0.8

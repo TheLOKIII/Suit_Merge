@@ -20,7 +20,7 @@ namespace SuitMerge.EditorTools
         [Serializable] private class ImportSpec { public SpriteSpec[] sprites; }
         [Serializable] private class SpriteSpec { public string path; public float[] border; public int pixelsPerUnit; }
         private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+name+".png");
-        private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+theme+"/"+name+".wav");
+        private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+theme+"/"+name+".ogg"); // bộ âm v2 (Tools/audio)
         private static T Data<T>(string path,string source=null) where T:ScriptableObject
         {
             var a=AssetDatabase.LoadAssetAtPath<T>(path); if(a!=null)return a;
@@ -69,7 +69,9 @@ namespace SuitMerge.EditorTools
                 ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");
                 ui.goalStone=Sprite(key+"/GoalStone");ui.goalIce=Sprite(key+"/GoalIce");ui.goalFaceDown=Sprite(key+"/GoalFaceDown");ui.goalBomb=Sprite(key+"/GoalBomb");
                 var audio=Data<SfxTheme>(dir+"/Audio.asset","Assets/_Game/Data/Theme/SfxTheme.asset");
-                audio.button=Audio(key,"Button");audio.place=Audio(key,"Place");audio.merge=Audio(key,"Merge");audio.win=Audio(key,"Win");audio.music=Audio(key,"Music");
+                foreach(var f in new[]{"pick","place","invalid","rotate","button","merge","create","combo","draw","ace","goalStep","goalDone","popupOpen","win","lose","unlock","music"}){
+                    var clip=Audio(key,char.ToUpper(f[0])+f.Substring(1));if(clip==null)throw new Exception("Missing audio "+key+"/"+f);
+                    typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
                 fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
@@ -78,7 +80,7 @@ namespace SuitMerge.EditorTools
                 fx.badgeDiamond=Sprite(key+"/BadgeFxDiamond");fx.badgeHeart=Sprite(key+"/BadgeFxHeart");fx.badgeClub=Sprite(key+"/BadgeFxClub");fx.badgeSpade=Sprite(key+"/BadgeFxSpade");
                 fx.confetti=new[]{Sprite(key+"/Confetti1"),Sprite(key+"/Confetti2"),Sprite(key+"/Confetti3")};
                 fx.debrisStone=new[]{Sprite(key+"/DebrisStone1"),Sprite(key+"/DebrisStone2"),Sprite(key+"/DebrisStone3")};fx.debrisIce=new[]{Sprite(key+"/DebrisIce1"),Sprite(key+"/DebrisIce2"),Sprite(key+"/DebrisIce3")};fx.debrisPuff=Sprite(key+"/DebrisPuff");
-                fx.diamond=Audio(key,"Diamond");fx.heartStep=Audio(key,"Heart");fx.club=Audio(key,"Club");fx.spade=Audio(key,"Spade");
+                fx.stamp=Audio(key,"Stamp");fx.diamond=Audio(key,"Diamond");fx.heartStep=Audio(key,"Heart");fx.club=Audio(key,"Club");fx.spade=Audio(key,"Spade");
                 var data=Data<ArtV4ThemeData>(dir+"/Theme.asset");data.displayName=i==0?"Velvet Night":i==1?"Thủy Mặc":"Midnight Neon";data.coinPrice=i==0?0:i==1?500:700;
                 data.cards=cards;data.ui=ui;data.fx=fx;data.audio=audio;data.royalFace=Sprite(key+"/RoyalFace");
                 data.background=Sprite(i==0?"CommonBackground":i==1?"inkBackground":"neonBackground");
