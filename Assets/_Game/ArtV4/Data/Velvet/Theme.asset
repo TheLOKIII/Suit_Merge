@@ -108,6 +108,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
   - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
   - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
+  - {fileID: 21300000, guid: 5ef887264634d4c40a9f64a01fc0995c, type: 3}
+  - {fileID: 21300000, guid: 587ba7c6e2a27004b8a3a01e307b0c9f, type: 3}
+  - {fileID: 21300000, guid: 4799ffbfb7e394e4a859087e83212f54, type: 3}
   profilePanel: {fileID: 21300000, guid: 681456c06f6e4481ac5807832a990126, type: 3}
   avatarFrame: {fileID: 21300000, guid: 83fea6153e5d4411a5c1aacac42fa94b, type: 3}
   avatarFrameSelected: {fileID: 21300000, guid: 8c9bddb7aa804d17b18ce9d85c834ce0, type: 3}
@@ -132,6 +135,17 @@ MonoBehaviour:
   collectionTile: {fileID: 21300000, guid: a5b04620c26b4e9ba5df19b2f588524a, type: 3}
   collectionTileSelected: {fileID: 21300000, guid: 364db34b810f42c7a74f5f5e74ac2e86, type: 3}
   previewFrame: {fileID: 21300000, guid: ad337bde1f4a42cf8ff3c813727e4c6e, type: 3}
+  roundClose: {fileID: 21300000, guid: c83e335136a697749b623fb61546c09d, type: 3}
+  roundClosePressed: {fileID: 21300000, guid: ed0e1c5523fe11341be9009fce9cfe7e, type: 3}
+  toggleTrackOn: {fileID: 21300000, guid: 7d9513e38b22c4d45823cef646d9e3bb, type: 3}
+  toggleTrackOff: {fileID: 21300000, guid: fe9c10c0bda3daa41a078d9feb0bff58, type: 3}
+  toggleKnob: {fileID: 21300000, guid: 75b0e9c9c5d625145b7782048e13b859, type: 3}
+  settingsRow: {fileID: 21300000, guid: 44188d5fea7b59a4abb985d3df0c9053, type: 3}
+  iconBadge: {fileID: 21300000, guid: 9f639ca254be6d741a207262608adbca, type: 3}
+  tabOn: {fileID: 21300000, guid: 691df5c4747fc78488fa0fbf7d6bab63, type: 3}
+  tabOff: {fileID: 21300000, guid: 86de340a3d2a1184d8c0a65e286688ea, type: 3}
+  balancePill: {fileID: 21300000, guid: 6c2594f32ee31984f9fc9367a1d59663, type: 3}
+  plusButton: {fileID: 21300000, guid: 321e873ec250e264b9d0fc8d31b7bebc, type: 3}
   packCard: {fileID: 21300000, guid: 8aa5a8133eb692a48b45cc91322cd33d, type: 3}
   packCardFeatured: {fileID: 21300000, guid: 147aa9b4e2e122e4e9415dbf4aa7f9a2, type: 3}
   sectionRibbon: {fileID: 21300000, guid: 5cecd75b98e8c5a489bfa1bd1e2c3289, type: 3}

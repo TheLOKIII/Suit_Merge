@@ -94,10 +94,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Velvet",
       "name": "ButtonPrimary",
@@ -107,10 +107,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Velvet",
       "name": "ButtonSecondary",
@@ -120,10 +120,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGold.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Velvet",
       "name": "ButtonGold",
@@ -159,10 +159,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/PopupBody.png",
       "border": [
-        56,
-        56,
-        56,
-        56
+        72,
+        72,
+        72,
+        72
       ],
       "theme": "Velvet",
       "name": "PopupBody",
@@ -419,10 +419,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Ink",
       "name": "ButtonPrimary",
@@ -432,10 +432,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Ink",
       "name": "ButtonSecondary",
@@ -445,10 +445,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGold.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Ink",
       "name": "ButtonGold",
@@ -484,10 +484,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/PopupBody.png",
       "border": [
-        56,
-        56,
-        56,
-        56
+        72,
+        72,
+        72,
+        72
       ],
       "theme": "Ink",
       "name": "PopupBody",
@@ -744,10 +744,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Neon",
       "name": "ButtonPrimary",
@@ -757,10 +757,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondary.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Neon",
       "name": "ButtonSecondary",
@@ -770,10 +770,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGold.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "theme": "Neon",
       "name": "ButtonGold",
@@ -809,10 +809,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/PopupBody.png",
       "border": [
-        56,
-        56,
-        56,
-        56
+        72,
+        72,
+        72,
+        72
       ],
       "theme": "Neon",
       "name": "PopupBody",
@@ -1282,10 +1282,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryPressed",
       "theme": "Velvet"
@@ -1293,10 +1293,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryDisabled",
       "theme": "Velvet"
@@ -1304,10 +1304,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryPressed",
       "theme": "Velvet"
@@ -1315,10 +1315,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryDisabled",
       "theme": "Velvet"
@@ -1326,10 +1326,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldPressed",
       "theme": "Velvet"
@@ -1337,10 +1337,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldDisabled",
       "theme": "Velvet"
@@ -1348,10 +1348,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDanger.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDanger",
       "theme": "Velvet"
@@ -1359,10 +1359,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerPressed",
       "theme": "Velvet"
@@ -1370,10 +1370,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerDisabled",
       "theme": "Velvet"
@@ -1403,9 +1403,9 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/PopupRibbon.png",
       "border": [
-        90,
+        116,
         0,
-        90,
+        116,
         0
       ],
       "name": "PopupRibbon",
@@ -1458,10 +1458,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryPressed",
       "theme": "Ink"
@@ -1469,10 +1469,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryDisabled",
       "theme": "Ink"
@@ -1480,10 +1480,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryPressed",
       "theme": "Ink"
@@ -1491,10 +1491,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryDisabled",
       "theme": "Ink"
@@ -1502,10 +1502,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldPressed",
       "theme": "Ink"
@@ -1513,10 +1513,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldDisabled",
       "theme": "Ink"
@@ -1524,10 +1524,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDanger.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDanger",
       "theme": "Ink"
@@ -1535,10 +1535,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerPressed",
       "theme": "Ink"
@@ -1546,10 +1546,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerDisabled",
       "theme": "Ink"
@@ -1579,9 +1579,9 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/PopupRibbon.png",
       "border": [
-        90,
+        116,
         0,
-        90,
+        116,
         0
       ],
       "name": "PopupRibbon",
@@ -1634,10 +1634,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryPressed",
       "theme": "Neon"
@@ -1645,10 +1645,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonPrimaryDisabled",
       "theme": "Neon"
@@ -1656,10 +1656,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryPressed",
       "theme": "Neon"
@@ -1667,10 +1667,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonSecondaryDisabled",
       "theme": "Neon"
@@ -1678,10 +1678,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldPressed",
       "theme": "Neon"
@@ -1689,10 +1689,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonGoldDisabled",
       "theme": "Neon"
@@ -1700,10 +1700,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDanger.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDanger",
       "theme": "Neon"
@@ -1711,10 +1711,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerPressed.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerPressed",
       "theme": "Neon"
@@ -1722,10 +1722,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerDisabled.png",
       "border": [
-        44,
-        44,
-        44,
-        44
+        94,
+        52,
+        94,
+        90
       ],
       "name": "ButtonDangerDisabled",
       "theme": "Neon"
@@ -1755,9 +1755,9 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Neon/PopupRibbon.png",
       "border": [
-        90,
+        116,
         0,
-        90,
+        116,
         0
       ],
       "name": "PopupRibbon",
@@ -2399,6 +2399,138 @@
         26
       ],
       "name": "TimerChip",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SettingsRow.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "SettingsRow",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/TabOn.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOn",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/TabOff.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOff",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BalancePill.png",
+      "border": [
+        48,
+        0,
+        48,
+        0
+      ],
+      "name": "BalancePill",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SettingsRow.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "SettingsRow",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/TabOn.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOn",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/TabOff.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOff",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BalancePill.png",
+      "border": [
+        48,
+        0,
+        48,
+        0
+      ],
+      "name": "BalancePill",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SettingsRow.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "SettingsRow",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/TabOn.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOn",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/TabOff.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "TabOff",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BalancePill.png",
+      "border": [
+        48,
+        0,
+        48,
+        0
+      ],
+      "name": "BalancePill",
       "theme": "Neon"
     }
   ]

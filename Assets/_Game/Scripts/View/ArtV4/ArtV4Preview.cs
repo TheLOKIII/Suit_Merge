@@ -173,24 +173,33 @@ namespace SuitMerge.View.ArtV4
             Image("Hint pointer",canvasRoot,Theme.handPointer,16+12+3*90+30,168+12+2*90+38,120,149);
         }
         // Đợt 5: nút 4 loại × 3 trạng thái, popup TẠM DỪNG ghép từ lớp, ô chọn màn, icon dùng chung
+        // Đợt 11: bộ UI v2 — nút 3 lớp theo vai trò, popup Cài đặt có toggle, tab, ô số dư, 13 icon
         private void DrawPopup()
         {
-            Text("NÚT · POPUP · CHỌN MÀN",canvasRoot,25,62,450,40,24,Ink);
-            var skins=new[]{Theme.buttonPrimary,Theme.buttonSecondary,Theme.buttonGold,Theme.buttonDanger};string[] names={"CHƠI","MUA","THỬ LẠI","THOÁT"};
-            for(int r=0;r<4;r++)for(int c=0;c<3;c++){var b=Plate(names[r],canvasRoot,c==0?skins[r].normal:c==1?skins[r].pressed:skins[r].disabled,25+c*152,112+r*40,144,34);
-                Text(names[r],b.transform,0,0,144,34,13,r==2?new Color(.25f,.16f,.05f,c==2?.55f:1):new Color(1,1,1,c==2?.55f:1));}
-            Plate("Popup body",canvasRoot,Theme.popupBody,40,300,420,370);
-            var rib=Plate("Popup ribbon",canvasRoot,Theme.popupRibbon,105,278,290,56);Text("TẠM DỪNG",rib.transform,0,4,290,44,22,Color.white);
-            var close=Image("Round close",canvasRoot,Theme.roundButton,412,282,48,48);Image("Close icon",close.transform,Theme.commonIcons[7],10,10,28,28);
-            string[] rows={"Âm thanh","Nhạc nền","Rung phản hồi"};int[] icons={3,4,5};
-            for(int i=0;i<3;i++){float y=356+i*52;Plate("Row",canvasRoot,Theme.hudPanel,70,y,360,44);Image("Row icon",canvasRoot,Theme.commonIcons[icons[i]],82,y+7,30,30);
-                Text(rows[i],canvasRoot,120,y,200,44,17,Ink,TextAlignmentOptions.Left);var pill=Plate("Pill",canvasRoot,i<2?Theme.pillOn:Theme.pillOff,334,y+9,84,26);Text(i<2?"BẬT":"TẮT",pill.transform,0,0,84,26,12,i<2?Color.white:Ink);}
-            var go=Plate("Continue",canvasRoot,Theme.buttonPrimary.normal,80,520,340,58);Text("TIẾP TỤC",go.transform,0,0,340,58,24,Color.white);
-            var quit=Plate("Quit",canvasRoot,Theme.buttonDanger.normal,80,592,340,58);Text("THOÁT",quit.transform,0,0,340,58,24,Color.white);
-            var nodes=new[]{Theme.levelDone,Theme.levelDone,Theme.levelCurrent,Theme.levelLocked};
-            for(int i=0;i<4;i++){var n=Plate("Level node",canvasRoot,nodes[i],38+i*110,700,96,96);Text("0"+(i+1),n.transform,0,10,96,46,30,selected==1?Ink:Color.white);
-                if(i==3)Image("Lock",n.transform,Theme.lockIcon,36,58,24,24);else Text(i==2?"ĐANG CHỌN":"HOÀN THÀNH",n.transform,0,58,96,24,10,selected==1?Ink:Color.white);}
-            for(int i=0;i<Theme.commonIcons.Length;i++)Image("Common icon",canvasRoot,Theme.commonIcons[i],28+i*45,830,38,38);
+            Text("UI v2 · NÚT · CÀI ĐẶT",canvasRoot,25,40,450,40,24,Ink);
+            var skins=new[]{Theme.buttonPrimary,Theme.buttonGold,Theme.buttonSecondary,Theme.buttonDanger};string[] names={"TIẾP TỤC","MUA","ĐỂ SAU","BỎ VÁN"};
+            var outline=new Color(.1f,.05f,.12f,.85f);
+            for(int r=0;r<4;r++)for(int c=0;c<3;c++){var b=Plate(names[r],canvasRoot,c==0?skins[r].normal:c==1?skins[r].pressed:skins[r].disabled,25+c*152,88+r*54,144,50);
+                var t=Text(names[r],b.transform,0,c==1?2:-2,144,50,17,Color.white);t.fontStyle=FontStyles.Bold;t.outlineWidth=.22f;t.outlineColor=outline;}
+            // tab + số dư
+            string[] tabs={"GÓI","THEME","BOOSTER"};for(int i=0;i<3;i++){var tb=Plate("Tab",canvasRoot,i==0?Theme.tabOn:Theme.tabOff,25+i*92,312,88,36);Text(tabs[i],tb.transform,0,0,88,36,13,Color.white).outlineWidth=.2f;}
+            var bal=Plate("Balance",canvasRoot,Theme.balancePill,318,312,126,36);Image("Coin",bal.transform,Theme.coinIcon,6,4,28,28);Text("1.250",bal.transform,34,0,84,36,16,Color.white).outlineWidth=.2f;
+            Image("Plus",canvasRoot,Theme.plusButton,440,310,40,40);
+            // popup Cài đặt
+            Plate("Popup body",canvasRoot,Theme.popupBody,40,392,420,330);
+            var rib=Plate("Popup ribbon",canvasRoot,Theme.popupRibbon,95,366,310,64);var rt=Text("CÀI ĐẶT",rib.transform,0,4,310,50,24,Color.white);rt.outlineWidth=.25f;rt.outlineColor=outline;
+            Image("Round close",canvasRoot,Theme.roundClose,416,368,56,56);
+            string[] rows={"Âm thanh","Nhạc nền","Rung","Ngôn ngữ"};int[] icons={3,4,5,12};
+            for(int i=0;i<4;i++){float y=440+i*66;Plate("Settings row",canvasRoot,Theme.settingsRow,62,y,376,60);
+                var badge=Image("Badge",canvasRoot,Theme.iconBadge,70,y+4,52,52);if(icons[i]<Theme.commonIcons.Length)Image("Row icon",badge.transform,Theme.commonIcons[icons[i]],9,9,34,34);
+                Text(rows[i],canvasRoot,132,y,170,60,18,Ink,TextAlignmentOptions.Left);
+                if(i<3){bool on=i<2;Image("Toggle track",canvasRoot,on?Theme.toggleTrackOn:Theme.toggleTrackOff,346,y+12,76,37);Image("Toggle knob",canvasRoot,Theme.toggleKnob,on?384:344,y+10,40,40);}
+                else{var lb=Plate("Language",canvasRoot,Theme.buttonSecondary.normal,320,y+8,108,48);var lt=Text("TIẾNG VIỆT",lb.transform,0,-2,108,48,12,Color.white);lt.outlineWidth=.22f;lt.outlineColor=outline;}}
+            var nodes=new[]{Theme.levelDone,Theme.levelCurrent,Theme.levelLocked};
+            for(int i=0;i<3;i++){var n=Plate("Level node",canvasRoot,nodes[i],40+i*90,744,76,76);Text("0"+(i+2),n.transform,0,8,76,40,24,selected==1?Ink:Color.white);if(i==2)Image("Lock",n.transform,Theme.lockIcon,26,46,24,24);}
+            Image("Round pause",canvasRoot,Theme.roundButton,330,752,60,60);if(Theme.commonIcons.Length>1)Image("Pause",canvasRoot,Theme.commonIcons[1],344,766,32,32);
+            Image("Round pressed",canvasRoot,Theme.roundButtonPressed,404,752,60,60);if(Theme.commonIcons.Length>6)Image("Settings",canvasRoot,Theme.commonIcons[6],418,766,32,32);
+            for(int i=0;i<Theme.commonIcons.Length;i++)Image("Common icon",canvasRoot,Theme.commonIcons[i],22+i*35,846,32,32);
         }
         // Đợt 9: thẻ Shop dùng khung của theme đang dùng + ảnh giới thiệu của từng theme; hàng ô Bộ sưu tập
         private void DrawShop()
