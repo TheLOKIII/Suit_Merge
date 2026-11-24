@@ -75,7 +75,7 @@ namespace SuitMerge.View.ArtV4
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
             string[] modes={"Loading","Home","Blocker / Bài","Bàn chơi","Popup"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*97,53,92,30,()=>Mode(pick));}
-            canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.9f;
+            canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.83f; // đủ chỗ cho thanh điều hướng Home v6
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
             if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else DrawPopup();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
@@ -108,37 +108,33 @@ namespace SuitMerge.View.ArtV4
                 yield return null;
             }
         }
+        // Đợt 6: Home v6 ghép từ lớp (player HUD · logo · bàn có lá · thẻ Màn · Vô tận · điều hướng)
         private void DrawHome()
         {
-            Image("Settings",canvasRoot,Theme.settingsIcon,25,40,43,43);
-            Plate("Wallet",canvasRoot,Theme.hudPanel,330,34,145,45);Image("Coin",canvasRoot,Theme.coinIcon,315,33,42,42);
-            Text("640",canvasRoot,365,40,100,30,19,Ink);
-            Image("Marked brand",canvasRoot,Theme.logo,125,95,250,137);
-            Plate("Chapter badge",canvasRoot,Theme.hudPanel,120,242,260,38);
-            Text("CHƯƠNG 1 · SỨC MẠNH CHẤT",canvasRoot,128,247,244,29,14,Ink);
-            var scene=Rect("Animated card table",canvasRoot,0,293,500,334);
-            Image("Home diorama",scene,Theme.homeHero,0,0,500,334);
-            if(!Theme.heroHasCards)for(int i=0;i<3;i++){var card=Card(scene,new[]{1,3,0}[i],"8",145+i*72,155-(i==1?12:0),68);card.localRotation=Quaternion.Euler(0,0,i==0?8:i==2?-8:0);}
-            Text("GHÉP 3 LÁ CÙNG HẠNG",canvasRoot,60,630,380,19,14,Muted);
-            var play=Plate("Play level preview",canvasRoot,Theme.ui.buttonTeal,70,650,360,74);
-            play.raycastTarget=true;play.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(2));
-            Text("CHƠI · MÀN 09",play.transform,8,9,344,50,27,Color.white);
-            Plate("Chapter progress",canvasRoot,Theme.hudPanel,70,746,360,78);
-            Text("ĐÃ VƯỢT QUA",canvasRoot,86,757,210,26,13,Muted,TextAlignmentOptions.Left);
-            Text("8 / 10 MÀN",canvasRoot,287,757,126,26,14,Ink,TextAlignmentOptions.Right);
-            Plate("Track",canvasRoot,Theme.progressTrack,86,795,328,9);Plate("Completed",canvasRoot,Theme.progressFill,86,795,262,9);
-            var endless=Plate("Endless preview",canvasRoot,Theme.hudPanel,70,853,360,85);
-            endless.raycastTarget=true;endless.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(2));
-            Text("∞",endless.transform,15,5,60,65,45,Ink);Text("CHẾ ĐỘ VÔ TẬN",endless.transform,85,10,250,35,19,Ink,TextAlignmentOptions.Left);
-            Text("Kỷ lục · 2.800",endless.transform,85,46,250,26,15,Muted,TextAlignmentOptions.Left);
-            Plate("Navigation",canvasRoot,Theme.hudPanel,24,978,452,80);
-            string[] labels={"Home","Shop","Bộ sưu tập"};
-            for(int i=0;i<3;i++){Image(labels[i],canvasRoot,Theme.navigationIcons[i],57+i*155,983,52,48);Text(labels[i],canvasRoot,35+i*155,1033,100,19,12,Ink);}
+            Color hud=Color.white, nav=selected==2?Color.white:new Color(.29f,.18f,.12f);
+            Plate("Profile",canvasRoot,Theme.profilePanel!=null?Theme.profilePanel:Theme.hudPanel,20,30,222,62);
+            if(Theme.avatars!=null&&Theme.avatars.Length>0)Image("Avatar",canvasRoot,Theme.avatars[0],29,36,50,50);
+            Image("Avatar frame",canvasRoot,Theme.avatarFrame,26,33,56,56);
+            Text("Người chơi",canvasRoot,90,38,120,24,16,hud,TextAlignmentOptions.Left);Text("Khách",canvasRoot,90,60,120,20,11,new Color(1,1,1,.7f),TextAlignmentOptions.Left);Text("›",canvasRoot,208,36,28,48,24,hud);
+            Plate("Wallet",canvasRoot,Theme.hudPanel,254,30,156,62);Image("Coin",canvasRoot,Theme.coinIcon,264,43,36,36);Text("640",canvasRoot,302,30,100,62,22,selected==1?Ink:hud); // ví Thủy Mặc nền sáng
+            var gear=Plate("Settings",canvasRoot,Theme.pauseFace,420,30,62,62);if(Theme.commonIcons!=null&&Theme.commonIcons.Length>6)Image("Settings icon",gear.transform,Theme.commonIcons[6],13,13,36,36);
+            Image("Brand",canvasRoot,Theme.brandLogo!=null?Theme.brandLogo:Theme.logo,130,132,240,140);
+            var scene=Rect("Animated card table",canvasRoot,-10,372,520,347);
+            Image("Home diorama",scene,Theme.homeHero,0,0,520,347);
+            if(!Theme.heroHasCards)for(int i=0;i<3;i++){var card=Card(scene,new[]{1,3,0}[i],"8",150+i*74,160-(i==1?12:0),70);card.localRotation=Quaternion.Euler(0,0,i==0?8:i==2?-8:0);}
+            var lvl=Plate("Level card",canvasRoot,Theme.levelCard!=null?Theme.levelCard:Theme.hudPanel,40,800,300,96);lvl.raycastTarget=true;lvl.gameObject.AddComponent<Button>().onClick.AddListener(()=>Mode(3));
+            Image("Level icon",lvl.transform,Theme.iconLevel,14,14,68,68);Text("MÀN 09",lvl.transform,80,0,210,96,26,Color.white);
+            var endless=Image("Endless",canvasRoot,Theme.endlessButton,356,800,100,96,false);Image("Endless icon",endless.transform,Theme.iconEndless,14,8,72,72);
+            Plate("Navigation",canvasRoot,Theme.navBar!=null?Theme.navBar:Theme.hudPanel,0,944,500,136);
+            if(Theme.navTabSelected!=null)Image("Selected tab",canvasRoot,Theme.navTabSelected,168,918,164,120,false);
+            string[] labels={"SHOP","HOME","BỘ SƯU TẬP"};int[] order={1,0,2}; // navigationIcons: Home, Shop, Collection
+            for(int i=0;i<3;i++){bool on=i==1;float x=i*167;Image(labels[i],canvasRoot,Theme.navigationIcons[order[i]],x+83-(on?32:26),on?930:972,on?64:52,on?64:52);Text(labels[i],canvasRoot,x,on?996:1028,167,22,on?13:11,nav);}
             motion=StartCoroutine(HomeFloat(scene));
         }
         private IEnumerator HomeFloat(RectTransform scene)
         {
-            while(true){float t=Time.unscaledTime;scene.anchoredPosition=new Vector2(0,-293+Mathf.Sin(t*2.6f)*3);yield return null;}
+            Vector2 home=scene.anchoredPosition;
+            while(true){float t=Time.unscaledTime;scene.anchoredPosition=home+new Vector2(0,Mathf.Sin(t*2.6f)*3);yield return null;}
         }
         // Đợt 1 · Bàn & tay: đúng toạ độ màn chơi (bàn 468 tại 16,168; ô 84, lề 12, khe 6; tay tại 184,676; Kế tiếp tại 374,690).
         private void DrawPlay()

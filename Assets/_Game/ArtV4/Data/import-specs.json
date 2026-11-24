@@ -1806,6 +1806,105 @@
       ],
       "name": "LevelNodeLocked",
       "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ProfilePanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "ProfilePanel",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelCard.png",
+      "border": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "name": "LevelCard",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/NavBar.png",
+      "border": [
+        12,
+        69,
+        12,
+        12
+      ],
+      "name": "NavBar",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ProfilePanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "ProfilePanel",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/LevelCard.png",
+      "border": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "name": "LevelCard",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/NavBar.png",
+      "border": [
+        12,
+        69,
+        12,
+        12
+      ],
+      "name": "NavBar",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ProfilePanel.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "ProfilePanel",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/LevelCard.png",
+      "border": [
+        50,
+        50,
+        50,
+        50
+      ],
+      "name": "LevelCard",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/NavBar.png",
+      "border": [
+        12,
+        69,
+        12,
+        12
+      ],
+      "name": "NavBar",
+      "theme": "Neon"
     }
   ]
 }

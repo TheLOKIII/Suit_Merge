@@ -52,9 +52,9 @@ MonoBehaviour:
   coinIcon: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
   settingsIcon: {fileID: 21300000, guid: e04910715b397534c82a42290756458b, type: 3}
   navigationIcons:
-  - {fileID: 21300000, guid: 5042f0fbf3340b64db199fa17dcad4fe, type: 3}
-  - {fileID: 21300000, guid: 51787dbab2a97bd4e9aae5cf9908b840, type: 3}
-  - {fileID: 21300000, guid: b587e748de7496649a8adc5673a98d9b, type: 3}
+  - {fileID: 21300000, guid: 239ba329797e4153ab29e5e8e9bcf2e6, type: 3}
+  - {fileID: 21300000, guid: 4c0693977978447ab18e6fc6829f468e, type: 3}
+  - {fileID: 21300000, guid: 643c72c9228a4deabe4a8c6688b18c59, type: 3}
   boardPanel: {fileID: 21300000, guid: 330d7cbf5cd347e1b94cf261d50bc9ff, type: 3}
   cellEmpty: {fileID: 21300000, guid: 854739869f5b4ae0bebfdce4a0568e1c, type: 3}
   cellVoid: {fileID: 21300000, guid: 74b558010d534b39baea21bb9b9133ca, type: 3}
@@ -108,3 +108,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
   - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
   - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
+  profilePanel: {fileID: 21300000, guid: 681456c06f6e4481ac5807832a990126, type: 3}
+  avatarFrame: {fileID: 21300000, guid: 83fea6153e5d4411a5c1aacac42fa94b, type: 3}
+  avatarFrameSelected: {fileID: 21300000, guid: 8c9bddb7aa804d17b18ce9d85c834ce0, type: 3}
+  avatars:
+  - {fileID: 21300000, guid: 35a29b1188f74926a8b5c578ee81b1ed, type: 3}
+  - {fileID: 21300000, guid: 8eef2e6a11e54ef88a3b48d472c58f9c, type: 3}
+  - {fileID: 21300000, guid: f5204575bb6545afbc24e499a95d0b09, type: 3}
+  - {fileID: 21300000, guid: d39002c69b5344feb2d2609ec25c206c, type: 3}
+  - {fileID: 21300000, guid: aaf84181ff3241af811fc11c1d7b31e2, type: 3}
+  - {fileID: 21300000, guid: 0282c1538fba46d4853a79eb4ba66001, type: 3}
+  brandLogo: {fileID: 21300000, guid: 82c607d99fe44859b5d16c4b1ce7a84b, type: 3}
+  levelCard: {fileID: 21300000, guid: 3c87a5f4f3b74580942e80a035d28406, type: 3}
+  iconLevel: {fileID: 21300000, guid: f6fe84858d824429bfb9ec8192eb0def, type: 3}
+  endlessButton: {fileID: 21300000, guid: d523a1eb24db4a45b0ecead9d986703d, type: 3}
+  iconEndless: {fileID: 21300000, guid: 3a2f8cdac74f47eb8e2f69cea9a6f032, type: 3}
+  navBar: {fileID: 21300000, guid: 5eca42838e304e5ab137556467197d25, type: 3}
+  navTabSelected: {fileID: 21300000, guid: ca70e513aacf43ca86e1ac9131bf6953, type: 3}

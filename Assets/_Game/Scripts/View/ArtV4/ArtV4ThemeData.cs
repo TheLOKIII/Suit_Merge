@@ -68,5 +68,15 @@ namespace SuitMerge.View.ArtV4
         public Sprite levelDone, levelCurrent, levelOpen, levelLocked;
         [Tooltip("Icon dùng chung: Play, Pause, Home, Sound, Music, Vibrate, Settings, Close, Retry, Next.")]
         public Sprite[] commonIcons;
+
+        [Header("Home & điều hướng (Đợt 6) · navigationIcons = Home, Shop, Collection")]
+        [Tooltip("Viên hồ sơ (9-slice 44), khung avatar thường/đang chọn.")]
+        public Sprite profilePanel, avatarFrame, avatarFrameSelected;
+        [Tooltip("6 avatar dùng chung 3 theme (tròn, 256²).")]
+        public Sprite[] avatars;
+        [Tooltip("Logo Home theo theme; thẻ chơi màn (9-slice 50) + icon; nút Vô tận + icon.")]
+        public Sprite brandLogo, levelCard, iconLevel, endlessButton, iconEndless;
+        [Tooltip("Thanh điều hướng (9-slice) và nền tab đang chọn.")]
+        public Sprite navBar, navTabSelected;
     }
 }
