@@ -12,22 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5174a98fb5ec814fbf757584f4a706a, type: 3}
   m_Name: Audio
   m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Animation.SfxTheme
-  pick: {fileID: 8300000, guid: 6c2e1d6f51df47243a171e3c6ab22c0b, type: 3}
-  place: {fileID: 8300000, guid: 54ce8d0e84e6ab345a04b83eabb8ed4e, type: 3}
-  invalid: {fileID: 8300000, guid: 2dd406bd452342845b7f500564b02ceb, type: 3}
-  rotate: {fileID: 8300000, guid: 9385f6d28444a4f4bbdec4103bda8e09, type: 3}
-  button: {fileID: 8300000, guid: 489ccb5fe20eaad47827dd059de4a10a, type: 3}
-  merge: {fileID: 8300000, guid: 7e1db740e3cb43d458419ecc253c6ace, type: 3}
-  create: {fileID: 8300000, guid: c9c89e095b69d8845acd2d269789871e, type: 3}
-  combo: {fileID: 8300000, guid: d0fb8252dddb45c44ad79bc504d62855, type: 3}
-  draw: {fileID: 8300000, guid: 40b9e326d1d6eff47ad260a0d62ae6b7, type: 3}
-  ace: {fileID: 8300000, guid: 5ff49b5dc23ef5d488ca26f9078197b0, type: 3}
-  goalStep: {fileID: 8300000, guid: e1699f92501bb434092385ab4828c8ee, type: 3}
-  goalDone: {fileID: 8300000, guid: dfafce0a6ee19b44c942301a45a4cb69, type: 3}
-  popupOpen: {fileID: 8300000, guid: d17f4e3740d49df4c863c70d1c55bae2, type: 3}
-  win: {fileID: 8300000, guid: f4c6362038117d349bf1217449dc6927, type: 3}
-  lose: {fileID: 8300000, guid: f3541467a2ab04b41b76937cc6bf3247, type: 3}
-  unlock: {fileID: 8300000, guid: 65f78835a2654f04d9b4c6d477fe08ce, type: 3}
-  music: {fileID: 8300000, guid: c1857ff1482ad594d9e5c2256eb6a725, type: 3}
+  pick: {fileID: 8300000, guid: 6b3a981b0e8d45b78c207ce9e5171ddf, type: 3}
+  place: {fileID: 8300000, guid: b8d25220fce5493bbf680b79b2e76a61, type: 3}
+  invalid: {fileID: 8300000, guid: fb1c8bab74ef4355a93f6b7f6674020d, type: 3}
+  rotate: {fileID: 8300000, guid: 6797132aba6c4cd1b2040b8bc3dfd475, type: 3}
+  button: {fileID: 8300000, guid: d661999aebc34a3981138262c92b9eee, type: 3}
+  merge: {fileID: 8300000, guid: 36b29ffad6504bb4b454c1999e4bdb95, type: 3}
+  create: {fileID: 8300000, guid: a9b8ce466b7942b2aaf9cad2552f5b1b, type: 3}
+  combo: {fileID: 8300000, guid: ec9a6918baa74bf6abe1ac5609e3c044, type: 3}
+  draw: {fileID: 8300000, guid: b23db799dffc46b4b4d38959f556bda2, type: 3}
+  ace: {fileID: 8300000, guid: aafb33d1f745467b9992687354cbdd13, type: 3}
+  goalStep: {fileID: 8300000, guid: 950cd257633f42baaa12f0ec97120038, type: 3}
+  goalDone: {fileID: 8300000, guid: 73249fadf98142d38005ba887e2f552b, type: 3}
+  popupOpen: {fileID: 8300000, guid: 4e65577b8b9745f98f6a84ae75c9712b, type: 3}
+  win: {fileID: 8300000, guid: 59fb631fe50a49bf9caff3fd4e085eb1, type: 3}
+  lose: {fileID: 8300000, guid: 11b0866fc1ae4b21b0336fb114f8f460, type: 3}
+  unlock: {fileID: 8300000, guid: ae0bdc003733473da14dc4e33db503ed, type: 3}
+  music: {fileID: 8300000, guid: 814dd52ed85446bbaa8607bf7321e3bb, type: 3}
   sfxVolume: 0.8
   musicVolume: 0.35
