@@ -45,8 +45,10 @@ namespace SuitMerge.EditorTools
                 imp.textureType=TextureImporterType.Sprite; imp.spriteImportMode=SpriteImportMode.Single;
                 imp.spritePixelsPerUnit=native.TryGetValue(normalized,out var density)?density:200; imp.mipmapEnabled=false; imp.alphaIsTransparency=true;
                 imp.wrapMode=TextureWrapMode.Clamp; imp.filterMode=FilterMode.Bilinear;
-                imp.textureCompression=TextureImporterCompression.Uncompressed;
-                imp.maxTextureSize=normalized.Contains("Background")||normalized.Contains("background")?2048:normalized.EndsWith("-UI.png")?4096:1024;
+                bool background=normalized.Contains("Background")||normalized.Contains("background");
+                // Đợt 8: nền 1080×2400 cần trần 4096 (2048 sẽ thu nhỏ ảnh); nén để nhẹ bộ nhớ (10 MB/nền nếu không nén)
+                imp.textureCompression=background?TextureImporterCompression.Compressed:TextureImporterCompression.Uncompressed;
+                imp.maxTextureSize=background?4096:normalized.EndsWith("-UI.png")?4096:1024;
                 if(borders.TryGetValue(normalized,out var border))imp.spriteBorder=border;
                 imp.SaveAndReimport();imported++;
             }
