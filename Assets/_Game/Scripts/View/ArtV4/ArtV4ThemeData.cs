@@ -84,5 +84,16 @@ namespace SuitMerge.View.ArtV4
         public Sprite themePreview, themeThumb, themeTile;
         [Tooltip("Khung UI khi theme này đang dùng: thẻ Shop (9-slice 48), ô Bộ sưu tập thường/đang chọn (26), khung ảnh lớn (44).")]
         public Sprite shopCard, collectionTile, collectionTileSelected, previewFrame;
+
+        [Header("Shop gói IAP (Đợt 10)")]
+        [Tooltip("Khung theo theme: thẻ gói (9-slice 48), thẻ gói nổi bật (56), ruy băng mục (40 ngang, tô màu theo mục), chip đếm giờ (26).")]
+        public Sprite packCard, packCardFeatured, sectionRibbon, timerChip;
+        [Tooltip("Màu nhấn IAP của theme: tô HeroRays, Spinner, viền nổi bật.")]
+        public Color iapAccent = Color.white;
+        [Tooltip("Art gói dùng chung: Coin1–6 (bậc tăng dần), Combo1–4, NoAds, Gift (256²).")]
+        public Sprite[] shopCoins, shopCombos;
+        public Sprite shopNoAds, shopGift;
+        [Tooltip("Dùng chung: tia sáng sau gói (trắng, tô màu), nhãn góc -% (không số), icon đồng hồ/quảng cáo, vòng đang xử lý (trắng, tô màu + xoay).")]
+        public Sprite shopHeroRays, shopCornerTag, shopIconClock, shopIconAd, shopSpinner;
     }
 }

@@ -58,7 +58,7 @@ namespace SuitMerge.EditorTools
         private static void Finish()
         {
             EditorApplication.update-=Tick;Application.logMessageReceived-=Log;SessionState.SetBool(Key,false);
-            File.WriteAllText("ArtV4/Revision2/preview-validation.json",JsonUtility.ToJson(new Report{combinations=step,errors=errors,passed=step==9&&errors==0},true));
+            File.WriteAllText("ArtV4/Export/preview-validation.json",JsonUtility.ToJson(new Report{combinations=step,errors=errors,passed=step==9&&errors==0},true));
             Debug.Log("ART_V4_PREVIEW_CHECK_DONE: "+step+" combinations, "+errors+" errors.");EditorApplication.Exit(step==9&&errors==0?0:1);
         }
     }

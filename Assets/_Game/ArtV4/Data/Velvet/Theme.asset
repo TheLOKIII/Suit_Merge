@@ -86,10 +86,10 @@ MonoBehaviour:
     normal: {fileID: 21300000, guid: 0fba31c1c53b4d839c5fbf016995e964, type: 3}
     pressed: {fileID: 21300000, guid: 3e1f4da082db4bb9811641288866488f, type: 3}
     disabled: {fileID: 21300000, guid: 89b44ce4371240369270b88bdba61036, type: 3}
-  popupBody: {fileID: 21300000, guid: a800bbb01b50f8841be8635b7be654c2, type: 3}
-  pauseFace: {fileID: 21300000, guid: 00905a5f8375b34409ff7f440249d99c, type: 3}
   pillOn: {fileID: 21300000, guid: 89214e7dde4e44bfa96c7edc587c5a85, type: 3}
   pillOff: {fileID: 21300000, guid: 7191df4ba5ad450499d4afd2635d61f4, type: 3}
+  popupBody: {fileID: 21300000, guid: a800bbb01b50f8841be8635b7be654c2, type: 3}
+  pauseFace: {fileID: 21300000, guid: 00905a5f8375b34409ff7f440249d99c, type: 3}
   popupRibbon: {fileID: 21300000, guid: 95814e64a48742e9af9c772f1f5562ef, type: 3}
   roundButton: {fileID: 21300000, guid: 32235cce1d7a445c9aa46604cd8018ad, type: 3}
   roundButtonPressed: {fileID: 21300000, guid: 6c4315e2dd8040b396ca6982a30ee5d7, type: 3}
@@ -132,3 +132,27 @@ MonoBehaviour:
   collectionTile: {fileID: 21300000, guid: a5b04620c26b4e9ba5df19b2f588524a, type: 3}
   collectionTileSelected: {fileID: 21300000, guid: 364db34b810f42c7a74f5f5e74ac2e86, type: 3}
   previewFrame: {fileID: 21300000, guid: ad337bde1f4a42cf8ff3c813727e4c6e, type: 3}
+  packCard: {fileID: 21300000, guid: 8aa5a8133eb692a48b45cc91322cd33d, type: 3}
+  packCardFeatured: {fileID: 21300000, guid: 147aa9b4e2e122e4e9415dbf4aa7f9a2, type: 3}
+  sectionRibbon: {fileID: 21300000, guid: 5cecd75b98e8c5a489bfa1bd1e2c3289, type: 3}
+  timerChip: {fileID: 21300000, guid: 6f5b1666987506d4fa48a95aeef4137d, type: 3}
+  iapAccent: {r: 0.957, g: 0.796, b: 0.439, a: 1}
+  shopCoins:
+  - {fileID: 21300000, guid: e3b69846be57cb4419980247a865a291, type: 3}
+  - {fileID: 21300000, guid: fa4dcb9848e095248b49aa31eb0444a7, type: 3}
+  - {fileID: 21300000, guid: a59f827ee7c7fd048a818764692d60c4, type: 3}
+  - {fileID: 21300000, guid: 9d618b47da3e91446acea4efa28f9749, type: 3}
+  - {fileID: 21300000, guid: 61b6d47c858824642af4ffcb34c7eaa0, type: 3}
+  - {fileID: 21300000, guid: 27ab53b5ba3e8744db5904318935f201, type: 3}
+  shopCombos:
+  - {fileID: 21300000, guid: 8431fa72bf0fbd144940c09b896d72bb, type: 3}
+  - {fileID: 21300000, guid: aa92c8c3b3225824bb72836f36340170, type: 3}
+  - {fileID: 21300000, guid: c66dd1d8a09db3b48bce39da5ce8bd2f, type: 3}
+  - {fileID: 21300000, guid: 42a70b0ce9ed1104f881745d76549e7a, type: 3}
+  shopNoAds: {fileID: 21300000, guid: c2664512de008af4f901c0d4f4fccef4, type: 3}
+  shopGift: {fileID: 21300000, guid: 6d808eee9e3561142a88a9652681090c, type: 3}
+  shopHeroRays: {fileID: 21300000, guid: cd4a7d8cbd821604ebb33f17e6133e55, type: 3}
+  shopCornerTag: {fileID: 21300000, guid: 6de2dcc878d7bc64da303efe13e47516, type: 3}
+  shopIconClock: {fileID: 21300000, guid: 7aedeed5d9646a24ca8b6d156e67fb6e, type: 3}
+  shopIconAd: {fileID: 21300000, guid: a7a003d2ac4f605479a0f00022aae924, type: 3}
+  shopSpinner: {fileID: 21300000, guid: b4561a01c1697ec4e8761929958c7b76, type: 3}
