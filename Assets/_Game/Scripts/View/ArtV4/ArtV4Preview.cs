@@ -46,7 +46,7 @@ namespace SuitMerge.View.ArtV4
         private void Mode(int next) { mode = next; Build(selected); }
         public void ShowPreview(int themeIndex, int viewMode)
         {
-            mode = Mathf.Clamp(viewMode,0,4); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+            mode = Mathf.Clamp(viewMode,0,5); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
         }
         private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
         {
@@ -74,10 +74,10 @@ namespace SuitMerge.View.ArtV4
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
-            string[] modes={"Loading","Home","Blocker / Bài","Bàn chơi","Popup"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*97,53,92,30,()=>Mode(pick));}
+            string[] modes={"Loading","Home","Blocker","Bàn chơi","Popup","Shop"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*81,53,76,30,()=>Mode(pick));}
             canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.83f; // đủ chỗ cho thanh điều hướng Home v6
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
-            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else DrawPopup();
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else if(mode==4)DrawPopup(); else DrawShop();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
         }
         private void DrawLoading()
@@ -191,6 +191,20 @@ namespace SuitMerge.View.ArtV4
             for(int i=0;i<4;i++){var n=Plate("Level node",canvasRoot,nodes[i],38+i*110,700,96,96);Text("0"+(i+1),n.transform,0,10,96,46,30,selected==1?Ink:Color.white);
                 if(i==3)Image("Lock",n.transform,Theme.lockIcon,36,58,24,24);else Text(i==2?"ĐANG CHỌN":"HOÀN THÀNH",n.transform,0,58,96,24,10,selected==1?Ink:Color.white);}
             for(int i=0;i<Theme.commonIcons.Length;i++)Image("Common icon",canvasRoot,Theme.commonIcons[i],28+i*45,830,38,38);
+        }
+        // Đợt 9: thẻ Shop dùng khung của theme đang dùng + ảnh giới thiệu của từng theme; hàng ô Bộ sưu tập
+        private void DrawShop()
+        {
+            Text("CỬA HÀNG · BỘ SƯU TẬP",canvasRoot,25,40,450,40,24,Ink);
+            string[] desc={"Sân khấu tím · mặc định","Giấy dó · sơn mài · hoa mai","Kính tối · ánh sáng hologram"};
+            for(int i=0;i<themes.Length;i++){float y=90+i*196;var card=Plate("Shop card",canvasRoot,Theme.shopCard,28,y,444,184);
+                Image("Thumb",card.transform,themes[i].themeThumb,12,12,128,160,false);
+                Text(themes[i].displayName,card.transform,156,16,280,34,24,Ink,TextAlignmentOptions.Left);Text(desc[i],card.transform,156,52,280,22,14,Muted,TextAlignmentOptions.Left);
+                var b=Plate("Buy",card.transform,i==selected?Theme.buttonSecondary.disabled:Theme.buttonPrimary.normal,156,118,270,50);Text(i==selected?"ĐANG DÙNG":themes[i].coinPrice>0?"MUA · "+themes[i].coinPrice:"ĐÃ CÓ",b.transform,0,0,270,50,18,Color.white);}
+            for(int i=0;i<themes.Length;i++){float x=30+i*150;Image("Tile art",canvasRoot,themes[i].themeTile,x+4,694,132,106,false);
+                Plate("Tile frame",canvasRoot,i==selected?Theme.collectionTileSelected:Theme.collectionTile,x,690,140,112);
+                if(i!=selected&&Theme.lockIcon!=null)Image("Lock",canvasRoot,Theme.lockIcon,x+50,724,40,40);Text(themes[i].displayName,canvasRoot,x,806,140,22,13,Ink);}
+            Image("Preview",canvasRoot,Theme.themePreview,190,836,120,216,false);if(Theme.previewFrame!=null)Plate("Preview frame",canvasRoot,Theme.previewFrame,190,836,120,216);
         }
         private void DrawBoard()
         {

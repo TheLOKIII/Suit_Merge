@@ -78,5 +78,11 @@ namespace SuitMerge.View.ArtV4
         public Sprite brandLogo, levelCard, iconLevel, endlessButton, iconEndless;
         [Tooltip("Thanh điều hướng (9-slice) và nền tab đang chọn.")]
         public Sprite navBar, navTabSelected;
+
+        [Header("Shop & Bộ sưu tập (Đợt 9)")]
+        [Tooltip("Ảnh giới thiệu CỦA theme này (màn chơi thu nhỏ 600×1080, bản cắt thẻ Shop 304×384, ô Bộ sưu tập 280×224).")]
+        public Sprite themePreview, themeThumb, themeTile;
+        [Tooltip("Khung UI khi theme này đang dùng: thẻ Shop (9-slice 48), ô Bộ sưu tập thường/đang chọn (26), khung ảnh lớn (44).")]
+        public Sprite shopCard, collectionTile, collectionTileSelected, previewFrame;
     }
 }
