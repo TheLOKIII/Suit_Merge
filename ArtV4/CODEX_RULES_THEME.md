@@ -37,3 +37,8 @@ T1 4 góc alpha = 0 (trừ asset nền đặc) · T2 không halo trên `#2A1235`
 ## 7. Xuất và báo cáo
 - Xuất **từ component Figma** ở kích thước runtime ghi trong file đợt. Lỗi Figma → dừng, báo; không tự thay bằng resize master.
 - Báo cáo `ArtV4/Export/<Đợt>/REPORT.txt` (bảng: slot · theme · nguồn [Figma có sẵn / AI] · node ID · file · kích thước · T1/T3) + ảnh `REVIEW.png` + tóm tắt chat. Ghi rõ ô nào **chưa đạt** và vì sao. Rồi **dừng** chờ Claude.
+
+## Bổ sung 24/11 (sau Đợt 10–11a)
+- **Bố cục page `Bài cuối kì` xếp DỌC: 00 → 07A → 01 → R, x = 0.** Không bao giờ dịch 07A hay 01 sang ngang. Cần thêm chỗ thì chỉ nới chiều cao section đang sửa và ghi vào báo cáo; Claude tự xếp lại các section bên dưới.
+- **9-slice:** tổng lề trên + dưới (pixel PNG) chia PPU nhập ×100 phải ≤ chiều cao nhỏ nhất của phần tử trên màn (đơn vị UI 500×1080). Nút v2 nhập PPU 300 → nút cao tối thiểu 48. Ghi rõ chiều cao tối thiểu trong báo cáo.
+- **Chữ trên nút do Unity/màn ghi:** chữ trắng + viền màu đậm cùng tông nút. Nút màu sáng (Neon xanh chanh, vàng) phải dùng viền chữ đậm đủ tương phản (≥ 4.5:1 giữa viền và thân nút).
