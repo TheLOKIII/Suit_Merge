@@ -39,6 +39,7 @@ MonoBehaviour:
   backWarm: {fileID: 21300000, guid: 599b2c4188d288b4888193ac764238e7, type: 3}
   backCool: {fileID: 21300000, guid: e0706448a6e99fa4cacbb601e52f4e67, type: 3}
   safeBombOverlay: {fileID: 21300000, guid: 9c345786f6c82364a8a119527062041f, type: 3}
+  heroHasCards: 1
   homeHero: {fileID: 21300000, guid: 39f813991d9faa94cba1c9a927b1a12f, type: 3}
   sigils:
   - {fileID: 21300000, guid: 0d4f1efcde15afe4e8d366cfa1c0d459, type: 3}
@@ -51,9 +52,9 @@ MonoBehaviour:
   coinIcon: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
   settingsIcon: {fileID: 21300000, guid: e04910715b397534c82a42290756458b, type: 3}
   navigationIcons:
-  - {fileID: 21300000, guid: 5042f0fbf3340b64db199fa17dcad4fe, type: 3}
-  - {fileID: 21300000, guid: 51787dbab2a97bd4e9aae5cf9908b840, type: 3}
-  - {fileID: 21300000, guid: b587e748de7496649a8adc5673a98d9b, type: 3}
+  - {fileID: 21300000, guid: 6c9ce5ef92fb4532b63466709ecc4b1e, type: 3}
+  - {fileID: 21300000, guid: 2295e7df441a48f9a7135b45dd836bc2, type: 3}
+  - {fileID: 21300000, guid: a815fd86946849fb9f7a46a988c703be, type: 3}
   boardPanel: {fileID: 21300000, guid: 4f9dd011cc584750a08f00f2e13f0f47, type: 3}
   cellEmpty: {fileID: 21300000, guid: f3c26917030942e08e019ed39054b42d, type: 3}
   cellVoid: {fileID: 21300000, guid: 31e8fb3b90eb46dab20303fea3b569cc, type: 3}
@@ -107,3 +108,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
   - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
   - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
+  profilePanel: {fileID: 21300000, guid: 21a78594291e4cc8a3e9103e3a179b61, type: 3}
+  avatarFrame: {fileID: 21300000, guid: b37751df4b6c40a881da2e5aac8e7552, type: 3}
+  avatarFrameSelected: {fileID: 21300000, guid: 91389ebaa54d4bceaad9f6f0e7e2a716, type: 3}
+  avatars:
+  - {fileID: 21300000, guid: 35a29b1188f74926a8b5c578ee81b1ed, type: 3}
+  - {fileID: 21300000, guid: 8eef2e6a11e54ef88a3b48d472c58f9c, type: 3}
+  - {fileID: 21300000, guid: f5204575bb6545afbc24e499a95d0b09, type: 3}
+  - {fileID: 21300000, guid: d39002c69b5344feb2d2609ec25c206c, type: 3}
+  - {fileID: 21300000, guid: aaf84181ff3241af811fc11c1d7b31e2, type: 3}
+  - {fileID: 21300000, guid: 0282c1538fba46d4853a79eb4ba66001, type: 3}
+  brandLogo: {fileID: 21300000, guid: 6303aca399f44c4199341ce117262923, type: 3}
+  levelCard: {fileID: 21300000, guid: 324b7f16d112446c9670b1761ed5f2bf, type: 3}
+  iconLevel: {fileID: 21300000, guid: 096c226932fc4a128c8625f36ecfb651, type: 3}
+  endlessButton: {fileID: 21300000, guid: 6abc77d12a2c412e910db1a680fc1eb5, type: 3}
+  iconEndless: {fileID: 21300000, guid: 9f7152c6ef5d4319a4693ca17264b7c0, type: 3}
+  navBar: {fileID: 21300000, guid: 4b3394f38fed4b7b84035745b0b46a97, type: 3}
+  navTabSelected: {fileID: 21300000, guid: 943e87a4a3234b549693670e5a2ee92b, type: 3}
