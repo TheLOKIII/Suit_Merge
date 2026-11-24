@@ -2268,6 +2268,138 @@
       ],
       "name": "CollectionTileSelected",
       "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/PackCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "PackCard",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/PackCardFeatured.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "name": "PackCardFeatured",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SectionRibbon.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "SectionRibbon",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/TimerChip.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "TimerChip",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/PackCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "PackCard",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/PackCardFeatured.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "name": "PackCardFeatured",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SectionRibbon.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "SectionRibbon",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/TimerChip.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "TimerChip",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/PackCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "PackCard",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/PackCardFeatured.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "name": "PackCardFeatured",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SectionRibbon.png",
+      "border": [
+        40,
+        0,
+        40,
+        0
+      ],
+      "name": "SectionRibbon",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/TimerChip.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "TimerChip",
+      "theme": "Neon"
     }
   ]
 }

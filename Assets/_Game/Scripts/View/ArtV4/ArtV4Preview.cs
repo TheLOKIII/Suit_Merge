@@ -46,7 +46,7 @@ namespace SuitMerge.View.ArtV4
         private void Mode(int next) { mode = next; Build(selected); }
         public void ShowPreview(int themeIndex, int viewMode)
         {
-            mode = Mathf.Clamp(viewMode,0,5); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+            mode = Mathf.Clamp(viewMode,0,6); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
         }
         private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
         {
@@ -74,10 +74,10 @@ namespace SuitMerge.View.ArtV4
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
-            string[] modes={"Loading","Home","Blocker","Bàn chơi","Popup","Shop"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*81,53,76,30,()=>Mode(pick));}
+            string[] modes={"Loading","Home","Blocker","Bàn chơi","Popup","Shop","Gói"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*69,53,65,30,()=>Mode(pick));}
             canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.83f; // đủ chỗ cho thanh điều hướng Home v6
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
-            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else if(mode==4)DrawPopup(); else DrawShop();
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else if(mode==4)DrawPopup(); else if(mode==5)DrawShop(); else DrawIap();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
         }
         private void DrawLoading()
@@ -206,6 +206,31 @@ namespace SuitMerge.View.ArtV4
                 if(i!=selected&&Theme.lockIcon!=null)Image("Lock",canvasRoot,Theme.lockIcon,x+50,724,40,40);Text(themes[i].displayName,canvasRoot,x,806,140,22,13,Ink);}
             Image("Preview",canvasRoot,Theme.themePreview,190,836,120,216,false);if(Theme.previewFrame!=null)Plate("Preview frame",canvasRoot,Theme.previewFrame,190,836,120,216);
         }
+        // Đợt 10: Shop gói IAP — ghép theo màn 49 (Shop gói đầu) + thang Coin1–6 + vòng Đang xử lý
+        private void DrawIap()
+        {
+            Text("CỬA HÀNG · GÓI",canvasRoot,25,40,450,40,24,Ink);
+            var red=new Color(.78f,.2f,.22f);var green=new Color(.2f,.55f,.3f);
+            var r1=Plate("Ribbon special",canvasRoot,Theme.sectionRibbon,25,92,450,48);r1.color=red;Text("ƯU ĐÃI ĐẶC BIỆT",r1.transform,0,0,450,48,18,Color.white);
+            var hero=Plate("Pack featured",canvasRoot,Theme.packCardFeatured,25,150,450,372);
+            Text("GÓI KHỞI ĐẦU",hero.transform,0,14,450,36,24,Ink);Text("Cơ hội đầu tiên · chỉ một lần",hero.transform,0,50,450,22,13,Muted);
+            var rays=Image("Hero rays",hero.transform,Theme.shopHeroRays,145,66,160,160);var c=Theme.iapAccent;c.a=.85f;rays.color=c;
+            Image("Combo art",hero.transform,Theme.shopCombos!=null&&Theme.shopCombos.Length>3?Theme.shopCombos[3]:null,165,86,120,120);
+            var tag=Image("Corner tag",hero.transform,Theme.shopCornerTag,370,16,60,30,false);Text("-80%",tag.transform,0,0,60,30,14,new Color(.25f,.1f,.15f));
+            for(int b=0;b<4&&Theme.boosters!=null&&b<Theme.boosters.Length;b++){Image("Item",hero.transform,Theme.boosters[b],70+b*85,232,34,34);Text("×"+(b==0?3:1),hero.transform,104+b*85,236,40,26,14,Ink,TextAlignmentOptions.Left);}
+            var chip=Plate("Timer chip",hero.transform,Theme.timerChip,160,276,130,30);Image("Clock",chip.transform,Theme.shopIconClock,10,5,20,20);Text("47:59:12",chip.transform,36,0,88,30,14,Color.white,TextAlignmentOptions.Left);
+            var price=Plate("Price",hero.transform,Theme.buttonPrimary.normal,125,314,200,46);Text("22.000đ",price.transform,0,0,200,46,20,Color.white);
+            var r2=Plate("Ribbon coin",canvasRoot,Theme.sectionRibbon,25,536,450,48);r2.color=green;Text("GÓI COIN",r2.transform,0,0,450,48,18,Color.white);
+            string[] prices={"19.000đ","39.000đ","79.000đ","129.000đ","249.000đ","499.000đ"};
+            for(int i=0;i<6;i++){float x=25+(i%3)*152,y=594+(i/3)*176;var t=Plate("Coin pack "+(i+1),canvasRoot,Theme.packCard,x,y,142,166);
+                Image("Coin art",t.transform,Theme.shopCoins!=null&&i<Theme.shopCoins.Length?Theme.shopCoins[i]:null,23,8,96,96);
+                var pb=Plate("Price",t.transform,Theme.buttonPrimary.normal,11,116,120,40);Text(prices[i],pb.transform,0,0,120,40,15,Color.white);}
+            var sp=Image("Spinner",canvasRoot,Theme.shopSpinner,40,960,72,72);sp.color=Theme.iapAccent;spinner=sp.rectTransform;spinner.pivot=new Vector2(.5f,.5f);spinner.anchoredPosition+=new Vector2(36,-36); // xoay quanh tâm
+            Text("Đang xử lý giao dịch…",canvasRoot,124,980,300,30,16,Ink,TextAlignmentOptions.Left);
+            Image("Ad icon",canvasRoot,Theme.shopIconAd,380,970,48,48);Image("No ads",canvasRoot,Theme.shopNoAds,432,966,56,56);
+        }
+        private RectTransform spinner;
+        private void Update(){ if(spinner!=null) spinner.Rotate(0,0,-240f*Time.unscaledDeltaTime); }
         private void DrawBoard()
         {
             Text("BỘ ASSET · XEM THỬ",canvasRoot,25,70,450,45,28,Ink);
