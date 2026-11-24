@@ -69,10 +69,6 @@
       "pixelsPerUnit": 400
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/InkBack.png",
-      "pixelsPerUnit": 400
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/InkBackCool.png",
       "pixelsPerUnit": 400
     },
@@ -122,10 +118,6 @@
     },
     {
       "path": "Assets/_Game/ArtV4/Images/NeonBackWarm.png",
-      "pixelsPerUnit": 400
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/NeonBack.png",
       "pixelsPerUnit": 400
     },
     {
