@@ -2136,6 +2136,138 @@
       ],
       "name": "AceBanner",
       "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/PreviewFrame.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "PreviewFrame",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "ShopCard",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CollectionTile.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTile",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CollectionTileSelected.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTileSelected",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/PreviewFrame.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "PreviewFrame",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ShopCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "ShopCard",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CollectionTile.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTile",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CollectionTileSelected.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTileSelected",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/PreviewFrame.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "name": "PreviewFrame",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ShopCard.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "name": "ShopCard",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CollectionTile.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTile",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CollectionTileSelected.png",
+      "border": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "name": "CollectionTileSelected",
+      "theme": "Neon"
     }
   ]
 }

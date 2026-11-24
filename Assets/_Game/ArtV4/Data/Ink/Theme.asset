@@ -125,3 +125,10 @@ MonoBehaviour:
   iconEndless: {fileID: 21300000, guid: 9f7152c6ef5d4319a4693ca17264b7c0, type: 3}
   navBar: {fileID: 21300000, guid: 4b3394f38fed4b7b84035745b0b46a97, type: 3}
   navTabSelected: {fileID: 21300000, guid: 943e87a4a3234b549693670e5a2ee92b, type: 3}
+  themePreview: {fileID: 21300000, guid: 87d1a55c6c7b42bf8696f59a89c783c0, type: 3}
+  themeThumb: {fileID: 21300000, guid: 57225a8ece5d451bac96b42fb6e9bd49, type: 3}
+  themeTile: {fileID: 21300000, guid: b161bddef0cb4decb757eb6e2792e2c7, type: 3}
+  shopCard: {fileID: 21300000, guid: 06947d292cf84162a4ee62ac57223f72, type: 3}
+  collectionTile: {fileID: 21300000, guid: 5f9ae40707e04b0a96c765185b7c53b5, type: 3}
+  collectionTileSelected: {fileID: 21300000, guid: 4174fb3144d84647ac208489ac7e7673, type: 3}
+  previewFrame: {fileID: 21300000, guid: a8349b8be62a451fb0a0666378755072, type: 3}
