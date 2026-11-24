@@ -1,0 +1,979 @@
+{
+  "sprites": [
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "CardFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/RoyalFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "RoyalFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/CardShadow.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "CardShadow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitH.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "SuitH",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitD.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "SuitD",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitC.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "SuitC",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitS.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "SuitS",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPrimary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Velvet",
+      "name": "ButtonSecondary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGold.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Velvet",
+      "name": "ButtonGold",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/PauseFace.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "PauseFace",
+      "width": 160,
+      "height": 168
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/HudPanel.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "HudPanel",
+      "width": 1000,
+      "height": 260
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/PopupBody.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "theme": "Velvet",
+      "name": "PopupBody",
+      "width": 1000,
+      "height": 900
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ProgressTrack.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ProgressTrack",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ProgressFill.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ProgressFill",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayValid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlayValid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayMerge.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlayMerge",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlaySpade.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlaySpade",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayClub.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlayClub",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayHint.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlayHint",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayInvalid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "OverlayInvalid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Ring.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "Ring",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Glow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "Glow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Spark.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "Spark",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Rays.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Velvet",
+      "name": "Rays",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CardFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Ink",
+      "name": "CardFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/RoyalFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Ink",
+      "name": "RoyalFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/CardShadow.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Ink",
+      "name": "CardShadow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SuitH.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "SuitH",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SuitD.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "SuitD",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SuitC.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "SuitC",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/SuitS.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "SuitS",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Ink",
+      "name": "ButtonPrimary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Ink",
+      "name": "ButtonSecondary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGold.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Ink",
+      "name": "ButtonGold",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/PauseFace.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Ink",
+      "name": "PauseFace",
+      "width": 160,
+      "height": 168
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/HudPanel.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Ink",
+      "name": "HudPanel",
+      "width": 1000,
+      "height": 260
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/PopupBody.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "theme": "Ink",
+      "name": "PopupBody",
+      "width": 1000,
+      "height": 900
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ProgressTrack.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "ProgressTrack",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ProgressFill.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "ProgressFill",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayValid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlayValid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayMerge.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlayMerge",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlaySpade.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlaySpade",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayClub.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlayClub",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayHint.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlayHint",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayInvalid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Ink",
+      "name": "OverlayInvalid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/Ring.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "Ring",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/Glow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "Glow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/Spark.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "Spark",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/Rays.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Ink",
+      "name": "Rays",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CardFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Neon",
+      "name": "CardFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/RoyalFace.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Neon",
+      "name": "RoyalFace",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/CardShadow.png",
+      "border": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "theme": "Neon",
+      "name": "CardShadow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SuitH.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "SuitH",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SuitD.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "SuitD",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SuitC.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "SuitC",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/SuitS.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "SuitS",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Neon",
+      "name": "ButtonPrimary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondary.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Neon",
+      "name": "ButtonSecondary",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGold.png",
+      "border": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "theme": "Neon",
+      "name": "ButtonGold",
+      "width": 840,
+      "height": 160
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/PauseFace.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Neon",
+      "name": "PauseFace",
+      "width": 160,
+      "height": 168
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/HudPanel.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Neon",
+      "name": "HudPanel",
+      "width": 1000,
+      "height": 260
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/PopupBody.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "theme": "Neon",
+      "name": "PopupBody",
+      "width": 1000,
+      "height": 900
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ProgressTrack.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "ProgressTrack",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ProgressFill.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "ProgressFill",
+      "width": 1000,
+      "height": 48
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayValid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlayValid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayMerge.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlayMerge",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlaySpade.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlaySpade",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayClub.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlayClub",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayHint.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlayHint",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayInvalid.png",
+      "border": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "theme": "Neon",
+      "name": "OverlayInvalid",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/Ring.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "Ring",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/Glow.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "Glow",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/Spark.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "Spark",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/Rays.png",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "theme": "Neon",
+      "name": "Rays",
+      "width": 200,
+      "height": 200
+    }
+  ]
+}

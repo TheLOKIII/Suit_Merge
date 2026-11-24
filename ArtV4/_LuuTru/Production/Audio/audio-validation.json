@@ -1,0 +1,191 @@
+[
+  {
+    "file": "Velvet\\Button.wav",
+    "duration": 0.16,
+    "peak": 0.7200000000000001,
+    "rms": 0.39526930467561117,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Place.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.18950464165683298,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Merge.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1753764385318433,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Diamond.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1393202639537661,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Heart.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.18984033127044414,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Club.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.17087631655409427,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Spade.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.16711003505790184,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Win.wav",
+    "duration": 1.4,
+    "peak": 0.72,
+    "rms": 0.1762042369510229,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Velvet\\Music.wav",
+    "duration": 32,
+    "peak": 0.48,
+    "rms": 0.1270468790204805,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Button.wav",
+    "duration": 0.16,
+    "peak": 0.72,
+    "rms": 0.3183505188804256,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Place.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.17316872002388894,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Merge.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1659652661027801,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Diamond.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1858456598094011,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Heart.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.15267561567946555,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Club.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.16555877348014705,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Spade.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1815280152735335,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Win.wav",
+    "duration": 1.4,
+    "peak": 0.72,
+    "rms": 0.17082734758108528,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Ink\\Music.wav",
+    "duration": 32,
+    "peak": 0.48,
+    "rms": 0.10170988753477235,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Button.wav",
+    "duration": 0.16,
+    "peak": 0.72,
+    "rms": 0.4610204340507881,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Place.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.19498595688972953,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Merge.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.19056301271689052,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Diamond.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.17698075182776146,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Heart.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.1791695084246338,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Club.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.18701594876300565,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Spade.wav",
+    "duration": 0.7,
+    "peak": 0.72,
+    "rms": 0.17593321954388602,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Win.wav",
+    "duration": 1.4,
+    "peak": 0.72,
+    "rms": 0.1928430169776564,
+    "sampleRate": 44100
+  },
+  {
+    "file": "Neon\\Music.wav",
+    "duration": 32,
+    "peak": 0.48000000000000004,
+    "rms": 0.13558198243754263,
+    "sampleRate": 44100
+  }
+]
