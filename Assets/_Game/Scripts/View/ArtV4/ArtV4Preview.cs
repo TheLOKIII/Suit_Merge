@@ -150,6 +150,10 @@ namespace SuitMerge.View.ArtV4
                 Image(isVoid?"Void cell":"Empty cell",canvasRoot,isVoid?Theme.cellVoid:Theme.cellEmpty,x,y,84,84,false);
                 if(cards.TryGetValue(n,out var c))Card(canvasRoot,c.Item1,c.Item2,x+2,y,80);
             }
+            // Đợt 7: viền cảnh báo bàn sắp đầy + vòng/tia merge tô màu chất (ảnh FX là mặt nạ trắng)
+            if(Theme.fx.edgeGlow!=null){var edge=Plate("Edge warning",canvasRoot,Theme.fx.edgeGlow,16,168,468,468);edge.color=new Color(.85f,.28f,.25f,.7f);}
+            Color gold=Theme.fx.diamondColor;var ring=Image("Merge ring",canvasRoot,Theme.fx.ring,190,162,120,120);ring.color=gold;
+            for(int i=0;i<4;i++){var sp=Image("Merge spark",canvasRoot,Theme.fx.spark,i%2==0?170:288,i<2?154:250,34,34);sp.color=gold;}
             const float k=.88f;float cx=250,cy=742;
             if(Theme.handStation!=null){float hw=310,hh=hw*Theme.handStation.rect.height/Theme.handStation.rect.width;Plate("Hand station",canvasRoot,Theme.handStation,cx-hw/2,cy-hh/2,hw,hh);} // Đợt 3: khay tay bài
             Image("Hand pair frame H",canvasRoot,Theme.fx.handPairH,cx-126*k,cy-66*k,252*k,132*k,false);
@@ -163,6 +167,9 @@ namespace SuitMerge.View.ArtV4
             Image("Vertical pair frame",canvasRoot,Theme.fx.handPairV,40,690,66*1f,126*1f,false);
             Text("Khối dọc",canvasRoot,20,820,106,20,12,Muted);
             Text("ACE",canvasRoot,380,808,90,20,12,Muted);Card(canvasRoot,1,"A",383,830,84);
+            if(Theme.fx.aceBanner!=null){var ban=Plate("Ace banner",canvasRoot,Theme.fx.aceBanner,120,866,240,74);Text("ACE!",ban.transform,0,6,240,40,26,Theme.fx.diamondColor);Text("+100.000",ban.transform,0,40,240,26,15,Color.white);
+                Color[] suits={Theme.fx.heartColor,Theme.fx.diamondColor,Theme.fx.clubColor,Theme.fx.spadeColor};
+                for(int i=0;i<10;i++){var cf=Theme.fx.confetti!=null&&Theme.fx.confetti.Length>0?Theme.fx.confetti[i%Theme.fx.confetti.Length]:Theme.fx.spark;var c=Image("Confetti",canvasRoot,cf,110+i*26,848+(i%3)*42,16,16);c.color=suits[i%4];c.rectTransform.localRotation=Quaternion.Euler(0,0,i*37);}}
             Image("Hint pointer",canvasRoot,Theme.handPointer,16+12+3*90+30,168+12+2*90+38,120,149);
         }
         // Đợt 5: nút 4 loại × 3 trạng thái, popup TẠM DỪNG ghép từ lớp, ô chọn màn, icon dùng chung

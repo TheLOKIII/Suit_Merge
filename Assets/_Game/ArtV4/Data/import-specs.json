@@ -1905,6 +1905,237 @@
       ],
       "name": "NavBar",
       "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/FxFlash.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxFlash",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/FxEdgeGlow.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxEdgeGlow",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxDiamond.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxDiamond",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxHeart.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxHeart",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxClub.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxClub",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxSpade.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxSpade",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/AceBanner.png",
+      "border": [
+        120,
+        0,
+        120,
+        0
+      ],
+      "name": "AceBanner",
+      "theme": "Velvet"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/FxFlash.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxFlash",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/FxEdgeGlow.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxEdgeGlow",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxDiamond.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxDiamond",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxHeart.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxHeart",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxClub.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxClub",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxSpade.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxSpade",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/AceBanner.png",
+      "border": [
+        120,
+        0,
+        120,
+        0
+      ],
+      "name": "AceBanner",
+      "theme": "Ink"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/FxFlash.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxFlash",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/FxEdgeGlow.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "name": "FxEdgeGlow",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxDiamond.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxDiamond",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxHeart.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxHeart",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxClub.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxClub",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxSpade.png",
+      "border": [
+        68,
+        0,
+        68,
+        0
+      ],
+      "name": "BadgeFxSpade",
+      "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/AceBanner.png",
+      "border": [
+        120,
+        0,
+        120,
+        0
+      ],
+      "name": "AceBanner",
+      "theme": "Neon"
     }
   ]
 }
