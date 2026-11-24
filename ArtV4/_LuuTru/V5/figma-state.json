@@ -1,0 +1,1911 @@
+{
+  "fileKey": "bSfY039Oi20HAK9UP40ycW",
+  "page": "270:39744",
+  "archive": "445:53019",
+  "changelog": "445:53020",
+  "cards": {
+    "createdNodeIds": [
+      "451:50673",
+      "451:51235",
+      "451:51797"
+    ],
+    "mutatedNodeIds": [
+      "451:50428",
+      "451:50438",
+      "451:50450",
+      "451:50463",
+      "451:50477",
+      "451:50490",
+      "451:50500",
+      "451:50512",
+      "451:50525",
+      "451:50539",
+      "451:50552",
+      "451:50562",
+      "451:50574",
+      "451:50587",
+      "451:50601",
+      "451:50614",
+      "451:50624",
+      "451:50636",
+      "451:50649",
+      "451:50663",
+      "451:50434",
+      "451:50444",
+      "451:50456",
+      "451:50469",
+      "451:50483",
+      "451:50496",
+      "451:50506",
+      "451:50518",
+      "451:50531",
+      "451:50545",
+      "451:50558",
+      "451:50568",
+      "451:50580",
+      "451:50593",
+      "451:50607",
+      "451:50620",
+      "451:50630",
+      "451:50642",
+      "451:50655",
+      "451:50669",
+      "451:50424",
+      "451:50675",
+      "451:50685",
+      "451:50695",
+      "451:50705",
+      "451:50715",
+      "451:50725",
+      "451:50735",
+      "451:50745",
+      "451:50755",
+      "451:50765",
+      "451:50775",
+      "451:50785",
+      "451:50795",
+      "451:50805",
+      "451:50815",
+      "451:50825",
+      "451:50835",
+      "451:50847",
+      "451:50859",
+      "451:50871",
+      "451:50883",
+      "451:50895",
+      "451:50907",
+      "451:50919",
+      "451:50931",
+      "451:50943",
+      "451:50955",
+      "451:50967",
+      "451:50979",
+      "451:50991",
+      "451:51003",
+      "451:51015",
+      "451:51027",
+      "451:51039",
+      "451:51051",
+      "451:51063",
+      "451:51075",
+      "451:51088",
+      "451:51101",
+      "451:51114",
+      "451:51127",
+      "451:51141",
+      "451:51155",
+      "451:51169",
+      "451:51183",
+      "451:51196",
+      "451:51209",
+      "451:51222",
+      "451:51237",
+      "451:51247",
+      "451:51257",
+      "451:51267",
+      "451:51277",
+      "451:51287",
+      "451:51297",
+      "451:51307",
+      "451:51317",
+      "451:51327",
+      "451:51337",
+      "451:51347",
+      "451:51357",
+      "451:51367",
+      "451:51377",
+      "451:51387",
+      "451:51397",
+      "451:51409",
+      "451:51421",
+      "451:51433",
+      "451:51445",
+      "451:51457",
+      "451:51469",
+      "451:51481",
+      "451:51493",
+      "451:51505",
+      "451:51517",
+      "451:51529",
+      "451:51541",
+      "451:51553",
+      "451:51565",
+      "451:51577",
+      "451:51589",
+      "451:51601",
+      "451:51613",
+      "451:51625",
+      "451:51637",
+      "451:51650",
+      "451:51663",
+      "451:51676",
+      "451:51689",
+      "451:51703",
+      "451:51717",
+      "451:51731",
+      "451:51745",
+      "451:51758",
+      "451:51771",
+      "451:51784",
+      "451:51799",
+      "451:51809",
+      "451:51819",
+      "451:51829",
+      "451:51839",
+      "451:51849",
+      "451:51859",
+      "451:51869",
+      "451:51879",
+      "451:51889",
+      "451:51899",
+      "451:51909",
+      "451:51919",
+      "451:51929",
+      "451:51939",
+      "451:51949",
+      "451:51959",
+      "451:51971",
+      "451:51983",
+      "451:51995",
+      "451:52007",
+      "451:52019",
+      "451:52031",
+      "451:52043",
+      "451:52055",
+      "451:52067",
+      "451:52079",
+      "451:52091",
+      "451:52103",
+      "451:52115",
+      "451:52127",
+      "451:52139",
+      "451:52151",
+      "451:52163",
+      "451:52175",
+      "451:52187",
+      "451:52199",
+      "451:52212",
+      "451:52225",
+      "451:52238",
+      "451:52251",
+      "451:52265",
+      "451:52279",
+      "451:52293",
+      "451:52307",
+      "451:52320",
+      "451:52333",
+      "451:52346",
+      "451:50673",
+      "451:51235",
+      "451:51797"
+    ],
+    "library": "451:50382",
+    "suits": {
+      "H": "451:50384",
+      "D": "451:50394",
+      "C": "451:50404",
+      "S": "451:50414"
+    },
+    "set": "451:50424",
+    "variants": [
+      {
+        "id": "451:50425",
+        "name": "Suit=H, Tier=T1, RankFamily=Number"
+      },
+      {
+        "id": "451:50435",
+        "name": "Suit=H, Tier=T2, RankFamily=Number"
+      },
+      {
+        "id": "451:50447",
+        "name": "Suit=H, Tier=T3, RankFamily=J"
+      },
+      {
+        "id": "451:50460",
+        "name": "Suit=H, Tier=T3, RankFamily=Q"
+      },
+      {
+        "id": "451:50474",
+        "name": "Suit=H, Tier=T3, RankFamily=K"
+      },
+      {
+        "id": "451:50487",
+        "name": "Suit=D, Tier=T1, RankFamily=Number"
+      },
+      {
+        "id": "451:50497",
+        "name": "Suit=D, Tier=T2, RankFamily=Number"
+      },
+      {
+        "id": "451:50509",
+        "name": "Suit=D, Tier=T3, RankFamily=J"
+      },
+      {
+        "id": "451:50522",
+        "name": "Suit=D, Tier=T3, RankFamily=Q"
+      },
+      {
+        "id": "451:50536",
+        "name": "Suit=D, Tier=T3, RankFamily=K"
+      },
+      {
+        "id": "451:50549",
+        "name": "Suit=C, Tier=T1, RankFamily=Number"
+      },
+      {
+        "id": "451:50559",
+        "name": "Suit=C, Tier=T2, RankFamily=Number"
+      },
+      {
+        "id": "451:50571",
+        "name": "Suit=C, Tier=T3, RankFamily=J"
+      },
+      {
+        "id": "451:50584",
+        "name": "Suit=C, Tier=T3, RankFamily=Q"
+      },
+      {
+        "id": "451:50598",
+        "name": "Suit=C, Tier=T3, RankFamily=K"
+      },
+      {
+        "id": "451:50611",
+        "name": "Suit=S, Tier=T1, RankFamily=Number"
+      },
+      {
+        "id": "451:50621",
+        "name": "Suit=S, Tier=T2, RankFamily=Number"
+      },
+      {
+        "id": "451:50633",
+        "name": "Suit=S, Tier=T3, RankFamily=J"
+      },
+      {
+        "id": "451:50646",
+        "name": "Suit=S, Tier=T3, RankFamily=Q"
+      },
+      {
+        "id": "451:50660",
+        "name": "Suit=S, Tier=T3, RankFamily=K"
+      }
+    ],
+    "previews": [
+      "451:50673",
+      "451:51235",
+      "451:51797"
+    ]
+  },
+  "buttons": {
+    "createdNodeIds": [
+      "456:54626"
+    ],
+    "mutatedNodeIds": [],
+    "root": "456:54626",
+    "set": "456:54628",
+    "pill": "456:54713",
+    "variants": [
+      {
+        "id": "456:54629",
+        "name": "Type=Primary, Size=L, State=Default"
+      },
+      {
+        "id": "456:54632",
+        "name": "Type=Primary, Size=L, State=Pressed"
+      },
+      {
+        "id": "456:54634",
+        "name": "Type=Primary, Size=L, State=Disabled"
+      },
+      {
+        "id": "456:54636",
+        "name": "Type=Primary, Size=M, State=Default"
+      },
+      {
+        "id": "456:54639",
+        "name": "Type=Primary, Size=M, State=Pressed"
+      },
+      {
+        "id": "456:54641",
+        "name": "Type=Primary, Size=M, State=Disabled"
+      },
+      {
+        "id": "456:54643",
+        "name": "Type=Primary, Size=S, State=Default"
+      },
+      {
+        "id": "456:54646",
+        "name": "Type=Primary, Size=S, State=Pressed"
+      },
+      {
+        "id": "456:54648",
+        "name": "Type=Primary, Size=S, State=Disabled"
+      },
+      {
+        "id": "456:54650",
+        "name": "Type=Secondary, Size=L, State=Default"
+      },
+      {
+        "id": "456:54653",
+        "name": "Type=Secondary, Size=L, State=Pressed"
+      },
+      {
+        "id": "456:54655",
+        "name": "Type=Secondary, Size=L, State=Disabled"
+      },
+      {
+        "id": "456:54657",
+        "name": "Type=Secondary, Size=M, State=Default"
+      },
+      {
+        "id": "456:54660",
+        "name": "Type=Secondary, Size=M, State=Pressed"
+      },
+      {
+        "id": "456:54662",
+        "name": "Type=Secondary, Size=M, State=Disabled"
+      },
+      {
+        "id": "456:54664",
+        "name": "Type=Secondary, Size=S, State=Default"
+      },
+      {
+        "id": "456:54667",
+        "name": "Type=Secondary, Size=S, State=Pressed"
+      },
+      {
+        "id": "456:54669",
+        "name": "Type=Secondary, Size=S, State=Disabled"
+      },
+      {
+        "id": "456:54671",
+        "name": "Type=Gold, Size=L, State=Default"
+      },
+      {
+        "id": "456:54674",
+        "name": "Type=Gold, Size=L, State=Pressed"
+      },
+      {
+        "id": "456:54676",
+        "name": "Type=Gold, Size=L, State=Disabled"
+      },
+      {
+        "id": "456:54678",
+        "name": "Type=Gold, Size=M, State=Default"
+      },
+      {
+        "id": "456:54681",
+        "name": "Type=Gold, Size=M, State=Pressed"
+      },
+      {
+        "id": "456:54683",
+        "name": "Type=Gold, Size=M, State=Disabled"
+      },
+      {
+        "id": "456:54685",
+        "name": "Type=Gold, Size=S, State=Default"
+      },
+      {
+        "id": "456:54688",
+        "name": "Type=Gold, Size=S, State=Pressed"
+      },
+      {
+        "id": "456:54690",
+        "name": "Type=Gold, Size=S, State=Disabled"
+      },
+      {
+        "id": "456:54692",
+        "name": "Type=Danger, Size=L, State=Default"
+      },
+      {
+        "id": "456:54695",
+        "name": "Type=Danger, Size=L, State=Pressed"
+      },
+      {
+        "id": "456:54697",
+        "name": "Type=Danger, Size=L, State=Disabled"
+      },
+      {
+        "id": "456:54699",
+        "name": "Type=Danger, Size=M, State=Default"
+      },
+      {
+        "id": "456:54702",
+        "name": "Type=Danger, Size=M, State=Pressed"
+      },
+      {
+        "id": "456:54704",
+        "name": "Type=Danger, Size=M, State=Disabled"
+      },
+      {
+        "id": "456:54706",
+        "name": "Type=Danger, Size=S, State=Default"
+      },
+      {
+        "id": "456:54709",
+        "name": "Type=Danger, Size=S, State=Pressed"
+      },
+      {
+        "id": "456:54711",
+        "name": "Type=Danger, Size=S, State=Disabled"
+      }
+    ]
+  },
+  "shopLibrary": {
+    "createdNodeIds": [],
+    "mutatedNodeIds": [
+      "459:55123",
+      "459:55125",
+      "459:55127",
+      "459:55122",
+      "459:55130",
+      "459:55132",
+      "459:55134",
+      "459:55136",
+      "459:55129",
+      "459:55139",
+      "459:55172",
+      "459:55202",
+      "459:55232",
+      "459:55240",
+      "459:55138",
+      "459:55113",
+      "459:55143",
+      "459:55176",
+      "459:55206",
+      "459:55235",
+      "459:55244"
+    ],
+    "root": "459:55110",
+    "components": {
+      "item": "459:55112",
+      "CornerTag": "459:55116",
+      "BonusChip": "459:55118",
+      "TimerChip": "459:55120",
+      "price": "459:55122",
+      "ribbon": "459:55129",
+      "pack": "459:55138"
+    },
+    "packVariants": [
+      {
+        "id": "459:55139",
+        "name": "Type=Hero",
+        "height": 493
+      },
+      {
+        "id": "459:55172",
+        "name": "Type=Wide",
+        "height": 446
+      },
+      {
+        "id": "459:55202",
+        "name": "Type=Theme",
+        "height": 446
+      },
+      {
+        "id": "459:55232",
+        "name": "Type=Tile",
+        "height": 232
+      },
+      {
+        "id": "459:55240",
+        "name": "Type=Free",
+        "height": 446
+      }
+    ],
+    "priceVariants": [
+      {
+        "id": "459:55123",
+        "name": "State=Default"
+      },
+      {
+        "id": "459:55125",
+        "name": "State=Owned"
+      },
+      {
+        "id": "459:55127",
+        "name": "State=Disabled"
+      }
+    ]
+  },
+  "shopFrames": {
+    "createdNodeIds": [
+      "461:56191",
+      "464:55879",
+      "464:55916",
+      "463:55758",
+      "463:55804",
+      "463:55841",
+      "463:55970",
+      "463:55986",
+      "463:56002",
+      "463:56018",
+      "463:56126",
+      "463:56142",
+      "464:55953",
+      "464:55990",
+      "464:56027",
+      "464:56064",
+      "464:56073",
+      "464:56089",
+      "464:56193",
+      "464:56203",
+      "464:56213",
+      "464:56223",
+      "464:56321",
+      "464:56331",
+      "464:56341",
+      "464:56378",
+      "464:56415",
+      "464:56452",
+      "464:56461",
+      "464:56477",
+      "464:56581",
+      "464:56591",
+      "464:56601",
+      "464:56611",
+      "464:56709",
+      "464:56719"
+    ],
+    "mutatedNodeIds": [
+      "461:56190"
+    ],
+    "shops": [
+      {
+        "id": "461:56191",
+        "theme": "Velvet",
+        "view": 0
+      },
+      {
+        "id": "464:55879",
+        "theme": "Velvet",
+        "view": 1
+      },
+      {
+        "id": "464:55916",
+        "theme": "Velvet",
+        "view": 2
+      },
+      {
+        "id": "464:55953",
+        "theme": "Ink",
+        "view": 0
+      },
+      {
+        "id": "464:55990",
+        "theme": "Ink",
+        "view": 1
+      },
+      {
+        "id": "464:56027",
+        "theme": "Ink",
+        "view": 2
+      },
+      {
+        "id": "464:56341",
+        "theme": "Neon",
+        "view": 0
+      },
+      {
+        "id": "464:56378",
+        "theme": "Neon",
+        "view": 1
+      },
+      {
+        "id": "464:56415",
+        "theme": "Neon",
+        "view": 2
+      }
+    ],
+    "frames": [
+      {
+        "id": "461:56191",
+        "theme": "Velvet",
+        "kind": "shop"
+      },
+      {
+        "id": "464:55879",
+        "theme": "Velvet",
+        "kind": "shop"
+      },
+      {
+        "id": "464:55916",
+        "theme": "Velvet",
+        "kind": "shop"
+      },
+      {
+        "id": "463:55758",
+        "theme": "Velvet",
+        "kind": "Starter"
+      },
+      {
+        "id": "463:55804",
+        "theme": "Velvet",
+        "kind": "Detail"
+      },
+      {
+        "id": "463:55841",
+        "theme": "Velvet",
+        "kind": "Success"
+      },
+      {
+        "id": "463:55970",
+        "theme": "Velvet",
+        "kind": "Cancel"
+      },
+      {
+        "id": "463:55986",
+        "theme": "Velvet",
+        "kind": "Failed"
+      },
+      {
+        "id": "463:56002",
+        "theme": "Velvet",
+        "kind": "AdBefore"
+      },
+      {
+        "id": "463:56018",
+        "theme": "Velvet",
+        "kind": "AdAfter"
+      },
+      {
+        "id": "463:56126",
+        "theme": "Velvet",
+        "kind": "Owned"
+      },
+      {
+        "id": "463:56142",
+        "theme": "Velvet",
+        "kind": "Expired"
+      },
+      {
+        "id": "464:55953",
+        "theme": "Ink",
+        "kind": "shop"
+      },
+      {
+        "id": "464:55990",
+        "theme": "Ink",
+        "kind": "shop"
+      },
+      {
+        "id": "464:56027",
+        "theme": "Ink",
+        "kind": "shop"
+      },
+      {
+        "id": "464:56064",
+        "theme": "Ink",
+        "kind": "Starter"
+      },
+      {
+        "id": "464:56073",
+        "theme": "Ink",
+        "kind": "Detail"
+      },
+      {
+        "id": "464:56089",
+        "theme": "Ink",
+        "kind": "Success"
+      },
+      {
+        "id": "464:56193",
+        "theme": "Ink",
+        "kind": "Cancel"
+      },
+      {
+        "id": "464:56203",
+        "theme": "Ink",
+        "kind": "Failed"
+      },
+      {
+        "id": "464:56213",
+        "theme": "Ink",
+        "kind": "AdBefore"
+      },
+      {
+        "id": "464:56223",
+        "theme": "Ink",
+        "kind": "AdAfter"
+      },
+      {
+        "id": "464:56321",
+        "theme": "Ink",
+        "kind": "Owned"
+      },
+      {
+        "id": "464:56331",
+        "theme": "Ink",
+        "kind": "Expired"
+      },
+      {
+        "id": "464:56341",
+        "theme": "Neon",
+        "kind": "shop"
+      },
+      {
+        "id": "464:56378",
+        "theme": "Neon",
+        "kind": "shop"
+      },
+      {
+        "id": "464:56415",
+        "theme": "Neon",
+        "kind": "shop"
+      },
+      {
+        "id": "464:56452",
+        "theme": "Neon",
+        "kind": "Starter"
+      },
+      {
+        "id": "464:56461",
+        "theme": "Neon",
+        "kind": "Detail"
+      },
+      {
+        "id": "464:56477",
+        "theme": "Neon",
+        "kind": "Success"
+      },
+      {
+        "id": "464:56581",
+        "theme": "Neon",
+        "kind": "Cancel"
+      },
+      {
+        "id": "464:56591",
+        "theme": "Neon",
+        "kind": "Failed"
+      },
+      {
+        "id": "464:56601",
+        "theme": "Neon",
+        "kind": "AdBefore"
+      },
+      {
+        "id": "464:56611",
+        "theme": "Neon",
+        "kind": "AdAfter"
+      },
+      {
+        "id": "464:56709",
+        "theme": "Neon",
+        "kind": "Owned"
+      },
+      {
+        "id": "464:56719",
+        "theme": "Neon",
+        "kind": "Expired"
+      }
+    ]
+  },
+  "backgrounds": {
+    "createdNodeIds": [
+      "482:60304",
+      "482:60306",
+      "482:60308",
+      "482:60310",
+      "482:60312",
+      "482:60314"
+    ],
+    "mutatedNodeIds": [
+      "309:41968"
+    ],
+    "backgrounds": [
+      {
+        "id": "482:60304",
+        "theme": "Velvet",
+        "kind": "Home"
+      },
+      {
+        "id": "482:60306",
+        "theme": "Velvet",
+        "kind": "Gameplay"
+      },
+      {
+        "id": "482:60308",
+        "theme": "Ink",
+        "kind": "Home"
+      },
+      {
+        "id": "482:60310",
+        "theme": "Ink",
+        "kind": "Gameplay"
+      },
+      {
+        "id": "482:60312",
+        "theme": "Neon",
+        "kind": "Home"
+      },
+      {
+        "id": "482:60314",
+        "theme": "Neon",
+        "kind": "Gameplay"
+      }
+    ]
+  },
+  "qaScenes": [
+    {
+      "id": "324:40359",
+      "name": "01 / Loading",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40442",
+      "name": "03 / Chọn màn",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40495",
+      "name": "04 / Trước màn",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40559",
+      "name": "05 / Settings",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40723",
+      "name": "07 / Shop · Booster",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40896",
+      "name": "09 / Theme · Chi tiết",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40919",
+      "name": "10 / Theme · Thiếu coin",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40939",
+      "name": "11 / Xác nhận mua theme",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40959",
+      "name": "12 / Mua thành công",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40982",
+      "name": "13 / Chơi thử theme",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:40996",
+      "name": "14 / Kết thúc chơi thử",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:41014",
+      "name": "15 / Collection · Theme đã có",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:41027",
+      "name": "16 / Collection · Chưa có",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:41040",
+      "name": "17 / Mở khóa cơ chế",
+      "theme": "Velvet"
+    },
+    {
+      "id": "324:41054",
+      "name": "18 / Xác nhận mua booster",
+      "theme": "Velvet"
+    },
+    {
+      "id": "352:45753",
+      "name": "47 / Endless gameplay",
+      "theme": "Velvet"
+    },
+    {
+      "id": "352:46006",
+      "name": "48 / Endless pause",
+      "theme": "Velvet"
+    },
+    {
+      "id": "377:50295",
+      "name": "02 / Home",
+      "theme": "Velvet"
+    },
+    {
+      "id": "377:50761",
+      "name": "06 / Shop · Theme",
+      "theme": "Velvet"
+    },
+    {
+      "id": "377:50889",
+      "name": "08 / Bộ sưu tập",
+      "theme": "Velvet"
+    },
+    {
+      "id": "377:50397",
+      "name": "46 / Gameplay",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40595",
+      "name": "19 / Pause",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40621",
+      "name": "20 / Xác nhận bỏ ván",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40637",
+      "name": "21 / Thua · Hết bài",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40655",
+      "name": "22 / Endless · Game over",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40673",
+      "name": "23 / Kỷ lục mới",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40691",
+      "name": "24 / Khối đôi hết chỗ",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40728",
+      "name": "25 / Không có lối cứu",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40764",
+      "name": "26 / Booster hết lượt",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40784",
+      "name": "27 / Booster bị chặn",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40813",
+      "name": "28 / Mở khóa booster",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40831",
+      "name": "29 / Thiếu coin mua booster",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40849",
+      "name": "30 / Thưởng Level",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40867",
+      "name": "31 / Ghép cùng hạng",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40909",
+      "name": "32 / Khối đôi",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40943",
+      "name": "33 / Hiệu ứng Rô",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:40977",
+      "name": "34 / Hiệu ứng Chuồn",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41011",
+      "name": "35 / Hiệu ứng Bích",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41045",
+      "name": "36 / Hiệu ứng Cơ",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41079",
+      "name": "37 / Undo · L4",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41117",
+      "name": "38 / Swap · L12",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41129",
+      "name": "39 / Hammer · L18",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41141",
+      "name": "40 / Joker · L23",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41153",
+      "name": "41 / Đá · L16",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41165",
+      "name": "42 / Lá úp · L21",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41177",
+      "name": "43 / Băng · L26",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41189",
+      "name": "44 / Ô ấn · L31",
+      "theme": "Velvet"
+    },
+    {
+      "id": "327:41228",
+      "name": "45 / Bom · L41",
+      "theme": "Velvet"
+    },
+    {
+      "id": "333:42734",
+      "name": "01 / Loading",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42745",
+      "name": "02 / Home · Thủy Mặc",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42778",
+      "name": "03 / Chọn màn",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42826",
+      "name": "04 / Trước màn",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42853",
+      "name": "05 / Settings",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42882",
+      "name": "06 / Shop · Theme",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:42952",
+      "name": "07 / Shop · Booster",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43015",
+      "name": "08 / Bộ sưu tập",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43044",
+      "name": "09 / Theme · Chi tiết",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43065",
+      "name": "10 / Theme · Thiếu coin",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43084",
+      "name": "11 / Xác nhận mua theme",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43103",
+      "name": "12 / Mua thành công",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43125",
+      "name": "13 / Chơi thử theme",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43138",
+      "name": "14 / Kết thúc chơi thử",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43155",
+      "name": "15 / Collection · Theme đã có",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43167",
+      "name": "16 / Collection · Chưa có",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43179",
+      "name": "17 / Mở khóa cơ chế",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43192",
+      "name": "18 / Xác nhận mua booster",
+      "theme": "Ink"
+    },
+    {
+      "id": "346:44708",
+      "name": "46 / Gameplay",
+      "theme": "Ink"
+    },
+    {
+      "id": "352:46051",
+      "name": "47 / Endless gameplay",
+      "theme": "Ink"
+    },
+    {
+      "id": "352:46427",
+      "name": "48 / Endless pause",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43638",
+      "name": "19 / Pause",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43664",
+      "name": "20 / Xác nhận bỏ ván",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43680",
+      "name": "21 / Thua · Hết bài",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43698",
+      "name": "22 / Endless · Game over",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43716",
+      "name": "23 / Kỷ lục mới",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43734",
+      "name": "24 / Khối đôi hết chỗ",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43757",
+      "name": "25 / Không có lối cứu",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43775",
+      "name": "26 / Booster hết lượt",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43792",
+      "name": "27 / Booster bị chặn",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43806",
+      "name": "28 / Mở khóa booster",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43823",
+      "name": "29 / Thiếu coin mua booster",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43840",
+      "name": "30 / Thưởng Level",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43858",
+      "name": "31 / Ghép cùng hạng",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43872",
+      "name": "32 / Khối đôi",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43885",
+      "name": "33 / Hiệu ứng Rô",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43898",
+      "name": "34 / Hiệu ứng Chuồn",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43911",
+      "name": "35 / Hiệu ứng Bích",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43924",
+      "name": "36 / Hiệu ứng Cơ",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43937",
+      "name": "37 / Undo · L4",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43951",
+      "name": "38 / Swap · L12",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43962",
+      "name": "39 / Hammer · L18",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43973",
+      "name": "40 / Joker · L23",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43984",
+      "name": "41 / Đá · L16",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:43995",
+      "name": "42 / Lá úp · L21",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:44006",
+      "name": "43 / Băng · L26",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:44017",
+      "name": "44 / Ô ấn · L31",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:44031",
+      "name": "45 / Bom · L41",
+      "theme": "Ink"
+    },
+    {
+      "id": "333:46085",
+      "name": "01 / Loading",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46096",
+      "name": "02 / Home · Midnight Neon",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46129",
+      "name": "03 / Chọn màn",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46177",
+      "name": "04 / Trước màn",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46204",
+      "name": "05 / Settings",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46233",
+      "name": "06 / Shop · Theme",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46303",
+      "name": "07 / Shop · Booster",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46366",
+      "name": "08 / Bộ sưu tập",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46395",
+      "name": "09 / Theme · Chi tiết",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46416",
+      "name": "10 / Theme · Thiếu coin",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46435",
+      "name": "11 / Xác nhận mua theme",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46454",
+      "name": "12 / Mua thành công",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46476",
+      "name": "13 / Chơi thử theme",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46489",
+      "name": "14 / Kết thúc chơi thử",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46506",
+      "name": "15 / Collection · Theme đã có",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46518",
+      "name": "16 / Collection · Chưa có",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46530",
+      "name": "17 / Mở khóa cơ chế",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46543",
+      "name": "18 / Xác nhận mua booster",
+      "theme": "Neon"
+    },
+    {
+      "id": "346:45133",
+      "name": "46 / Gameplay",
+      "theme": "Neon"
+    },
+    {
+      "id": "352:46472",
+      "name": "47 / Endless gameplay",
+      "theme": "Neon"
+    },
+    {
+      "id": "352:46848",
+      "name": "48 / Endless pause",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:46977",
+      "name": "19 / Pause",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47003",
+      "name": "20 / Xác nhận bỏ ván",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47019",
+      "name": "21 / Thua · Hết bài",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47037",
+      "name": "22 / Endless · Game over",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47055",
+      "name": "23 / Kỷ lục mới",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47073",
+      "name": "24 / Khối đôi hết chỗ",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47096",
+      "name": "25 / Không có lối cứu",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47114",
+      "name": "26 / Booster hết lượt",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47131",
+      "name": "27 / Booster bị chặn",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47145",
+      "name": "28 / Mở khóa booster",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47162",
+      "name": "29 / Thiếu coin mua booster",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47179",
+      "name": "30 / Thưởng Level",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47197",
+      "name": "31 / Ghép cùng hạng",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47211",
+      "name": "32 / Khối đôi",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47224",
+      "name": "33 / Hiệu ứng Rô",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47237",
+      "name": "34 / Hiệu ứng Chuồn",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47250",
+      "name": "35 / Hiệu ứng Bích",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47263",
+      "name": "36 / Hiệu ứng Cơ",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47276",
+      "name": "37 / Undo · L4",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47290",
+      "name": "38 / Swap · L12",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47301",
+      "name": "39 / Hammer · L18",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47312",
+      "name": "40 / Joker · L23",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47323",
+      "name": "41 / Đá · L16",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47334",
+      "name": "42 / Lá úp · L21",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47345",
+      "name": "43 / Băng · L26",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47356",
+      "name": "44 / Ô ấn · L31",
+      "theme": "Neon"
+    },
+    {
+      "id": "333:47370",
+      "name": "45 / Bom · L41",
+      "theme": "Neon"
+    },
+    {
+      "id": "461:56191",
+      "name": "Shop shop",
+      "theme": "Velvet"
+    },
+    {
+      "id": "464:55879",
+      "name": "Shop shop",
+      "theme": "Velvet"
+    },
+    {
+      "id": "464:55916",
+      "name": "Shop shop",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:55758",
+      "name": "Shop Starter",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:55804",
+      "name": "Shop Detail",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:55841",
+      "name": "Shop Success",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:55970",
+      "name": "Shop Cancel",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:55986",
+      "name": "Shop Failed",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:56002",
+      "name": "Shop AdBefore",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:56018",
+      "name": "Shop AdAfter",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:56126",
+      "name": "Shop Owned",
+      "theme": "Velvet"
+    },
+    {
+      "id": "463:56142",
+      "name": "Shop Expired",
+      "theme": "Velvet"
+    },
+    {
+      "id": "464:55953",
+      "name": "Shop shop",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:55990",
+      "name": "Shop shop",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56027",
+      "name": "Shop shop",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56064",
+      "name": "Shop Starter",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56073",
+      "name": "Shop Detail",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56089",
+      "name": "Shop Success",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56193",
+      "name": "Shop Cancel",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56203",
+      "name": "Shop Failed",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56213",
+      "name": "Shop AdBefore",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56223",
+      "name": "Shop AdAfter",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56321",
+      "name": "Shop Owned",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56331",
+      "name": "Shop Expired",
+      "theme": "Ink"
+    },
+    {
+      "id": "464:56341",
+      "name": "Shop shop",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56378",
+      "name": "Shop shop",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56415",
+      "name": "Shop shop",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56452",
+      "name": "Shop Starter",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56461",
+      "name": "Shop Detail",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56477",
+      "name": "Shop Success",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56581",
+      "name": "Shop Cancel",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56591",
+      "name": "Shop Failed",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56601",
+      "name": "Shop AdBefore",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56611",
+      "name": "Shop AdAfter",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56709",
+      "name": "Shop Owned",
+      "theme": "Neon"
+    },
+    {
+      "id": "464:56719",
+      "name": "Shop Expired",
+      "theme": "Neon"
+    },
+    {
+      "id": "412:52578",
+      "name": "Home avatar nữ",
+      "theme": "Velvet"
+    },
+    {
+      "id": "422:53344",
+      "name": "Home avatar nữ",
+      "theme": "Ink"
+    },
+    {
+      "id": "422:53527",
+      "name": "Home avatar nữ",
+      "theme": "Neon"
+    }
+  ],
+  "qaSaved": [
+    {
+      "id": "324:40359",
+      "name": "01 / Loading",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40359.png"
+    },
+    {
+      "id": "324:40442",
+      "name": "03 / Chọn màn",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40442.png"
+    },
+    {
+      "id": "324:40495",
+      "name": "04 / Trước màn",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40495.png"
+    },
+    {
+      "id": "324:40559",
+      "name": "05 / Settings",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40559.png"
+    },
+    {
+      "id": "324:40723",
+      "name": "07 / Shop · Booster",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40723.png"
+    },
+    {
+      "id": "324:40896",
+      "name": "09 / Theme · Chi tiết",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40896.png"
+    },
+    {
+      "id": "324:40919",
+      "name": "10 / Theme · Thiếu coin",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40919.png"
+    },
+    {
+      "id": "324:40939",
+      "name": "11 / Xác nhận mua theme",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40939.png"
+    },
+    {
+      "id": "324:40959",
+      "name": "12 / Mua thành công",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40959.png"
+    },
+    {
+      "id": "324:40982",
+      "name": "13 / Chơi thử theme",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40982.png"
+    },
+    {
+      "id": "324:40996",
+      "name": "14 / Kết thúc chơi thử",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-40996.png"
+    },
+    {
+      "id": "324:41014",
+      "name": "15 / Collection · Theme đã có",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-41014.png"
+    },
+    {
+      "id": "324:41027",
+      "name": "16 / Collection · Chưa có",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-41027.png"
+    },
+    {
+      "id": "324:41040",
+      "name": "17 / Mở khóa cơ chế",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-41040.png"
+    },
+    {
+      "id": "324:41054",
+      "name": "18 / Xác nhận mua booster",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-324-41054.png"
+    },
+    {
+      "id": "352:45753",
+      "name": "47 / Endless gameplay",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-352-45753.png"
+    },
+    {
+      "id": "352:46006",
+      "name": "48 / Endless pause",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-352-46006.png"
+    },
+    {
+      "id": "377:50295",
+      "name": "02 / Home",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-377-50295.png"
+    },
+    {
+      "id": "377:50761",
+      "name": "06 / Shop · Theme",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-377-50761.png"
+    },
+    {
+      "id": "377:50889",
+      "name": "08 / Bộ sưu tập",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-377-50889.png"
+    },
+    {
+      "id": "377:50397",
+      "name": "46 / Gameplay",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-377-50397.png"
+    },
+    {
+      "id": "327:40595",
+      "name": "19 / Pause",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-327-40595.png"
+    },
+    {
+      "id": "327:40621",
+      "name": "20 / Xác nhận bỏ ván",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-327-40621.png"
+    },
+    {
+      "id": "327:40637",
+      "name": "21 / Thua · Hết bài",
+      "theme": "Velvet",
+      "destination": "ArtV4/V5/QA/Screens/Velvet-327-40637.png"
+    }
+  ],
+  "blocker": "Education MCP call limit; final QA and changelog frame incomplete"
+}

@@ -69,3 +69,14 @@ __pycache__/
 !/ArtV4/*.ps1
 /ArtV4/*-downloads.json
 /ArtV4/production-upload-*.json
+# Lưu trữ nháp (gom 24/11): chỉ giữ tài liệu/script trong git, ảnh/zip/video ở lại máy
+!/ArtV4/_LuuTru/
+/ArtV4/_LuuTru/**
+!/ArtV4/_LuuTru/**/
+!/ArtV4/_LuuTru/**/*.md
+!/ArtV4/_LuuTru/**/*.json
+!/ArtV4/_LuuTru/**/*.js
+!/ArtV4/_LuuTru/**/*.ps1
+!/ArtV4/_LuuTru/README.txt
+/ArtV4/_LuuTru/**/*-downloads.json
+/ArtV4/_LuuTru/**/production-upload-*.json

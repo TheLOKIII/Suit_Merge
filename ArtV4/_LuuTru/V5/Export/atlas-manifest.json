@@ -1,0 +1,609 @@
+{
+  "atlas": "shop-boosters-atlas-1536.png",
+  "size": 1536,
+  "iconSize": 256,
+  "gutterBetweenSprites": 4,
+  "format": "RGBA PNG",
+  "sprites": [
+    {
+      "name": "Coin1",
+      "icon": "Icons256/Coin1.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 2.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "unityRectBottomLeft": {
+        "y": 1278.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "278569E1D0C52F5E942CF89C98116E5496A1FA35B0CA1F5CBA22D57FA01B6D9B"
+    },
+    {
+      "name": "Coin2",
+      "icon": "Icons256/Coin2.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 2.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "unityRectBottomLeft": {
+        "y": 1278.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "E06D9EB683CE9641807C02B225031122C4B596ACFE8E37FB3184A13F2C1EB963"
+    },
+    {
+      "name": "Coin3",
+      "icon": "Icons256/Coin3.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 2.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "unityRectBottomLeft": {
+        "y": 1278.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "431E69DE80C169B9BC2FCBB7E9F8D205D78A17883C45CEA237B8F0204C330302"
+    },
+    {
+      "name": "Coin4",
+      "icon": "Icons256/Coin4.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 2.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "unityRectBottomLeft": {
+        "y": 1278.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "1CA662C18C3DB8AAD7DF22A2D9C7ADC85406DCDE0EE6EFB579722767D98A3FB1"
+    },
+    {
+      "name": "Coin5",
+      "icon": "Icons256/Coin5.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 2.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "unityRectBottomLeft": {
+        "y": 1278.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "F197C9707D7935562BF3FDFACB6B1A5B8D29BEBA3B60AC154F9D4638F614E37D"
+    },
+    {
+      "name": "Coin6",
+      "icon": "Icons256/Coin6.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 262.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "unityRectBottomLeft": {
+        "y": 1018.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "52ECE17E2558F51013A33496534C782AB9912CFD2F9B3AA5F2D5F22568129428"
+    },
+    {
+      "name": "Combo1",
+      "icon": "Icons256/Combo1.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 262.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "unityRectBottomLeft": {
+        "y": 1018.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "1D3DEB895F1DA0281E05A4AB00E9786F1728C4F6020CECED3486B8685A8E652C"
+    },
+    {
+      "name": "Combo2",
+      "icon": "Icons256/Combo2.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 262.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "unityRectBottomLeft": {
+        "y": 1018.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "C37DC5DBE400DD3B6FED54B87B97133E7950C1073B031FFE001C274964E090E9"
+    },
+    {
+      "name": "Combo3",
+      "icon": "Icons256/Combo3.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 262.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "unityRectBottomLeft": {
+        "y": 1018.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "B97B1D192514A1784290C4F2C652256D091ED82FBF37B9CD9AB318F0DE9B09F9"
+    },
+    {
+      "name": "Combo4",
+      "icon": "Icons256/Combo4.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 262.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "unityRectBottomLeft": {
+        "y": 1018.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "92CB97C6D024B135D890353D78BF1A81B486FC439838D74391B0DC350A848CC3"
+    },
+    {
+      "name": "Gift",
+      "icon": "Icons256/Gift.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 522.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "unityRectBottomLeft": {
+        "y": 758.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "7C5DA79E1F7ED4B79BA5AA6FCC63E0DD7C2F2EA65A7BAD4DC341276280A97428"
+    },
+    {
+      "name": "HeroRays",
+      "icon": "Icons256/HeroRays.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 522.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "unityRectBottomLeft": {
+        "y": 758.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "AD2A01379B80CDD1BB89FF08E144135585A6F56B97F130241411BE5586F9ACA9"
+    },
+    {
+      "name": "InkHammer",
+      "icon": "Icons256/InkHammer.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 522.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "unityRectBottomLeft": {
+        "y": 758.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "F3E8DD9F9DF24664A06B36217010A8A10FE183361EF88A857F07BF96F4E71A54"
+    },
+    {
+      "name": "InkJoker",
+      "icon": "Icons256/InkJoker.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 522.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "unityRectBottomLeft": {
+        "y": 758.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "88450600CD418847C406B95BA962E79EF12AC4B3C9ADA0059922F44F8B6E311A"
+    },
+    {
+      "name": "InkSwap",
+      "icon": "Icons256/InkSwap.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 522.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "unityRectBottomLeft": {
+        "y": 758.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "6D9DDD2F811C3A6F1F9F0E02A04C754AA847F8D02EAB0546832F624D2AEE6F4C"
+    },
+    {
+      "name": "InkUndo",
+      "icon": "Icons256/InkUndo.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 782.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "unityRectBottomLeft": {
+        "y": 498.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "790E3003CF1753E287DA913C24930B6011D3526A490D79558E129C5E3A1B5AA7"
+    },
+    {
+      "name": "NeonHammer",
+      "icon": "Icons256/NeonHammer.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 782.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "unityRectBottomLeft": {
+        "y": 498.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "3833AD9995DB408C54A28C8BF747C06A980A3E249292F1E6E8A5D3EC24D90C5E"
+    },
+    {
+      "name": "NeonJoker",
+      "icon": "Icons256/NeonJoker.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 782.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "unityRectBottomLeft": {
+        "y": 498.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "B813A66AD435AC2FC7BFB0597D0B145AAC5FF1A1E514C7F2840FB9DD65C2356B"
+    },
+    {
+      "name": "NeonSwap",
+      "icon": "Icons256/NeonSwap.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 782.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "unityRectBottomLeft": {
+        "y": 498.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "AAF6AC213DA782CF26648B0C6ABCAF958DD281D50468E8F5C4A3E9D677316FEB"
+    },
+    {
+      "name": "NeonUndo",
+      "icon": "Icons256/NeonUndo.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 782.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "unityRectBottomLeft": {
+        "y": 498.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "FC41C5F4EAFA3AB54C476BDE712507E6266FD61BDE4DD605AB7677C3BB0751A8"
+    },
+    {
+      "name": "NoAds",
+      "icon": "Icons256/NoAds.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 1042.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "unityRectBottomLeft": {
+        "y": 238.0,
+        "width": 256,
+        "height": 256,
+        "x": 2
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "B272A870D47D6F8B3B7E61BFD8883FA6684FB44F5268D7761592775A8DDDCC1B"
+    },
+    {
+      "name": "VelvetHammer",
+      "icon": "Icons256/VelvetHammer.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 1042.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "unityRectBottomLeft": {
+        "y": 238.0,
+        "width": 256,
+        "height": 256,
+        "x": 262
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "25488B2CC5357C4D7E7CC701D0C9FDB50459175964D58DB41AC47C84F0CE8037"
+    },
+    {
+      "name": "VelvetJoker",
+      "icon": "Icons256/VelvetJoker.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 1042.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "unityRectBottomLeft": {
+        "y": 238.0,
+        "width": 256,
+        "height": 256,
+        "x": 522
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "023D4086CEFE8EB8AE45F09C2B05D8751C3952DFE2580CA4C7EA17CEACB306EA"
+    },
+    {
+      "name": "VelvetSwap",
+      "icon": "Icons256/VelvetSwap.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 1042.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "unityRectBottomLeft": {
+        "y": 238.0,
+        "width": 256,
+        "height": 256,
+        "x": 782
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "E15DF7A89BB88F2FF0715CE40AFE9368ADFC09072977C8F2C67D10F01BB0D33A"
+    },
+    {
+      "name": "VelvetUndo",
+      "icon": "Icons256/VelvetUndo.png",
+      "width": 256,
+      "height": 256,
+      "atlasRectTopLeft": {
+        "y": 1042.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "unityRectBottomLeft": {
+        "y": 238.0,
+        "width": 256,
+        "height": 256,
+        "x": 1042
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100,
+      "sourceSHA256": "862E972E3C5C09766B9CEA6FF27E07AEE914E20D025D8E8E0F0EAD7C5A211122"
+    }
+  ]
+}
