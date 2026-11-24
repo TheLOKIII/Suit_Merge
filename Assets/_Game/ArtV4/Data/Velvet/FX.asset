@@ -15,22 +15,27 @@ MonoBehaviour:
   ring: {fileID: 21300000, guid: 0e470477592a7324a8c6706f29159a1f, type: 3}
   glow: {fileID: 21300000, guid: a367b9b86cb87a445b814ff44a14ca0d, type: 3}
   spark: {fileID: 21300000, guid: d937583b119d5124a82f80e392071e62, type: 3}
-  flash: {fileID: 21300000, guid: 47acfe37b2d62444eb1ebee3c263bb9d, type: 3}
+  flash: {fileID: 21300000, guid: 8c9b07f907c74e7b98921edf2d6364b1, type: 3}
   rays: {fileID: 21300000, guid: 32450a87350e4f6488ae1e8053c2b69c, type: 3}
-  edgeGlow: {fileID: 21300000, guid: 2c25b83c8c62687478cbcefd77a8adae, type: 3}
+  edgeGlow: {fileID: 21300000, guid: 9c90110b7ae941d7aed70c434df519fb, type: 3}
   overlayValid: {fileID: 21300000, guid: 41c8dec69d93ae742938205c5d2bea89, type: 3}
   overlayMerge: {fileID: 21300000, guid: 76bf5208c676244419c2f6947bd00e35, type: 3}
   overlaySpade: {fileID: 21300000, guid: 9f29cb2a9f326e847ad6718a414f46e7, type: 3}
   overlayClub: {fileID: 21300000, guid: ed751fb28a173294893faa7fd1e828dc, type: 3}
   overlayHint: {fileID: 21300000, guid: e3271fbac809f4e40bea541bc5417b54, type: 3}
   overlayInvalid: {fileID: 21300000, guid: 6da4c88b741994a41a4d5943e005a93a, type: 3}
-  badgeDiamond: {fileID: 21300000, guid: 279dbce10cf534b43a75558b702a3207, type: 3}
-  badgeHeart: {fileID: 21300000, guid: b8b3a2a4daa2cf941ac772c6a840471f, type: 3}
-  badgeClub: {fileID: 21300000, guid: aa7959e20348ce944b7f065961120143, type: 3}
-  badgeSpade: {fileID: 21300000, guid: 815d884d4ddc2634583ac2e0a29591f4, type: 3}
+  badgeDiamond: {fileID: 21300000, guid: 8c61a12adc06404b9667da454e21e950, type: 3}
+  badgeHeart: {fileID: 21300000, guid: 256f0b130fa742b3bddc2c47cc57b6ef, type: 3}
+  badgeClub: {fileID: 21300000, guid: 535126534fd94153b306fb11d36397ff, type: 3}
+  badgeSpade: {fileID: 21300000, guid: 7c27b7610c3a47fdaf6ecc2a4bf42fd7, type: 3}
   handPairH: {fileID: 21300000, guid: f53967c4e7494d64a9f5d09298bd7ef6, type: 3}
   handPairV: {fileID: 21300000, guid: 83f305c8f2704bebb3b0f75058795a25, type: 3}
   rotateArrow: {fileID: 21300000, guid: f16a5a3f76b943deb6ba09315e5601b4, type: 3}
+  confetti:
+  - {fileID: 21300000, guid: ed250e29512b4177abfb4444b6b3c991, type: 3}
+  - {fileID: 21300000, guid: 074e9d8154164c0db747927558ab3d3c, type: 3}
+  - {fileID: 21300000, guid: 716f069e7bbb4369a2d714bb7d82b915, type: 3}
+  aceBanner: {fileID: 21300000, guid: 64eb532c76254b2c86dab2f27babe009, type: 3}
   debrisStone:
   - {fileID: 21300000, guid: 1751be2ecaf44aa19e0cf5ce35979d5f, type: 3}
   - {fileID: 21300000, guid: 854269d0a6b64804981a604c369f2f7e, type: 3}

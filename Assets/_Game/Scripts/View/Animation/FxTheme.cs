@@ -50,6 +50,12 @@ namespace SuitMerge.View.Animation
         [Tooltip("Mũi tên cong xoay 160×40 (chỉ sang phải).")]
         public Sprite rotateArrow;
 
+        [Header("Màn Ace (Art v4 Đợt 7)")]
+        [Tooltip("Mảnh pháo giấy, mặt nạ trắng (code tô màu chất). Trống = dùng spark.")]
+        public Sprite[] confetti;
+        [Tooltip("Bảng phía sau chữ ACE! + điểm thưởng, 9-slice ngang 120.")]
+        public Sprite aceBanner;
+
         [Header("Mảnh vỡ blocker (Art v4 Đợt 4) · code bắn 6–10 mảnh khi phá")]
         public Sprite[] debrisStone;
         public Sprite[] debrisIce;
