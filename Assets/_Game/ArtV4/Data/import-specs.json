@@ -2532,6 +2532,45 @@
       ],
       "name": "BalancePill",
       "theme": "Neon"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/TutorialBubble.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "TutorialBubble",
+      "width": 720,
+      "height": 232
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/TutorialBubble.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Ink",
+      "name": "TutorialBubble",
+      "width": 720,
+      "height": 232
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/TutorialBubble.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Neon",
+      "name": "TutorialBubble",
+      "width": 720,
+      "height": 232
     }
   ]
 }
