@@ -42,3 +42,9 @@ T1 4 góc alpha = 0 (trừ asset nền đặc) · T2 không halo trên `#2A1235`
 - **Bố cục page `Bài cuối kì` xếp DỌC: 00 → 07A → 01 → R, x = 0.** Không bao giờ dịch 07A hay 01 sang ngang. Cần thêm chỗ thì chỉ nới chiều cao section đang sửa và ghi vào báo cáo; Claude tự xếp lại các section bên dưới.
 - **9-slice:** tổng lề trên + dưới (pixel PNG) chia PPU nhập ×100 phải ≤ chiều cao nhỏ nhất của phần tử trên màn (đơn vị UI 500×1080). Nút v2 nhập PPU 300 → nút cao tối thiểu 48. Ghi rõ chiều cao tối thiểu trong báo cáo.
 - **Chữ trên nút do Unity/màn ghi:** chữ trắng + viền màu đậm cùng tông nút. Nút màu sáng (Neon xanh chanh, vàng) phải dùng viền chữ đậm đủ tương phản (≥ 4.5:1 giữa viền và thân nút).
+
+## Bổ sung 25/11 tối · Tổ chức lại file Figma thành 3 trang
+- **Bài cuối kì** = BẢN CHỐT: 00 Bìa → 00B Tổng quan asset → 01 Luồng màn hình × 3 theme (01–71) → R Tham khảo. Xếp dọc, x = 0. Không đặt asset nháp/cũ ở đây.
+- **Suit Merge · Asset xuất Unity** = chỉ section 07A (bảng slot + Components A–L). Component mới đặt vào Components tương ứng ở trang này.
+- **Suit Merge · Asset cũ & lịch sử (backlog)** = A Lịch sử duyệt + Changelog (frame duyệt đợt mới đặt trong 07B ở đây) · B Component ngừng dùng · C Biến thể khám phá · D Section cũ · E Nháp v4 · F Bản thử.
+- Trang "Suit Merge · Lịch sử duyệt" đã gộp vào trang backlog (không còn). Asset bị thay thế → dời sang backlog mục B, không xóa.
