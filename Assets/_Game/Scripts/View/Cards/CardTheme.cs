@@ -26,8 +26,10 @@ namespace SuitMerge.View.Cards
         public Sprite faceT3;
         [Tooltip("Mặt lá Ace (bậc cao nhất), 9-slice 28. Trống = dùng faceT3.")]
         public Sprite faceAce;
-        [Tooltip("Ký hiệu bậc góc trên-phải: 6–10, J, Q, K, A. Trống = không vẽ.")]
+        [Tooltip("(Bỏ từ 25/11) Ký hiệu bậc góc trên-phải. Để trống — bậc đọc bằng viền mặt lá + hình chìm.")]
         public Sprite ornT2, ornJ, ornQ, ornK, ornA;
+        [Tooltip("Hình chìm lá J/Q/K (chữ hạng lớn) và Ace (chất lớn): màu viền T3 của theme, alpha thấp.")]
+        public Color tierWatermark = new Color(.65f, .48f, .18f, .16f);
 
         [Header("Chữ")]
         public TMP_FontAsset font;
