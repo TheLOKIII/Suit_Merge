@@ -103,5 +103,20 @@ namespace SuitMerge.View.ArtV4
         public Sprite shopNoAds, shopGift;
         [Tooltip("Dùng chung: tia sáng sau gói (trắng, tô màu), nhãn góc -% (không số), icon đồng hồ/quảng cáo, vòng đang xử lý (trắng, tô màu + xoay).")]
         public Sprite shopHeroRays, shopCornerTag, shopIconClock, shopIconAd, shopSpinner;
+
+        [Header("Shop v3 (Đợt 13) · một trang cuộn")]
+        [Tooltip("Bảng tiêu đề Shop 600×152; dải tiêu đề mục 1000×128 theo màu Red, Orange, Purple, Blue, Green.")]
+        public Sprite shopTitlePlaque;
+        public Sprite[] shopSectionHeaders;
+        [Tooltip("Thân thẻ gói thường/nổi bật 512² (9-slice 96), ô vật phẩm 144², khay thưởng 256² (9-slice 48).")]
+        public Sprite shopPackPanel, shopPackPanelFeatured, shopItemSlot, shopItemTray;
+
+        [Header("Hướng dẫn & chọn mục tiêu (Đợt 14)")]
+        [Tooltip("Thân bong bóng lời dẫn 720×232 (9-slice 48) + đuôi 72×48 chỉ xuống (xoay 180° cho đuôi lên). Chữ tối đặt lên.")]
+        public Sprite tutorialBubble, tutorialTail;
+        [Tooltip("Vòng chọn ô 216×216 (gồm quầng), tâm trong suốt — phủ lên lá (Búa) hoặc ô trống (Joker), code cho nhấp nháy.")]
+        public Sprite cellTarget;
+        [Tooltip("Màu chữ trong bong bóng hướng dẫn.")]
+        public Color tutorialText = new Color(.23f,.10f,.28f);
     }
 }

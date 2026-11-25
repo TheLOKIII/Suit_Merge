@@ -170,3 +170,18 @@ MonoBehaviour:
   shopIconClock: {fileID: 21300000, guid: 7aedeed5d9646a24ca8b6d156e67fb6e, type: 3}
   shopIconAd: {fileID: 21300000, guid: a7a003d2ac4f605479a0f00022aae924, type: 3}
   shopSpinner: {fileID: 21300000, guid: b4561a01c1697ec4e8761929958c7b76, type: 3}
+  shopTitlePlaque: {fileID: 21300000, guid: 6c9943eaa9930c04890e327b60325907, type: 3}
+  shopSectionHeaders:
+  - {fileID: 21300000, guid: 25a20bcc44e19f444a4cbfeed6752847, type: 3}
+  - {fileID: 21300000, guid: c4fa52546fc6b11409a81f5df7f84b01, type: 3}
+  - {fileID: 21300000, guid: 73cc666e233e1a64b97e55ba2757ca3d, type: 3}
+  - {fileID: 21300000, guid: 35eae02b2e8209144949c0fe71b1ee0e, type: 3}
+  - {fileID: 21300000, guid: ade1ad461e258a34a99e7515a006f5a1, type: 3}
+  shopPackPanel: {fileID: 21300000, guid: b435cb3ddb999d843b3b36f96ee3cd52, type: 3}
+  shopPackPanelFeatured: {fileID: 21300000, guid: 35282819b67b2624a9f31acb73fe81a1, type: 3}
+  shopItemSlot: {fileID: 21300000, guid: a603553230a56ff44b4941aa11fa3b9d, type: 3}
+  shopItemTray: {fileID: 21300000, guid: b1ebd9156da0b4e468ea719d9104f13d, type: 3}
+  tutorialBubble: {fileID: 21300000, guid: de273d80b0c40214e8538bd5b8e07f33, type: 3}
+  tutorialTail: {fileID: 21300000, guid: 3bec3e4d3d2185a4cae8b64939080ba5, type: 3}
+  cellTarget: {fileID: 21300000, guid: 6a8ba8ed0381b6347b6bbeb446c4e6d9, type: 3}
+  tutorialText: {r: 0.22745098, g: 0.101960786, b: 0.28235295, a: 1}
