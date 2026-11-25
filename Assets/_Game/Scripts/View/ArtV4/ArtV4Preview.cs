@@ -59,8 +59,12 @@ namespace SuitMerge.View.ArtV4
             var rt=Rect("Card "+rank,parent,x,y,size,size*1.05f);
             var r=rank=="A"?SuitMerge.Core.Model.Rank.Ace:rank=="K"?SuitMerge.Core.Model.Rank.King:rank=="Q"?SuitMerge.Core.Model.Rank.Queen:rank=="J"?SuitMerge.Core.Model.Rank.Jack:(SuitMerge.Core.Model.Rank)int.Parse(rank);
             Plate("Face",rt,Theme.cards.GetFace(r),0,0,size,size); // mặt lá theo bậc (Đợt 2)
-            var orn=Theme.cards.GetOrnament(r);if(orn!=null)Image("Tier ornament",rt,orn,size*.69f,size*.07f,size*.24f,size*.24f);
-            Image("Suit",rt,new[]{Theme.cards.heart,Theme.cards.diamond,Theme.cards.club,Theme.cards.spade}[suit],size*.075f,size*.055f,size*.31f,size*.31f);
+            var suitSprite=new[]{Theme.cards.heart,Theme.cards.diamond,Theme.cards.club,Theme.cards.spade}[suit];
+            // 25/11 (phương án B): bỏ icon góc; J/Q/K có chữ hạng lớn chìm, Ace có chất lớn chìm — màu viền T3, alpha thấp
+            if(rank=="J"||rank=="Q"||rank=="K"){var mask=Rect("Watermark",rt,size*.05f,size*.05f,size*.9f,size*.86f);mask.gameObject.AddComponent<RectMask2D>();
+                var wm=Text(rank,mask,-size*.05f,-size*.14f,size,size*1.1f,Mathf.RoundToInt(size*.93f),Theme.cards.tierWatermark,TextAlignmentOptions.TopLeft);wm.font=Theme.cards.font;}
+            else if(rank=="A"){var w=Image("Watermark",rt,suitSprite,size*.19f,size*.12f,size*.76f,size*.76f);var c=Color.white;c.a=Theme.cards.tierWatermark.a*.9f;w.color=new Color(.2f,.2f,.2f,c.a);}
+            Image("Suit",rt,suitSprite,size*.04f,size*.04f,size*.43f,size*.43f);
             Text(rank,rt,size*.20f,size*.24f,size*.73f,size*.70f,Mathf.RoundToInt(size*(rank=="10"?.55f:.60f)),suit<2?Theme.cards.redRankColor:Theme.cards.blackRankColor,TextAlignmentOptions.BottomRight).font=Theme.cards.font; // font hạng riêng theme
             return rt;
         }
