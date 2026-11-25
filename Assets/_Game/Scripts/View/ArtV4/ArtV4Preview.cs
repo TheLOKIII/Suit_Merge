@@ -46,7 +46,7 @@ namespace SuitMerge.View.ArtV4
         private void Mode(int next) { mode = next; Build(selected); }
         public void ShowPreview(int themeIndex, int viewMode)
         {
-            mode = Mathf.Clamp(viewMode,0,6); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
+            mode = Mathf.Clamp(viewMode,0,8); Build(Mathf.Clamp(themeIndex,0,themes.Length-1));
         }
         private void Control(string title, Transform parent, float x, float y, float w, float h, System.Action action)
         {
@@ -78,10 +78,10 @@ namespace SuitMerge.View.ArtV4
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(500,1080); scaler.matchWidthOrHeight=.5f;
             for(int i=0;i<themes.Length;i++){int pick=i;Control(themes[i].displayName,canvasHost,10+i*163,10,153,37,()=>Build(pick));}
-            string[] modes={"Loading","Home","Blocker","Bàn chơi","Popup","Shop","Gói"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*69,53,65,30,()=>Mode(pick));}
+            string[] modes={"Loading","Home","Blocker","Chơi","Popup","Shop","Gói","Shop3","HD"};for(int m=0;m<modes.Length;m++){int pick=m;Control(modes[m],canvasHost,10+m*54,53,51,30,()=>Mode(pick));}
             canvasRoot=Rect("Preview viewport",canvasHost,25,94,500,1080);canvasRoot.localScale=Vector3.one*.83f; // đủ chỗ cho thanh điều hướng Home v6
             Image("Illustrated background",canvasRoot,Theme.background,0,0,500,1080,false);
-            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else if(mode==4)DrawPopup(); else if(mode==5)DrawShop(); else DrawIap();
+            if(mode==0)DrawLoading(); else if(mode==1)DrawHome(); else if(mode==2)DrawBoard(); else if(mode==3)DrawPlay(); else if(mode==4)DrawPopup(); else if(mode==5)DrawShop(); else if(mode==6)DrawIap(); else if(mode==7)DrawShopV3(); else DrawTutorial();
             if(music!=null&&music.clip!=Theme.audio.music){music.clip=Theme.audio.music;music.volume=.18f;music.Play();}
         }
         private void DrawLoading()
@@ -243,6 +243,53 @@ namespace SuitMerge.View.ArtV4
             Image("Ad icon",canvasRoot,Theme.shopIconAd,380,970,48,48);Image("No ads",canvasRoot,Theme.shopNoAds,432,966,56,56);
         }
         private RectTransform spinner;
+        // Đợt 13: Shop v3 — bảng tiêu đề, dải mục 5 màu, thẻ gói thường/nổi bật (9-slice 96), khay + ô vật phẩm
+        private void DrawShopV3()
+        {
+            var title=Image("Shop title plaque",canvasRoot,Theme.shopTitlePlaque,60,24,380,96);Text("CỬA HÀNG",title.transform,0,18,380,52,30,Color.white).outlineWidth=.22f;
+            string[] names={"ƯU ĐÃI ĐẶC BIỆT","THEME","COMBO","BOOSTER","COIN"};
+            for(int i=0;i<5;i++){var h=Image("Section header "+i,canvasRoot,Theme.shopSectionHeaders[i],20,136+i*62,460,59,false);Text(names[i],h.transform,0,6,460,46,22,Color.white).outlineWidth=.22f;}
+            var pack=Plate("Pack panel featured (9-slice 96)",canvasRoot,Theme.shopPackPanelFeatured,24,460,452,300);
+            Text("GÓI KHỞI ĐẦU",pack.transform,0,18,452,40,26,Color.white).outlineWidth=.2f;
+            var tray=Plate("Item tray (9-slice 48)",pack.transform,Theme.shopItemTray,26,70,400,150);
+            for(int i=0;i<3;i++){var slot=Image("Item slot",tray.transform,Theme.shopItemSlot,22+i*124,13,124,124,false);Image("Item",slot.transform,i==0?Theme.shopCoins[2]:i==1?Theme.boosters[2]:Theme.boosters[3],18,18,88,88);}
+            var buy=Plate("Buy",pack.transform,Theme.buttonGold.normal,96,232,260,56);Text("49.000 đ",buy.transform,0,4,260,48,24,Color.white).outlineWidth=.25f;
+            for(int i=0;i<2;i++){var p=Plate(i==0?"Pack panel normal":"Pack panel normal small",canvasRoot,i==0?Theme.shopPackPanel:Theme.shopPackPanelFeatured,24+i*232,780,220,250);
+                Image("Coins",p.transform,Theme.shopCoins[3+i],50,30,120,120);var b=Plate("Price",p.transform,Theme.buttonPrimary.normal,20,176,180,52);Text(i==0?"22.000 đ":"99.000 đ",b.transform,0,2,180,46,20,Color.white).outlineWidth=.25f;}
+        }
+        // Đợt 14: hướng dẫn lần đầu + Joker chọn ô (vòng chọn nhấp nháy, bong bóng đuôi xuống/lên, ngón tay)
+        private void DrawTutorial()
+        {
+            var dim=Image("Dim",canvasRoot,null,0,0,500,1080,false);dim.color=new Color(.03f,.01f,.05f,.62f);
+            Plate("Board panel",canvasRoot,Theme.boardPanel,16,290,468,468);
+            var cards=new System.Collections.Generic.Dictionary<int,(int,string)>{{1,(0,"8")},{6,(2,"6")},{7,(2,"6")},{9,(1,"5")},{11,(3,"7")},{13,(3,"7")},{15,(0,"5")},{17,(1,"8")},{23,(2,"4")}};
+            var targets=new System.Collections.Generic.List<Image>();
+            for(int row=0;row<5;row++)for(int col=0;col<5;col++)
+            {
+                int n=row*5+col;float x=16+12+col*90,y=290+12+row*90;
+                Image("Empty cell",canvasRoot,Theme.cellEmpty,x,y,84,84,false);
+                if(cards.TryGetValue(n,out var c))Card(canvasRoot,c.Item1,c.Item2,x+2,y,80);
+                else {var t=Image("Cell target",canvasRoot,Theme.cellTarget,x-8,y-8,100,100,false);t.rectTransform.pivot=new Vector2(.5f,.5f);t.rectTransform.anchoredPosition+=new Vector2(50,-50);targets.Add(t);}
+            }
+            Bubble("Kéo lá trên tay vào một ô trống trên bàn.",70,150,false);
+            Bubble("Chạm ô sáng để đặt Joker.",70,800,true);
+            Image("Hand pointer",canvasRoot,Theme.handPointer,250,400,96,119);
+            motion=StartCoroutine(Pulse(targets));
+        }
+        private void Bubble(string text,float x,float y,bool tailUp)
+        {
+            float w=360,h=100;
+            var tail=Image("Tutorial tail",canvasRoot,Theme.tutorialTail,x+w/2-18,tailUp?y-22:y+h-4,36,24,false);
+            if(tailUp){tail.rectTransform.pivot=new Vector2(.5f,.5f);tail.rectTransform.anchoredPosition+=new Vector2(18,-12);tail.rectTransform.localRotation=Quaternion.Euler(0,0,180);}
+            var body=Plate("Tutorial bubble (9-slice 48)",canvasRoot,Theme.tutorialBubble,x,y,w,h);
+            var t=Text(text,body.transform,22,10,w-44,h-20,19,Theme.tutorialText);t.textWrappingMode=TMPro.TextWrappingModes.Normal;
+        }
+        private IEnumerator Pulse(System.Collections.Generic.List<Image> items)
+        {
+            while(true){float k=.5f+.5f*Mathf.Sin(Time.unscaledTime*5f);
+                foreach(var im in items){var c=im.color;c.a=.6f+.4f*k;im.color=c;im.rectTransform.localScale=Vector3.one*(1f+.05f*k);}
+                yield return null;}
+        }
         private void Update(){ if(spinner!=null) spinner.Rotate(0,0,-240f*Time.unscaledDeltaTime); }
         private void DrawBoard()
         {

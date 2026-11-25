@@ -21,11 +21,12 @@ MonoBehaviour:
   faceT2: {fileID: 21300000, guid: 6cd10003bfb04f1e91e2f96e131b89cb, type: 3}
   faceT3: {fileID: 21300000, guid: dfc7a2248a5c4ce47a1e96a8fe93c8ff, type: 3}
   faceAce: {fileID: 21300000, guid: 7a7aa19150e14f11af98218dd83a0646, type: 3}
-  ornT2: {fileID: 21300000, guid: 56ce7faa2fbb4054bf179669bcec21a7, type: 3}
-  ornJ: {fileID: 21300000, guid: 186546e09e104a559461e7be8822d47c, type: 3}
-  ornQ: {fileID: 21300000, guid: 84a0a21113a3435e8c5d603d2fb23fdc, type: 3}
-  ornK: {fileID: 21300000, guid: 1c06d79fe2774799a7a0c8a405f43e77, type: 3}
-  ornA: {fileID: 21300000, guid: 8892cd9830334fc5a29d4404d734f51d, type: 3}
+  ornT2: {fileID: 0}
+  ornJ: {fileID: 0}
+  ornQ: {fileID: 0}
+  ornK: {fileID: 0}
+  ornA: {fileID: 0}
+  tierWatermark: {r: 0.64, g: 0.51, b: 0.19, a: 0.16}
   font: {fileID: 11400000, guid: 45094c8967e1c3449a404eea3ade4d99, type: 2}
   redRankColor: {r: 0.7411765, g: 0.16078432, b: 0.14117648, a: 1}
   blackRankColor: {r: 0.14117648, g: 0.13725491, b: 0.14901961, a: 1}

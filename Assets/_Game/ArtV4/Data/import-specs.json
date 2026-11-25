@@ -2571,6 +2571,123 @@
       "name": "TutorialBubble",
       "width": 720,
       "height": 232
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopPackPanel_Normal.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackPanel_Normal",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopPackPanel_Featured.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackPanel_Featured",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopItemTray.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "ShopItemTray",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ShopPackPanel_Normal.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Ink",
+      "name": "ShopPackPanel_Normal",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ShopPackPanel_Featured.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Ink",
+      "name": "ShopPackPanel_Featured",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Ink/ShopItemTray.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Ink",
+      "name": "ShopItemTray",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ShopPackPanel_Normal.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Neon",
+      "name": "ShopPackPanel_Normal",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ShopPackPanel_Featured.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Neon",
+      "name": "ShopPackPanel_Featured",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Neon/ShopItemTray.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Neon",
+      "name": "ShopItemTray",
+      "width": 256,
+      "height": 256
     }
   ]
 }
