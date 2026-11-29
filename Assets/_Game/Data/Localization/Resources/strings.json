@@ -9,6 +9,13 @@
   "hud.level":           { "vi": "LEVEL {0}",           "en": "LEVEL {0}" },
   "hud.goals":           { "vi": "MỤC TIÊU",            "en": "GOALS" },
   "hud.deck":            { "vi": "BỘ BÀI",              "en": "DECK" },
+  "_ghiChu_b1":          "Bước B1 (Velvet): nhãn 3 ô HUD và ô KẾ TIẾP.",
+  "hud.chip_level":      { "vi": "MÀN",                 "en": "LEVEL" },
+  "hud.chip_score":      { "vi": "ĐIỂM",                "en": "SCORE" },
+  "hud.chip_goal":       { "vi": "MỤC TIÊU",            "en": "GOAL" },
+  "hud.chip_mode":       { "vi": "CHẾ ĐỘ",              "en": "MODE" },
+  "hud.chip_best":       { "vi": "KỶ LỤC",              "en": "BEST" },
+  "hud.next":            { "vi": "KẾ TIẾP",             "en": "NEXT" },
   "goal.score":          { "vi": "ĐIỂM",                "en": "SCORE" },
   "goal.rank":           { "vi": "TẠO LÁ",              "en": "MAKE" },
 

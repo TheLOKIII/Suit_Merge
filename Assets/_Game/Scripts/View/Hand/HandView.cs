@@ -26,7 +26,7 @@ namespace SuitMerge.View.Hand
     public class HandView : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler, IPointerDownHandler
     {
         /// <summary>Figma màn L13 (178:539): khối đôi trên tay thu 0.88 (hand-pair 252 → 221.76).</summary>
-        private const float PairScale = 0.88f;
+        private const float DefaultPairScale = 0.88f;
         /// <summary>Tâm mỗi lá cách tâm khối 60 (lá 112, khe 8 — hand-pair 177:304).</summary>
         private const float PairOffset = 60f;
         /// <summary>Khối dọc dời xuống 10 để khung không đè mép dưới bàn chơi.</summary>
@@ -41,6 +41,16 @@ namespace SuitMerge.View.Hand
         [SerializeField] private float dragScale = 84f / 112f;
         [Tooltip("Chữ dưới khung tay. Để trống = tự tìm \"Hint\" cạnh khung tay.")]
         [SerializeField] private TextMeshProUGUI caption;
+
+        [Header("Velvet (bước B1) — mặc định = giao diện cũ")]
+        [Tooltip("Khối đôi trên tay thu nhỏ theo tỉ lệ này (giao diện cũ 0,88; Velvet nhỏ hơn để vừa khay tay).")]
+        [SerializeField, Range(0.4f, 1f)] private float pairScale = DefaultPairScale;
+        [Tooltip("Không vẽ khung khối đôi (khay tay Velvet đã là khung) — vẫn nhận chạm để xoay.")]
+        [SerializeField] private bool hidePairFrame;
+
+        private float PairScale => pairScale;
+        /// <summary>Cỡ lá trên tay so với lá 112 của giao diện cũ — mọi số đo khối đôi nhân theo.</summary>
+        private float _unit = 1f;
 
         [Header("Cầm – kéo – thả (Animation phần 2)")]
         [Tooltip("Khi kéo, lá to hơn ô bàn bao nhiêu lần (nhấc lên).")]
@@ -513,6 +523,7 @@ namespace SuitMerge.View.Hand
 
             Vector3 cardCenter = CardRect.TransformPoint(CardRect.rect.center);
             Vector2 cardSize = CardRect.rect.size;
+            _unit = cardSize.x > 0f ? cardSize.x / 112f : 1f;
             Vector3 cardScale = CardRect.localScale;
 
             _piece = NewChild("Piece", hand);
@@ -567,12 +578,12 @@ namespace SuitMerge.View.Hand
             {
                 Sprite frame = _theme != null ? (vertical ? _theme.handPairV : _theme.handPairH) : null;
                 _pairFrame.sprite = frame;
-                _pairFrame.color = frame != null ? Color.white : new Color(0f, 0f, 0f, 0f); // chưa gán ảnh: khung vô hình vẫn nhận chạm
-                Vector2 size = (vertical ? new Vector2(132f, 252f) : new Vector2(252f, 132f)) * PairScale;
+                _pairFrame.color = frame != null && !hidePairFrame ? Color.white : new Color(0f, 0f, 0f, 0f); // chưa gán ảnh: khung vô hình vẫn nhận chạm
+                Vector2 size = (vertical ? new Vector2(132f, 252f) : new Vector2(252f, 132f)) * (PairScale * _unit);
                 Place(_pairFrame.rectTransform, _homePosition, size);
                 // Figma: mũi tên 160×40 cách tâm khung 88 — trên/dưới (ngang), phải/trái (dọc)
-                Vector2 arrowSize = new Vector2(160f, 40f) * PairScale;
-                float d = 88f * PairScale;
+                Vector2 arrowSize = new Vector2(160f, 40f) * (PairScale * _unit);
+                float d = 88f * PairScale * _unit;
                 PlaceArrow(_arrowA, _homePosition + (vertical ? new Vector2(d, 0f) : new Vector2(0f, d)), arrowSize, vertical ? -90f : 0f);
                 PlaceArrow(_arrowB, _homePosition + (vertical ? new Vector2(-d, 0f) : new Vector2(0f, -d)), arrowSize, vertical ? 90f : 180f);
             }
@@ -609,7 +620,7 @@ namespace SuitMerge.View.Hand
             yield return Tween.Run(RotateDuration, k =>
             {
                 float angle = Mathf.Lerp(startAngle, endAngle, k) * Mathf.Deg2Rad;
-                Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * PairOffset;
+                Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (PairOffset * _unit);
                 a.anchoredPosition = dir;
                 b.anchoredPosition = -dir;
                 _piece.anchoredPosition = Vector2.Lerp(startHome, _homePosition, k);
@@ -647,14 +658,14 @@ namespace SuitMerge.View.Hand
             return index == 0 ? a : a + 180f;
         }
 
-        private static Vector2 CardOffset(PieceOrientation o, int index)
+        private Vector2 CardOffset(PieceOrientation o, int index)
         {
             float rad = AngleOf(o, index) * Mathf.Deg2Rad;
-            return new Vector2(Mathf.Round(Mathf.Cos(rad)), Mathf.Round(Mathf.Sin(rad))) * PairOffset;
+            return new Vector2(Mathf.Round(Mathf.Cos(rad)), Mathf.Round(Mathf.Sin(rad))) * (PairOffset * _unit);
         }
 
         private Vector2 HomePositionFor(Piece piece) =>
-            piece != null && piece.IsPair && piece.IsVertical ? _baseHome + new Vector2(0f, -VerticalShift) : _baseHome;
+            piece != null && piece.IsPair && piece.IsVertical ? _baseHome + new Vector2(0f, -VerticalShift * _unit) : _baseHome;
 
         /// <summary>Lá ① (lá đơn: chính lá; khối đôi: lá trái/trên theo hướng hiện tại).</summary>
         private CardView FirstView =>
@@ -681,7 +692,7 @@ namespace SuitMerge.View.Hand
             else if (pair)
             {
                 // Chữ nằm dưới đáy khung dọc: đáy khung (so với tâm) − đáy khung lá đơn
-                float pairBottom = VerticalShift + 126f * PairScale;
+                float pairBottom = (VerticalShift + 126f * PairScale) * _unit;
                 float singleBottom = ((RectTransform)transform).rect.height / 2f;
                 shift = pairBottom - singleBottom + CaptionGap;
             }

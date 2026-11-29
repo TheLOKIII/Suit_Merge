@@ -23,7 +23,18 @@ namespace SuitMerge.View.Hud
         [SerializeField] private RectTransform goalsRoot;
         [SerializeField] private TextMeshProUGUI deckText;
 
+        [Header("Velvet (bước B1) — để trống / mặc định = giao diện cũ")]
+        [Tooltip("Ô MÀN: chỉ ghi số 2 chữ số (09).")]
+        [SerializeField] private TextMeshProUGUI levelNumberText;
+        [Tooltip("Thanh điểm: hiện khi level có mục tiêu ĐIỂM (mức = mục tiêu).")]
+        [SerializeField] private ScoreBarView scoreBar;
+        [SerializeField] private GoalItemView.Style goalStyle = GoalItemView.Style.Hud;
+        [Tooltip("Chỉ hiện ở chế độ Level (nhãn MÀN / MỤC TIÊU, ô BỘ BÀI…), nằm ngoài object này.")]
+        [SerializeField] private GameObject[] levelOnly;
+
         private readonly List<GoalItemView> _goals = new List<GoalItemView>();
+        /// <summary>Mục tiêu ĐIỂM hiện bằng thanh điểm (ẩn khỏi ô MỤC TIÊU) — −1 = không có.</summary>
+        private int _barGoal = -1;
         private int _levelId;
         private int _deck;
         private Coroutine _deckBump;
@@ -43,7 +54,14 @@ namespace SuitMerge.View.Hud
         public int Deck => _deck;
 
         /// <summary>Animation phần 4: khung "LEVEL N" (bay từ giữa màn lên chỗ cũ trong màn vào level).</summary>
-        public RectTransform TitlePanel => levelText != null ? levelText.transform.parent as RectTransform : null;
+        public RectTransform TitlePanel
+        {
+            get
+            {
+                TextMeshProUGUI t = levelNumberText != null ? levelNumberText : levelText;
+                return t != null ? t.transform.parent as RectTransform : null;
+            }
+        }
 
         /// <summary>Animation phần 4: khung MỤC TIÊU (bay từ giữa màn lên chỗ cũ trong màn vào level).</summary>
         public RectTransform ObjectivePanel => goalsRoot != null ? goalsRoot.parent as RectTransform : null;
@@ -51,6 +69,10 @@ namespace SuitMerge.View.Hud
         public void SetVisible(bool visible)
         {
             if (gameObject.activeSelf != visible) gameObject.SetActive(visible);
+            if (levelOnly != null)
+                foreach (GameObject go in levelOnly)
+                    if (go != null && go.activeSelf != visible) go.SetActive(visible);
+            if (visible) UpdateDeckWarning(); // ô BỘ BÀI nằm ngoài object này → bật lại nhịp tim khi hiện
         }
 
         /// <summary>Dựng lại HUD cho level mới (mục tiêu theo thứ tự file level).</summary>
@@ -62,12 +84,25 @@ namespace SuitMerge.View.Hud
             foreach (GoalItemView g in _goals)
                 if (g != null) Destroy(g.gameObject);
             _goals.Clear();
-            foreach (GoalProgress g in goals)
+
+            // Velvet: mục tiêu ĐIỂM đi kèm mục tiêu khác → chỉ hiện ở thanh điểm (Figma 46: ô MỤC TIÊU = lá 9, thanh = 1.240 / 2.800)
+            int scoreIndex = -1;
+            bool hasOther = false;
+            for (int i = 0; i < goals.Count; i++)
             {
-                GoalItemView item = GoalItemView.Create(goalsRoot, theme, g.Goal, GoalItemView.Style.Hud);
-                item.SetProgress(g.Current, animate: false);
+                if (goals[i].Goal.Type == GoalType.Score) { if (scoreIndex < 0) scoreIndex = i; }
+                else hasOther = true;
+            }
+            _barGoal = scoreBar != null && scoreIndex >= 0 && hasOther ? scoreIndex : -1;
+
+            for (int i = 0; i < goals.Count; i++)
+            {
+                GoalItemView item = GoalItemView.Create(goalsRoot, theme, goals[i].Goal, goalStyle);
+                item.SetProgress(goals[i].Current, animate: false);
+                if (i == _barGoal) item.gameObject.SetActive(false);
                 _goals.Add(item);
             }
+            if (scoreBar != null) scoreBar.SetTarget(scoreIndex >= 0 ? goals[scoreIndex].Goal.Target : 0);
             RefreshLanguage();
             SetDeck(deck, animate: false);
         }
@@ -96,12 +131,16 @@ namespace SuitMerge.View.Hud
         public GoalData GoalAt(int index) => index >= 0 && index < _goals.Count && _goals[index] != null ? _goals[index].Goal : null;
 
         /// <summary>Tâm icon mục tiêu thứ <paramref name="index"/> — đích bay của bản sao từ bàn (null nếu không có).</summary>
-        public Vector3? GoalIconWorld(int index) =>
-            index >= 0 && index < _goals.Count && _goals[index] != null ? _goals[index].IconWorld : (Vector3?)null;
+        public Vector3? GoalIconWorld(int index)
+        {
+            if (index == _barGoal && scoreBar != null) return scoreBar.StarWorld;
+            return index >= 0 && index < _goals.Count && _goals[index] != null ? _goals[index].IconWorld : (Vector3?)null;
+        }
 
-        /// <summary>Mục tiêu vừa hoàn thành: dấu ✓ đóng dấu.</summary>
+        /// <summary>Mục tiêu vừa hoàn thành: dấu ✓ đóng dấu (mục tiêu ĐIỂM trên thanh: ngôi sao nảy).</summary>
         public void StampGoal(int index)
         {
+            if (index == _barGoal && scoreBar != null) { scoreBar.Stamp(); return; }
             if (index >= 0 && index < _goals.Count && _goals[index] != null) _goals[index].StampCheck();
         }
 
@@ -126,6 +165,7 @@ namespace SuitMerge.View.Hud
         {
             get
             {
+                if (scoreBar != null && scoreBar.Visible) return scoreBar.StarWorld;
                 foreach (GoalItemView g in _goals)
                     if (g != null && g.Goal.Type == GoalType.Score)
                         return g.RectTransform.TransformPoint(g.RectTransform.rect.center);
@@ -137,6 +177,8 @@ namespace SuitMerge.View.Hud
         public void RefreshLanguage()
         {
             if (levelText != null) levelText.text = Loc.Format("hud.level", _levelId);
+            if (levelNumberText != null) levelNumberText.text = _levelId.ToString("00");
+            if (scoreBar != null) scoreBar.RefreshLanguage();
         }
 
         /// <summary>

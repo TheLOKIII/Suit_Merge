@@ -31,6 +31,10 @@ namespace SuitMerge.View.Cards
         [Tooltip("Hình chìm lá J/Q/K (chữ hạng lớn) và Ace (chất lớn): màu viền T3 của theme, alpha thấp.")]
         public Color tierWatermark = new Color(.65f, .48f, .18f, .16f);
 
+        [Header("Bố cục Velvet (bước B1)")]
+        [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayoutV4). Tắt = bố cục cũ.")]
+        public bool v4Layout;
+
         [Header("Chữ")]
         public TMP_FontAsset font;
         public Color redRankColor = new Color32(0xC6, 0x2E, 0x27, 0xFF);
