@@ -3412,6 +3412,7 @@ MonoBehaviour:
   scoreCountDuration: 0.3
   drawDuration: 0.2
   gameOverDelay: 0.35
+  sfxTheme: {fileID: 11400000, guid: 5af15066167507b4fb9c356e07b3debf, type: 2}
   fxTheme: {fileID: 11400000, guid: 36b38ca5c613f064783fabb206c42c94, type: 2}
   hitStop: 1
   hitStopDuration: 0.06
