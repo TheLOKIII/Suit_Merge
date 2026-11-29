@@ -1,0 +1,2236 @@
+{
+  "aliases": [
+    {
+      "from": "AvatarCommon1",
+      "to": "Common/Avatar/CommonAvatar1"
+    },
+    {
+      "from": "AvatarCommon2",
+      "to": "Common/Avatar/CommonAvatar2"
+    },
+    {
+      "from": "AvatarCommon3",
+      "to": "Common/Avatar/CommonAvatar3"
+    },
+    {
+      "from": "AvatarCommon4",
+      "to": "Common/Avatar/CommonAvatar4"
+    },
+    {
+      "from": "AvatarCommon5",
+      "to": "Common/Avatar/CommonAvatar5"
+    },
+    {
+      "from": "AvatarCommon6",
+      "to": "Common/Avatar/CommonAvatar6"
+    },
+    {
+      "from": "Common/Brand/logoFrame",
+      "to": "_CuChoXoa/Common/Brand/logoFrame"
+    },
+    {
+      "from": "Common/Currency/coin",
+      "to": "_CuChoXoa/Common/Currency/coin"
+    },
+    {
+      "from": "Common/Icon/CommonIconClose",
+      "to": "_CuChoXoa/Common/Icon/CommonIconClose"
+    },
+    {
+      "from": "Common/Icon/CommonIconHome",
+      "to": "_CuChoXoa/Common/Icon/CommonIconHome"
+    },
+    {
+      "from": "Common/Icon/CommonIconMusicOff",
+      "to": "_CuChoXoa/Common/Icon/CommonIconMusicOff"
+    },
+    {
+      "from": "Common/Icon/CommonIconNext",
+      "to": "_CuChoXoa/Common/Icon/CommonIconNext"
+    },
+    {
+      "from": "Common/Icon/CommonIconPause",
+      "to": "_CuChoXoa/Common/Icon/CommonIconPause"
+    },
+    {
+      "from": "Common/Icon/CommonIconRetry",
+      "to": "_CuChoXoa/Common/Icon/CommonIconRetry"
+    },
+    {
+      "from": "Common/Icon/CommonIconSettings",
+      "to": "_CuChoXoa/Common/Icon/CommonIconSettings"
+    },
+    {
+      "from": "Common/Icon/CommonIconSoundOff",
+      "to": "_CuChoXoa/Common/Icon/CommonIconSoundOff"
+    },
+    {
+      "from": "Common/Icon/CommonLock",
+      "to": "_CuChoXoa/Common/Icon/CommonLock"
+    },
+    {
+      "from": "Common/Icon/CommonSettings",
+      "to": "_CuChoXoa/Common/Icon/CommonSettings"
+    },
+    {
+      "from": "Common/Result/defeatHeader",
+      "to": "_CuChoXoa/Common/Result/defeatHeader"
+    },
+    {
+      "from": "CommonAvatar1",
+      "to": "Common/Avatar/CommonAvatar1"
+    },
+    {
+      "from": "CommonAvatar2",
+      "to": "Common/Avatar/CommonAvatar2"
+    },
+    {
+      "from": "CommonAvatar3",
+      "to": "Common/Avatar/CommonAvatar3"
+    },
+    {
+      "from": "CommonAvatar4",
+      "to": "Common/Avatar/CommonAvatar4"
+    },
+    {
+      "from": "CommonAvatar5",
+      "to": "Common/Avatar/CommonAvatar5"
+    },
+    {
+      "from": "CommonAvatar6",
+      "to": "Common/Avatar/CommonAvatar6"
+    },
+    {
+      "from": "CommonBackground",
+      "to": "Velvet/Game/CommonBackground"
+    },
+    {
+      "from": "CommonHandPointer",
+      "to": "Common/UI/CommonUIHandPointer"
+    },
+    {
+      "from": "CommonIconClose",
+      "to": "_CuChoXoa/Common/Icon/CommonIconClose"
+    },
+    {
+      "from": "CommonIconHome",
+      "to": "_CuChoXoa/Common/Icon/CommonIconHome"
+    },
+    {
+      "from": "CommonIconLanguage",
+      "to": "Common/Icon/CommonIconLanguage"
+    },
+    {
+      "from": "CommonIconMusic",
+      "to": "Common/Icon/CommonIconMusic"
+    },
+    {
+      "from": "CommonIconMusicOff",
+      "to": "_CuChoXoa/Common/Icon/CommonIconMusicOff"
+    },
+    {
+      "from": "CommonIconNext",
+      "to": "_CuChoXoa/Common/Icon/CommonIconNext"
+    },
+    {
+      "from": "CommonIconPause",
+      "to": "_CuChoXoa/Common/Icon/CommonIconPause"
+    },
+    {
+      "from": "CommonIconPlay",
+      "to": "Common/Icon/CommonIconPlay"
+    },
+    {
+      "from": "CommonIconRetry",
+      "to": "_CuChoXoa/Common/Icon/CommonIconRetry"
+    },
+    {
+      "from": "CommonIconSettings",
+      "to": "_CuChoXoa/Common/Icon/CommonIconSettings"
+    },
+    {
+      "from": "CommonIconSound",
+      "to": "Common/Icon/CommonIconSound"
+    },
+    {
+      "from": "CommonIconSoundOff",
+      "to": "_CuChoXoa/Common/Icon/CommonIconSoundOff"
+    },
+    {
+      "from": "CommonIconVibrate",
+      "to": "Common/Icon/CommonIconVibrate"
+    },
+    {
+      "from": "CommonLock",
+      "to": "_CuChoXoa/Common/Icon/CommonLock"
+    },
+    {
+      "from": "CommonSettings",
+      "to": "_CuChoXoa/Common/Icon/CommonSettings"
+    },
+    {
+      "from": "CommonShopCoin1",
+      "to": "Common/Shop/CommonShopCoin1"
+    },
+    {
+      "from": "CommonShopCoin2",
+      "to": "Common/Shop/CommonShopCoin2"
+    },
+    {
+      "from": "CommonShopCoin3",
+      "to": "Common/Shop/CommonShopCoin3"
+    },
+    {
+      "from": "CommonShopCoin4",
+      "to": "Common/Shop/CommonShopCoin4"
+    },
+    {
+      "from": "CommonShopCoin5",
+      "to": "Common/Shop/CommonShopCoin5"
+    },
+    {
+      "from": "CommonShopCoin6",
+      "to": "Common/Shop/CommonShopCoin6"
+    },
+    {
+      "from": "CommonShopCoinBalance",
+      "to": "Common/Shop/CommonShopCoinBalance"
+    },
+    {
+      "from": "CommonShopCombo1",
+      "to": "Common/Shop/CommonShopCombo1"
+    },
+    {
+      "from": "CommonShopCombo2",
+      "to": "Common/Shop/CommonShopCombo2"
+    },
+    {
+      "from": "CommonShopCombo3",
+      "to": "Common/Shop/CommonShopCombo3"
+    },
+    {
+      "from": "CommonShopCombo4",
+      "to": "Common/Shop/CommonShopCombo4"
+    },
+    {
+      "from": "CommonShopCornerTag",
+      "to": "Common/Shop/CommonShopCornerTag"
+    },
+    {
+      "from": "CommonShopCornerTagView",
+      "to": "Common/Shop/CommonShopCornerTagView"
+    },
+    {
+      "from": "CommonShopGift",
+      "to": "Common/Shop/CommonShopGift"
+    },
+    {
+      "from": "CommonShopHeroRays",
+      "to": "Common/Shop/CommonShopHeroRays"
+    },
+    {
+      "from": "CommonShopIconAd",
+      "to": "Common/Shop/CommonShopIconAd"
+    },
+    {
+      "from": "CommonShopIconClock",
+      "to": "Common/Shop/CommonShopIconClock"
+    },
+    {
+      "from": "CommonShopNoAds",
+      "to": "Common/Shop/CommonShopNoAds"
+    },
+    {
+      "from": "CommonShopSpinner",
+      "to": "Common/Shop/CommonShopSpinner"
+    },
+    {
+      "from": "CommonShopThemeCoverFrame",
+      "to": "Velvet/Shop/ShopThemeCoverFrame"
+    },
+    {
+      "from": "CommonShopThemeTileViewBundle",
+      "to": "Common/Shop/CommonShopThemeTileViewBundle"
+    },
+    {
+      "from": "CommonShopThemeTileViewInk",
+      "to": "Common/Shop/CommonShopThemeTileViewInk"
+    },
+    {
+      "from": "CommonShopThemeTileViewNeon",
+      "to": "Common/Shop/CommonShopThemeTileViewNeon"
+    },
+    {
+      "from": "CommonThemePreview_Ink",
+      "to": "Common/Theme/CommonThemePreview_Ink"
+    },
+    {
+      "from": "CommonThemePreview_Neon",
+      "to": "Common/Theme/CommonThemePreview_Neon"
+    },
+    {
+      "from": "CommonThemePreview_Velvet",
+      "to": "Common/Theme/CommonThemePreview_Velvet"
+    },
+    {
+      "from": "CommonThemeThumb_Ink",
+      "to": "Common/Theme/CommonThemeThumb_Ink"
+    },
+    {
+      "from": "CommonThemeThumb_Neon",
+      "to": "Common/Theme/CommonThemeThumb_Neon"
+    },
+    {
+      "from": "CommonThemeThumb_Velvet",
+      "to": "Common/Theme/CommonThemeThumb_Velvet"
+    },
+    {
+      "from": "CommonThemeTile_Ink",
+      "to": "Common/Theme/CommonThemeTile_Ink"
+    },
+    {
+      "from": "CommonThemeTile_Neon",
+      "to": "Common/Theme/CommonThemeTile_Neon"
+    },
+    {
+      "from": "CommonThemeTile_Velvet",
+      "to": "Common/Theme/CommonThemeTile_Velvet"
+    },
+    {
+      "from": "CommonUIHandPointer",
+      "to": "Common/UI/CommonUIHandPointer"
+    },
+    {
+      "from": "CommonUndo",
+      "to": "Velvet/Booster/BoosterIcon_Undo"
+    },
+    {
+      "from": "CommonVictory",
+      "to": "_CuChoXoa/Velvet/Result/CommonVictory"
+    },
+    {
+      "from": "ShopCoin1",
+      "to": "Common/Shop/CommonShopCoin1"
+    },
+    {
+      "from": "ShopCoin2",
+      "to": "Common/Shop/CommonShopCoin2"
+    },
+    {
+      "from": "ShopCoin3",
+      "to": "Common/Shop/CommonShopCoin3"
+    },
+    {
+      "from": "ShopCoin4",
+      "to": "Common/Shop/CommonShopCoin4"
+    },
+    {
+      "from": "ShopCoin5",
+      "to": "Common/Shop/CommonShopCoin5"
+    },
+    {
+      "from": "ShopCoin6",
+      "to": "Common/Shop/CommonShopCoin6"
+    },
+    {
+      "from": "ShopCombo1",
+      "to": "Common/Shop/CommonShopCombo1"
+    },
+    {
+      "from": "ShopCombo2",
+      "to": "Common/Shop/CommonShopCombo2"
+    },
+    {
+      "from": "ShopCombo3",
+      "to": "Common/Shop/CommonShopCombo3"
+    },
+    {
+      "from": "ShopCombo4",
+      "to": "Common/Shop/CommonShopCombo4"
+    },
+    {
+      "from": "ShopCornerTag",
+      "to": "Common/Shop/CommonShopCornerTag"
+    },
+    {
+      "from": "ShopGift",
+      "to": "Common/Shop/CommonShopGift"
+    },
+    {
+      "from": "ShopHeroRays",
+      "to": "Common/Shop/CommonShopHeroRays"
+    },
+    {
+      "from": "ShopIconAd",
+      "to": "Common/Shop/CommonShopIconAd"
+    },
+    {
+      "from": "ShopIconClock",
+      "to": "Common/Shop/CommonShopIconClock"
+    },
+    {
+      "from": "ShopNoAds",
+      "to": "Common/Shop/CommonShopNoAds"
+    },
+    {
+      "from": "ShopSpinner",
+      "to": "Common/Shop/CommonShopSpinner"
+    },
+    {
+      "from": "ThemePreviewInk",
+      "to": "Common/Theme/CommonThemePreview_Ink"
+    },
+    {
+      "from": "ThemePreviewNeon",
+      "to": "Common/Theme/CommonThemePreview_Neon"
+    },
+    {
+      "from": "ThemePreviewVelvet",
+      "to": "Common/Theme/CommonThemePreview_Velvet"
+    },
+    {
+      "from": "ThemeThumbInk",
+      "to": "Common/Theme/CommonThemeThumb_Ink"
+    },
+    {
+      "from": "ThemeThumbNeon",
+      "to": "Common/Theme/CommonThemeThumb_Neon"
+    },
+    {
+      "from": "ThemeThumbVelvet",
+      "to": "Common/Theme/CommonThemeThumb_Velvet"
+    },
+    {
+      "from": "ThemeTileInk",
+      "to": "Common/Theme/CommonThemeTile_Ink"
+    },
+    {
+      "from": "ThemeTileNeon",
+      "to": "Common/Theme/CommonThemeTile_Neon"
+    },
+    {
+      "from": "ThemeTileVelvet",
+      "to": "Common/Theme/CommonThemeTile_Velvet"
+    },
+    {
+      "from": "Velvet/AceBanner",
+      "to": "_CuChoXoa/Velvet/FX/AceBanner"
+    },
+    {
+      "from": "Velvet/Avatar1",
+      "to": "Common/Avatar/CommonAvatar1"
+    },
+    {
+      "from": "Velvet/Avatar2",
+      "to": "Common/Avatar/CommonAvatar2"
+    },
+    {
+      "from": "Velvet/Avatar3",
+      "to": "Common/Avatar/CommonAvatar3"
+    },
+    {
+      "from": "Velvet/Avatar4",
+      "to": "Common/Avatar/CommonAvatar4"
+    },
+    {
+      "from": "Velvet/Avatar5",
+      "to": "Common/Avatar/CommonAvatar5"
+    },
+    {
+      "from": "Velvet/Avatar6",
+      "to": "Common/Avatar/CommonAvatar6"
+    },
+    {
+      "from": "Velvet/AvatarFrame",
+      "to": "Velvet/Avatar/AvatarFrame_Default"
+    },
+    {
+      "from": "Velvet/AvatarFrameSelected",
+      "to": "Velvet/Avatar/AvatarFrame_Selected"
+    },
+    {
+      "from": "Velvet/AvatarFrame_Default",
+      "to": "Velvet/Avatar/AvatarFrame_Default"
+    },
+    {
+      "from": "Velvet/AvatarFrame_Selected",
+      "to": "Velvet/Avatar/AvatarFrame_Selected"
+    },
+    {
+      "from": "Velvet/AvatarPin",
+      "to": "Velvet/Map/MapAvatarPin"
+    },
+    {
+      "from": "Velvet/BadgeCancel",
+      "to": "_CuChoXoa/Velvet/Booster/BadgeCancel"
+    },
+    {
+      "from": "Velvet/BadgeCount",
+      "to": "Velvet/Game/GameBadgeCount"
+    },
+    {
+      "from": "Velvet/BadgeDim",
+      "to": "_CuChoXoa/Velvet/Booster/BadgeDim"
+    },
+    {
+      "from": "Velvet/BadgeFxClub",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxClub"
+    },
+    {
+      "from": "Velvet/BadgeFxDiamond",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxDiamond"
+    },
+    {
+      "from": "Velvet/BadgeFxHeart",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxHeart"
+    },
+    {
+      "from": "Velvet/BadgeFxSpade",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxSpade"
+    },
+    {
+      "from": "Velvet/BadgeLock",
+      "to": "Velvet/Game/GameBadgeLock"
+    },
+    {
+      "from": "Velvet/BalancePill",
+      "to": "_CuChoXoa/Velvet/UI/BalancePill"
+    },
+    {
+      "from": "Velvet/Blast3x3",
+      "to": "Velvet/FX/FXBlast3x3"
+    },
+    {
+      "from": "Velvet/Blocker/VelvetBombSafe",
+      "to": "Velvet/Blocker/BlockerBombSafe"
+    },
+    {
+      "from": "Velvet/Blocker/VelvetSigilD",
+      "to": "Velvet/Blocker/BlockerSigilD"
+    },
+    {
+      "from": "Velvet/Blocker/backCool",
+      "to": "Velvet/Blocker/BlockerFaceDownCool"
+    },
+    {
+      "from": "Velvet/Blocker/backWarm",
+      "to": "Velvet/Blocker/BlockerFaceDownWarm"
+    },
+    {
+      "from": "Velvet/Blocker/bomb",
+      "to": "Velvet/Blocker/BlockerBombDanger"
+    },
+    {
+      "from": "Velvet/Blocker/ice1ReadableFinal",
+      "to": "Velvet/Blocker/BlockerIce1"
+    },
+    {
+      "from": "Velvet/Blocker/ice2Readable",
+      "to": "Velvet/Blocker/BlockerIce2"
+    },
+    {
+      "from": "Velvet/Blocker/stone1Final",
+      "to": "Velvet/Blocker/BlockerStone1"
+    },
+    {
+      "from": "Velvet/Blocker/stone2Final",
+      "to": "Velvet/Blocker/BlockerStone2"
+    },
+    {
+      "from": "Velvet/Blocker/stone3Final",
+      "to": "Velvet/Blocker/BlockerStone3"
+    },
+    {
+      "from": "Velvet/BoardPanel",
+      "to": "Velvet/Game/GameBoardPanel"
+    },
+    {
+      "from": "Velvet/Booster/BadgeCancel",
+      "to": "_CuChoXoa/Velvet/Booster/BadgeCancel"
+    },
+    {
+      "from": "Velvet/Booster/BadgeDim",
+      "to": "_CuChoXoa/Velvet/Booster/BadgeDim"
+    },
+    {
+      "from": "Velvet/BoosterIcon_Hammer",
+      "to": "Velvet/Booster/BoosterIcon_Hammer"
+    },
+    {
+      "from": "Velvet/BoosterIcon_Joker",
+      "to": "Velvet/Booster/BoosterIcon_Joker"
+    },
+    {
+      "from": "Velvet/BoosterIcon_Swap",
+      "to": "Velvet/Booster/BoosterIcon_Swap"
+    },
+    {
+      "from": "Velvet/BoosterIcon_Undo",
+      "to": "Velvet/Booster/BoosterIcon_Undo"
+    },
+    {
+      "from": "Velvet/BoosterTile",
+      "to": "Velvet/Game/GameBoosterTile_Normal"
+    },
+    {
+      "from": "Velvet/BoosterTileDisabled",
+      "to": "Velvet/Game/GameBoosterTile_Disabled"
+    },
+    {
+      "from": "Velvet/BoosterTilePressed",
+      "to": "Velvet/Game/GameBoosterTile_Pressed"
+    },
+    {
+      "from": "Velvet/BoosterTileSelected",
+      "to": "Velvet/Game/GameBoosterTile_Selected"
+    },
+    {
+      "from": "Velvet/BrandLogo",
+      "to": "Velvet/Brand/BrandLogo_A_Large"
+    },
+    {
+      "from": "Velvet/BrandLogoSmall",
+      "to": "Velvet/Brand/BrandLogo_A_Small"
+    },
+    {
+      "from": "Velvet/BrandLogo_A_Large",
+      "to": "Velvet/Brand/BrandLogo_A_Large"
+    },
+    {
+      "from": "Velvet/BrandLogo_A_Small",
+      "to": "Velvet/Brand/BrandLogo_A_Small"
+    },
+    {
+      "from": "Velvet/BrandLogo_B_Large",
+      "to": "Velvet/Brand/BrandLogo_B_Large"
+    },
+    {
+      "from": "Velvet/BrandLogo_B_Small",
+      "to": "Velvet/Brand/BrandLogo_B_Small"
+    },
+    {
+      "from": "Velvet/ButtonBuy",
+      "to": "Velvet/Button/ButtonBuy_Normal"
+    },
+    {
+      "from": "Velvet/ButtonBuyDisabled",
+      "to": "Velvet/Button/ButtonBuy_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonBuyPressed",
+      "to": "Velvet/Button/ButtonBuy_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonBuy_Disabled",
+      "to": "Velvet/Button/ButtonBuy_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonBuy_Normal",
+      "to": "Velvet/Button/ButtonBuy_Normal"
+    },
+    {
+      "from": "Velvet/ButtonBuy_Pressed",
+      "to": "Velvet/Button/ButtonBuy_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonDanger",
+      "to": "Velvet/Button/ButtonDanger_Normal"
+    },
+    {
+      "from": "Velvet/ButtonDangerDisabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonDangerPressed",
+      "to": "Velvet/Button/ButtonDanger_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonDanger_Disabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonDanger_Normal",
+      "to": "Velvet/Button/ButtonDanger_Normal"
+    },
+    {
+      "from": "Velvet/ButtonDanger_Pressed",
+      "to": "Velvet/Button/ButtonDanger_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonGold",
+      "to": "Velvet/Button/UIButton_Gold_Default"
+    },
+    {
+      "from": "Velvet/ButtonGoldDisabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonGoldPressed",
+      "to": "Velvet/Button/UIButton_Gold_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonPlayXL",
+      "to": "Velvet/Button/ButtonPlayXL_Normal"
+    },
+    {
+      "from": "Velvet/ButtonPlayXLPressed",
+      "to": "Velvet/Button/ButtonPlayXL_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonPlayXL_Normal",
+      "to": "Velvet/Button/ButtonPlayXL_Normal"
+    },
+    {
+      "from": "Velvet/ButtonPlayXL_Pressed",
+      "to": "Velvet/Button/ButtonPlayXL_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonPrimary",
+      "to": "Velvet/Button/ButtonPrimary_Normal"
+    },
+    {
+      "from": "Velvet/ButtonPrimaryDisabled",
+      "to": "Velvet/Button/ButtonPrimary_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonPrimaryPressed",
+      "to": "Velvet/Button/ButtonPrimary_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonPrimary_Disabled",
+      "to": "Velvet/Button/ButtonPrimary_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonPrimary_Normal",
+      "to": "Velvet/Button/ButtonPrimary_Normal"
+    },
+    {
+      "from": "Velvet/ButtonPrimary_Pressed",
+      "to": "Velvet/Button/ButtonPrimary_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonSecondary",
+      "to": "Velvet/Button/ButtonSecondary_Normal"
+    },
+    {
+      "from": "Velvet/ButtonSecondaryDisabled",
+      "to": "Velvet/Button/ButtonSecondary_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonSecondaryPressed",
+      "to": "Velvet/Button/ButtonSecondary_Pressed"
+    },
+    {
+      "from": "Velvet/ButtonSecondary_Disabled",
+      "to": "Velvet/Button/ButtonSecondary_Disabled"
+    },
+    {
+      "from": "Velvet/ButtonSecondary_Normal",
+      "to": "Velvet/Button/ButtonSecondary_Normal"
+    },
+    {
+      "from": "Velvet/ButtonSecondary_Pressed",
+      "to": "Velvet/Button/ButtonSecondary_Pressed"
+    },
+    {
+      "from": "Velvet/Card/CardFace",
+      "to": "Velvet/Card/CardFace_T1"
+    },
+    {
+      "from": "Velvet/Card/CardFaceAce",
+      "to": "Velvet/Card/CardFace_Ace"
+    },
+    {
+      "from": "Velvet/Card/CardFaceT2",
+      "to": "Velvet/Card/CardFace_T2"
+    },
+    {
+      "from": "Velvet/Card/RoyalFace",
+      "to": "Velvet/Card/CardFace_T3"
+    },
+    {
+      "from": "Velvet/CardFace",
+      "to": "Velvet/Card/CardFace"
+    },
+    {
+      "from": "Velvet/CardFaceAce",
+      "to": "Velvet/Card/CardFaceAce"
+    },
+    {
+      "from": "Velvet/CardFaceT2",
+      "to": "Velvet/Card/CardFaceT2"
+    },
+    {
+      "from": "Velvet/CardShadow",
+      "to": "_CuChoXoa/Velvet/_Legacy/CardShadow"
+    },
+    {
+      "from": "Velvet/CellEmpty",
+      "to": "Velvet/Game/GameCell_Empty"
+    },
+    {
+      "from": "Velvet/CellTarget",
+      "to": "Velvet/FX/CellTarget"
+    },
+    {
+      "from": "Velvet/CellVoid",
+      "to": "Velvet/Game/GameCell_Void"
+    },
+    {
+      "from": "Velvet/ChapterBanner",
+      "to": "Velvet/Map/MapChapterBanner"
+    },
+    {
+      "from": "Velvet/ChapterFill",
+      "to": "Velvet/Map/MapChapterFill"
+    },
+    {
+      "from": "Velvet/ChapterTrack",
+      "to": "Velvet/Map/MapChapterTrack"
+    },
+    {
+      "from": "Velvet/CloseButton",
+      "to": "Velvet/Popup/PopupCloseButton_Normal"
+    },
+    {
+      "from": "Velvet/CloseButtonPressed",
+      "to": "Velvet/Popup/PopupCloseButton_Pressed"
+    },
+    {
+      "from": "Velvet/CollectionTile",
+      "to": "_CuChoXoa/Velvet/UI/CollectionTile"
+    },
+    {
+      "from": "Velvet/CollectionTileSelected",
+      "to": "_CuChoXoa/Velvet/UI/CollectionTileSelected"
+    },
+    {
+      "from": "Velvet/CommonHandPointer",
+      "to": "Common/UI/CommonUIHandPointer"
+    },
+    {
+      "from": "Velvet/Confetti",
+      "to": "Velvet/FX/FXConfetti"
+    },
+    {
+      "from": "Velvet/Confetti1",
+      "to": "_CuChoXoa/Velvet/FX/Confetti1"
+    },
+    {
+      "from": "Velvet/Confetti2",
+      "to": "_CuChoXoa/Velvet/FX/Confetti2"
+    },
+    {
+      "from": "Velvet/Confetti3",
+      "to": "_CuChoXoa/Velvet/FX/Confetti3"
+    },
+    {
+      "from": "Velvet/CurrencyCoin",
+      "to": "Velvet/Currency/CurrencyCoin"
+    },
+    {
+      "from": "Velvet/CurrencyPill",
+      "to": "Velvet/Currency/CurrencyPill"
+    },
+    {
+      "from": "Velvet/CurrencyPlus",
+      "to": "Velvet/Currency/CurrencyPlus"
+    },
+    {
+      "from": "Velvet/DebrisIce1",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce1"
+    },
+    {
+      "from": "Velvet/DebrisIce2",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce2"
+    },
+    {
+      "from": "Velvet/DebrisIce3",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce3"
+    },
+    {
+      "from": "Velvet/DebrisPuff",
+      "to": "_CuChoXoa/Velvet/FX/DebrisPuff"
+    },
+    {
+      "from": "Velvet/DebrisStone1",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone1"
+    },
+    {
+      "from": "Velvet/DebrisStone2",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone2"
+    },
+    {
+      "from": "Velvet/DebrisStone3",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone3"
+    },
+    {
+      "from": "Velvet/DimVignette",
+      "to": "Velvet/Popup/PopupDimVignette"
+    },
+    {
+      "from": "Velvet/Divider",
+      "to": "Velvet/Popup/PopupDivider"
+    },
+    {
+      "from": "Velvet/EndlessButton",
+      "to": "Velvet/Home/HomeEndlessButton_Normal"
+    },
+    {
+      "from": "Velvet/EndlessButtonPressed",
+      "to": "Velvet/Home/HomeEndlessButton_Pressed"
+    },
+    {
+      "from": "Velvet/FX/AceBanner",
+      "to": "_CuChoXoa/Velvet/FX/AceBanner"
+    },
+    {
+      "from": "Velvet/FX/BadgeFxClub",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxClub"
+    },
+    {
+      "from": "Velvet/FX/BadgeFxDiamond",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxDiamond"
+    },
+    {
+      "from": "Velvet/FX/BadgeFxHeart",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxHeart"
+    },
+    {
+      "from": "Velvet/FX/BadgeFxSpade",
+      "to": "_CuChoXoa/Velvet/FX/BadgeFxSpade"
+    },
+    {
+      "from": "Velvet/FX/CellTarget",
+      "to": "Velvet/FX/FXCellTarget"
+    },
+    {
+      "from": "Velvet/FX/Confetti1",
+      "to": "_CuChoXoa/Velvet/FX/Confetti1"
+    },
+    {
+      "from": "Velvet/FX/Confetti2",
+      "to": "_CuChoXoa/Velvet/FX/Confetti2"
+    },
+    {
+      "from": "Velvet/FX/Confetti3",
+      "to": "_CuChoXoa/Velvet/FX/Confetti3"
+    },
+    {
+      "from": "Velvet/FX/DebrisIce1",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce1"
+    },
+    {
+      "from": "Velvet/FX/DebrisIce2",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce2"
+    },
+    {
+      "from": "Velvet/FX/DebrisIce3",
+      "to": "_CuChoXoa/Velvet/FX/DebrisIce3"
+    },
+    {
+      "from": "Velvet/FX/DebrisPuff",
+      "to": "_CuChoXoa/Velvet/FX/DebrisPuff"
+    },
+    {
+      "from": "Velvet/FX/DebrisStone1",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone1"
+    },
+    {
+      "from": "Velvet/FX/DebrisStone2",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone2"
+    },
+    {
+      "from": "Velvet/FX/DebrisStone3",
+      "to": "_CuChoXoa/Velvet/FX/DebrisStone3"
+    },
+    {
+      "from": "Velvet/FX/FXRotateArc",
+      "to": "_CuChoXoa/Velvet/FX/FXRotateArc"
+    },
+    {
+      "from": "Velvet/FX/FxEdgeGlow",
+      "to": "_CuChoXoa/Velvet/FX/FxEdgeGlow"
+    },
+    {
+      "from": "Velvet/FX/FxFlash",
+      "to": "_CuChoXoa/Velvet/FX/FxFlash"
+    },
+    {
+      "from": "Velvet/FX/Ring",
+      "to": "_CuChoXoa/Velvet/FX/Ring"
+    },
+    {
+      "from": "Velvet/FX/Spark",
+      "to": "_CuChoXoa/Velvet/FX/Spark"
+    },
+    {
+      "from": "Velvet/FXBlast3x3",
+      "to": "Velvet/FX/FXBlast3x3"
+    },
+    {
+      "from": "Velvet/FXConfetti",
+      "to": "Velvet/FX/FXConfetti"
+    },
+    {
+      "from": "Velvet/FXHitImpact",
+      "to": "Velvet/FX/FXHitImpact"
+    },
+    {
+      "from": "Velvet/FXMergeGlow",
+      "to": "Velvet/FX/FXMergeGlow"
+    },
+    {
+      "from": "Velvet/FXRankUp",
+      "to": "Velvet/FX/FXRankUp"
+    },
+    {
+      "from": "Velvet/FXRotateArc",
+      "to": "_CuChoXoa/Velvet/FX/FXRotateArc"
+    },
+    {
+      "from": "Velvet/FXScoreBurst",
+      "to": "Velvet/FX/FXScoreBurst"
+    },
+    {
+      "from": "Velvet/FXSpawnSparkle",
+      "to": "Velvet/FX/FXSpawnSparkle"
+    },
+    {
+      "from": "Velvet/FXSwapArrows",
+      "to": "Velvet/FX/FXSwapArrows"
+    },
+    {
+      "from": "Velvet/FXWinRays",
+      "to": "Velvet/FX/FXWinRays"
+    },
+    {
+      "from": "Velvet/FxEdgeGlow",
+      "to": "_CuChoXoa/Velvet/FX/FxEdgeGlow"
+    },
+    {
+      "from": "Velvet/FxFlash",
+      "to": "_CuChoXoa/Velvet/FX/FxFlash"
+    },
+    {
+      "from": "Velvet/Game/CommonBackground",
+      "to": "Velvet/Game/GameBackground"
+    },
+    {
+      "from": "Velvet/GameBadgeCount",
+      "to": "Velvet/Game/GameBadgeCount"
+    },
+    {
+      "from": "Velvet/GameBadgeLock",
+      "to": "Velvet/Game/GameBadgeLock"
+    },
+    {
+      "from": "Velvet/GameBoardPanel",
+      "to": "Velvet/Game/GameBoardPanel"
+    },
+    {
+      "from": "Velvet/GameBoosterTile_Disabled",
+      "to": "Velvet/Game/GameBoosterTile_Disabled"
+    },
+    {
+      "from": "Velvet/GameBoosterTile_Normal",
+      "to": "Velvet/Game/GameBoosterTile_Normal"
+    },
+    {
+      "from": "Velvet/GameBoosterTile_Pressed",
+      "to": "Velvet/Game/GameBoosterTile_Pressed"
+    },
+    {
+      "from": "Velvet/GameBoosterTile_Selected",
+      "to": "Velvet/Game/GameBoosterTile_Selected"
+    },
+    {
+      "from": "Velvet/GameCell_Empty",
+      "to": "Velvet/Game/GameCell_Empty"
+    },
+    {
+      "from": "Velvet/GameCell_Void",
+      "to": "Velvet/Game/GameCell_Void"
+    },
+    {
+      "from": "Velvet/GameGoalBar_Fill",
+      "to": "Velvet/Game/GameGoalBar_Fill"
+    },
+    {
+      "from": "Velvet/GameGoalBar_Track",
+      "to": "Velvet/Game/GameGoalBar_Track"
+    },
+    {
+      "from": "Velvet/GameGoalStar",
+      "to": "Velvet/Game/GameGoalStar"
+    },
+    {
+      "from": "Velvet/GameHandStation",
+      "to": "Velvet/Game/GameHandStation"
+    },
+    {
+      "from": "Velvet/GameHintBanner",
+      "to": "Velvet/Game/GameHintBanner"
+    },
+    {
+      "from": "Velvet/GameHudChip",
+      "to": "Velvet/Game/GameHudChip"
+    },
+    {
+      "from": "Velvet/GameHudPanel",
+      "to": "Velvet/Game/GameHudPanel"
+    },
+    {
+      "from": "Velvet/GamePauseButton_Normal",
+      "to": "Velvet/Game/GamePauseButton_Normal"
+    },
+    {
+      "from": "Velvet/GamePauseButton_Pressed",
+      "to": "Velvet/Game/GamePauseButton_Pressed"
+    },
+    {
+      "from": "Velvet/Glow",
+      "to": "_CuChoXoa/Velvet/_Legacy/Glow"
+    },
+    {
+      "from": "Velvet/GoalBarFill",
+      "to": "Velvet/Game/GameGoalBar_Fill"
+    },
+    {
+      "from": "Velvet/GoalBarTrack",
+      "to": "Velvet/Game/GameGoalBar_Track"
+    },
+    {
+      "from": "Velvet/GoalBomb",
+      "to": "Velvet/Goal/GoalIcon_Bomb"
+    },
+    {
+      "from": "Velvet/GoalCard",
+      "to": "Velvet/PreLevel/PreLevelGoalCard"
+    },
+    {
+      "from": "Velvet/GoalCheck",
+      "to": "Velvet/Goal/GoalIcon_Check"
+    },
+    {
+      "from": "Velvet/GoalFaceDown",
+      "to": "Velvet/Goal/GoalIcon_FaceDown"
+    },
+    {
+      "from": "Velvet/GoalIce",
+      "to": "Velvet/Goal/GoalIcon_Ice"
+    },
+    {
+      "from": "Velvet/GoalIcon_Bomb",
+      "to": "Velvet/Goal/GoalIcon_Bomb"
+    },
+    {
+      "from": "Velvet/GoalIcon_Check",
+      "to": "Velvet/Goal/GoalIcon_Check"
+    },
+    {
+      "from": "Velvet/GoalIcon_FaceDown",
+      "to": "Velvet/Goal/GoalIcon_FaceDown"
+    },
+    {
+      "from": "Velvet/GoalIcon_Ice",
+      "to": "Velvet/Goal/GoalIcon_Ice"
+    },
+    {
+      "from": "Velvet/GoalIcon_Score",
+      "to": "Velvet/Goal/GoalIcon_Score"
+    },
+    {
+      "from": "Velvet/GoalIcon_SigilC",
+      "to": "Velvet/Goal/GoalIcon_SigilC"
+    },
+    {
+      "from": "Velvet/GoalIcon_SigilD",
+      "to": "Velvet/Goal/GoalIcon_SigilD"
+    },
+    {
+      "from": "Velvet/GoalIcon_SigilH",
+      "to": "Velvet/Goal/GoalIcon_SigilH"
+    },
+    {
+      "from": "Velvet/GoalIcon_SigilS",
+      "to": "Velvet/Goal/GoalIcon_SigilS"
+    },
+    {
+      "from": "Velvet/GoalIcon_Stone",
+      "to": "Velvet/Goal/GoalIcon_Stone"
+    },
+    {
+      "from": "Velvet/GoalIcon_SuitC",
+      "to": "Velvet/Goal/GoalIcon_SuitC"
+    },
+    {
+      "from": "Velvet/GoalIcon_SuitD",
+      "to": "Velvet/Goal/GoalIcon_SuitD"
+    },
+    {
+      "from": "Velvet/GoalIcon_SuitH",
+      "to": "Velvet/Goal/GoalIcon_SuitH"
+    },
+    {
+      "from": "Velvet/GoalIcon_SuitS",
+      "to": "Velvet/Goal/GoalIcon_SuitS"
+    },
+    {
+      "from": "Velvet/GoalScore",
+      "to": "Velvet/Goal/GoalIcon_Score"
+    },
+    {
+      "from": "Velvet/GoalSigilC",
+      "to": "Velvet/Goal/GoalIcon_SigilC"
+    },
+    {
+      "from": "Velvet/GoalSigilD",
+      "to": "Velvet/Goal/GoalIcon_SigilD"
+    },
+    {
+      "from": "Velvet/GoalSigilH",
+      "to": "Velvet/Goal/GoalIcon_SigilH"
+    },
+    {
+      "from": "Velvet/GoalSigilS",
+      "to": "Velvet/Goal/GoalIcon_SigilS"
+    },
+    {
+      "from": "Velvet/GoalStar",
+      "to": "Velvet/Game/GameGoalStar"
+    },
+    {
+      "from": "Velvet/GoalStone",
+      "to": "Velvet/Goal/GoalIcon_Stone"
+    },
+    {
+      "from": "Velvet/GoalSuitC",
+      "to": "Velvet/Goal/GoalIcon_SuitC"
+    },
+    {
+      "from": "Velvet/GoalSuitD",
+      "to": "Velvet/Goal/GoalIcon_SuitD"
+    },
+    {
+      "from": "Velvet/GoalSuitH",
+      "to": "Velvet/Goal/GoalIcon_SuitH"
+    },
+    {
+      "from": "Velvet/GoalSuitS",
+      "to": "Velvet/Goal/GoalIcon_SuitS"
+    },
+    {
+      "from": "Velvet/HUDWallet",
+      "to": "Velvet/HUD/HUDWallet"
+    },
+    {
+      "from": "Velvet/HUDWalletV3",
+      "to": "Velvet/HUD/HUDWalletV3"
+    },
+    {
+      "from": "Velvet/HandPairH",
+      "to": "_CuChoXoa/Velvet/UI/HandPairH"
+    },
+    {
+      "from": "Velvet/HandPairV",
+      "to": "_CuChoXoa/Velvet/UI/HandPairV"
+    },
+    {
+      "from": "Velvet/HandStation",
+      "to": "Velvet/Game/GameHandStation"
+    },
+    {
+      "from": "Velvet/HeroBoardFull",
+      "to": "Velvet/Hero/HeroBoardFull"
+    },
+    {
+      "from": "Velvet/HeroCoinShort",
+      "to": "Velvet/Hero/HeroCoinShort"
+    },
+    {
+      "from": "Velvet/HeroGift",
+      "to": "Velvet/Hero/HeroGift"
+    },
+    {
+      "from": "Velvet/HeroLeave",
+      "to": "Velvet/Hero/HeroLeave"
+    },
+    {
+      "from": "Velvet/HeroLose",
+      "to": "Velvet/Hero/HeroLose"
+    },
+    {
+      "from": "Velvet/HeroOffline",
+      "to": "Velvet/Hero/HeroOffline"
+    },
+    {
+      "from": "Velvet/HeroPause",
+      "to": "Velvet/Hero/HeroPause"
+    },
+    {
+      "from": "Velvet/HeroRecord",
+      "to": "Velvet/Hero/HeroRecord"
+    },
+    {
+      "from": "Velvet/HeroTrophy",
+      "to": "Velvet/Hero/HeroTrophy"
+    },
+    {
+      "from": "Velvet/HeroUnlock",
+      "to": "Velvet/Hero/HeroUnlock"
+    },
+    {
+      "from": "Velvet/HintBanner",
+      "to": "Velvet/Game/GameHintBanner"
+    },
+    {
+      "from": "Velvet/HitImpact",
+      "to": "Velvet/FX/FXHitImpact"
+    },
+    {
+      "from": "Velvet/Home/IconEndless",
+      "to": "_CuChoXoa/Velvet/Home/IconEndless"
+    },
+    {
+      "from": "Velvet/Home/IconLevel",
+      "to": "_CuChoXoa/Velvet/Home/IconLevel"
+    },
+    {
+      "from": "Velvet/Home/LevelCard",
+      "to": "_CuChoXoa/Velvet/Home/LevelCard"
+    },
+    {
+      "from": "Velvet/Home/NavTabSelected",
+      "to": "_CuChoXoa/Velvet/Home/NavTabSelected"
+    },
+    {
+      "from": "Velvet/Home/VelvetHomeHero",
+      "to": "Velvet/Home/HomeHero"
+    },
+    {
+      "from": "Velvet/HomeBackground",
+      "to": "Velvet/Home/HomeBackground"
+    },
+    {
+      "from": "Velvet/HomeEndlessButton_Normal",
+      "to": "Velvet/Home/HomeEndlessButton_Normal"
+    },
+    {
+      "from": "Velvet/HomeEndlessButton_Pressed",
+      "to": "Velvet/Home/HomeEndlessButton_Pressed"
+    },
+    {
+      "from": "Velvet/HomeProfileCard",
+      "to": "Velvet/Home/HomeProfileCard"
+    },
+    {
+      "from": "Velvet/HudChip",
+      "to": "Velvet/Game/GameHudChip"
+    },
+    {
+      "from": "Velvet/HudPanel",
+      "to": "Velvet/Game/GameHudPanel"
+    },
+    {
+      "from": "Velvet/IconBadge",
+      "to": "Velvet/UI/UIIconBadge"
+    },
+    {
+      "from": "Velvet/IconEndless",
+      "to": "_CuChoXoa/Velvet/Home/IconEndless"
+    },
+    {
+      "from": "Velvet/IconLevel",
+      "to": "_CuChoXoa/Velvet/Home/IconLevel"
+    },
+    {
+      "from": "Velvet/InsetPanel",
+      "to": "Velvet/Popup/PopupInsetPanel"
+    },
+    {
+      "from": "Velvet/LevelBadge",
+      "to": "Velvet/PreLevel/PreLevelLevelBadge"
+    },
+    {
+      "from": "Velvet/LevelCard",
+      "to": "_CuChoXoa/Velvet/Home/LevelCard"
+    },
+    {
+      "from": "Velvet/LevelNodeCurrent",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Current"
+    },
+    {
+      "from": "Velvet/LevelNodeDone",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Done"
+    },
+    {
+      "from": "Velvet/LevelNodeLocked",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Locked"
+    },
+    {
+      "from": "Velvet/LevelNodeOpen",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Open"
+    },
+    {
+      "from": "Velvet/LevelStars",
+      "to": "Velvet/Map/MapStars_On"
+    },
+    {
+      "from": "Velvet/LevelStarsEmpty",
+      "to": "Velvet/Map/MapStars_Off"
+    },
+    {
+      "from": "Velvet/LoadingFill",
+      "to": "Velvet/Loading/LoadingFill"
+    },
+    {
+      "from": "Velvet/LoadingTrack",
+      "to": "Velvet/Loading/LoadingTrack"
+    },
+    {
+      "from": "Velvet/Map/MapNode_Current",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Current"
+    },
+    {
+      "from": "Velvet/Map/MapNode_Done",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Done"
+    },
+    {
+      "from": "Velvet/Map/MapNode_Locked",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Locked"
+    },
+    {
+      "from": "Velvet/Map/MapNode_Open",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Open"
+    },
+    {
+      "from": "Velvet/MapAvatarPin",
+      "to": "Velvet/Map/MapAvatarPin"
+    },
+    {
+      "from": "Velvet/MapBackground",
+      "to": "Velvet/Map/MapBackground"
+    },
+    {
+      "from": "Velvet/MapChapterBanner",
+      "to": "Velvet/Map/MapChapterBanner"
+    },
+    {
+      "from": "Velvet/MapChapterFill",
+      "to": "Velvet/Map/MapChapterFill"
+    },
+    {
+      "from": "Velvet/MapChapterTrack",
+      "to": "Velvet/Map/MapChapterTrack"
+    },
+    {
+      "from": "Velvet/MapMilestone",
+      "to": "Velvet/Map/MapMilestone"
+    },
+    {
+      "from": "Velvet/MapNode_Current",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Current"
+    },
+    {
+      "from": "Velvet/MapNode_Done",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Done"
+    },
+    {
+      "from": "Velvet/MapNode_Locked",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Locked"
+    },
+    {
+      "from": "Velvet/MapNode_Open",
+      "to": "_CuChoXoa/Velvet/Map/MapNode_Open"
+    },
+    {
+      "from": "Velvet/MapStars_Off",
+      "to": "Velvet/Map/MapStars_Off"
+    },
+    {
+      "from": "Velvet/MapStars_On",
+      "to": "Velvet/Map/MapStars_On"
+    },
+    {
+      "from": "Velvet/MergeGlow",
+      "to": "Velvet/FX/FXMergeGlow"
+    },
+    {
+      "from": "Velvet/MilestoneNode",
+      "to": "Velvet/Map/MapMilestone"
+    },
+    {
+      "from": "Velvet/MiniBoard",
+      "to": "Velvet/Tutorial/TutorialMiniBoard"
+    },
+    {
+      "from": "Velvet/NavBar",
+      "to": "Velvet/Nav/NavBar"
+    },
+    {
+      "from": "Velvet/NavIconCollection",
+      "to": "Velvet/Nav/NavIconCollection"
+    },
+    {
+      "from": "Velvet/NavIconHome",
+      "to": "Velvet/Nav/NavIconHome"
+    },
+    {
+      "from": "Velvet/NavIconShop",
+      "to": "Velvet/Nav/NavIconShop"
+    },
+    {
+      "from": "Velvet/NavTabActive",
+      "to": "Velvet/Nav/NavTabActive"
+    },
+    {
+      "from": "Velvet/NavTabIdle",
+      "to": "Velvet/Nav/NavTabIdle"
+    },
+    {
+      "from": "Velvet/NavTabSelected",
+      "to": "_CuChoXoa/Velvet/Home/NavTabSelected"
+    },
+    {
+      "from": "Velvet/NextFrame",
+      "to": "Velvet/Game/GameNextSlot"
+    },
+    {
+      "from": "Velvet/OverlayClub",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayClub"
+    },
+    {
+      "from": "Velvet/OverlayHint",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayHint"
+    },
+    {
+      "from": "Velvet/OverlayInvalid",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayInvalid"
+    },
+    {
+      "from": "Velvet/OverlayMerge",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayMerge"
+    },
+    {
+      "from": "Velvet/OverlaySpade",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlaySpade"
+    },
+    {
+      "from": "Velvet/OverlayValid",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayValid"
+    },
+    {
+      "from": "Velvet/PackCard",
+      "to": "_CuChoXoa/Velvet/_Legacy/PackCard"
+    },
+    {
+      "from": "Velvet/PackCardFeatured",
+      "to": "_CuChoXoa/Velvet/Shop/ShopPackCardFeatured"
+    },
+    {
+      "from": "Velvet/PauseButton",
+      "to": "Velvet/Game/GamePauseButton_Normal"
+    },
+    {
+      "from": "Velvet/PauseButtonPressed",
+      "to": "Velvet/Game/GamePauseButton_Pressed"
+    },
+    {
+      "from": "Velvet/PauseFace",
+      "to": "_CuChoXoa/Velvet/_Legacy/PauseFace"
+    },
+    {
+      "from": "Velvet/PillOff",
+      "to": "_CuChoXoa/Velvet/UI/PillOff"
+    },
+    {
+      "from": "Velvet/PillOn",
+      "to": "_CuChoXoa/Velvet/UI/PillOn"
+    },
+    {
+      "from": "Velvet/PlusButton",
+      "to": "Velvet/Currency/CurrencyPlus"
+    },
+    {
+      "from": "Velvet/PopupBody",
+      "to": "_CuChoXoa/Velvet/UI/PopupBody"
+    },
+    {
+      "from": "Velvet/PopupCloseButton_Normal",
+      "to": "Velvet/Popup/PopupCloseButton_Normal"
+    },
+    {
+      "from": "Velvet/PopupCloseButton_Pressed",
+      "to": "Velvet/Popup/PopupCloseButton_Pressed"
+    },
+    {
+      "from": "Velvet/PopupDimVignette",
+      "to": "Velvet/Popup/PopupDimVignette"
+    },
+    {
+      "from": "Velvet/PopupDivider",
+      "to": "Velvet/Popup/PopupDivider"
+    },
+    {
+      "from": "Velvet/PopupFrame",
+      "to": "Velvet/Popup/PopupFrame_Neutral"
+    },
+    {
+      "from": "Velvet/PopupFrameLose",
+      "to": "Velvet/Popup/PopupFrame_Lose"
+    },
+    {
+      "from": "Velvet/PopupFrame_Lose",
+      "to": "Velvet/Popup/PopupFrame_Lose"
+    },
+    {
+      "from": "Velvet/PopupFrame_Neutral",
+      "to": "Velvet/Popup/PopupFrame_Neutral"
+    },
+    {
+      "from": "Velvet/PopupInsetPanel",
+      "to": "Velvet/Popup/PopupInsetPanel"
+    },
+    {
+      "from": "Velvet/PopupRibbon",
+      "to": "_CuChoXoa/Velvet/UI/PopupRibbon"
+    },
+    {
+      "from": "Velvet/PopupTitleBanner_Lose",
+      "to": "Velvet/Popup/PopupTitleBanner_Lose"
+    },
+    {
+      "from": "Velvet/PopupTitleBanner_Neutral",
+      "to": "Velvet/Popup/PopupTitleBanner_Neutral"
+    },
+    {
+      "from": "Velvet/PopupTitleBanner_Win",
+      "to": "Velvet/Popup/PopupTitleBanner_Win"
+    },
+    {
+      "from": "Velvet/PreLevelGoalCard",
+      "to": "Velvet/PreLevel/PreLevelGoalCard"
+    },
+    {
+      "from": "Velvet/PreLevelLevelBadge",
+      "to": "Velvet/PreLevel/PreLevelLevelBadge"
+    },
+    {
+      "from": "Velvet/PreviewFrame",
+      "to": "_CuChoXoa/Velvet/UI/PreviewFrame"
+    },
+    {
+      "from": "Velvet/ProfilePanel",
+      "to": "Velvet/Home/HomeProfileCard"
+    },
+    {
+      "from": "Velvet/ProgressFill",
+      "to": "Velvet/Game/GameGoalBar_Fill"
+    },
+    {
+      "from": "Velvet/ProgressTrack",
+      "to": "Velvet/Game/GameGoalBar_Track"
+    },
+    {
+      "from": "Velvet/RankUp",
+      "to": "Velvet/FX/FXRankUp"
+    },
+    {
+      "from": "Velvet/Rays",
+      "to": "_CuChoXoa/Velvet/_Legacy/Rays"
+    },
+    {
+      "from": "Velvet/Result/CommonVictory",
+      "to": "_CuChoXoa/Velvet/Result/CommonVictory"
+    },
+    {
+      "from": "Velvet/ResultStarOff",
+      "to": "Velvet/Result/ResultStar_Off"
+    },
+    {
+      "from": "Velvet/ResultStarOn",
+      "to": "Velvet/Result/ResultStar_On"
+    },
+    {
+      "from": "Velvet/ResultStar_Off",
+      "to": "Velvet/Result/ResultStar_Off"
+    },
+    {
+      "from": "Velvet/ResultStar_On",
+      "to": "Velvet/Result/ResultStar_On"
+    },
+    {
+      "from": "Velvet/Ring",
+      "to": "_CuChoXoa/Velvet/FX/Ring"
+    },
+    {
+      "from": "Velvet/RoundButton",
+      "to": "_CuChoXoa/Velvet/UI/RoundButton"
+    },
+    {
+      "from": "Velvet/RoundButtonPressed",
+      "to": "_CuChoXoa/Velvet/UI/RoundButtonPressed"
+    },
+    {
+      "from": "Velvet/RoundClose",
+      "to": "Velvet/Popup/PopupCloseButton_Normal"
+    },
+    {
+      "from": "Velvet/RoundClosePressed",
+      "to": "Velvet/Popup/PopupCloseButton_Pressed"
+    },
+    {
+      "from": "Velvet/RoyalFace",
+      "to": "Velvet/Card/RoyalFace"
+    },
+    {
+      "from": "Velvet/ScoreBurst",
+      "to": "Velvet/FX/FXScoreBurst"
+    },
+    {
+      "from": "Velvet/SectionRibbon",
+      "to": "_CuChoXoa/Velvet/_Legacy/SectionRibbon"
+    },
+    {
+      "from": "Velvet/SettingsButton",
+      "to": "Velvet/UI/UISettingsButton_Normal"
+    },
+    {
+      "from": "Velvet/SettingsButtonPressed",
+      "to": "Velvet/UI/UISettingsButton_Pressed"
+    },
+    {
+      "from": "Velvet/SettingsRow",
+      "to": "_CuChoXoa/Velvet/UI/SettingsRow"
+    },
+    {
+      "from": "Velvet/Shop/ShopPackCardFeatured",
+      "to": "_CuChoXoa/Velvet/Shop/ShopPackCardFeatured"
+    },
+    {
+      "from": "Velvet/Shop/ShopTimerChip",
+      "to": "_CuChoXoa/Velvet/Shop/ShopTimerChip"
+    },
+    {
+      "from": "Velvet/ShopCard",
+      "to": "_CuChoXoa/Velvet/UI/ShopCard"
+    },
+    {
+      "from": "Velvet/ShopCoin1",
+      "to": "Common/Shop/CommonShopCoin1"
+    },
+    {
+      "from": "Velvet/ShopCoin2",
+      "to": "Common/Shop/CommonShopCoin2"
+    },
+    {
+      "from": "Velvet/ShopCoin3",
+      "to": "Common/Shop/CommonShopCoin3"
+    },
+    {
+      "from": "Velvet/ShopCoin4",
+      "to": "Common/Shop/CommonShopCoin4"
+    },
+    {
+      "from": "Velvet/ShopCoin5",
+      "to": "Common/Shop/CommonShopCoin5"
+    },
+    {
+      "from": "Velvet/ShopCoin6",
+      "to": "Common/Shop/CommonShopCoin6"
+    },
+    {
+      "from": "Velvet/ShopHeroRays",
+      "to": "Common/Shop/CommonShopHeroRays"
+    },
+    {
+      "from": "Velvet/ShopIconClock",
+      "to": "Common/Shop/CommonShopIconClock"
+    },
+    {
+      "from": "Velvet/ShopItemSlot",
+      "to": "Velvet/Shop/ShopItemSlot"
+    },
+    {
+      "from": "Velvet/ShopItemTray",
+      "to": "Velvet/Shop/ShopItemTray"
+    },
+    {
+      "from": "Velvet/ShopPackCardFeatured",
+      "to": "_CuChoXoa/Velvet/Shop/ShopPackCardFeatured"
+    },
+    {
+      "from": "Velvet/ShopPackPanel_Featured",
+      "to": "Velvet/Shop/ShopPackPanel_Featured"
+    },
+    {
+      "from": "Velvet/ShopPackPanel_Normal",
+      "to": "Velvet/Shop/ShopPackPanel_Normal"
+    },
+    {
+      "from": "Velvet/ShopPackViewHero",
+      "to": "Velvet/Shop/ShopPackViewHero"
+    },
+    {
+      "from": "Velvet/ShopPriceViewNormal",
+      "to": "Velvet/Shop/ShopPriceViewNormal"
+    },
+    {
+      "from": "Velvet/ShopRewardIconHammer",
+      "to": "Velvet/Shop/ShopRewardIconHammer"
+    },
+    {
+      "from": "Velvet/ShopRewardIconJoker",
+      "to": "Velvet/Shop/ShopRewardIconJoker"
+    },
+    {
+      "from": "Velvet/ShopRewardIconSwap",
+      "to": "Velvet/Shop/ShopRewardIconSwap"
+    },
+    {
+      "from": "Velvet/ShopRewardIconUndo",
+      "to": "Velvet/Shop/ShopRewardIconUndo"
+    },
+    {
+      "from": "Velvet/ShopRewardView",
+      "to": "Velvet/Shop/ShopRewardView"
+    },
+    {
+      "from": "Velvet/ShopSectionHeader_Blue",
+      "to": "Velvet/Shop/ShopSectionHeader_Blue"
+    },
+    {
+      "from": "Velvet/ShopSectionHeader_Green",
+      "to": "Velvet/Shop/ShopSectionHeader_Green"
+    },
+    {
+      "from": "Velvet/ShopSectionHeader_Orange",
+      "to": "Velvet/Shop/ShopSectionHeader_Orange"
+    },
+    {
+      "from": "Velvet/ShopSectionHeader_Purple",
+      "to": "Velvet/Shop/ShopSectionHeader_Purple"
+    },
+    {
+      "from": "Velvet/ShopSectionHeader_Red",
+      "to": "Velvet/Shop/ShopSectionHeader_Red"
+    },
+    {
+      "from": "Velvet/ShopSpinner",
+      "to": "Common/Shop/CommonShopSpinner"
+    },
+    {
+      "from": "Velvet/ShopThemeCoverFrame",
+      "to": "Velvet/Shop/ShopThemeCoverFrame"
+    },
+    {
+      "from": "Velvet/ShopTimerChip",
+      "to": "_CuChoXoa/Velvet/Shop/ShopTimerChip"
+    },
+    {
+      "from": "Velvet/ShopTimerView",
+      "to": "Velvet/Shop/ShopTimerView"
+    },
+    {
+      "from": "Velvet/ShopTitlePlaque",
+      "to": "Velvet/Shop/ShopTitlePlaque"
+    },
+    {
+      "from": "Velvet/Spark",
+      "to": "_CuChoXoa/Velvet/FX/Spark"
+    },
+    {
+      "from": "Velvet/SpawnSparkle",
+      "to": "Velvet/FX/FXSpawnSparkle"
+    },
+    {
+      "from": "Velvet/SuitC",
+      "to": "Velvet/Card/SuitC"
+    },
+    {
+      "from": "Velvet/SuitD",
+      "to": "Velvet/Card/SuitD"
+    },
+    {
+      "from": "Velvet/SuitH",
+      "to": "Velvet/Card/SuitH"
+    },
+    {
+      "from": "Velvet/SuitS",
+      "to": "Velvet/Card/SuitS"
+    },
+    {
+      "from": "Velvet/SwapArrows",
+      "to": "Velvet/FX/FXSwapArrows"
+    },
+    {
+      "from": "Velvet/TabOff",
+      "to": "_CuChoXoa/Velvet/_Legacy/TabOff"
+    },
+    {
+      "from": "Velvet/TabOn",
+      "to": "_CuChoXoa/Velvet/_Legacy/TabOn"
+    },
+    {
+      "from": "Velvet/ThemePreview",
+      "to": "Common/Theme/CommonThemePreview_Velvet"
+    },
+    {
+      "from": "Velvet/ThemeThumb",
+      "to": "Common/Theme/CommonThemeThumb_Velvet"
+    },
+    {
+      "from": "Velvet/ThemeTile",
+      "to": "Common/Theme/CommonThemeTile_Velvet"
+    },
+    {
+      "from": "Velvet/TimerChip",
+      "to": "_CuChoXoa/Velvet/Shop/ShopTimerChip"
+    },
+    {
+      "from": "Velvet/TitleBanner",
+      "to": "Velvet/Popup/PopupTitleBanner_Neutral"
+    },
+    {
+      "from": "Velvet/TitleBannerLose",
+      "to": "Velvet/Popup/PopupTitleBanner_Lose"
+    },
+    {
+      "from": "Velvet/TitleBannerWin",
+      "to": "Velvet/Popup/PopupTitleBanner_Win"
+    },
+    {
+      "from": "Velvet/ToggleKnob",
+      "to": "Velvet/UI/UIToggleKnob"
+    },
+    {
+      "from": "Velvet/ToggleTrackOff",
+      "to": "Velvet/UI/UIToggleTrack_Off"
+    },
+    {
+      "from": "Velvet/ToggleTrackOn",
+      "to": "Velvet/UI/UIToggleTrack_On"
+    },
+    {
+      "from": "Velvet/TutorialArrowCurve",
+      "to": "Velvet/Tutorial/TutorialArrowCurve"
+    },
+    {
+      "from": "Velvet/TutorialArrowStraight",
+      "to": "Velvet/Tutorial/TutorialArrowStraight"
+    },
+    {
+      "from": "Velvet/TutorialBubble",
+      "to": "Velvet/UI/TutorialBubble"
+    },
+    {
+      "from": "Velvet/TutorialCheckMark",
+      "to": "Velvet/Tutorial/TutorialCheckMark"
+    },
+    {
+      "from": "Velvet/TutorialCrossMark",
+      "to": "Velvet/Tutorial/TutorialCrossMark"
+    },
+    {
+      "from": "Velvet/TutorialMergeBurst",
+      "to": "Velvet/Tutorial/TutorialMergeBurst"
+    },
+    {
+      "from": "Velvet/TutorialMiniBoard",
+      "to": "Velvet/Tutorial/TutorialMiniBoard"
+    },
+    {
+      "from": "Velvet/TutorialStage",
+      "to": "Velvet/Tutorial/TutorialStage"
+    },
+    {
+      "from": "Velvet/TutorialStepBadge",
+      "to": "Velvet/Tutorial/TutorialStepBadge"
+    },
+    {
+      "from": "Velvet/TutorialTail",
+      "to": "_CuChoXoa/Velvet/UI/TutorialTail"
+    },
+    {
+      "from": "Velvet/TutorialTapRipple",
+      "to": "Velvet/Tutorial/TutorialTapRipple"
+    },
+    {
+      "from": "Velvet/UI/BalancePill",
+      "to": "_CuChoXoa/Velvet/UI/BalancePill"
+    },
+    {
+      "from": "Velvet/UI/CollectionTile",
+      "to": "_CuChoXoa/Velvet/UI/CollectionTile"
+    },
+    {
+      "from": "Velvet/UI/CollectionTileSelected",
+      "to": "_CuChoXoa/Velvet/UI/CollectionTileSelected"
+    },
+    {
+      "from": "Velvet/UI/HandPairH",
+      "to": "_CuChoXoa/Velvet/UI/HandPairH"
+    },
+    {
+      "from": "Velvet/UI/HandPairV",
+      "to": "_CuChoXoa/Velvet/UI/HandPairV"
+    },
+    {
+      "from": "Velvet/UI/PillOff",
+      "to": "_CuChoXoa/Velvet/UI/PillOff"
+    },
+    {
+      "from": "Velvet/UI/PillOn",
+      "to": "_CuChoXoa/Velvet/UI/PillOn"
+    },
+    {
+      "from": "Velvet/UI/PopupBody",
+      "to": "_CuChoXoa/Velvet/UI/PopupBody"
+    },
+    {
+      "from": "Velvet/UI/PopupRibbon",
+      "to": "_CuChoXoa/Velvet/UI/PopupRibbon"
+    },
+    {
+      "from": "Velvet/UI/PreviewFrame",
+      "to": "_CuChoXoa/Velvet/UI/PreviewFrame"
+    },
+    {
+      "from": "Velvet/UI/RoundButton",
+      "to": "_CuChoXoa/Velvet/UI/RoundButton"
+    },
+    {
+      "from": "Velvet/UI/RoundButtonPressed",
+      "to": "_CuChoXoa/Velvet/UI/RoundButtonPressed"
+    },
+    {
+      "from": "Velvet/UI/SettingsRow",
+      "to": "_CuChoXoa/Velvet/UI/SettingsRow"
+    },
+    {
+      "from": "Velvet/UI/ShopCard",
+      "to": "_CuChoXoa/Velvet/UI/ShopCard"
+    },
+    {
+      "from": "Velvet/UI/TutorialBubble",
+      "to": "Velvet/UI/UITutorialBubble_Down"
+    },
+    {
+      "from": "Velvet/UI/TutorialTail",
+      "to": "_CuChoXoa/Velvet/UI/TutorialTail"
+    },
+    {
+      "from": "Velvet/UIButton_Danger_Default",
+      "to": "Velvet/Button/ButtonDanger_Normal"
+    },
+    {
+      "from": "Velvet/UIButton_Danger_Disabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/UIButton_Danger_Pressed",
+      "to": "Velvet/Button/ButtonDanger_Pressed"
+    },
+    {
+      "from": "Velvet/UIButton_Gold_Default",
+      "to": "Velvet/Button/UIButton_Gold_Default"
+    },
+    {
+      "from": "Velvet/UIButton_Gold_Disabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/UIButton_Gold_Pressed",
+      "to": "Velvet/Button/UIButton_Gold_Pressed"
+    },
+    {
+      "from": "Velvet/UIButton_Primary_Default",
+      "to": "Velvet/Button/UIButton_Primary_Default"
+    },
+    {
+      "from": "Velvet/UIButton_Primary_Disabled",
+      "to": "Velvet/Button/ButtonDanger_Disabled"
+    },
+    {
+      "from": "Velvet/UIButton_Primary_Pressed",
+      "to": "Velvet/Button/UIButton_Primary_Pressed"
+    },
+    {
+      "from": "Velvet/UIButton_Secondary_Default",
+      "to": "Velvet/Button/ButtonSecondary_Normal"
+    },
+    {
+      "from": "Velvet/UIButton_Secondary_Disabled",
+      "to": "Velvet/Button/ButtonSecondary_Disabled"
+    },
+    {
+      "from": "Velvet/UIButton_Secondary_Pressed",
+      "to": "Velvet/Button/ButtonSecondary_Pressed"
+    },
+    {
+      "from": "Velvet/UIIconBadge",
+      "to": "Velvet/UI/UIIconBadge"
+    },
+    {
+      "from": "Velvet/UISettingsButton_Normal",
+      "to": "Velvet/UI/UISettingsButton_Normal"
+    },
+    {
+      "from": "Velvet/UISettingsButton_Pressed",
+      "to": "Velvet/UI/UISettingsButton_Pressed"
+    },
+    {
+      "from": "Velvet/UIToggleKnob",
+      "to": "Velvet/UI/UIToggleKnob"
+    },
+    {
+      "from": "Velvet/UIToggleTrack_Off",
+      "to": "Velvet/UI/UIToggleTrack_Off"
+    },
+    {
+      "from": "Velvet/UIToggleTrack_On",
+      "to": "Velvet/UI/UIToggleTrack_On"
+    },
+    {
+      "from": "Velvet/WinRays",
+      "to": "Velvet/FX/FXWinRays"
+    },
+    {
+      "from": "Velvet/_Legacy/CardShadow",
+      "to": "_CuChoXoa/Velvet/_Legacy/CardShadow"
+    },
+    {
+      "from": "Velvet/_Legacy/Glow",
+      "to": "_CuChoXoa/Velvet/_Legacy/Glow"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlayClub",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayClub"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlayHint",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayHint"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlayInvalid",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayInvalid"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlayMerge",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayMerge"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlaySpade",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlaySpade"
+    },
+    {
+      "from": "Velvet/_Legacy/OverlayValid",
+      "to": "_CuChoXoa/Velvet/_Legacy/OverlayValid"
+    },
+    {
+      "from": "Velvet/_Legacy/PackCard",
+      "to": "_CuChoXoa/Velvet/_Legacy/PackCard"
+    },
+    {
+      "from": "Velvet/_Legacy/PauseFace",
+      "to": "_CuChoXoa/Velvet/_Legacy/PauseFace"
+    },
+    {
+      "from": "Velvet/_Legacy/Rays",
+      "to": "_CuChoXoa/Velvet/_Legacy/Rays"
+    },
+    {
+      "from": "Velvet/_Legacy/SectionRibbon",
+      "to": "_CuChoXoa/Velvet/_Legacy/SectionRibbon"
+    },
+    {
+      "from": "Velvet/_Legacy/TabOff",
+      "to": "_CuChoXoa/Velvet/_Legacy/TabOff"
+    },
+    {
+      "from": "Velvet/_Legacy/TabOn",
+      "to": "_CuChoXoa/Velvet/_Legacy/TabOn"
+    },
+    {
+      "from": "VelvetBombSafe",
+      "to": "Velvet/Blocker/VelvetBombSafe"
+    },
+    {
+      "from": "VelvetHomeHero",
+      "to": "Velvet/Home/VelvetHomeHero"
+    },
+    {
+      "from": "VelvetSigilC",
+      "to": "Velvet/Blocker/VelvetSigilC"
+    },
+    {
+      "from": "VelvetSigilD",
+      "to": "Velvet/Blocker/VelvetSigilD"
+    },
+    {
+      "from": "VelvetSigilH",
+      "to": "Velvet/Blocker/VelvetSigilH"
+    },
+    {
+      "from": "VelvetSigilS",
+      "to": "Velvet/Blocker/VelvetSigilS"
+    },
+    {
+      "from": "backCool",
+      "to": "Velvet/Blocker/backCool"
+    },
+    {
+      "from": "backWarm",
+      "to": "Velvet/Blocker/backWarm"
+    },
+    {
+      "from": "bomb",
+      "to": "Velvet/Blocker/bomb"
+    },
+    {
+      "from": "coin",
+      "to": "_CuChoXoa/Common/Currency/coin"
+    },
+    {
+      "from": "defeatHeader",
+      "to": "_CuChoXoa/Common/Result/defeatHeader"
+    },
+    {
+      "from": "hammer",
+      "to": "Velvet/Booster/BoosterIcon_Hammer"
+    },
+    {
+      "from": "ice1ReadableFinal",
+      "to": "Velvet/Blocker/ice1ReadableFinal"
+    },
+    {
+      "from": "ice2Readable",
+      "to": "Velvet/Blocker/ice2Readable"
+    },
+    {
+      "from": "joker",
+      "to": "Velvet/Booster/BoosterIcon_Joker"
+    },
+    {
+      "from": "logoFrame",
+      "to": "_CuChoXoa/Common/Brand/logoFrame"
+    },
+    {
+      "from": "stone1Final",
+      "to": "Velvet/Blocker/stone1Final"
+    },
+    {
+      "from": "stone2Final",
+      "to": "Velvet/Blocker/stone2Final"
+    },
+    {
+      "from": "stone3Final",
+      "to": "Velvet/Blocker/stone3Final"
+    },
+    {
+      "from": "swapPieces",
+      "to": "Velvet/Booster/BoosterIcon_Swap"
+    }
+  ]
+}

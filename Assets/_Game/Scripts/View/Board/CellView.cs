@@ -81,6 +81,8 @@ namespace SuitMerge.View.Board
         {
             bool locked = cell == null || !cell.Exists;
             background.sprite = locked ? lockedSprite : emptySprite;
+            // 27/11 (Trọng): ô không đặt được thì không vẽ gì — bàn chỉ hiện ô chơi được.
+            background.enabled = !locked;
             ShowCard(locked ? null : cell.Card);
         }
 

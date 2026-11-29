@@ -58,7 +58,7 @@ MonoBehaviour:
   boardPanel: {fileID: 21300000, guid: 330d7cbf5cd347e1b94cf261d50bc9ff, type: 3}
   cellEmpty: {fileID: 21300000, guid: 854739869f5b4ae0bebfdce4a0568e1c, type: 3}
   cellVoid: {fileID: 21300000, guid: 74b558010d534b39baea21bb9b9133ca, type: 3}
-  nextFrame: {fileID: 21300000, guid: aa52b4b22fda43a29dad644cc2d331bf, type: 3}
+  nextFrame: {fileID: 21300000, guid: 06cff18616404dd6908158325fb2051b, type: 3}
   handPointer: {fileID: 21300000, guid: be12bdb82bd64f288c81b0bc0f132197, type: 3}
   boosterTile: {fileID: 21300000, guid: 711f94f11bac4972b35a5821e8dbd24c, type: 3}
   boosterTilePressed: {fileID: 21300000, guid: 659ed8e9abd34980b906a8da3ec30d63, type: 3}
@@ -81,7 +81,7 @@ MonoBehaviour:
   buttonGold:
     normal: {fileID: 21300000, guid: 4eff3c4246e566045a15e0eee3333239, type: 3}
     pressed: {fileID: 21300000, guid: 9e983f855ebc435b878c098a3d9108da, type: 3}
-    disabled: {fileID: 21300000, guid: acf88c50ea3a400ba0382fa342cc7959, type: 3}
+    disabled: {fileID: 21300000, guid: 89b44ce4371240369270b88bdba61036, type: 3}
   buttonDanger:
     normal: {fileID: 21300000, guid: 0fba31c1c53b4d839c5fbf016995e964, type: 3}
     pressed: {fileID: 21300000, guid: 3e1f4da082db4bb9811641288866488f, type: 3}

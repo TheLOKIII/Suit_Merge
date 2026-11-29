@@ -1,331 +1,6 @@
 {
   "sprites": [
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFace.png",
-      "border": [
-        28,
-        28,
-        28,
-        28
-      ],
-      "theme": "Velvet",
-      "name": "CardFace",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/RoyalFace.png",
-      "border": [
-        28,
-        28,
-        28,
-        28
-      ],
-      "theme": "Velvet",
-      "name": "RoyalFace",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CardShadow.png",
-      "border": [
-        28,
-        28,
-        28,
-        28
-      ],
-      "theme": "Velvet",
-      "name": "CardShadow",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitH.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "SuitH",
-      "width": 160,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitD.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "SuitD",
-      "width": 160,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitC.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "SuitC",
-      "width": 160,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SuitS.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "SuitS",
-      "width": 160,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimary.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "theme": "Velvet",
-      "name": "ButtonPrimary",
-      "width": 840,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondary.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "theme": "Velvet",
-      "name": "ButtonSecondary",
-      "width": 840,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGold.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "theme": "Velvet",
-      "name": "ButtonGold",
-      "width": 840,
-      "height": 160
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PauseFace.png",
-      "border": [
-        36,
-        36,
-        36,
-        36
-      ],
-      "theme": "Velvet",
-      "name": "PauseFace",
-      "width": 160,
-      "height": 168
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/HudPanel.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "theme": "Velvet",
-      "name": "HudPanel",
-      "width": 1000,
-      "height": 260
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PopupBody.png",
-      "border": [
-        72,
-        72,
-        72,
-        72
-      ],
-      "theme": "Velvet",
-      "name": "PopupBody",
-      "width": 1000,
-      "height": 900
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ProgressTrack.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "ProgressTrack",
-      "width": 1000,
-      "height": 48
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ProgressFill.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "ProgressFill",
-      "width": 1000,
-      "height": 48
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayValid.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlayValid",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayMerge.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlayMerge",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlaySpade.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlaySpade",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayClub.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlayClub",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayHint.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlayHint",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/OverlayInvalid.png",
-      "border": [
-        24,
-        24,
-        24,
-        24
-      ],
-      "theme": "Velvet",
-      "name": "OverlayInvalid",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Ring.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "Ring",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Glow.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "Glow",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Spark.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "Spark",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Rays.png",
-      "border": [
-        0,
-        0,
-        0,
-        0
-      ],
-      "theme": "Velvet",
-      "name": "Rays",
-      "width": 200,
-      "height": 200
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/CardFace.png",
       "border": [
         28,
@@ -976,19 +651,6 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BoardPanel.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "theme": "Velvet",
-      "name": "BoardPanel",
-      "width": 936,
-      "height": 936
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/BoardPanel.png",
       "border": [
         44,
@@ -1013,32 +675,6 @@
       "name": "BoardPanel",
       "width": 936,
       "height": 936
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFaceT2.png",
-      "border": [
-        28,
-        28,
-        28,
-        28
-      ],
-      "theme": "Velvet",
-      "name": "CardFaceT2",
-      "width": 200,
-      "height": 200
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CardFaceAce.png",
-      "border": [
-        28,
-        28,
-        28,
-        28
-      ],
-      "theme": "Velvet",
-      "name": "CardFaceAce",
-      "width": 200,
-      "height": 200
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/CardFaceT2.png",
@@ -1093,17 +729,6 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/HandStation.png",
-      "border": [
-        100,
-        116,
-        100,
-        116
-      ],
-      "theme": "Velvet",
-      "name": "HandStation"
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/HandStation.png",
       "border": [
         48,
@@ -1146,50 +771,6 @@
       ],
       "theme": "Neon",
       "name": "DockSurface"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTile.png",
-      "border": [
-        36,
-        36,
-        36,
-        36
-      ],
-      "theme": "Velvet",
-      "name": "BoosterTile"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTilePressed.png",
-      "border": [
-        36,
-        36,
-        36,
-        36
-      ],
-      "theme": "Velvet",
-      "name": "BoosterTilePressed"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTileSelected.png",
-      "border": [
-        36,
-        36,
-        36,
-        36
-      ],
-      "theme": "Velvet",
-      "name": "BoosterTileSelected"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BoosterTileDisabled.png",
-      "border": [
-        36,
-        36,
-        36,
-        36
-      ],
-      "theme": "Velvet",
-      "name": "BoosterTileDisabled"
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTile.png",
@@ -1278,182 +859,6 @@
       ],
       "theme": "Neon",
       "name": "BoosterTileDisabled"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryPressed.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonPrimaryPressed",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonPrimaryDisabled.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonPrimaryDisabled",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryPressed.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonSecondaryPressed",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonSecondaryDisabled.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonSecondaryDisabled",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldPressed.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonGoldPressed",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonGoldDisabled.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonGoldDisabled",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDanger.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonDanger",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerPressed.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonDangerPressed",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ButtonDangerDisabled.png",
-      "border": [
-        94,
-        52,
-        94,
-        90
-      ],
-      "name": "ButtonDangerDisabled",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PillOn.png",
-      "border": [
-        34,
-        0,
-        34,
-        0
-      ],
-      "name": "PillOn",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PillOff.png",
-      "border": [
-        34,
-        0,
-        34,
-        0
-      ],
-      "name": "PillOff",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PopupRibbon.png",
-      "border": [
-        116,
-        0,
-        116,
-        0
-      ],
-      "name": "PopupRibbon",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelNodeDone.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "LevelNodeDone",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelNodeCurrent.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "LevelNodeCurrent",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelNodeOpen.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "LevelNodeOpen",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelNodeLocked.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "LevelNodeLocked",
-      "theme": "Velvet"
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryPressed.png",
@@ -1808,39 +1213,6 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ProfilePanel.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "ProfilePanel",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/LevelCard.png",
-      "border": [
-        50,
-        50,
-        50,
-        50
-      ],
-      "name": "LevelCard",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/NavBar.png",
-      "border": [
-        12,
-        69,
-        12,
-        12
-      ],
-      "name": "NavBar",
-      "theme": "Velvet"
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/ProfilePanel.png",
       "border": [
         44,
@@ -1905,83 +1277,6 @@
       ],
       "name": "NavBar",
       "theme": "Neon"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/FxFlash.png",
-      "border": [
-        64,
-        64,
-        64,
-        64
-      ],
-      "name": "FxFlash",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/FxEdgeGlow.png",
-      "border": [
-        64,
-        64,
-        64,
-        64
-      ],
-      "name": "FxEdgeGlow",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxDiamond.png",
-      "border": [
-        68,
-        0,
-        68,
-        0
-      ],
-      "name": "BadgeFxDiamond",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxHeart.png",
-      "border": [
-        68,
-        0,
-        68,
-        0
-      ],
-      "name": "BadgeFxHeart",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxClub.png",
-      "border": [
-        68,
-        0,
-        68,
-        0
-      ],
-      "name": "BadgeFxClub",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BadgeFxSpade.png",
-      "border": [
-        68,
-        0,
-        68,
-        0
-      ],
-      "name": "BadgeFxSpade",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/AceBanner.png",
-      "border": [
-        120,
-        0,
-        120,
-        0
-      ],
-      "name": "AceBanner",
-      "theme": "Velvet"
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/FxFlash.png",
@@ -2138,50 +1433,6 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PreviewFrame.png",
-      "border": [
-        44,
-        44,
-        44,
-        44
-      ],
-      "name": "PreviewFrame",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopCard.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "name": "ShopCard",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CollectionTile.png",
-      "border": [
-        26,
-        26,
-        26,
-        26
-      ],
-      "name": "CollectionTile",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/CollectionTileSelected.png",
-      "border": [
-        26,
-        26,
-        26,
-        26
-      ],
-      "name": "CollectionTileSelected",
-      "theme": "Velvet"
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/PreviewFrame.png",
       "border": [
         44,
@@ -2268,50 +1519,6 @@
       ],
       "name": "CollectionTileSelected",
       "theme": "Neon"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PackCard.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "name": "PackCard",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/PackCardFeatured.png",
-      "border": [
-        56,
-        56,
-        56,
-        56
-      ],
-      "name": "PackCardFeatured",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SectionRibbon.png",
-      "border": [
-        40,
-        0,
-        40,
-        0
-      ],
-      "name": "SectionRibbon",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/TimerChip.png",
-      "border": [
-        26,
-        26,
-        26,
-        26
-      ],
-      "name": "TimerChip",
-      "theme": "Velvet"
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/PackCard.png",
@@ -2402,50 +1609,6 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/SettingsRow.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "name": "SettingsRow",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/TabOn.png",
-      "border": [
-        40,
-        0,
-        40,
-        0
-      ],
-      "name": "TabOn",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/TabOff.png",
-      "border": [
-        40,
-        0,
-        40,
-        0
-      ],
-      "name": "TabOff",
-      "theme": "Velvet"
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/BalancePill.png",
-      "border": [
-        48,
-        0,
-        48,
-        0
-      ],
-      "name": "BalancePill",
-      "theme": "Velvet"
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/SettingsRow.png",
       "border": [
         48,
@@ -2534,19 +1697,6 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/TutorialBubble.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "theme": "Velvet",
-      "name": "TutorialBubble",
-      "width": 720,
-      "height": 232
-    },
-    {
       "path": "Assets/_Game/ArtV4/Images/Ink/TutorialBubble.png",
       "border": [
         48,
@@ -2571,45 +1721,6 @@
       "name": "TutorialBubble",
       "width": 720,
       "height": 232
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopPackPanel_Normal.png",
-      "border": [
-        96,
-        96,
-        96,
-        96
-      ],
-      "theme": "Velvet",
-      "name": "ShopPackPanel_Normal",
-      "width": 512,
-      "height": 512
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopPackPanel_Featured.png",
-      "border": [
-        96,
-        96,
-        96,
-        96
-      ],
-      "theme": "Velvet",
-      "name": "ShopPackPanel_Featured",
-      "width": 512,
-      "height": 512
-    },
-    {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/ShopItemTray.png",
-      "border": [
-        48,
-        48,
-        48,
-        48
-      ],
-      "theme": "Velvet",
-      "name": "ShopItemTray",
-      "width": 256,
-      "height": 256
     },
     {
       "path": "Assets/_Game/ArtV4/Images/Ink/ShopPackPanel_Normal.png",
@@ -2688,6 +1799,545 @@
       "name": "ShopItemTray",
       "width": 256,
       "height": 256
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonBuy_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Normal.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonBuy_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonBuy_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonDanger_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Normal.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonDanger_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonDanger_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Normal.png",
+      "border": [
+        64,
+        32,
+        64,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPlayXL_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Pressed.png",
+      "border": [
+        64,
+        32,
+        64,
+        28
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPlayXL_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPrimary_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Normal.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPrimary_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonPrimary_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Disabled.png",
+      "border": [
+        40,
+        28,
+        40,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonSecondary_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Normal.png",
+      "border": [
+        40,
+        28,
+        40,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonSecondary_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Pressed.png",
+      "border": [
+        40,
+        28,
+        40,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ButtonSecondary_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Default.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Danger_Default"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Danger_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Danger_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Default.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Gold_Default"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Gold_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Gold_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Default.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Primary_Default"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Primary_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Primary_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Default.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Secondary_Default"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Disabled.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Secondary_Disabled"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Pressed.png",
+      "border": [
+        52,
+        28,
+        52,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "UIButton_Secondary_Pressed"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Currency/CurrencyPill.png",
+      "border": [
+        84,
+        32,
+        60,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "CurrencyPill"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameBoardPanel.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "theme": "Velvet",
+      "name": "GameBoardPanel"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalBar_Fill.png",
+      "border": [
+        32,
+        18,
+        32,
+        16
+      ],
+      "theme": "Velvet",
+      "name": "GameGoalBar_Fill"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalBar_Track.png",
+      "border": [
+        32,
+        18,
+        32,
+        16
+      ],
+      "theme": "Velvet",
+      "name": "GameGoalBar_Track"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHandStation.png",
+      "border": [
+        78,
+        56,
+        78,
+        54
+      ],
+      "theme": "Velvet",
+      "name": "GameHandStation"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHintBanner.png",
+      "border": [
+        246,
+        42,
+        246,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "GameHintBanner"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHudChip.png",
+      "border": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "theme": "Velvet",
+      "name": "GameHudChip"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHudPanel.png",
+      "border": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "theme": "Velvet",
+      "name": "GameHudPanel"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameNextSlot.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "theme": "Velvet",
+      "name": "GameNextSlot"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Home/HomeProfileCard.png",
+      "border": [
+        76,
+        38,
+        64,
+        38
+      ],
+      "theme": "Velvet",
+      "name": "HomeProfileCard"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Loading/LoadingFill.png",
+      "border": [
+        40,
+        18,
+        40,
+        18
+      ],
+      "theme": "Velvet",
+      "name": "LoadingFill"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Loading/LoadingTrack.png",
+      "border": [
+        40,
+        18,
+        40,
+        18
+      ],
+      "theme": "Velvet",
+      "name": "LoadingTrack"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Nav/NavBar.png",
+      "border": [
+        84,
+        46,
+        84,
+        38
+      ],
+      "theme": "Velvet",
+      "name": "NavBar"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFrame_Lose.png",
+      "border": [
+        112,
+        112,
+        112,
+        118
+      ],
+      "theme": "Velvet",
+      "name": "PopupFrame_Lose"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFrame_Neutral.png",
+      "border": [
+        112,
+        112,
+        112,
+        118
+      ],
+      "theme": "Velvet",
+      "name": "PopupFrame_Neutral"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupInsetPanel.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "PopupInsetPanel"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Lose.png",
+      "border": [
+        322,
+        52,
+        322,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "PopupTitleBanner_Lose"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Neutral.png",
+      "border": [
+        322,
+        52,
+        322,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "PopupTitleBanner_Neutral"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Win.png",
+      "border": [
+        322,
+        52,
+        322,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "PopupTitleBanner_Win"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopItemTray.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "ShopItemTray"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackPanel_Featured.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackPanel_Featured"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackPanel_Normal.png",
+      "border": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackPanel_Normal"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopThemeCoverFrame.png",
+      "border": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "theme": "Velvet",
+      "name": "ShopThemeCoverFrame"
     }
   ]
 }
