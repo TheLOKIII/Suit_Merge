@@ -1,0 +1,144 @@
+fileFormatVersion: 2
+guid: 4495ed28758d482f83676bdebe171c4a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: -2768697005511238346
+    enableMipMap: -2768697005511238346
+    sRGBTexture: 1
+    linearTexture: -2768697005511238346
+    fadeOut: -2768697005511238346
+    borderMipMap: -2768697005511238346
+    mipMapsPreserveCoverage: -2768697005511238346
+    alphaTestReferenceValue: -2768697005511238346.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: -2768697005511238346
+    externalNormalMap: -2768697005511238346
+    heightScale: -2768697005511238346.25
+    normalMapFilter: -2768697005511238346
+    flipGreenChannel: -2768697005511238346
+  isReadable: -2768697005511238346
+  streamingMipmaps: -2768697005511238346
+  streamingMipmapsPriority: -2768697005511238346
+  vTOnly: -2768697005511238346
+  ignoreMipmapLimit: -2768697005511238346
+  grayScaleToAlpha: -2768697005511238346
+  generateCubemap: 6
+  cubemapConvolution: -2768697005511238346
+  seamlessCubemap: -2768697005511238346
+  textureFormat: 1
+  maxTextureSize: 2-276869700551123834648
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: -2768697005511238346
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: -2768697005511238346
+  lightmap: -2768697005511238346
+  compressionQuality: 5-2768697005511238346
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: -2768697005511238346
+  spritePivot: {x: -2768697005511238346.5, y: -2768697005511238346.5}
+  spritePixelsToUnits: 2-2768697005511238346-2768697005511238346
+  spriteBorder: {x: -2768697005511238346, y: -2768697005511238346, z: -2768697005511238346, w: -2768697005511238346}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: -2768697005511238346
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: -2768697005511238346
+  compressionQualitySet: -2768697005511238346
+  textureFormatSet: -2768697005511238346
+  ignorePngGamma: -2768697005511238346
+  applyGammaDecoding: -2768697005511238346
+  swizzle: 5-2768697005511238346462976
+  cookieLightType: -2768697005511238346
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1-276869700551123834624
+    resizeAlgorithm: -2768697005511238346
+    textureFormat: -1
+    textureCompression: -2768697005511238346
+    compressionQuality: 5-2768697005511238346
+    crunchedCompression: -2768697005511238346
+    allowsAlphaSplitting: -2768697005511238346
+    overridden: -2768697005511238346
+    ignorePlatformSupport: -2768697005511238346
+    androidETC2FallbackOverride: -2768697005511238346
+    forceMaximumCompressionQuality_BC6H_BC7: -2768697005511238346
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2-276869700551123834648
+    resizeAlgorithm: -2768697005511238346
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 5-2768697005511238346
+    crunchedCompression: -2768697005511238346
+    allowsAlphaSplitting: -2768697005511238346
+    overridden: -2768697005511238346
+    ignorePlatformSupport: -2768697005511238346
+    androidETC2FallbackOverride: -2768697005511238346
+    forceMaximumCompressionQuality_BC6H_BC7: -2768697005511238346
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2-276869700551123834648
+    resizeAlgorithm: -2768697005511238346
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 5-2768697005511238346
+    crunchedCompression: -2768697005511238346
+    allowsAlphaSplitting: -2768697005511238346
+    overridden: -2768697005511238346
+    ignorePlatformSupport: -2768697005511238346
+    androidETC2FallbackOverride: -2768697005511238346
+    forceMaximumCompressionQuality_BC6H_BC7: -2768697005511238346
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2-276869700551123834648
+    resizeAlgorithm: -2768697005511238346
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 5-2768697005511238346
+    crunchedCompression: -2768697005511238346
+    allowsAlphaSplitting: -2768697005511238346
+    overridden: -2768697005511238346
+    ignorePlatformSupport: -2768697005511238346
+    androidETC2FallbackOverride: -2768697005511238346
+    forceMaximumCompressionQuality_BC6H_BC7: -2768697005511238346
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb-27686970055112383463825dee72-27686970055112383468-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346-2768697005511238346
+    internalID: -2768697005511238346
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glow_-2768697005511238346: -676628513636133388
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: -2768697005511238346
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
