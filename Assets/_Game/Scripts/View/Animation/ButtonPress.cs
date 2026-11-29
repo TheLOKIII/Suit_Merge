@@ -41,12 +41,15 @@ namespace SuitMerge.View.Animation
             if (_hasBase) transform.localScale = _baseScale;
         }
 
+        /// <summary>Bước Âm thanh: nút tự phát âm riêng (vd công tắc gạt: ToggleOn / ToggleOff) → không phát âm nút chung.</summary>
+        public bool MuteClick { get; set; }
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
             if (_selectable != null && !_selectable.IsInteractable()) return;
             Pressed?.Invoke();
-            AudioService.Play(SfxId.Button); // Animation phần 5
+            if (!MuteClick) AudioService.Play(SfxId.Button); // Animation phần 5
             CaptureBase();
             _pressed = true;
             Animate(_baseScale * pressedScale, pressDuration, Ease.OutQuad);

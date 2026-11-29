@@ -22,8 +22,9 @@ namespace SuitMerge.EditorTools
     /// Animation phần 3: ảnh tia sáng (fx-rays) + viền phát sáng (fx-edge, 9-slice) vào FxTheme (scene Sandbox dùng chung).
     /// Animation phần 4: màn đen chuyển màn (ScreenFader, nối vào GameBootstrap) · hạt nền (Ambient, dưới bàn) ·
     /// tia sáng cho popup MỞ KHÓA.
-    /// Animation phần 5: tạo Data/Theme/SfxTheme.asset + gán file âm (Audio/SFX, Audio/Music) · âm 4 chất vào FxTheme ·
-    /// nối SfxTheme vào EventPlayer · hàng ÂM THANH / NHẠC (BẬT / TẮT) trong Cài đặt.
+    /// Animation phần 5: nối bảng âm vào EventPlayer · hàng ÂM THANH / NHẠC (BẬT / TẮT) trong Cài đặt.
+    /// Bước Âm thanh (29/11): bảng âm là bộ v2 Velvet (<c>ArtV4/Data/Velvet/Audio.asset</c>, gồm cả âm 4 chất);
+    /// bộ âm tạm v1 (Audio/SFX, Audio/Music, Data/Theme/SfxTheme.asset) đã xoá.
     /// Chạy lại nhiều lần không tạo trùng, không xoá gì.
     /// </summary>
     internal static class AnimationSceneBuilder
@@ -31,24 +32,8 @@ namespace SuitMerge.EditorTools
         private const string CatcherName = "FastForward";
         private const string FaderName = "ScreenFader";
         private const string AmbientName = "Ambient";
-        private const string SfxThemePath = Root + "Data/Theme/SfxTheme.asset";
-        private const string SfxFolder = Root + "Audio/SFX/";
-        private const string MusicPath = Root + "Audio/Music/music-loop.wav";
-
-        /// <summary>Ô của SfxTheme ↔ tên file trong Audio/SFX (âm tạm tạo bằng Tools/gen_audio.py).</summary>
-        private static readonly (string field, string file)[] SfxFiles =
-        {
-            ("pick", "pick"), ("place", "place"), ("invalid", "invalid"), ("rotate", "rotate"), ("button", "button"),
-            ("merge", "merge"), ("create", "create"), ("combo", "combo"), ("draw", "draw"),
-            ("ace", "ace"), ("goalStep", "goal-step"), ("goalDone", "goal-done"),
-            ("popupOpen", "popup"), ("win", "win"), ("lose", "lose"), ("unlock", "unlock")
-        };
-
-        /// <summary>Ô âm thanh 4 chất của FxTheme (bước 1.4b) ↔ tên file.</summary>
-        private static readonly (string field, string file)[] FxFiles =
-        {
-            ("stamp", "fx-stamp"), ("diamond", "fx-diamond"), ("heartStep", "fx-heart-step"), ("club", "fx-club"), ("spade", "fx-spade")
-        };
+        /// <summary>Bảng âm của game (bộ v2 Velvet, tạo bằng Tools/audio).</summary>
+        internal const string AudioThemePath = Root + "ArtV4/Data/Velvet/Audio.asset";
         private const string EdgePath = Root + "Images/Effects/fx-edge.png";
         /// <summary>fx-edge.png 256×256: dải sáng 56px + góc bo 40 → cắt 9-slice 64px mỗi cạnh.</summary>
         private static readonly Vector4 EdgeBorder = new Vector4(64f, 64f, 64f, 64f);
@@ -75,54 +60,28 @@ namespace SuitMerge.EditorTools
             EnsureButtonPress(log); // sau cùng → gồm cả các nút vừa dựng
         }
 
-        /// <summary>SfxTheme.asset (tạo nếu chưa có) + gán file âm vào ô còn trống; nhạc nền nhập dạng Streaming.</summary>
-        private static void EnsureAudio(EventPlayer player, StringBuilder log)
+        /// <summary>
+        /// Nối bảng âm Velvet v2 vào EventPlayer. Ô đang trống, trỏ vào bảng đã xoá hoặc bảng khác đều đổi sang Velvet
+        /// (đổi theme âm thanh ở bước H sẽ làm lúc chạy, không sửa scene).
+        /// </summary>
+        internal static void EnsureAudio(EventPlayer player, StringBuilder log)
         {
-            var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(SfxThemePath);
+            var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AudioThemePath);
             if (theme == null)
             {
-                theme = ScriptableObject.CreateInstance<SfxTheme>();
-                AssetDatabase.CreateAsset(theme, SfxThemePath);
-                log.AppendLine("  + " + SfxThemePath);
+                log.AppendLine("  ! Không thấy " + AudioThemePath + " — game sẽ không có âm thanh");
+                return;
             }
-            var so = new SerializedObject(theme);
-            int missing = 0;
-            foreach ((string field, string file) in SfxFiles)
+            var so = new SerializedObject(player);
+            SerializedProperty prop = so.FindProperty("sfxTheme");
+            if (prop.objectReferenceValue == theme)
             {
-                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(SfxFolder + file + ".wav");
-                if (clip == null) missing++;
-                Fill(so, field, clip, log);
+                log.AppendLine("  = Bảng âm Velvet v2 đã nối vào EventPlayer");
+                return;
             }
-            Fill(so, "music", AssetDatabase.LoadAssetAtPath<AudioClip>(MusicPath), log);
+            prop.objectReferenceValue = theme;
             so.ApplyModifiedPropertiesWithoutUndo();
-            EditorUtility.SetDirty(theme);
-            if (missing > 0) log.AppendLine($"    (cảnh báo: thiếu {missing} file trong {SfxFolder} — ô đó im lặng)");
-
-            if (AssetImporter.GetAtPath(MusicPath) is AudioImporter music)
-            {
-                AudioImporterSampleSettings settings = music.defaultSampleSettings;
-                if (settings.loadType != AudioClipLoadType.Streaming)
-                {
-                    settings.loadType = AudioClipLoadType.Streaming;
-                    music.defaultSampleSettings = settings;
-                    music.SaveAndReimport();
-                    log.AppendLine("  + Nhạc nền nhập dạng Streaming");
-                }
-            }
-
-            var fx = AssetDatabase.LoadAssetAtPath<FxTheme>(FxThemePath);
-            if (fx != null)
-            {
-                var fxSo = new SerializedObject(fx);
-                foreach ((string field, string file) in FxFiles)
-                    Fill(fxSo, field, AssetDatabase.LoadAssetAtPath<AudioClip>(SfxFolder + file + ".wav"), log);
-                fxSo.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(fx);
-            }
-
-            var playerSo = new SerializedObject(player);
-            SetIfEmpty(playerSo, "sfxTheme", theme, log);
-            playerSo.ApplyModifiedPropertiesWithoutUndo();
+            log.AppendLine("  + Nối bảng âm Velvet v2 vào EventPlayer");
         }
 
         /// <summary>

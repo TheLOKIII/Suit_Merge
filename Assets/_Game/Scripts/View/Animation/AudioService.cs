@@ -1,12 +1,11 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace SuitMerge.View.Animation
 {
     /// <summary>
-    /// Phát âm thanh + nhạc nền (Animation phần 5). Tự tạo 1 GameObject "Audio" (giữ qua các scene) với 8 nguồn hiệu ứng
+    /// Phát âm thanh + nhạc nền (Animation phần 5; bước Âm thanh 29/11: nhạc nhỏ lại khi Thắng / Thua / Át). Tự tạo 1 GameObject "Audio" (giữ qua các scene) với 8 nguồn hiệu ứng
     /// xoay vòng + 1 nguồn nhạc lặp. Cài đặt ÂM THANH / NHẠC: BẬT / TẮT lưu bằng PlayerPrefs.
     /// <see cref="Theme"/> do EventPlayer gán lúc khởi động (scene Sandbox không có → chỉ âm 4 chất của FxTheme).
     /// </summary>
@@ -18,6 +17,8 @@ namespace SuitMerge.View.Animation
         /// <summary>Cùng 1 file không phát lại trong khoảng này (vd 6 lá rơi cùng lúc → 1 tiếng).</summary>
         private const float SameClipGap = 0.04f;
         private const float MusicFade = 0.6f;
+        /// <summary>Thời gian nhạc nhỏ xuống / lên lại khi có âm Thắng / Thua / Át.</summary>
+        private const float DuckDown = 0.15f, DuckUp = 0.9f;
 
         private static bool? _sfxOn, _musicOn;
         private static Host _host;
@@ -50,12 +51,20 @@ namespace SuitMerge.View.Animation
             Changed?.Invoke();
         }
 
-        /// <summary>Phát âm <paramref name="id"/> của bảng âm. <paramref name="pitch"/> 1 = gốc; <paramref name="vary"/> = lệch ±4% cho đỡ lặp.</summary>
+        /// <summary>
+        /// Phát âm <paramref name="id"/> của bảng âm. <paramref name="pitch"/> 1 = gốc; <paramref name="vary"/> = lệch ±4% cho đỡ lặp.
+        /// Bước Âm thanh: âm Thắng / Thua / Át làm nhạc nền nhỏ lại trong lúc phát (<see cref="SfxTheme.duckDb"/>).
+        /// </summary>
         public static void Play(SfxId id, float pitch = 1f, bool vary = true, float volume = 1f)
         {
             if (Theme == null) return;
-            Play(Theme.Get(id), volume * Theme.sfxVolume, pitch, vary);
+            AudioClip clip = Theme.Get(id);
+            Play(clip, volume * Theme.sfxVolume, pitch, vary);
+            if (clip != null && SfxOn && SfxTheme.Ducks(id) && _host != null) _host.Duck(clip.length / Mathf.Max(0.1f, pitch), Theme.duckDb);
         }
+
+        /// <summary>Bảng âm có file cho <paramref name="id"/> không (để chọn âm dự phòng).</summary>
+        public static bool Has(SfxId id) => Theme != null && Theme.Get(id) != null;
 
         /// <summary>Phát thẳng 1 file (âm 4 chất trong FxTheme). Clip null / đang TẮT âm thanh = im lặng.</summary>
         public static void Play(AudioClip clip, float volume, float pitch = 1f, bool vary = false)
@@ -87,7 +96,7 @@ namespace SuitMerge.View.Animation
             return _host;
         }
 
-        /// <summary>Nơi chứa các AudioSource (MonoBehaviour để chạy coroutine mờ nhạc).</summary>
+        /// <summary>Nơi chứa các AudioSource (MonoBehaviour để mờ / giảm nhạc mỗi khung hình).</summary>
         private sealed class Host : MonoBehaviour
         {
             private readonly List<AudioSource> _voices = new List<AudioSource>();
@@ -95,7 +104,8 @@ namespace SuitMerge.View.Animation
             private AudioSource _music;
             private float _musicVolume;
             private int _next;
-            private Coroutine _fade;
+            /// <summary>Mờ theo Cài đặt NHẠC (0..1) và mức giảm khi có âm lớn (1 = không giảm).</summary>
+            private float _level, _duck = 1f, _duckTo = 1f, _duckUntil;
 
             public void PlayOneShot(AudioClip clip, float volume, float pitch)
             {
@@ -124,30 +134,41 @@ namespace SuitMerge.View.Animation
                     _music = gameObject.AddComponent<AudioSource>();
                     _music.playOnAwake = false;
                     _music.loop = true;
+                    _music.volume = 0f;
                 }
                 _musicVolume = volume;
                 if (_music.clip != clip)
                 {
+                    _music.Stop();
                     _music.clip = clip;
-                    _music.volume = 0f;
+                    _level = 0f;
                 }
                 ApplyMusic();
             }
 
+            /// <summary>Cài đặt NHẠC đổi → Update mờ dần lên / xuống.</summary>
             public void ApplyMusic()
             {
                 if (_music == null || _music.clip == null) return;
-                if (_fade != null) StopCoroutine(_fade);
-                _fade = StartCoroutine(FadeMusic(MusicOn ? _musicVolume : 0f));
+                if (MusicOn && !_music.isPlaying) _music.Play();
             }
 
-            private IEnumerator FadeMusic(float to)
+            /// <summary>Nhạc nhỏ đi <paramref name="db"/> trong <paramref name="seconds"/> giây rồi lên lại dần.</summary>
+            public void Duck(float seconds, float db)
             {
-                if (to > 0f && !_music.isPlaying) _music.Play();
-                float from = _music.volume;
-                yield return Tween.Run(MusicFade, k => _music.volume = Mathf.Lerp(from, to, k), null, unscaled: true);
-                if (to <= 0f) _music.Pause();
-                _fade = null;
+                _duckUntil = Mathf.Max(_duckUntil, Time.unscaledTime + seconds);
+                _duckTo = Mathf.Min(1f, Mathf.Pow(10f, db / 20f));
+            }
+
+            private void Update()
+            {
+                if (_music == null || _music.clip == null) return;
+                float dt = Time.unscaledDeltaTime;
+                _level = Mathf.MoveTowards(_level, MusicOn ? 1f : 0f, dt / MusicFade);
+                bool ducking = Time.unscaledTime < _duckUntil;
+                _duck = Mathf.MoveTowards(_duck, ducking ? _duckTo : 1f, dt / (ducking ? DuckDown : DuckUp));
+                _music.volume = _musicVolume * _level * _duck;
+                if (_level <= 0f && !MusicOn && _music.isPlaying) _music.Pause();
             }
         }
     }

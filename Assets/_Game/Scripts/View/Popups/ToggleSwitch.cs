@@ -30,11 +30,19 @@ namespace SuitMerge.View.Popups
         private Coroutine _slide;
         private bool _ready;
 
-        private void Awake() => GetComponent<Button>().onClick.AddListener(() =>
+        private void Awake()
         {
-            SetOn(!IsOn, animate: true);
-            Toggled?.Invoke(IsOn);
-        });
+            // Bước Âm thanh: công tắc có âm riêng theo hướng gạt, thay âm nút chung
+            var press = GetComponent<ButtonPress>();
+            if (press != null) press.MuteClick = true;
+            GetComponent<Button>().onClick.AddListener(() =>
+            {
+                SetOn(!IsOn, animate: true);
+                SfxId id = IsOn ? SfxId.ToggleOn : SfxId.ToggleOff;
+                AudioService.Play(AudioService.Has(id) ? id : SfxId.Button, vary: false); // bảng âm thiếu ô → âm nút
+                Toggled?.Invoke(IsOn);
+            });
+        }
 
         /// <summary>Đặt trạng thái. <paramref name="animate"/> = núm trượt (khi người chơi bấm), không thì nhảy ngay.</summary>
         public void SetOn(bool on, bool animate = false)
