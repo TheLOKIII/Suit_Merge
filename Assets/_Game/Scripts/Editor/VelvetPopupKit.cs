@@ -30,7 +30,12 @@ namespace SuitMerge.EditorTools
         public static readonly Color TextValue = new Color32(0xFF, 0xE0, 0x8A, 0xFF);  // số vàng
 
         public enum ButtonKind { Primary, Secondary, Danger }
-        public enum Mood { Neutral, Lose }
+        /// <summary>Neutral: khung vàng + ruy băng hồng · Lose: khung + ruy băng xám · Win (B3): khung vàng + ruy băng vàng.</summary>
+        public enum Mood { Neutral, Lose, Win }
+
+        /// <summary>Bóng chữ tiêu đề (Figma text-shadow 0 2px, 90%): ruy băng vàng / ruy băng xám.</summary>
+        public static readonly Color TitleShadowWin = new Color32(0x7A, 0x3A, 0x00, 0xE6);
+        public static readonly Color TitleShadowLose = new Color32(0x2A, 0x35, 0x50, 0xE6);
 
         /// <summary>Khung đặt hình minh hoạ: x 120 (= 155 − 35), cao hơn đỉnh khung 153.</summary>
         public static readonly Rect HeroRect = new Rect(120f, -153f, 190f, 190f);
@@ -83,8 +88,8 @@ namespace SuitMerge.EditorTools
             fi.raycastTarget = true;
             Sliced(fi);
 
-            NewImage("Ruy băng", panel, S(mood == Mood.Lose ? "Velvet/Popup/PopupTitleBanner_Lose" : "Velvet/Popup/PopupTitleBanner_Neutral"),
-                -12, -14, 454, 97, sliced: true);
+            string banner = mood == Mood.Lose ? "Lose" : mood == Mood.Win ? "Win" : "Neutral";
+            NewImage("Ruy băng", panel, S("Velvet/Popup/PopupTitleBanner_" + banner), -12, -14, 454, 97, sliced: true);
             var title = NewText("Tiêu đề", panel, titleVi, 36, 8, 358, 51, 32, Color.white);
             Localize(title, titleKey);
             return panel;
@@ -96,6 +101,13 @@ namespace SuitMerge.EditorTools
             var img = NewImage("Hình minh hoạ", panel, S(sprite), HeroRect.x, HeroRect.y, HeroRect.width, HeroRect.height);
             img.transform.SetAsFirstSibling();
             return img;
+        }
+
+        /// <summary>Bước B3: bóng dưới chữ tiêu đề của Panel (material TMP riêng theo màu).</summary>
+        public static void TitleShadow(RectTransform panel, Color color, string name)
+        {
+            var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
+            title.fontSharedMaterial = ShadowMat("Baloo2 Velvet " + name, color);
         }
 
         public static Image Inset(Transform parent, float x, float y, float w, float h) =>
@@ -230,12 +242,20 @@ namespace SuitMerge.EditorTools
             Color c = kind == ButtonKind.Primary ? new Color32(0x0C, 0x45, 0x18, 0xE6)
                     : kind == ButtonKind.Secondary ? new Color32(0x2B, 0x0F, 0x60, 0xE6)
                     : new Color32(0x56, 0x08, 0x0D, 0xE6);
+            var m = ShadowMat("Baloo2 Velvet Button " + kind, c);
+            _btnMats[kind] = m;
+            return m;
+        }
+
+        /// <summary>Material chữ có bóng dưới (underlay) — tạo 1 lần trong Fonts/Velvet, chạy lại thì cập nhật màu.</summary>
+        private static Material ShadowMat(string name, Color c)
+        {
             Directory.CreateDirectory(MatDir);
-            string path = $"{MatDir}/Baloo2 Velvet Button {kind}.mat";
+            string path = $"{MatDir}/{name}.mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m == null)
             {
-                m = new Material(Font.material) { name = "Baloo2 Velvet Button " + kind };
+                m = new Material(Font.material) { name = name };
                 AssetDatabase.CreateAsset(m, path);
             }
             m.EnableKeyword("UNDERLAY_ON");
@@ -245,7 +265,6 @@ namespace SuitMerge.EditorTools
             m.SetFloat("_UnderlayDilate", 0.15f);
             m.SetFloat("_UnderlaySoftness", 0f);
             EditorUtility.SetDirty(m);
-            _btnMats[kind] = m;
             return m;
         }
 
@@ -269,6 +288,31 @@ namespace SuitMerge.EditorTools
         {
             var so = new SerializedObject(target);
             Prop(so, field).floatValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        public static void SetBool(Object target, string field, bool value)
+        {
+            var so = new SerializedObject(target);
+            Prop(so, field).boolValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Trường enum: đặt theo giá trị số (vd GoalItemView.Style.Row).</summary>
+        public static void SetEnum(Object target, string field, int value)
+        {
+            var so = new SerializedObject(target);
+            Prop(so, field).intValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Mảng tham chiếu component (vd RectTransform[]).</summary>
+        public static void SetRefs(Object target, string field, IList<Object> items)
+        {
+            var so = new SerializedObject(target);
+            var p = Prop(so, field);
+            p.arraySize = items.Count;
+            for (int i = 0; i < items.Count; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

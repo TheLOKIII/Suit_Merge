@@ -50,7 +50,10 @@ namespace SuitMerge.Tests
                 "lang.vi", "lang.en", "settings.effects", "btn.fx_full", "btn.fx_reduced", "settings.sound", "settings.music", "btn.on", "btn.off", "fx.diamond", "fx.heart", "fx.club", "fx.spade", "fx.combo", "fx.ace",
                 "hud.chip_level", "hud.chip_score", "hud.chip_goal", "hud.chip_mode", "hud.chip_best", "hud.next",
                 "pause.kept", "pause.endless", "pause.score_now", "pause.best", "btn.home_v", "leave.title", "leave.body",
-                "leave.body_endless", "btn.stay", "btn.leave", "unlock.new", "unlock.sub", "btn.later"
+                "leave.body_endless", "btn.stay", "btn.leave", "unlock.new", "unlock.sub", "btn.later",
+                "complete.level", "result.score", "result.reward", "btn.next_level", "fail.title_cards", "fail.title_space",
+                "fail.sub", "fail.body_cards", "fail.body_space", "goal.row_rank", "goal.row_ace", "goal.row_score", "goal.row_other",
+                "gameover.end", "gameover.sub", "newbest.title", "newbest.sub", "label.old_best"
             };
             foreach (string key in used) Assert.IsTrue(table.Contains(key), $"Thiếu key \"{key}\"");
             Assert.AreEqual("TẠM DỪNG", table.Get("pause.title", StringTable.Vietnamese), "Chữ Việt lấy đúng Figma");

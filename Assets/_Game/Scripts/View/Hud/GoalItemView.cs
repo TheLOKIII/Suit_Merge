@@ -27,14 +27,24 @@ namespace SuitMerge.View.Hud
             /// Bước B1 (Velvet, Figma 46 ô MỤC TIÊU): icon 38 + "0 / 1" kem 25, không nhãn chữ.
             /// Mục tiêu ĐIỂM: ngôi sao + mức điểm cần đạt (tiến độ hiện ở thanh điểm).
             /// </summary>
-            Chip
+            Chip,
+            /// <summary>
+            /// Bước B3 (Velvet, Figma 21 HẾT BÀI): 1 hàng 368×56 trong ô lõm — icon 44 · tên "Tạo lá 9" / "Đạt 2.800 điểm" ·
+            /// tiến độ "0 / 1" (mục tiêu ĐIỂM: điểm đang có) · dấu ✗ (chưa đạt) / ✓ (đã đạt) cuối hàng.
+            /// </summary>
+            Row
         }
+
+        /// <summary>Bước B3: chiều cao 1 hàng <see cref="Style.Row"/>.</summary>
+        public const float RowHeight = 56f;
+        public const float RowWidth = 368f;
 
         /// <summary>Màu chữ kem của Velvet (Figma #FFF4D6).</summary>
         public static readonly Color ChipCream = new Color32(0xFF, 0xF4, 0xD6, 0xFF);
 
         private GoalData _goal;
         private Style _style;
+        private UiTheme _theme;
         private TextMeshProUGUI _value;
         private TextMeshProUGUI _label;
         private Image _check;
@@ -96,9 +106,15 @@ namespace SuitMerge.View.Hud
         {
             _goal = goal;
             _style = style;
+            _theme = theme;
             if (style == Style.Chip)
             {
                 BuildChip(theme, goal);
+                return;
+            }
+            if (style == Style.Row)
+            {
+                BuildRow(theme, goal);
                 return;
             }
             bool hud = style == Style.Hud;
@@ -187,6 +203,59 @@ namespace SuitMerge.View.Hud
             _value = AddText(theme, "0", 25f, ChipCream);
         }
 
+        /// <summary>
+        /// Bước B3: hàng mục tiêu màn thua (toạ độ trong hàng 368×56, gốc trên-trái — Figma 21: icon x 20, tên x 74,
+        /// số canh phải tới x 304, dấu 36 ở x 314).
+        /// </summary>
+        private void BuildRow(UiTheme theme, GoalData goal)
+        {
+            var rt = RectTransform;
+            rt.sizeDelta = new Vector2(RowWidth, RowHeight);
+
+            RectTransform iconRoot = NewChild("Icon", transform);
+            _icon = iconRoot;
+            float icon = goal.Type == GoalType.Score ? 48f : 44f;
+            PlaceTopLeft(iconRoot, 42f - icon / 2f, 28f - icon / 2f, icon, icon);
+            BuildIcon(iconRoot, theme, goal, icon);
+
+            _label = NewText("Tên", transform, theme, RowName(goal), 19f, RowText);
+            PlaceTopLeft(_label.rectTransform, 74f, 0f, 160f, RowHeight);
+            _label.alignment = TextAlignmentOptions.MidlineLeft;
+            _label.enableAutoSizing = true;
+            _label.fontSizeMin = 14f;
+            _label.fontSizeMax = 19f;
+
+            _value = NewText("Tiến độ", transform, theme, "0", 21f, Color.white);
+            PlaceTopLeft(_value.rectTransform, 214f, 0f, 90f, RowHeight);
+            _value.alignment = TextAlignmentOptions.MidlineRight;
+
+            _check = NewImage("Dấu", transform, null);
+            PlaceTopLeft(_check.rectTransform, 314f, 10f, 36f, 36f);
+        }
+
+        /// <summary>Màu chữ nội dung popup Velvet (Figma #FFF3E0).</summary>
+        private static readonly Color RowText = new Color32(0xFF, 0xF3, 0xE0, 0xFF);
+
+        /// <summary>Bước B3: tên mục tiêu trên hàng màn thua.</summary>
+        private static string RowName(GoalData goal)
+        {
+            switch (goal.Type)
+            {
+                case GoalType.CreateRank: return Loc.Format("goal.row_rank", goal.Rank.ToLabel());
+                case GoalType.Ace: return Loc.Get("goal.row_ace");
+                case GoalType.Score: return Loc.Format("goal.row_score", Loc.Number(goal.Score));
+                case GoalType.SuitTrigger: return Loc.Get($"unlock.{goal.Suit.ToCode()}.name");
+                default: return Loc.Get("goal.row_other");
+            }
+        }
+
+        private static void PlaceTopLeft(RectTransform rt, float x, float y, float w, float h)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(x, -y);
+            rt.sizeDelta = new Vector2(w, h);
+        }
+
         /// <summary>Icon theo loại mục tiêu: lá trống chỉ ghi rank X · Ace · vòng tròn chất · ngôi sao (điểm / M6).</summary>
         private static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size)
         {
@@ -238,6 +307,16 @@ namespace SuitMerge.View.Hud
             int target = _goal.Target;
             bool done = current >= target;
             int shown = Mathf.Min(current, target);
+            if (_style == Style.Row)
+            {
+                // Mục tiêu ĐIỂM: điểm đang có (Figma "2.100"); còn lại "0 / 1"
+                _value.text = _goal.Type == GoalType.Score ? Loc.Number(current) : Loc.Number(shown) + " / " + Loc.Number(target);
+                Sprite mark = done ? (_theme.goalRowDone != null ? _theme.goalRowDone : _theme.goalCheck) : _theme.goalRowMissed;
+                _check.sprite = mark;
+                _check.enabled = mark != null;
+                _label.text = RowName(_goal);
+                return;
+            }
             if (_style == Style.Chip)
             {
                 // Velvet: "0 / 1"; mục tiêu ĐIỂM chỉ ghi mức cần đạt (tiến độ ở thanh điểm)
