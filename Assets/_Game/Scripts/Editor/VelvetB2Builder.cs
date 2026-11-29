@@ -72,13 +72,14 @@ namespace SuitMerge.EditorTools
                 AssetDatabase.SaveAssets();
                 _log.AppendLine("  = Đã lưu " + ScenePath);
                 Debug.Log(_log.ToString());
-                EditorUtility.DisplayDialog("Velvet B2", "Đã dựng popup Tạm dừng / RỜI VÁN? / CƠ CHẾ MỚI kiểu Velvet.\nBấm Play để thử. Chi tiết xem Console.", "OK");
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B2", "Đã dựng popup Tạm dừng / RỜI VÁN? / CƠ CHẾ MỚI kiểu Velvet.\nBấm Play để thử. Chi tiết xem Console.", "OK");
             }
             catch (Exception e)
             {
                 Debug.LogError(_log.ToString());
                 Debug.LogException(e);
-                EditorUtility.DisplayDialog("Velvet B2", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+                VelvetPopupKit.LastFailed = true;
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B2", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
             }
         }
 

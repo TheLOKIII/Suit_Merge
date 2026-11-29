@@ -117,13 +117,14 @@ namespace SuitMerge.EditorTools
                 AssetDatabase.SaveAssets();
                 _log.AppendLine("  = Đã lưu " + ScenePath);
                 Debug.Log(_log.ToString());
-                EditorUtility.DisplayDialog("Velvet B1", "Đã áp giao diện Velvet cho màn chơi.\nBấm Play để thử. Chi tiết xem Console.", "OK");
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B1", "Đã áp giao diện Velvet cho màn chơi.\nBấm Play để thử. Chi tiết xem Console.", "OK");
             }
             catch (Exception e)
             {
                 Debug.LogError(_log.ToString());
                 Debug.LogException(e);
-                EditorUtility.DisplayDialog("Velvet B1", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+                VelvetPopupKit.LastFailed = true;
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B1", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
             }
         }
 
@@ -148,9 +149,10 @@ namespace SuitMerge.EditorTools
         /// <summary>Prefab ô Velvet (bản sao Cell.prefab): ô lõm / ô trống hẳn, lá 63 giữa ô 75.</summary>
         private static CellView BuildCellPrefab(CardTheme cards)
         {
-            if (File.Exists(CellPrefabPath)) AssetDatabase.DeleteAsset(CellPrefabPath);
-            if (!AssetDatabase.CopyAsset(OldCellPrefabPath, CellPrefabPath)) throw new Exception("Không nhân bản được " + OldCellPrefabPath);
-            var root = PrefabUtility.LoadPrefabContents(CellPrefabPath);
+            // Bước B5: mở nội dung Cell.prefab gốc rồi LƯU ĐÈ lên Cell_Velvet.prefab → giữ nguyên GUID
+            // (trước đây xoá rồi nhân bản lại nên mỗi lần chạy GUID đổi, scene phải lưu lại theo).
+            if (!File.Exists(OldCellPrefabPath)) throw new Exception("Thiếu " + OldCellPrefabPath);
+            var root = PrefabUtility.LoadPrefabContents(OldCellPrefabPath);
             try
             {
                 var cell = root.GetComponent<CellView>();

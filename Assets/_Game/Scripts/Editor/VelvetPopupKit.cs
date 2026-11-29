@@ -29,6 +29,11 @@ namespace SuitMerge.EditorTools
         public static readonly Color TextLabel = new Color32(0xE8, 0xC6, 0xF0, 0xFF);  // nhãn dòng
         public static readonly Color TextValue = new Color32(0xFF, 0xE0, 0x8A, 0xFF);  // số vàng
 
+        /// <summary>Bước B5: đang chạy gộp "Dựng lại tất cả" → các bước không bật hộp thoại riêng.</summary>
+        public static bool Batch;
+        /// <summary>Bước B5: bước vừa chạy bị lỗi (menu gộp dừng lại).</summary>
+        public static bool LastFailed;
+
         public enum ButtonKind { Primary, Secondary, Danger }
         /// <summary>Neutral: khung vàng + ruy băng hồng · Lose: khung + ruy băng xám · Win (B3): khung vàng + ruy băng vàng.</summary>
         public enum Mood { Neutral, Lose, Win }

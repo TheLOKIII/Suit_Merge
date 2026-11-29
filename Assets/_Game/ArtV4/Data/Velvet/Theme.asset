@@ -19,9 +19,9 @@ MonoBehaviour:
   fx: {fileID: 11400000, guid: 19e98fef79aa9184082f4b0faf745dd9, type: 2}
   audio: {fileID: 11400000, guid: 5af15066167507b4fb9c356e07b3debf, type: 2}
   background: {fileID: 21300000, guid: 89ba93300567c6b4dabf6cf6f5ae372a, type: 3}
-  victory: {fileID: 21300000, guid: 3de7b2fe37ebad143a17c29f9cf63f98, type: 3}
-  defeat: {fileID: 21300000, guid: 5da41f9c4a4522e47b828075702dc3a0, type: 3}
-  logo: {fileID: 21300000, guid: 1e7b88054f3d2774da714bbba7ec6c3d, type: 3}
+  victory: {fileID: 0}
+  defeat: {fileID: 0}
+  logo: {fileID: 0}
   royalFace: {fileID: 21300000, guid: 8523cf7fa6d76124289e6b4eb606555b, type: 3}
   boosters:
   - {fileID: 21300000, guid: 4f3e5e190c9c2344aa01e5097fdba84b, type: 3}
@@ -49,8 +49,8 @@ MonoBehaviour:
   progressTrack: {fileID: 21300000, guid: 72997b031625f744991adfe114e3951c, type: 3}
   progressFill: {fileID: 21300000, guid: a36bbfb8ea18efc4487f4a2a631af8bf, type: 3}
   hudPanel: {fileID: 21300000, guid: 3c1d395056900fa48a3c3d632c541e6c, type: 3}
-  coinIcon: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
-  settingsIcon: {fileID: 21300000, guid: e04910715b397534c82a42290756458b, type: 3}
+  coinIcon: {fileID: 0}
+  settingsIcon: {fileID: 0}
   navigationIcons:
   - {fileID: 21300000, guid: 239ba329797e4153ab29e5e8e9bcf2e6, type: 3}
   - {fileID: 21300000, guid: 4c0693977978447ab18e6fc6829f468e, type: 3}
@@ -65,11 +65,11 @@ MonoBehaviour:
   boosterTileSelected: {fileID: 21300000, guid: d81e5462e80a4c18a7e3a9d1dbbac040, type: 3}
   boosterTileDisabled: {fileID: 21300000, guid: 472143fbdf744cbe8ca157925736cc78, type: 3}
   badgeCount: {fileID: 21300000, guid: caa43a5da9d749ff8f1472c8cade9bc3, type: 3}
-  badgeDim: {fileID: 21300000, guid: a527d1bdd91f46e8af82466d60f4a34d, type: 3}
-  badgeCancel: {fileID: 21300000, guid: 2642c7f1881d4956abdb619a3a9d178f, type: 3}
+  badgeDim: {fileID: 0}
+  badgeCancel: {fileID: 0}
   dockSurface: {fileID: 0}
   handStation: {fileID: 21300000, guid: 53d01266e87f42318ddb97f8789e6c03, type: 3}
-  lockIcon: {fileID: 21300000, guid: 36eb0b33137d4e628afb208bf23f1a86, type: 3}
+  lockIcon: {fileID: 0}
   buttonPrimary:
     normal: {fileID: 21300000, guid: b2c67b95176e1c947bec74271b47a4e5, type: 3}
     pressed: {fileID: 21300000, guid: 7d8866e29f2c415e8b8ea6d28efc8cf4, type: 3}
@@ -86,30 +86,30 @@ MonoBehaviour:
     normal: {fileID: 21300000, guid: 0fba31c1c53b4d839c5fbf016995e964, type: 3}
     pressed: {fileID: 21300000, guid: 3e1f4da082db4bb9811641288866488f, type: 3}
     disabled: {fileID: 21300000, guid: 89b44ce4371240369270b88bdba61036, type: 3}
-  pillOn: {fileID: 21300000, guid: 89214e7dde4e44bfa96c7edc587c5a85, type: 3}
-  pillOff: {fileID: 21300000, guid: 7191df4ba5ad450499d4afd2635d61f4, type: 3}
-  popupBody: {fileID: 21300000, guid: a800bbb01b50f8841be8635b7be654c2, type: 3}
-  pauseFace: {fileID: 21300000, guid: 00905a5f8375b34409ff7f440249d99c, type: 3}
-  popupRibbon: {fileID: 21300000, guid: 95814e64a48742e9af9c772f1f5562ef, type: 3}
-  roundButton: {fileID: 21300000, guid: 32235cce1d7a445c9aa46604cd8018ad, type: 3}
-  roundButtonPressed: {fileID: 21300000, guid: 6c4315e2dd8040b396ca6982a30ee5d7, type: 3}
-  levelDone: {fileID: 21300000, guid: dcdb01d93617433b9054ee43f93ad6ac, type: 3}
-  levelCurrent: {fileID: 21300000, guid: d5331080ff3b4528aeb2ab7b8f17a2eb, type: 3}
-  levelOpen: {fileID: 21300000, guid: 59b32db5585e4bdf94854dc78d989a4f, type: 3}
-  levelLocked: {fileID: 21300000, guid: d1f2406a80fc475fa98d36f728574970, type: 3}
+  pillOn: {fileID: 0}
+  pillOff: {fileID: 0}
+  popupBody: {fileID: 0}
+  pauseFace: {fileID: 0}
+  popupRibbon: {fileID: 0}
+  roundButton: {fileID: 0}
+  roundButtonPressed: {fileID: 0}
+  levelDone: {fileID: 0}
+  levelCurrent: {fileID: 0}
+  levelOpen: {fileID: 0}
+  levelLocked: {fileID: 0}
   commonIcons:
   - {fileID: 21300000, guid: 23c0528334db46c8af39fc2810e61e6c, type: 3}
-  - {fileID: 21300000, guid: c80ba2a4409c479fa9e9a2230570037f, type: 3}
-  - {fileID: 21300000, guid: 8415e58228f44aef908593da6d6fe1bf, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 21300000, guid: beedd332cea8493ab476f28e7e4ddc4f, type: 3}
   - {fileID: 21300000, guid: 842718c59b15494bbd5f14930de9134e, type: 3}
   - {fileID: 21300000, guid: 34c6676483d440498e607f8335ec1735, type: 3}
-  - {fileID: 21300000, guid: d9926bb6593a4a8aac9ca7c1a110eb6a, type: 3}
-  - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
-  - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
-  - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
-  - {fileID: 21300000, guid: 5ef887264634d4c40a9f64a01fc0995c, type: 3}
-  - {fileID: 21300000, guid: 587ba7c6e2a27004b8a3a01e307b0c9f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 21300000, guid: 4799ffbfb7e394e4a859087e83212f54, type: 3}
   profilePanel: {fileID: 21300000, guid: 681456c06f6e4481ac5807832a990126, type: 3}
   avatarFrame: {fileID: 21300000, guid: 83fea6153e5d4411a5c1aacac42fa94b, type: 3}
@@ -122,34 +122,34 @@ MonoBehaviour:
   - {fileID: 21300000, guid: aaf84181ff3241af811fc11c1d7b31e2, type: 3}
   - {fileID: 21300000, guid: 0282c1538fba46d4853a79eb4ba66001, type: 3}
   brandLogo: {fileID: 21300000, guid: 82c607d99fe44859b5d16c4b1ce7a84b, type: 3}
-  levelCard: {fileID: 21300000, guid: 3c87a5f4f3b74580942e80a035d28406, type: 3}
-  iconLevel: {fileID: 21300000, guid: f6fe84858d824429bfb9ec8192eb0def, type: 3}
+  levelCard: {fileID: 0}
+  iconLevel: {fileID: 0}
   endlessButton: {fileID: 21300000, guid: d523a1eb24db4a45b0ecead9d986703d, type: 3}
-  iconEndless: {fileID: 21300000, guid: 3a2f8cdac74f47eb8e2f69cea9a6f032, type: 3}
+  iconEndless: {fileID: 0}
   navBar: {fileID: 21300000, guid: 5eca42838e304e5ab137556467197d25, type: 3}
-  navTabSelected: {fileID: 21300000, guid: ca70e513aacf43ca86e1ac9131bf6953, type: 3}
+  navTabSelected: {fileID: 0}
   themePreview: {fileID: 21300000, guid: af3c7fe871564fa0b5e8fe14bed6045b, type: 3}
   themeThumb: {fileID: 21300000, guid: 64985fb4ba244e70938a97521167ad32, type: 3}
   themeTile: {fileID: 21300000, guid: de020f8b52354696bfdc79f72595910d, type: 3}
-  shopCard: {fileID: 21300000, guid: c383fceef25b414a861e28f6fa341179, type: 3}
-  collectionTile: {fileID: 21300000, guid: a5b04620c26b4e9ba5df19b2f588524a, type: 3}
-  collectionTileSelected: {fileID: 21300000, guid: 364db34b810f42c7a74f5f5e74ac2e86, type: 3}
-  previewFrame: {fileID: 21300000, guid: ad337bde1f4a42cf8ff3c813727e4c6e, type: 3}
+  shopCard: {fileID: 0}
+  collectionTile: {fileID: 0}
+  collectionTileSelected: {fileID: 0}
+  previewFrame: {fileID: 0}
   roundClose: {fileID: 21300000, guid: c83e335136a697749b623fb61546c09d, type: 3}
   roundClosePressed: {fileID: 21300000, guid: ed0e1c5523fe11341be9009fce9cfe7e, type: 3}
   toggleTrackOn: {fileID: 21300000, guid: 7d9513e38b22c4d45823cef646d9e3bb, type: 3}
   toggleTrackOff: {fileID: 21300000, guid: fe9c10c0bda3daa41a078d9feb0bff58, type: 3}
   toggleKnob: {fileID: 21300000, guid: 75b0e9c9c5d625145b7782048e13b859, type: 3}
-  settingsRow: {fileID: 21300000, guid: 44188d5fea7b59a4abb985d3df0c9053, type: 3}
+  settingsRow: {fileID: 0}
   iconBadge: {fileID: 21300000, guid: 9f639ca254be6d741a207262608adbca, type: 3}
-  tabOn: {fileID: 21300000, guid: 691df5c4747fc78488fa0fbf7d6bab63, type: 3}
-  tabOff: {fileID: 21300000, guid: 86de340a3d2a1184d8c0a65e286688ea, type: 3}
-  balancePill: {fileID: 21300000, guid: 6c2594f32ee31984f9fc9367a1d59663, type: 3}
+  tabOn: {fileID: 0}
+  tabOff: {fileID: 0}
+  balancePill: {fileID: 0}
   plusButton: {fileID: 21300000, guid: 321e873ec250e264b9d0fc8d31b7bebc, type: 3}
-  packCard: {fileID: 21300000, guid: 8aa5a8133eb692a48b45cc91322cd33d, type: 3}
-  packCardFeatured: {fileID: 21300000, guid: 147aa9b4e2e122e4e9415dbf4aa7f9a2, type: 3}
-  sectionRibbon: {fileID: 21300000, guid: 5cecd75b98e8c5a489bfa1bd1e2c3289, type: 3}
-  timerChip: {fileID: 21300000, guid: 6f5b1666987506d4fa48a95aeef4137d, type: 3}
+  packCard: {fileID: 0}
+  packCardFeatured: {fileID: 0}
+  sectionRibbon: {fileID: 0}
+  timerChip: {fileID: 0}
   iapAccent: {r: 0.957, g: 0.796, b: 0.439, a: 1}
   shopCoins:
   - {fileID: 21300000, guid: e3b69846be57cb4419980247a865a291, type: 3}
@@ -182,6 +182,6 @@ MonoBehaviour:
   shopItemSlot: {fileID: 21300000, guid: a603553230a56ff44b4941aa11fa3b9d, type: 3}
   shopItemTray: {fileID: 21300000, guid: b1ebd9156da0b4e468ea719d9104f13d, type: 3}
   tutorialBubble: {fileID: 21300000, guid: de273d80b0c40214e8538bd5b8e07f33, type: 3}
-  tutorialTail: {fileID: 21300000, guid: 3bec3e4d3d2185a4cae8b64939080ba5, type: 3}
+  tutorialTail: {fileID: 0}
   cellTarget: {fileID: 21300000, guid: 6a8ba8ed0381b6347b6bbeb446c4e6d9, type: 3}
   tutorialText: {r: 0.22745098, g: 0.101960786, b: 0.28235295, a: 1}

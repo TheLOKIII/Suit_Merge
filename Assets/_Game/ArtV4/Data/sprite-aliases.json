@@ -762,7 +762,7 @@
     },
     {
       "from": "Velvet/CardShadow",
-      "to": "_CuChoXoa/Velvet/_Legacy/CardShadow"
+      "to": "Velvet/Card/CardShadow"
     },
     {
       "from": "Velvet/CellEmpty",
@@ -2098,7 +2098,7 @@
     },
     {
       "from": "Velvet/_Legacy/CardShadow",
-      "to": "_CuChoXoa/Velvet/_Legacy/CardShadow"
+      "to": "Velvet/Card/CardShadow"
     },
     {
       "from": "Velvet/_Legacy/Glow",
