@@ -44,6 +44,8 @@ namespace SuitMerge.App
         [SerializeField] private LevelFailPopup levelFailPopup;
         [SerializeField] private UnlockPopup unlockPopup;
         [SerializeField] private SettingsPopup settingsPopup;
+        [Tooltip("Bước B2 (Figma 20): hỏi \"RỜI VÁN?\" khi bấm VỀ HOME trong Tạm dừng. Bỏ trống = về luôn như trước.")]
+        [SerializeField] private LeaveConfirmPopup leavePopup;
 
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
@@ -92,7 +94,12 @@ namespace SuitMerge.App
                 pausePopup.ResumeClicked += ClosePause;
                 pausePopup.RestartClicked += RestartFromPause;
                 pausePopup.SettingsClicked += OpenSettings;
-                pausePopup.HomeClicked += HomeFromPause;
+                pausePopup.HomeClicked += OnPauseHome;
+            }
+            if (leavePopup != null)
+            {
+                leavePopup.StayClicked += OnLeaveStay;
+                leavePopup.LeaveClicked += OnLeaveConfirmed;
             }
             if (levelSelectPopup != null)
             {
@@ -123,7 +130,12 @@ namespace SuitMerge.App
                 pausePopup.ResumeClicked -= ClosePause;
                 pausePopup.RestartClicked -= RestartFromPause;
                 pausePopup.SettingsClicked -= OpenSettings;
-                pausePopup.HomeClicked -= HomeFromPause;
+                pausePopup.HomeClicked -= OnPauseHome;
+            }
+            if (leavePopup != null)
+            {
+                leavePopup.StayClicked -= OnLeaveStay;
+                leavePopup.LeaveClicked -= OnLeaveConfirmed;
             }
             if (levelSelectPopup != null)
             {
@@ -273,7 +285,7 @@ namespace SuitMerge.App
         private void ShowNextUnlock()
         {
             if (unlockPopup == null || _unlockQueue.Count == 0) return;
-            unlockPopup.Show(_unlockQueue.Dequeue());
+            unlockPopup.Show(_unlockQueue.Dequeue(), CurrentLevel != null ? CurrentLevel.Id : 0);
         }
 
         private void RetryLevel()
@@ -317,7 +329,37 @@ namespace SuitMerge.App
             handView.Interactable = false;
             ClearDragFeedback();
             if (hintPointer != null) hintPointer.Hide();
-            pausePopup.Show(_session.Score, Mathf.Max(SaveData.EndlessBest, _session.Score));
+            ShowPausePopup();
+        }
+
+        /// <summary>Bước B2: kiểu Level (bàn giữ nguyên) hoặc Endless (điểm / kỷ lục).</summary>
+        private void ShowPausePopup() =>
+            pausePopup.Show(_session.Score, Mathf.Max(SaveData.EndlessBest, _session.Score), endless: !IsLevel);
+
+        /// <summary>Bước B2: VỀ HOME trong Tạm dừng → hỏi "RỜI VÁN?" trước (không có popup hỏi thì về luôn).</summary>
+        private void OnPauseHome()
+        {
+            if (leavePopup == null)
+            {
+                HomeFromPause();
+                return;
+            }
+            pausePopup.Hide();
+            if (settingsPopup != null) settingsPopup.Hide();
+            leavePopup.Show(endless: !IsLevel);
+        }
+
+        /// <summary>Ở LẠI → quay về popup Tạm dừng.</summary>
+        private void OnLeaveStay()
+        {
+            leavePopup.Hide();
+            ShowPausePopup();
+        }
+
+        private void OnLeaveConfirmed()
+        {
+            leavePopup.Hide();
+            HomeFromPause();
         }
 
         private void ClosePause()
@@ -603,6 +645,7 @@ namespace SuitMerge.App
             if (unlockPopup != null) unlockPopup.HideImmediate();
             if (settingsPopup != null) settingsPopup.HideImmediate();
             if (pairNoSpacePopup != null) pairNoSpacePopup.HideImmediate();
+            if (leavePopup != null) leavePopup.HideImmediate();
         }
 
         private void HandleGameOver()
