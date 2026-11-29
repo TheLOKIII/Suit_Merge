@@ -105,11 +105,11 @@ namespace SuitMerge.EditorTools
             var root = Root(canvas, CompleteName);
             var panel = Panel(root, h, 371f + h / 2f, Mood.Win, "complete.done", "HOÀN THÀNH!");
             TitleShadow(panel, TitleShadowWin, "Title Win");
-            var (rays, confetti, hero) = HeroWithFx(panel, "Velvet/Hero/HeroTrophy", new Rect(115, -195, 200, 200), -285f, -285f);
+            var (rays, confetti, hero) = HeroWithFx(panel, "Velvet/Hero/HeroTrophy", new Rect(115, -163, 200, 200), -253f, -253f); // bản sửa 2: cúp + hiệu ứng hạ 32 cho sát ruy băng
 
-            var level = NewText("Màn", panel, "Màn 09", 31, 90, 368, 28, 19, TextGold);
+            var level = NewText("Màn", panel, "Màn 09", 31, 86, 368, 34, 24, TextGold); // bản sửa 2: chữ 19 → 24
             var stars = new List<Object>();
-            foreach (var r in new[] { new Rect(99, 136, 68, 68), new Rect(171, 120, 84, 84), new Rect(259, 136, 68, 68) })
+            foreach (var r in new[] { new Rect(101, 136, 68, 68), new Rect(173, 120, 84, 84), new Rect(261, 136, 68, 68) } /* bản sửa 2: tâm cụm sao = tâm khung 215 */)
             {
                 var star = NewImage("Sao", panel, S("Velvet/Result/ResultStar_On"), r.x, r.y, r.width, r.height);
                 CenterPivot(star.rectTransform);

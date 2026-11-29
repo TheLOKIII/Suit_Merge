@@ -90,7 +90,8 @@ namespace SuitMerge.EditorTools
 
             string banner = mood == Mood.Lose ? "Lose" : mood == Mood.Win ? "Win" : "Neutral";
             NewImage("Ruy băng", panel, S("Velvet/Popup/PopupTitleBanner_" + banner), -12, -14, 454, 97, sliced: true);
-            var title = NewText("Tiêu đề", panel, titleVi, 36, 8, 358, 51, 32, Color.white);
+            // Bản sửa B3: y 8 → −4 — Baloo 2 có khoảng trên dòng lớn nên chữ hoa ở y 8 nằm thấp hơn tâm mặt ruy băng ~12
+            var title = NewText("Tiêu đề", panel, titleVi, 36, -4, 358, 51, 32, Color.white);
             Localize(title, titleKey);
             return panel;
         }
