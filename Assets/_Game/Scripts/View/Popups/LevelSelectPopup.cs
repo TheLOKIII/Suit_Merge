@@ -17,6 +17,8 @@ namespace SuitMerge.View.Popups
         [SerializeField] private RectTransform gridRoot;
         [SerializeField] private Button levelButtonTemplate;
         [SerializeField] private Button endlessButton;
+        [Tooltip("Bước B4: nút bánh răng mở Cài đặt (tạm, tới bước G chuyển sang màn Home). Bỏ trống = không có.")]
+        [SerializeField] private Button settingsButton;
 
         /// <summary>Animation phần 4: nút sau bật trễ hơn nút trước bao nhiêu giây, và mỗi nút bật trong bao lâu.</summary>
         private const float StaggerStep = 0.03f;
@@ -25,12 +27,15 @@ namespace SuitMerge.View.Popups
         /// <summary>Chọn level (chỉ số 0-based trong danh sách level).</summary>
         public event Action<int> LevelChosen;
         public event Action EndlessChosen;
+        /// <summary>Bước B4: bấm bánh răng.</summary>
+        public event Action SettingsClicked;
 
         private readonly List<Button> _buttons = new List<Button>();
 
         private void Awake()
         {
             endlessButton.onClick.AddListener(() => EndlessChosen?.Invoke());
+            if (settingsButton != null) settingsButton.onClick.AddListener(() => SettingsClicked?.Invoke());
             levelButtonTemplate.gameObject.SetActive(false);
         }
 

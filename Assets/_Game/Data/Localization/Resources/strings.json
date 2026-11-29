@@ -112,5 +112,12 @@
   "newbest.title":       { "vi": "KỶ LỤC MỚI!",         "en": "NEW BEST!" },
   "newbest.sub":         { "vi": "Bạn vừa vượt thành tích trước", "en": "You beat your previous best" },
   "label.old_best":      { "vi": "Kỷ lục cũ",           "en": "Previous best" },
-  "hud.bar_goal":        { "vi": "MỤC TIÊU ĐIỂM  {0}",  "en": "SCORE GOAL  {0}" }
+  "hud.bar_goal":        { "vi": "MỤC TIÊU ĐIỂM  {0}",  "en": "SCORE GOAL  {0}" },
+  "settings.music_bg":   { "vi": "Nhạc nền",            "en": "Music" },
+  "settings.vibrate":    { "vi": "Rung",                "en": "Vibration" },
+  "settings.terms":      { "vi": "Điều khoản · Quyền riêng tư · Hỗ trợ", "en": "Terms · Privacy · Support" },
+  "settings.version":    { "vi": "Phiên bản {0} · ID {1}", "en": "Version {0} · ID {1}" },
+  "lang.title":          { "vi": "NGÔN NGỮ",            "en": "LANGUAGE" },
+  "lang.button":         { "vi": "{0} ›",               "en": "{0} ›" },
+  "btn.done":            { "vi": "XONG",                "en": "DONE" }
 }

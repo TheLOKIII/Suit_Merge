@@ -116,6 +116,7 @@ namespace SuitMerge.App
             {
                 levelSelectPopup.LevelChosen += OnLevelChosen;
                 levelSelectPopup.EndlessChosen += OnPlayAgain;
+                levelSelectPopup.SettingsClicked += OpenSettings;
             }
             if (levelCompletePopup != null)
             {
@@ -166,6 +167,7 @@ namespace SuitMerge.App
             {
                 levelSelectPopup.LevelChosen -= OnLevelChosen;
                 levelSelectPopup.EndlessChosen -= OnPlayAgain;
+                levelSelectPopup.SettingsClicked -= OpenSettings;
             }
             if (levelCompletePopup != null)
             {

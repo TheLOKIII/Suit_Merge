@@ -515,6 +515,7 @@ namespace SuitMerge.View.Animation
             var group = text.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             AudioService.Play(SfxId.Win, vary: false);
+            Haptics.Pulse(); // bước B4: rung khi thắng
 
             if (fxTheme != null && fxTheme.flash != null && fxLayer != null)
             {
@@ -555,6 +556,7 @@ namespace SuitMerge.View.Animation
         public IEnumerator PlayLose()
         {
             AudioService.Play(SfxId.Lose, vary: false);
+            Haptics.Pulse(); // bước B4: rung khi thua
             if (!FxSettings.Reduced)
             {
                 var cards = new List<RectTransform>();
@@ -759,6 +761,7 @@ namespace SuitMerge.View.Animation
             Vector3 at = boardView.CellCenterWorld(anchor);
             int level = Mathf.Min(step, 5);
             AudioService.Play(SfxId.Combo, pitch: 1f + 0.12f * (Mathf.Min(step, 7) - 2), vary: false);
+            if (step >= 3) Haptics.Pulse(); // bước B4: rung từ COMBO ×3
             float scale = level <= 2 ? 1f : level == 3 ? 1.2f : level == 4 ? 1.5f : 1.65f;
             Color color = level >= 4 ? GoldColor : ComboColor;
             // Bước 4.5: chữ Figma "COMBO ×k!" có bóng; FxTheme cũ → chữ cũ
@@ -830,6 +833,7 @@ namespace SuitMerge.View.Animation
             if (hitStop) yield return HitStop(aceHitStop);
             if (king != null) Despawn(king.gameObject);
             AudioService.Play(SfxId.Ace, vary: false);
+            Haptics.Pulse(); // bước B4: rung khi tạo lá Át
             if (fxTheme.ring != null) StartCoroutine(Fx.Ring(fxTheme.ring, top, GoldColor, size, size * 4f, Scaled(0.45f)));
             if (fxTheme.spark != null) Fx.Burst(fxTheme.spark, top, GoldColor, Spray(14, 18f, 34f, 300f, 560f, 250f, 0.7f));
             Confetti(top);
