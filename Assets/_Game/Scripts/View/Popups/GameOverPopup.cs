@@ -12,6 +12,8 @@ namespace SuitMerge.View.Popups
     /// Khi hiện: nền mờ dần lên, khung bật nhẹ (0.85 → 1).
     /// Bước 4.5: khung Figma "HẾT CHỖ!" · ĐIỂM · KỶ LỤC · Kỷ lục mới! · CHƠI LẠI · VỀ MÀN CHÍNH (nút này không bắt buộc).
     /// Animation phần 1: dùng chung <see cref="PopupView"/> (hiện / đóng có animation) thay cho code hiện riêng trước đây.
+    /// Bước B3 (Velvet): 1 code cho 2 popup — Figma 22 KẾT THÚC (Điểm / Kỷ lục) và 23 KỶ LỤC MỚI! (Điểm / Kỷ lục cũ,
+    /// bật <c>showPreviousBest</c>). Nhãn "Kỷ lục mới!" không bắt buộc.
     /// </summary>
     public class GameOverPopup : PopupView
     {
@@ -22,6 +24,11 @@ namespace SuitMerge.View.Popups
         [SerializeField] private Button playAgainButton;
         [Header("Bước 4.5")]
         [SerializeField] private Button homeButton;
+        [Header("Velvet (bước B3)")]
+        [Tooltip("Bật = ô kỷ lục hiện KỶ LỤC CŨ (popup 23 KỶ LỤC MỚI!). Tắt = kỷ lục hiện tại.")]
+        [SerializeField] private bool showPreviousBest;
+        [Tooltip("Popup 23 bật tại chỗ như popup thắng thay vì trượt lên như popup thua.")]
+        [SerializeField] private bool celebrate;
 
         /// <summary>Người chơi bấm PLAY AGAIN.</summary>
         public event Action PlayAgainClicked;
@@ -29,7 +36,7 @@ namespace SuitMerge.View.Popups
         public event Action HomeClicked;
 
         /// <summary>Animation phần 4: popup thua trượt từ dưới lên.</summary>
-        protected override bool SlideIn => true;
+        protected override bool SlideIn => !celebrate;
 
         private void Awake()
         {
@@ -37,13 +44,16 @@ namespace SuitMerge.View.Popups
             if (homeButton != null) homeButton.onClick.AddListener(() => HomeClicked?.Invoke());
         }
 
-        public void Show(int score, int best, bool isNewBest)
+        public void Show(int score, int best, bool isNewBest) => Show(score, best, isNewBest, best);
+
+        /// <summary>Bước B3: <paramref name="previousBest"/> = kỷ lục trước ván này (popup 23 hiện "Kỷ lục cũ").</summary>
+        public void Show(int score, int best, bool isNewBest, int previousBest)
         {
             string s = Loc.Number(score);
             scoreText.text = s;
             if (scoreShadowText != null) scoreShadowText.text = s;
-            bestText.text = Loc.Number(best);
-            newBestLabel.SetActive(isNewBest);
+            bestText.text = Loc.Number(showPreviousBest ? previousBest : best);
+            if (newBestLabel != null) newBestLabel.SetActive(isNewBest);
             Open();
         }
     }

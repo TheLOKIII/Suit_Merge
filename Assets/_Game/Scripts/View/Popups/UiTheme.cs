@@ -34,6 +34,10 @@ namespace SuitMerge.View.Popups
         public Sprite goalSigilHeart, goalSigilDiamond, goalSigilClub, goalSigilSpade;
         public Sprite goalStone, goalIce, goalFaceDown, goalBomb;
 
+        [Header("Bước B3 (Velvet, Figma 21): dấu cuối hàng mục tiêu ở màn thua · trống = dùng goalCheck / không dấu")]
+        public Sprite goalRowDone;
+        public Sprite goalRowMissed;
+
         [Header("Nút (9-slice)")]
         public Sprite buttonTeal;
         public Sprite buttonPink;

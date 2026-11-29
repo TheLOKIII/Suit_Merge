@@ -47,6 +47,12 @@ namespace SuitMerge.App
         [Tooltip("Bước B2 (Figma 20): hỏi \"RỜI VÁN?\" khi bấm VỀ HOME trong Tạm dừng. Bỏ trống = về luôn như trước.")]
         [SerializeField] private LeaveConfirmPopup leavePopup;
 
+        [Header("Màn kết quả Velvet (bước B3) — bỏ trống = dùng popup ở trên")]
+        [Tooltip("Figma 25 HẾT CHỖ: Level thua vì bàn đầy / khối đôi hết chỗ. Bỏ trống = popup thua chung (levelFailPopup).")]
+        [SerializeField] private LevelFailPopup levelNoSpacePopup;
+        [Tooltip("Figma 23 KỶ LỤC MỚI!: Endless kết thúc với điểm vượt kỷ lục. Bỏ trống = gameOverPopup.")]
+        [SerializeField] private GameOverPopup newBestPopup;
+
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
         [SerializeField] private PairNoSpacePopup pairNoSpacePopup;
@@ -88,6 +94,11 @@ namespace SuitMerge.App
             if (pairNoSpacePopup != null) pairNoSpacePopup.GiveUpClicked += OnPairGiveUp;
             gameOverPopup.PlayAgainClicked += OnPlayAgain;
             gameOverPopup.HomeClicked += OnHome;
+            if (newBestPopup != null)
+            {
+                newBestPopup.PlayAgainClicked += OnPlayAgain;
+                newBestPopup.HomeClicked += OnHome;
+            }
             if (menuButton != null) menuButton.onClick.AddListener(OpenPause);
             if (pausePopup != null)
             {
@@ -106,11 +117,20 @@ namespace SuitMerge.App
                 levelSelectPopup.LevelChosen += OnLevelChosen;
                 levelSelectPopup.EndlessChosen += OnPlayAgain;
             }
-            if (levelCompletePopup != null) levelCompletePopup.ContinueClicked += NextLevel;
+            if (levelCompletePopup != null)
+            {
+                levelCompletePopup.ContinueClicked += NextLevel;
+                levelCompletePopup.HomeClicked += OnHome;
+            }
             if (levelFailPopup != null)
             {
                 levelFailPopup.RetryClicked += RetryLevel;
                 levelFailPopup.GiveUpClicked += OnHome;
+            }
+            if (levelNoSpacePopup != null)
+            {
+                levelNoSpacePopup.RetryClicked += RetryLevel;
+                levelNoSpacePopup.GiveUpClicked += OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed += ShowNextUnlock;
             Loc.Changed += OnLanguageChanged;
@@ -124,6 +144,11 @@ namespace SuitMerge.App
             if (pairNoSpacePopup != null) pairNoSpacePopup.GiveUpClicked -= OnPairGiveUp;
             gameOverPopup.PlayAgainClicked -= OnPlayAgain;
             gameOverPopup.HomeClicked -= OnHome;
+            if (newBestPopup != null)
+            {
+                newBestPopup.PlayAgainClicked -= OnPlayAgain;
+                newBestPopup.HomeClicked -= OnHome;
+            }
             if (menuButton != null) menuButton.onClick.RemoveListener(OpenPause);
             if (pausePopup != null)
             {
@@ -142,11 +167,20 @@ namespace SuitMerge.App
                 levelSelectPopup.LevelChosen -= OnLevelChosen;
                 levelSelectPopup.EndlessChosen -= OnPlayAgain;
             }
-            if (levelCompletePopup != null) levelCompletePopup.ContinueClicked -= NextLevel;
+            if (levelCompletePopup != null)
+            {
+                levelCompletePopup.ContinueClicked -= NextLevel;
+                levelCompletePopup.HomeClicked -= OnHome;
+            }
             if (levelFailPopup != null)
             {
                 levelFailPopup.RetryClicked -= RetryLevel;
                 levelFailPopup.GiveUpClicked -= OnHome;
+            }
+            if (levelNoSpacePopup != null)
+            {
+                levelNoSpacePopup.RetryClicked -= RetryLevel;
+                levelNoSpacePopup.GiveUpClicked -= OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed -= ShowNextUnlock;
             Loc.Changed -= OnLanguageChanged;
@@ -584,7 +618,7 @@ namespace SuitMerge.App
             else
             {
                 Debug.Log($"[Suit Merge] Level {level.Id} THUA ({_session.LoseReason}) — điểm {_session.Score}");
-                levelFailPopup.Show(_session.LoseReason, _session.Goals);
+                ShowLevelFail();
             }
         }
 
@@ -611,7 +645,7 @@ namespace SuitMerge.App
         private void OnPairGiveUp()
         {
             pairNoSpacePopup.Hide();
-            if (IsLevel) levelFailPopup.Show(_session.LoseReason, _session.Goals);
+            if (IsLevel) ShowLevelFail();
             else HandleGameOver();
         }
 
@@ -634,6 +668,17 @@ namespace SuitMerge.App
             if (eventPlayer != null) eventPlayer.StopAll();
         }
 
+        /// <summary>
+        /// Popup thua Level. Bước B3: hết lá → 21 HẾT BÀI (levelFailPopup, có hàng mục tiêu);
+        /// bàn đầy / khối đôi hết chỗ → 25 HẾT CHỖ (levelNoSpacePopup, nếu có).
+        /// </summary>
+        private void ShowLevelFail()
+        {
+            LoseReason reason = _session.LoseReason;
+            LevelFailPopup popup = reason != LoseReason.OutOfCards && levelNoSpacePopup != null ? levelNoSpacePopup : levelFailPopup;
+            popup.Show(reason, _session.Goals, CurrentLevel?.Id ?? 0);
+        }
+
         /// <summary>Tắt NGAY mọi popup, không animation (chơi lại / đổi level / về bảng chọn level — Animation phần 1).</summary>
         private void HideAllPopups()
         {
@@ -646,15 +691,19 @@ namespace SuitMerge.App
             if (settingsPopup != null) settingsPopup.HideImmediate();
             if (pairNoSpacePopup != null) pairNoSpacePopup.HideImmediate();
             if (leavePopup != null) leavePopup.HideImmediate();
+            if (levelNoSpacePopup != null) levelNoSpacePopup.HideImmediate();
+            if (newBestPopup != null) newBestPopup.HideImmediate();
         }
 
         private void HandleGameOver()
         {
             handView.Interactable = false;
             int score = _session.Score;
+            int previousBest = SaveData.EndlessBest; // bước B3: popup 23 hiện "Kỷ lục cũ"
             bool isNewBest = SaveData.SubmitEndlessScore(score);
             Debug.Log($"[Suit Merge] Hết chỗ — điểm {score}, kỷ lục {SaveData.EndlessBest}{(isNewBest ? " (mới!)" : "")}, seed {_session.Seed}");
-            gameOverPopup.Show(score, SaveData.EndlessBest, isNewBest);
+            GameOverPopup popup = isNewBest && newBestPopup != null ? newBestPopup : gameOverPopup;
+            popup.Show(score, SaveData.EndlessBest, isNewBest, previousBest);
         }
 
         private GameConfig LoadConfig()
