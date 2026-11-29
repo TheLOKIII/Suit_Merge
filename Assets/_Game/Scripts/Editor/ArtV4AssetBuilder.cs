@@ -19,7 +19,18 @@ namespace SuitMerge.EditorTools
         private const string Root="Assets/_Game/ArtV4/";
         [Serializable] private class ImportSpec { public SpriteSpec[] sprites; }
         [Serializable] private class SpriteSpec { public string path; public float[] border; public int pixelsPerUnit; }
-        private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+name+".png");
+        // Đợt 23 (27/11): ảnh Velvet + Common đã xếp vào thư mục con theo nhóm component Figma.
+        // Tên cũ vẫn dùng được: tra Data/sprite-aliases.json (tên cũ → đường dẫn mới trong Images/).
+        [Serializable] private class SpriteAlias { public string from; public string to; }
+        [Serializable] private class SpriteAliasList { public SpriteAlias[] aliases; }
+        private static System.Collections.Generic.Dictionary<string,string> aliasMap;
+        private static Sprite Sprite(string name)
+        {
+            var s=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+name+".png"); if(s!=null)return s;
+            if(aliasMap==null){ aliasMap=new System.Collections.Generic.Dictionary<string,string>(); string ap=Root+"Data/sprite-aliases.json";
+                if(File.Exists(ap)) foreach(var a in JsonUtility.FromJson<SpriteAliasList>(File.ReadAllText(ap)).aliases) aliasMap[a.from]=a.to; }
+            return aliasMap.TryGetValue(name,out var to)?AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+to+".png"):null;
+        }
         private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+theme+"/"+name+".ogg"); // bộ âm v2 (Tools/audio)
         private static T Data<T>(string path,string source=null) where T:ScriptableObject
         {
@@ -32,7 +43,7 @@ namespace SuitMerge.EditorTools
         [MenuItem("Suit Merge/Art v4/Build asset pack and preview")]
         public static void Build()
         {
-            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport); aliasMap=null;
             var specs=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/import-specs.json"));
             var borders=specs.sprites.ToDictionary(s=>s.path,s=>new Vector4(s.border[0],s.border[1],s.border[2],s.border[3]));
             var native=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/native-imports.json")).sprites.ToDictionary(s=>s.path,s=>s.pixelsPerUnit);
