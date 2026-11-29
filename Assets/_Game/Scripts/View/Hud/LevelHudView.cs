@@ -102,7 +102,7 @@ namespace SuitMerge.View.Hud
                 if (i == _barGoal) item.gameObject.SetActive(false);
                 _goals.Add(item);
             }
-            if (scoreBar != null) scoreBar.SetTarget(scoreIndex >= 0 ? goals[scoreIndex].Goal.Target : 0);
+            if (scoreBar != null) scoreBar.SetTarget(scoreIndex >= 0 ? goals[scoreIndex].Goal.Target : 0, isGoal: true);
             RefreshLanguage();
             SetDeck(deck, animate: false);
         }

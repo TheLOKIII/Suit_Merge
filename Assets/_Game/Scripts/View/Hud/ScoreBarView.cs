@@ -23,6 +23,7 @@ namespace SuitMerge.View.Hud
 
         private int _score;
         private int _target;
+        private bool _isGoal;
         private Coroutine _stamp;
 
         /// <summary>Thanh đang hiện.</summary>
@@ -35,9 +36,11 @@ namespace SuitMerge.View.Hud
         /// Mức cần đạt. <paramref name="target"/> ≤ 0: ẩn thanh, trừ khi <paramref name="alwaysVisible"/>
         /// (Endless chưa có kỷ lục → chỉ ghi điểm, thanh rỗng).
         /// </summary>
-        public void SetTarget(int target, bool alwaysVisible = false)
+        /// <param name="isGoal">Bản sửa B3: thanh là MỤC TIÊU ĐIỂM của level → chữ "MỤC TIÊU ĐIỂM  1.240 / 2.800".</param>
+        public void SetTarget(int target, bool alwaysVisible = false, bool isGoal = false)
         {
             _target = Mathf.Max(0, target);
+            _isGoal = isGoal;
             bool on = _target > 0 || alwaysVisible;
             if (gameObject.activeSelf != on) gameObject.SetActive(on);
             Redraw();
@@ -86,8 +89,9 @@ namespace SuitMerge.View.Hud
                 if (fill.gameObject.activeSelf != show) fill.gameObject.SetActive(show);
                 fill.sizeDelta = new Vector2(Mathf.Lerp(minWidth, fullWidth, k), fill.sizeDelta.y);
             }
-            if (label != null)
-                label.text = _target > 0 ? Loc.Number(_score) + " / " + Loc.Number(_target) : Loc.Number(_score);
+            if (label == null) return;
+            string value = _target > 0 ? Loc.Number(_score) + " / " + Loc.Number(_target) : Loc.Number(_score);
+            label.text = _isGoal && _target > 0 ? Loc.Format("hud.bar_goal", value) : value;
         }
     }
 }

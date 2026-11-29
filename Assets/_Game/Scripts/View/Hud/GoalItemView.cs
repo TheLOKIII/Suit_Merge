@@ -190,7 +190,7 @@ namespace SuitMerge.View.Hud
             _icon = iconRoot;
             var le = iconRoot.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = le.preferredHeight = icon;
-            BuildIcon(iconRoot, theme, goal, icon);
+            BuildIcon(iconRoot, theme, goal, icon, chip: true);
 
             _check = NewImage("Check", iconRoot, theme.goalCheck);
             RectTransform c = _check.rectTransform;
@@ -216,7 +216,7 @@ namespace SuitMerge.View.Hud
             _icon = iconRoot;
             float icon = goal.Type == GoalType.Score ? 48f : 44f;
             PlaceTopLeft(iconRoot, 42f - icon / 2f, 28f - icon / 2f, icon, icon);
-            BuildIcon(iconRoot, theme, goal, icon);
+            BuildIcon(iconRoot, theme, goal, icon, chip: true); // bản sửa B3: cùng tỉ lệ lá nhỏ như ô MỤC TIÊU
 
             _label = NewText("Tên", transform, theme, RowName(goal), 19f, RowText);
             PlaceTopLeft(_label.rectTransform, 74f, 0f, 160f, RowHeight);
@@ -257,30 +257,33 @@ namespace SuitMerge.View.Hud
         }
 
         /// <summary>Icon theo loại mục tiêu: lá trống chỉ ghi rank X · Ace · vòng tròn chất · ngôi sao (điểm / M6).</summary>
-        private static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size)
+        /// <param name="chip">Bản sửa B3: ô MỤC TIÊU / hàng màn thua Velvet (Figma 46: lá 30,875 trong ô 38, số 19) — lá nhỏ hơn để không sát chữ MỤC TIÊU.</param>
+        private static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size, bool chip = false)
         {
             float inner = size * 60f / 64f; // Figma: lá 60 trong ô 64
+            float card = chip ? size * 30.875f / 38f : inner; // icon lá bài (Tạo lá / Ace)
+            float rankScale = chip ? 19f / 30.875f : 0.7f;
             switch (goal.Type)
             {
                 case GoalType.CreateRank when theme.cardBlank != null && goal.Rank >= RankUtil.Lowest && goal.Rank <= RankUtil.HighestOnBoard:
                 {
                     // Mục tiêu tính lá rank X thuộc chất nào cũng được → không vẽ chất để khỏi hiểu nhầm (Figma vẽ 9♠)
                     Image bg = NewImage("Card", root, theme.cardBlank);
-                    Center(bg.rectTransform, inner);
+                    Center(bg.rectTransform, card);
                     string label = goal.Rank.ToLabel();
-                    TextMeshProUGUI r = NewText("Rank", root, theme, label, inner * (label.Length > 1 ? 0.6f : 0.7f), UiTheme.TextDark);
+                    TextMeshProUGUI r = NewText("Rank", root, theme, label, card * rankScale * (label.Length > 1 ? 0.86f : 1f), UiTheme.TextDark);
                     if (theme.rankFont != null) r.font = theme.rankFont;
-                    Center(r.rectTransform, inner);
+                    Center(r.rectTransform, card);
                     r.alignment = TextAlignmentOptions.Center;
                     break;
                 }
                 case GoalType.Ace:
                 {
                     Image bg = NewImage("Card", root, theme.cardBlank);
-                    Center(bg.rectTransform, inner);
-                    TextMeshProUGUI a = NewText("A", root, theme, "A", inner * 0.75f, UiTheme.TextAcePurple);
+                    Center(bg.rectTransform, card);
+                    TextMeshProUGUI a = NewText("A", root, theme, "A", card * (chip ? 0.62f : 0.75f), UiTheme.TextAcePurple);
                     if (theme.rankFont != null) a.font = theme.rankFont;
-                    Center(a.rectTransform, inner);
+                    Center(a.rectTransform, card);
                     a.alignment = TextAlignmentOptions.Center;
                     break;
                 }
