@@ -17,10 +17,18 @@ MonoBehaviour:
   invalid: {fileID: 8300000, guid: 39f68475add8481a859daa940a44ad1e, type: 3}
   rotate: {fileID: 8300000, guid: e4483edce6864c1390c29355b866d251, type: 3}
   button: {fileID: 8300000, guid: 2f3d822c37fa4e6facaaac48ca21ed71, type: 3}
+  toggleOn: {fileID: 8300000, guid: 5711caff7a24468089dc245ef3fe931d, type: 3}
+  toggleOff: {fileID: 8300000, guid: a96d4c931b5a4ba39157af0e4554ef97, type: 3}
   merge: {fileID: 8300000, guid: db2db62c41a54e16a447b97788f2977f, type: 3}
   create: {fileID: 8300000, guid: 59b1537e365f47f6a06bf79508da808f, type: 3}
   combo: {fileID: 8300000, guid: bec88a5803c44e09834b159ef1ba1d71, type: 3}
   draw: {fileID: 8300000, guid: 6ab5b9189b514aa3a1bb8b75aed44430, type: 3}
+  tierUp: {fileID: 8300000, guid: 900fb5abc2114db6af03fec74859db8b, type: 3}
+  stamp: {fileID: 8300000, guid: f599ef23f7224b16b2c2ef6061ebf77e, type: 3}
+  diamond: {fileID: 8300000, guid: a32e3a2c506a4142b17db038476da3fc, type: 3}
+  heartStep: {fileID: 8300000, guid: 2ef93a47351f45d18c04d5376832c58b, type: 3}
+  club: {fileID: 8300000, guid: f353333c15ab427f897310820b92529f, type: 3}
+  spade: {fileID: 8300000, guid: 07ffefbcaa7c4c70ab5a0aa642674ced, type: 3}
   ace: {fileID: 8300000, guid: 8d076d64ad34415b8966894850e19463, type: 3}
   goalStep: {fileID: 8300000, guid: 54748c6628b8433196b41b8583add301, type: 3}
   goalDone: {fileID: 8300000, guid: 1f875953c87840158fba60b77cf89647, type: 3}
@@ -28,6 +36,19 @@ MonoBehaviour:
   win: {fileID: 8300000, guid: 0a3e05e265f343e5bdff783226e61e61, type: 3}
   lose: {fileID: 8300000, guid: 196a591a6c8040d8bc92673372b849ca, type: 3}
   unlock: {fileID: 8300000, guid: 06b0a8e4e2c741129ec72262791be422, type: 3}
+  boosterUndo: {fileID: 8300000, guid: ebd3f843a30740739f720c6f1e15e161, type: 3}
+  boosterSwap: {fileID: 8300000, guid: 64e715082e1d4b7cafb4cef48e9a7396, type: 3}
+  boosterHammerReady: {fileID: 8300000, guid: d7dc61f5362840ad97e6c55d183e8157, type: 3}
+  boosterHammerHit: {fileID: 8300000, guid: b4ebbf08f00d4c40b8ffd4be416cee5c, type: 3}
+  boosterJoker: {fileID: 8300000, guid: fba83f2bea4f4f83823ab5ab952e332e, type: 3}
+  boosterDenied: {fileID: 8300000, guid: 51ab7cd01ec1468aa0fa838aacf29e1d, type: 3}
+  stoneHit: {fileID: 8300000, guid: e4e80ee9e85a469eb0d1d1318158b867, type: 3}
+  stoneBreak: {fileID: 8300000, guid: a9aea01d0b9e4bad82e0b30dcf8eaf8b, type: 3}
+  coinGain: {fileID: 8300000, guid: 1600b11d04cb4976a1f270c0fa039abb, type: 3}
+  purchase: {fileID: 8300000, guid: b25bb5e2ce674550a53d265277f103da, type: 3}
+  themeEquip: {fileID: 8300000, guid: db6ac4e236824cd7a8c5daed6b3b0f2e, type: 3}
+  chestOpen: {fileID: 8300000, guid: 2846494ba8b74ba1932f655f6bdd1d34, type: 3}
   music: {fileID: 8300000, guid: a281223116f94487b305b742ed4e80ec, type: 3}
   sfxVolume: 0.8
-  musicVolume: 0.35
+  musicVolume: 0.28
+  duckDb: -10

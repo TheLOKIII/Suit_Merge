@@ -708,6 +708,18 @@ namespace SuitMerge.View.Animation
             }
         }
 
+        /// <summary>
+        /// Bước Âm thanh: âm 4 chất lấy từ bảng âm (SfxTheme); bảng âm không có ô đó thì dùng ô cũ trong FxTheme.
+        /// </summary>
+        private void PlaySuitSfx(SfxId id, AudioClip fallback, float pitch = 1f)
+        {
+            if (AudioService.Has(id)) AudioService.Play(id, pitch, vary: false);
+            else if (fallback != null && fxTheme != null) Sfx.Play(fallback, fxTheme.volume, pitch);
+        }
+
+        /// <summary>Lá rank này là lá đầu của một bậc mặt bài mới (6 = bậc 2, J = bậc 3; khớp <c>CardTheme.GetFace</c>).</summary>
+        private static bool EntersTier(Rank rank) => rank == Rank.Six || rank == Rank.Jack;
+
         private IEnumerator FadeAndDespawn(CanvasGroup group, float from, float duration)
         {
             yield return Tween.Fade(group, from, 0f, duration);
@@ -733,6 +745,7 @@ namespace SuitMerge.View.Animation
             cell.ShowCard(shown);
             CreatedRing(cell, created.Card);
             AudioService.Play(SfxId.Create);
+            if (EntersTier(shown.Rank)) AudioService.Play(SfxId.TierUp, vary: false); // bước Âm thanh: lá lên bậc mới
             if (showScore)
                 StartCoroutine(FloatText("+" + created.ScoreGained, cell.CenterWorld, scoreTextSize, ScoreTextColor,
                     Scaled(scoreTextDuration), popScale: 1f, startOffset: 0f));
@@ -829,7 +842,7 @@ namespace SuitMerge.View.Animation
             });
 
             // 2. NỔ
-            if (fxTheme.stamp != null) Sfx.Play(fxTheme.stamp, fxTheme.volume);
+            PlaySuitSfx(SfxId.Stamp, fxTheme != null ? fxTheme.stamp : null);
             if (hitStop) yield return HitStop(aceHitStop);
             if (king != null) Despawn(king.gameObject);
             AudioService.Play(SfxId.Ace, vary: false);
@@ -1107,7 +1120,7 @@ namespace SuitMerge.View.Animation
             Color color = SuitColor(suit);
             Vector3 center = boardView.CellCenterWorld(cell);
             float size = CellSize(cell);
-            if (fxTheme != null) Sfx.Play(fxTheme.stamp, fxTheme.volume);
+            PlaySuitSfx(SfxId.Stamp, fxTheme != null ? fxTheme.stamp : null);
 
             if (hitStop) yield return HitStop();
 
@@ -1231,7 +1244,7 @@ namespace SuitMerge.View.Animation
             Vector3 center = boardView.CellCenterWorld(e.Cell);
             yield return PlayActivation(Suit.Diamond, e.Cell, shakeLight);
             SuitBadge(fxTheme != null ? fxTheme.badgeDiamond : null, Loc.Format("fx.diamond", e.Multiplier), e.Cell, diamondBadgeTextSize);
-            if (fxTheme != null) Sfx.Play(fxTheme.diamond, fxTheme.volume);
+            PlaySuitSfx(SfxId.Diamond, fxTheme != null ? fxTheme.diamond : null);
 
             Fx.Burst(SuitSprite(Suit.Diamond), center, Color.white, Spray(14, 18f, 30f, 260f, 480f, 700f, 0.75f));
             if (fxTheme != null) Fx.Burst(fxTheme.spark, center, color, Spray(10, 16f, 32f, 180f, 380f, 150f, 0.6f));
@@ -1305,7 +1318,8 @@ namespace SuitMerge.View.Animation
                     Rank nextRank = changes ? rank.Next() : rank;
                     float tilt = j % 2 == 0 ? 8f : -8f;
                     bool swapped = false;
-                    if (fxTheme != null) Sfx.Play(fxTheme.heartStep, fxTheme.volume, 1f + 0.12f * j);
+                    PlaySuitSfx(SfxId.HeartStep, fxTheme != null ? fxTheme.heartStep : null, 1f + 0.12f * j);
+                    if (changes && EntersTier(nextRank)) AudioService.Play(SfxId.TierUp, vary: false); // bước Âm thanh
                     Fx.Burst(SuitSprite(Suit.Heart), center, Color.white, Spray(3, 14f, 22f, 60f, 130f, -160f, 0.6f, 90f, 80f, 90f));
                     yield return Tween.Run(Scaled(heartJumpDuration), k =>
                     {
@@ -1353,7 +1367,7 @@ namespace SuitMerge.View.Animation
         {
             Color color = SuitColor(Suit.Club);
             yield return PlayActivation(Suit.Club, club.Origin, shakeLight);
-            if (fxTheme != null) Sfx.Play(fxTheme.club, fxTheme.volume);
+            PlaySuitSfx(SfxId.Club, fxTheme != null ? fxTheme.club : null);
 
             if (!club.SpawnCell.HasValue)
             {
@@ -1469,9 +1483,9 @@ namespace SuitMerge.View.Animation
             RestoreMoved();
 
             // Nổ
+            PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null);
             if (fxTheme != null)
             {
-                Sfx.Play(fxTheme.spade, fxTheme.volume);
                 StartCoroutine(Fx.Ring(fxTheme.ring, center, color, size, size * 4.4f, Scaled(spadeBlastDuration * 0.8f)));
                 Fx.Burst(fxTheme.spark, center, color, Spray(12, 16f, 30f, 300f, 520f, 200f, 0.6f));
             }

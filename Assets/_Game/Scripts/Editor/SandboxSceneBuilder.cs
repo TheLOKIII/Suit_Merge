@@ -108,6 +108,7 @@ namespace SuitMerge.EditorTools
                 SetRef(player, "boardView", boardView);
                 SetRef(player, "handView", handView);
                 SetRef(player, "hudView", hudView);
+                SetRef(player, "sfxTheme", AssetDatabase.LoadAssetAtPath<SfxTheme>(AnimationSceneBuilder.AudioThemePath)); // bước Âm thanh
                 SetRef(player, "flyingCardPrefab", cardPrefab);
                 SetRef(player, "font", font);
                 log.AppendLine("  + Lớp Fx + EventPlayer");

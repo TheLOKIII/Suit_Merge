@@ -80,9 +80,12 @@ namespace SuitMerge.EditorTools
                 ui.goalScore=Sprite(key+"/GoalScore");ui.goalCheck=Sprite(key+"/GoalCheck");ui.goalDiamond=Sprite(key+"/GoalSuitD");ui.goalClub=Sprite(key+"/GoalSuitC");ui.goalSpade=Sprite(key+"/GoalSuitS");ui.goalHeart=Sprite(key+"/GoalSuitH");
                 ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");
                 ui.goalStone=Sprite(key+"/GoalStone");ui.goalIce=Sprite(key+"/GoalIce");ui.goalFaceDown=Sprite(key+"/GoalFaceDown");ui.goalBomb=Sprite(key+"/GoalBomb");
-                var audio=Data<SfxTheme>(dir+"/Audio.asset","Assets/_Game/Data/Theme/SfxTheme.asset");
-                foreach(var f in new[]{"pick","place","invalid","rotate","button","merge","create","combo","draw","ace","goalStep","goalDone","popupOpen","win","lose","unlock","music"}){
-                    var clip=Audio(key,char.ToUpper(f[0])+f.Substring(1));if(clip==null)throw new Exception("Missing audio "+key+"/"+f);
+                var audio=Data<SfxTheme>(dir+"/Audio.asset"); // bước Âm thanh: bảng âm v1 Data/Theme/SfxTheme.asset đã xoá
+                foreach(var f in new[]{"pick","place","invalid","rotate","button","toggleOn","toggleOff","merge","create","combo","draw","tierUp",
+                    "stamp","diamond","heartStep","club","spade","ace","goalStep","goalDone","popupOpen","win","lose","unlock",
+                    "boosterUndo","boosterSwap","boosterHammerReady","boosterHammerHit","boosterJoker","boosterDenied",
+                    "stoneHit","stoneBreak","coinGain","purchase","themeEquip","chestOpen","music"}){
+                    var clip=Audio(key,f=="heartStep"?"Heart":char.ToUpper(f[0])+f.Substring(1));if(clip==null)throw new Exception("Missing audio "+key+"/"+f);
                     typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");

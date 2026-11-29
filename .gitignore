@@ -80,3 +80,6 @@ __pycache__/
 !/ArtV4/_LuuTru/README.txt
 /ArtV4/_LuuTru/**/*-downloads.json
 /ArtV4/_LuuTru/**/production-upload-*.json
+
+# Bước Âm thanh: bản nghe thử sinh bởi Tools/audio/sfx.py (không đưa lên Git)
+/Tools/audio/_review/

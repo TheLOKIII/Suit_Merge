@@ -1,0 +1,100 @@
+using System;
+using System.IO;
+using System.Text;
+using SuitMerge.View.Animation;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace SuitMerge.EditorTools
+{
+    /// <summary>
+    /// Bước Âm thanh (29/11): nối bảng âm v2 Velvet (<c>ArtV4/Data/Velvet/Audio.asset</c>) vào scene Game, kiểm tra bảng âm đủ ô
+    /// và cách nhập file âm (hiệu ứng: giải nén sẵn + nạp sẵn; nhạc nền: Streaming). Chạy lại nhiều lần không sao.
+    /// </summary>
+    public static class VelvetAudioBuilder
+    {
+        private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
+        private const string AudioRoot = "Assets/_Game/ArtV4/Audio";
+        private const string Title = "Âm thanh v2";
+
+        [MenuItem("Suit Merge/Âm thanh/Gắn âm thanh v2 (scene Game)", priority = 40)]
+        public static void Apply()
+        {
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog(Title, "Hãy thoát Play mode trước.", "OK");
+                return;
+            }
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (scene.path != ScenePath)
+            {
+                if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            }
+
+            var log = new StringBuilder("[Âm thanh v2] Gắn âm thanh:\n");
+            try
+            {
+                var player = Object.FindAnyObjectByType<EventPlayer>(FindObjectsInactive.Include);
+                if (player == null) throw new Exception("Không tìm thấy EventPlayer trong scene Game.");
+                AnimationSceneBuilder.EnsureAudio(player, log);
+
+                var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AnimationSceneBuilder.AudioThemePath);
+                if (theme == null) throw new Exception("Không thấy " + AnimationSceneBuilder.AudioThemePath);
+                int missing = 0;
+                foreach (SfxId id in Enum.GetValues(typeof(SfxId)))
+                {
+                    if (theme.Get(id) != null) continue;
+                    missing++;
+                    log.AppendLine("  ! Bảng âm thiếu ô " + id + " (âm này sẽ im)");
+                }
+                if (theme.music == null) { missing++; log.AppendLine("  ! Bảng âm thiếu nhạc nền"); }
+                if (missing == 0) log.AppendLine($"  = Bảng âm đủ {Enum.GetValues(typeof(SfxId)).Length} âm + nhạc nền");
+
+                FixImport(log);
+
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                AssetDatabase.SaveAssets();
+                log.AppendLine("  = Đã lưu " + ScenePath);
+                Debug.Log(log.ToString());
+                if (!VelvetPopupKit.Batch)
+                    EditorUtility.DisplayDialog(Title, "Đã gắn bộ âm thanh v2 Velvet vào scene Game.\nBấm Play để nghe. Chi tiết xem Console.", "OK");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(log.ToString());
+                Debug.LogException(e);
+                VelvetPopupKit.LastFailed = true;
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog(Title, "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+            }
+        }
+
+        /// <summary>Âm hiệu ứng: Decompress On Load + nạp sẵn (hết trễ lần phát đầu). Nhạc nền (Music.ogg): Streaming.</summary>
+        private static void FixImport(StringBuilder log)
+        {
+            int fixedCount = 0, total = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { AudioRoot }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!(AssetImporter.GetAtPath(path) is AudioImporter importer)) continue;
+                total++;
+                bool music = Path.GetFileNameWithoutExtension(path) == "Music";
+                AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+                AudioClipLoadType load = music ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+                bool preload = !music;
+                if (settings.loadType == load && settings.preloadAudioData == preload) continue;
+                settings.loadType = load;
+                settings.preloadAudioData = preload;
+                importer.defaultSampleSettings = settings;
+                importer.SaveAndReimport();
+                fixedCount++;
+            }
+            log.AppendLine(fixedCount == 0
+                ? $"  = Cách nhập {total} file âm đã đúng (hiệu ứng nạp sẵn, nhạc nền Streaming)"
+                : $"  + Sửa cách nhập {fixedCount}/{total} file âm");
+        }
+    }
+}
