@@ -89,17 +89,6 @@ namespace SuitMerge.EditorTools
             var panel = Panel(root, 503f, 617.5f, Mood.Neutral, "pause.title", "TẠM DỪNG");
             Hero(panel, "Velvet/Hero/HeroPause");
 
-            // Nút bánh răng (bạn chọn ở B2): góc trên-phải khung → mở Cài đặt khi chưa có Home
-            var gear = NewImage("Nút cài đặt", panel, S("Velvet/UI/UISettingsButton_Normal"), 384, -22, 56, 56);
-            gear.raycastTarget = true;
-            var gearBtn = gear.gameObject.AddComponent<Button>();
-            gearBtn.targetGraphic = gear;
-            gearBtn.transition = Selectable.Transition.SpriteSwap;
-            var gs = gearBtn.spriteState;
-            gs.pressedSprite = S("Velvet/UI/UISettingsButton_Pressed");
-            gearBtn.spriteState = gs;
-            gear.gameObject.AddComponent<ButtonPress>();
-
             // Level: "Bàn chơi được giữ nguyên."
             var levelGroup = Place(NewUI("Kiểu Level", panel), 0, 0, 430, 503);
             Inset(levelGroup, 31, 104, 368, 78);
@@ -132,7 +121,7 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "bestText", best);
             SetRef(popup, "resumeButton", resume);
             SetRef(popup, "restartButton", restart);
-            SetRef(popup, "settingsButton", gearBtn);
+            SetRef(popup, "settingsButton", null); // bản sửa B3: bỏ nút bánh răng — Cài đặt mở từ màn Home (bước G)
             SetRef(popup, "homeButton", home);
             SetArray(popup, "levelOnly", new List<GameObject> { levelGroup.gameObject });
             SetArray(popup, "endlessOnly", new List<GameObject> { endlessGroup.gameObject });
@@ -140,7 +129,7 @@ namespace SuitMerge.EditorTools
             SetFloat(popup, "levelHeight", 503f);
             SetFloat(popup, "endlessHeight", 575f);
             SetFloat(popup, "endlessShift", 72f);
-            _log.AppendLine("  + " + PauseName + " (Figma 19 / 48, nút bánh răng mở Cài đặt)");
+            _log.AppendLine("  + " + PauseName + " (Figma 19 / 48, không có nút Cài đặt)");
             return popup;
         }
 
