@@ -20,8 +20,8 @@ MonoBehaviour:
   audio: {fileID: 11400000, guid: 43eca0bf3bc1d9a489042b0928a5440d, type: 2}
   background: {fileID: 21300000, guid: 30edb4402ac203443894ea5b0e2d01ee, type: 3}
   victory: {fileID: 21300000, guid: 01cc1c9813540ac4087a26110ce77c20, type: 3}
-  defeat: {fileID: 21300000, guid: 5da41f9c4a4522e47b828075702dc3a0, type: 3}
-  logo: {fileID: 21300000, guid: 1e7b88054f3d2774da714bbba7ec6c3d, type: 3}
+  defeat: {fileID: 0}
+  logo: {fileID: 0}
   royalFace: {fileID: 21300000, guid: dfc7a2248a5c4ce47a1e96a8fe93c8ff, type: 3}
   boosters:
   - {fileID: 21300000, guid: 4a2626be8f3888545be84d7ddc9d1f62, type: 3}
@@ -49,8 +49,8 @@ MonoBehaviour:
   progressTrack: {fileID: 21300000, guid: 65bf9a9f7f01d8243a15a50b54600543, type: 3}
   progressFill: {fileID: 21300000, guid: f1092919d2ab6a9498d7007d953d2d81, type: 3}
   hudPanel: {fileID: 21300000, guid: 2f6f89cfefc85024483b4f0589aefd4e, type: 3}
-  coinIcon: {fileID: 21300000, guid: 8b4acf35fab39c34a8f576e33988d77f, type: 3}
-  settingsIcon: {fileID: 21300000, guid: e04910715b397534c82a42290756458b, type: 3}
+  coinIcon: {fileID: 0}
+  settingsIcon: {fileID: 0}
   navigationIcons:
   - {fileID: 21300000, guid: 32fa5b7bbb5d401eaf851d7269cc378b, type: 3}
   - {fileID: 21300000, guid: 0fd57b57df4f4cedb7476bc8b5c346a8, type: 3}
@@ -69,7 +69,7 @@ MonoBehaviour:
   badgeCancel: {fileID: 21300000, guid: 77611ff9b02e400ba6bba7ee180b892e, type: 3}
   dockSurface: {fileID: 21300000, guid: d6d14828658c4552b93c4324b79b0231, type: 3}
   handStation: {fileID: 21300000, guid: 3f703d0a8b11440b807862294ed860f8, type: 3}
-  lockIcon: {fileID: 21300000, guid: 36eb0b33137d4e628afb208bf23f1a86, type: 3}
+  lockIcon: {fileID: 0}
   buttonPrimary:
     normal: {fileID: 21300000, guid: c249adf6efc16ce4cad852a27f9c4bdb, type: 3}
     pressed: {fileID: 21300000, guid: 56b534cdd521470cb85bec145b3f261d, type: 3}
@@ -99,17 +99,17 @@ MonoBehaviour:
   levelLocked: {fileID: 21300000, guid: 37c92c967236403399cf9e80377e69a9, type: 3}
   commonIcons:
   - {fileID: 21300000, guid: 23c0528334db46c8af39fc2810e61e6c, type: 3}
-  - {fileID: 21300000, guid: c80ba2a4409c479fa9e9a2230570037f, type: 3}
-  - {fileID: 21300000, guid: 8415e58228f44aef908593da6d6fe1bf, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 21300000, guid: beedd332cea8493ab476f28e7e4ddc4f, type: 3}
   - {fileID: 21300000, guid: 842718c59b15494bbd5f14930de9134e, type: 3}
   - {fileID: 21300000, guid: 34c6676483d440498e607f8335ec1735, type: 3}
-  - {fileID: 21300000, guid: d9926bb6593a4a8aac9ca7c1a110eb6a, type: 3}
-  - {fileID: 21300000, guid: 90e5f329b2e64ce8bc02d42b2532467c, type: 3}
-  - {fileID: 21300000, guid: 2e4f8b33b61f492489cfdde75234a9c6, type: 3}
-  - {fileID: 21300000, guid: 029c30e7507a4e209ed9b09073ab9785, type: 3}
-  - {fileID: 21300000, guid: 5ef887264634d4c40a9f64a01fc0995c, type: 3}
-  - {fileID: 21300000, guid: 587ba7c6e2a27004b8a3a01e307b0c9f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 21300000, guid: 4799ffbfb7e394e4a859087e83212f54, type: 3}
   profilePanel: {fileID: 21300000, guid: de57814ef0504a8d9be7bb9604872d37, type: 3}
   avatarFrame: {fileID: 21300000, guid: 0facd05207314c9592d81c619e1cd71f, type: 3}
