@@ -30,7 +30,7 @@ namespace SuitMerge.View.Hand
         /// <summary>Tâm mỗi lá cách tâm khối 60 (lá 112, khe 8 — hand-pair 177:304).</summary>
         private const float PairOffset = 60f;
         /// <summary>Khối dọc dời xuống 10 để khung không đè mép dưới bàn chơi.</summary>
-        private const float VerticalShift = 10f;
+        private const float DefaultVerticalShift = 10f;
         private const float RotateDuration = 0.15f;
         /// <summary>Figma: chữ "Chạm để xoay · Kéo để đặt" ở y 830 (lá đơn: y 818).</summary>
         private const float PairCaptionShiftH = 12f;
@@ -47,6 +47,19 @@ namespace SuitMerge.View.Hand
         [SerializeField, Range(0.4f, 1f)] private float pairScale = DefaultPairScale;
         [Tooltip("Không vẽ khung khối đôi (khay tay Velvet đã là khung) — vẫn nhận chạm để xoay.")]
         [SerializeField] private bool hidePairFrame;
+        [Tooltip("Khối dọc dời xuống bao nhiêu (theo lá 112) — giao diện cũ 10 để khung không đè mép dưới bàn.")]
+        [SerializeField] private float verticalShift = DefaultVerticalShift;
+        [Tooltip("Ảnh mũi tên xoay thay cho ảnh trong FxTheme (Velvet: mũi tên vòng vàng). Trống = dùng FxTheme.")]
+        [SerializeField] private Sprite rotateArrowOverride;
+        [Tooltip("Khay tay Velvet (tâm giữa) — co giãn theo khối: lá đơn / khối ngang / khối dọc. Trống = không có khay.")]
+        [SerializeField] private RectTransform station;
+        [SerializeField] private Vector2 stationSingle = new Vector2(332f, 137f);
+        [SerializeField] private Vector2 stationPairH = new Vector2(332f, 176f);
+        [SerializeField] private Vector2 stationPairV = new Vector2(220f, 190f);
+
+        private float VerticalShift => verticalShift;
+        private Sprite RotateArrowSprite => rotateArrowOverride != null ? rotateArrowOverride : _theme != null ? _theme.rotateArrow : null;
+        private Coroutine _stationRoutine;
 
         private float PairScale => pairScale;
         /// <summary>Cỡ lá trên tay so với lá 112 của giao diện cũ — mọi số đo khối đôi nhân theo.</summary>
@@ -589,6 +602,7 @@ namespace SuitMerge.View.Hand
             }
             SetArrowsVisible(pair && cardView.Card != null && !_dragging);
             UpdateCaption(pair, vertical);
+            ResizeStation(!pair ? stationSingle : vertical ? stationPairV : stationPairH, animateFrom != null && isActiveAndEnabled);
 
             if (!pair)
             {
@@ -699,10 +713,31 @@ namespace SuitMerge.View.Hand
             rt.anchoredPosition = _captionHome + new Vector2(0f, -shift);
         }
 
+        /// <summary>Bước B1 (phương án A): khay Velvet đổi dáng theo khối — đổi mượt cùng lúc lá xoay.</summary>
+        private void ResizeStation(Vector2 size, bool animate)
+        {
+            if (station == null) return;
+            if (_stationRoutine != null) StopCoroutine(_stationRoutine);
+            _stationRoutine = null;
+            if (!animate || station.sizeDelta == size)
+            {
+                station.sizeDelta = size;
+                return;
+            }
+            _stationRoutine = StartCoroutine(StationRoutine(station.sizeDelta, size));
+        }
+
+        private IEnumerator StationRoutine(Vector2 from, Vector2 to)
+        {
+            yield return Tween.Run(RotateDuration, k => station.sizeDelta = Vector2.LerpUnclamped(from, to, k), Ease.OutCubic);
+            station.sizeDelta = to;
+            _stationRoutine = null;
+        }
+
         private void SetArrowsVisible(bool visible)
         {
             if (_arrowA == null) return;
-            bool show = visible && _theme != null && _theme.rotateArrow != null;
+            bool show = visible && RotateArrowSprite != null;
             _arrowA.gameObject.SetActive(show);
             _arrowB.gameObject.SetActive(show);
         }
@@ -711,7 +746,7 @@ namespace SuitMerge.View.Hand
         {
             if (img == _arrowA) _arrowBaseA = rotation;
             else _arrowBaseB = rotation;
-            img.sprite = _theme != null ? _theme.rotateArrow : null;
+            img.sprite = RotateArrowSprite;
             Place(img.rectTransform, center, size);
             img.rectTransform.localRotation = Quaternion.Euler(0f, 0f, rotation);
         }

@@ -263,7 +263,8 @@ namespace SuitMerge.EditorTools
 
         private static void SkinHand(Transform frame, Transform root)
         {
-            NewImage("Khay tay", root, S("Velvet/Game/GameHandStation"), 22, 709, 332, 137, sliced: true);
+            var stationImg = NewImage("Khay tay", root, S("Velvet/Game/GameHandStation"), 22, 709, 332, 137, sliced: true);
+            CenterPivot(stationImg.rectTransform); // khay co giãn quanh tâm theo khối đôi (phương án A)
             var hand = Find(frame, "Hand");
             Place(hand, 145, 732, 86, 86);
             var f = hand.Find("Frame");
@@ -285,9 +286,15 @@ namespace SuitMerge.EditorTools
             }
             so.FindProperty("pairScale").floatValue = 0.7f;
             so.FindProperty("hidePairFrame").boolValue = true;
+            so.FindProperty("verticalShift").floatValue = 0f;
+            so.FindProperty("rotateArrowOverride").objectReferenceValue = S("Velvet/FX/FXRotateArc");
+            so.FindProperty("station").objectReferenceValue = stationImg.rectTransform;
+            so.FindProperty("stationSingle").vector2Value = new Vector2(332f, 137f);
+            so.FindProperty("stationPairH").vector2Value = new Vector2(332f, 176f);
+            so.FindProperty("stationPairV").vector2Value = new Vector2(220f, 190f);
             so.ApplyModifiedPropertiesWithoutUndo();
             Hide(frame.Find("Hint")); // Figma không có dòng "Kéo thả vào ô trống"
-            _log.AppendLine("  · Khay tay 332×137, lá 86; khối đôi thu 0,7, không vẽ khung riêng; ẩn dòng chữ dưới khay");
+            _log.AppendLine("  · Khay tay 332×137, lá 86; khối đôi thu 0,7 — khay co giãn (ngang 332×176, dọc 220×190), mũi tên vòng vàng trong khay; ẩn dòng chữ dưới khay");
         }
 
         private struct HudParts
