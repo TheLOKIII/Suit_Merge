@@ -249,8 +249,20 @@ namespace SuitMerge.EditorTools
             return m;
         }
 
+        /// <summary>
+        /// Bản sửa B4: chữ nút NHỎ (vd "TIẾNG VIỆT ›" cao 46) — bóng tím đậm, lệch nhiều hơn, không loang vào nét chữ
+        /// (bóng của nút lớn ở cỡ 17 bị nhoè, chữ lẫn vào nền nút tím nhạt).
+        /// </summary>
+        public static void SmallButtonLabel(TextMeshProUGUI label, float size)
+        {
+            label.fontSize = size;
+            label.characterSpacing = 0f;
+            label.color = Color.white;
+            label.fontSharedMaterial = ShadowMat("Baloo2 Velvet Button Small", new Color32(0x2B, 0x0F, 0x60, 0xFF), -1f, 0.05f);
+        }
+
         /// <summary>Material chữ có bóng dưới (underlay) — tạo 1 lần trong Fonts/Velvet, chạy lại thì cập nhật màu.</summary>
-        private static Material ShadowMat(string name, Color c)
+        private static Material ShadowMat(string name, Color c, float offsetY = -0.6f, float dilate = 0.15f)
         {
             Directory.CreateDirectory(MatDir);
             string path = $"{MatDir}/{name}.mat";
@@ -263,8 +275,8 @@ namespace SuitMerge.EditorTools
             m.EnableKeyword("UNDERLAY_ON");
             m.SetColor("_UnderlayColor", c);
             m.SetFloat("_UnderlayOffsetX", 0f);
-            m.SetFloat("_UnderlayOffsetY", -0.6f);
-            m.SetFloat("_UnderlayDilate", 0.15f);
+            m.SetFloat("_UnderlayOffsetY", offsetY);
+            m.SetFloat("_UnderlayDilate", dilate);
             m.SetFloat("_UnderlaySoftness", 0f);
             EditorUtility.SetDirty(m);
             return m;
