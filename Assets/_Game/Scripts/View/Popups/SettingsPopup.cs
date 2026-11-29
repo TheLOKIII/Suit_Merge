@@ -56,6 +56,8 @@ namespace SuitMerge.View.Popups
                 if (on) Haptics.Pulse(); // rung thử 1 lần khi bật
             };
             if (fxToggle != null) fxToggle.Toggled += on => FxSettings.SetReduced(!on);
+            // Bản sửa B4: Cài đặt không có hàng Hiệu ứng → luôn đầy đủ (máy đã lưu "giảm bớt" từ trước cũng trả về)
+            if (fxToggle == null && fxFullButton == null && fxReducedButton == null) FxSettings.SetReduced(false);
             if (languageButton != null) languageButton.onClick.AddListener(() => { if (languagePopup != null) languagePopup.Show(); });
             if (fxFullButton != null) fxFullButton.onClick.AddListener(() => PickFx(false));
             if (fxReducedButton != null) fxReducedButton.onClick.AddListener(() => PickFx(true));

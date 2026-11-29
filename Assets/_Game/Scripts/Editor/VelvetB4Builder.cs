@@ -14,8 +14,8 @@ using Object = UnityEngine.Object;
 namespace SuitMerge.EditorTools
 {
     /// <summary>
-    /// Bước B4 (29/11): Cài đặt kiểu Velvet trên scene Game — Figma 05 CÀI ĐẶT (5 hàng: Âm thanh · Nhạc nền · Rung · Hiệu ứng ·
-    /// Ngôn ngữ, công tắc gạt) + 71 NGÔN NGỮ. Nút bánh răng trên bảng chọn level (tạm làm Home tới bước G) mở Cài đặt.
+    /// Bước B4 (29/11): Cài đặt kiểu Velvet trên scene Game — Figma 05 CÀI ĐẶT (4 hàng: Âm thanh · Nhạc nền · Rung · Ngôn ngữ,
+    /// công tắc gạt; bản sửa 1 bỏ hàng Hiệu ứng theo yêu cầu) + 71 NGÔN NGỮ. Nút bánh răng trên bảng chọn level (tạm làm Home tới bước G) mở Cài đặt.
     /// Dựng popup mới (chạy lại = dựng lại), nối vào GameBootstrap; popup Cài đặt cũ giữ nguyên, ẩn.
     /// Chạy lại sau mỗi lần "Cập nhật scene Game".
     /// </summary>
@@ -32,8 +32,8 @@ namespace SuitMerge.EditorTools
 
         /// <summary>Khoảng cách 2 hàng Cài đặt (Figma: hàng 92 + khe 14).</summary>
         private const float RowStep = 106f;
-        /// <summary>Figma 05 có 4 hàng, khung 600; thêm hàng Hiệu ứng → 706 (tâm giữ y 540).</summary>
-        private const float SettingsHeight = 600f + RowStep;
+        /// <summary>Figma 05: 4 hàng, khung 600, tâm y 540.</summary>
+        private const float SettingsHeight = 600f;
 
         private static StringBuilder _log;
 
@@ -98,14 +98,12 @@ namespace SuitMerge.EditorTools
             var sfx = Toggle(Row(panel, 0, "Common/Icon/CommonIconSound", "settings.sound", "Âm thanh"));
             var music = Toggle(Row(panel, 1, "Common/Icon/CommonIconMusic", "settings.music_bg", "Nhạc nền"));
             var vibrate = Toggle(Row(panel, 2, "Common/Icon/CommonIconVibrate", "settings.vibrate", "Rung"));
-            var fx = Toggle(Row(panel, 3, "Velvet/FX/FXSpawnSparkle", "settings.effects", "Hiệu ứng"));
-            var langRow = Row(panel, 4, "Common/Icon/CommonIconLanguage", "settings.language", "Ngôn ngữ");
+            var langRow = Row(panel, 3, "Common/Icon/CommonIconLanguage", "settings.language", "Ngôn ngữ");
             var langBtn = Btn(langRow, ButtonKind.Secondary, 249, 23, 150, 46, null, "TIẾNG VIỆT ›");
             var langLabel = langBtn.GetComponentInChildren<TextMeshProUGUI>();
-            langLabel.fontSize = 17f;
-            langLabel.characterSpacing = 1f;
+            SmallButtonLabel(langLabel, 19f);
 
-            float foot = 81f + RowStep * 4 + 92f; // đáy hàng cuối (Figma: tâm dòng điều khoản +29,5, tâm dòng phiên bản +63)
+            float foot = 81f + RowStep * 3 + 92f; // đáy hàng cuối (Figma: tâm dòng điều khoản +29,5, tâm dòng phiên bản +63)
             Localize(NewText("Điều khoản", panel, "Điều khoản · Quyền riêng tư · Hỗ trợ", 12, foot + 15, 428, 29, 18, RowText), "settings.terms");
             var version = NewText("Phiên bản", panel, "Phiên bản 1.0.0 · ID 8F2K-19", 12, foot + 51, 428, 24, 15, VersionText);
 
@@ -123,12 +121,12 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "sfxToggle", sfx);
             SetRef(popup, "musicToggle", music);
             SetRef(popup, "vibrateToggle", vibrate);
-            SetRef(popup, "fxToggle", fx);
+            SetRef(popup, "fxToggle", null); // bản sửa 1: không có hàng Hiệu ứng
             SetRef(popup, "languageButton", langBtn);
             SetRef(popup, "languageLabel", langLabel);
             SetRef(popup, "languagePopup", language);
             SetRef(popup, "versionText", version);
-            _log.AppendLine("  + " + SettingsName + " (Figma 05 + hàng Hiệu ứng: Âm thanh / Nhạc nền / Rung / Hiệu ứng / Ngôn ngữ)");
+            _log.AppendLine("  + " + SettingsName + " (Figma 05: Âm thanh / Nhạc nền / Rung / Ngôn ngữ)");
             return popup;
         }
 
