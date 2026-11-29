@@ -19,6 +19,8 @@ namespace SuitMerge.View.Popups
         public CardView cardPrefab;
         [Tooltip("Mặt lá trơn — nền icon mục tiêu Ace.")]
         public Sprite cardBlank;
+        [Tooltip("Bước B1: font số hạng trên icon mục tiêu Tạo lá / Ace (Velvet: Abril Fatface). Trống = font chung.")]
+        public TMP_FontAsset rankFont;
 
         [Header("Icon mục tiêu (goal-icon 177:846)")]
         public Sprite goalScore;

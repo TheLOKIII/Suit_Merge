@@ -20,7 +20,22 @@ namespace SuitMerge.View.Hud
         [SerializeField] private TextMeshProUGUI coinText;
         [SerializeField] private MiniCardView nextCard;
 
-        private const float PairNextGap = 4f; // Figma up-next-pair: 2 lá 50, khe 4
+        [Header("Velvet (bước B1) — để trống / mặc định = giao diện cũ")]
+        [Tooltip("Thanh điểm dưới HUD (Endless: điểm / kỷ lục).")]
+        [SerializeField] private ScoreBarView scoreBar;
+        [Tooltip("Ô ĐIỂM hiện cả ở chế độ Level.")]
+        [SerializeField] private bool scoreInLevel;
+        [Tooltip("Ô kỷ lục chỉ ghi số (không có chữ \"KỶ LỤC\").")]
+        [SerializeField] private bool bestNumberOnly;
+        [Tooltip("Số có dấu phân cách nghìn (1.240).")]
+        [SerializeField] private bool groupDigits;
+        [Tooltip("Chỉ hiện ở Endless (nhãn CHẾ ĐỘ / ∞ / KỶ LỤC).")]
+        [SerializeField] private GameObject[] endlessOnly;
+        [Tooltip("Khối đôi ở ô KẾ TIẾP: 2 lá thu nhỏ theo tỉ lệ này để vừa khung.")]
+        [SerializeField, Range(0.3f, 1f)] private float pairNextScale = 1f;
+
+        private const float PairNextGap = 4f;
+        private float _nextScale = 1f; // Figma up-next-pair: 2 lá 50, khe 4
         private MiniCardView _nextSecond;
         private Vector2 _nextHome;
 
@@ -62,22 +77,35 @@ namespace SuitMerge.View.Hud
             _countRoutine = StartCoroutine(CountRoutine(from, to, duration, savedBest));
         }
 
-        public void SetCoins(int coins) => coinText.text = coins.ToString();
+        public void SetCoins(int coins)
+        {
+            if (coinText != null) coinText.text = coins.ToString();
+        }
 
         /// <summary>Bước 4.5: hiện (Endless) / ẩn (Level) điểm, dòng kỷ lục và coin.</summary>
         public void SetEndlessElementsVisible(bool visible)
         {
             _endlessVisible = visible;
-            SetActive(scoreText != null ? scoreText.transform.parent : null, visible);
+            SetActive(scoreText != null ? scoreText.transform.parent : null, visible || scoreInLevel);
             SetActive(bestText != null ? bestText.transform : null, visible);
             SetActive(coinText != null ? coinText.transform.parent : null, visible);
+            if (endlessOnly != null)
+                foreach (GameObject go in endlessOnly)
+                    if (go != null && go.activeSelf != visible) go.SetActive(visible);
+            // Level: LevelHudView đặt mức của thanh điểm (mục tiêu ĐIỂM)
+            if (visible && scoreBar != null) scoreBar.SetTarget(_lastBest, alwaysVisible: true);
         }
 
-        /// <summary>Ô điểm đang hiện (Endless) — chữ điểm ♦ chỉ bay vào khi ô điểm hiện.</summary>
-        public bool ScoreVisible => _endlessVisible && scoreText != null && scoreText.gameObject.activeInHierarchy;
+        /// <summary>Ô điểm đang hiện — chữ điểm ♦ chỉ bay vào khi ô điểm hiện.</summary>
+        public bool ScoreVisible => (_endlessVisible || scoreInLevel) && scoreText != null && scoreText.gameObject.activeInHierarchy;
 
-        /// <summary>Viết lại các chữ phụ thuộc ngôn ngữ (dòng kỷ lục).</summary>
-        public void RefreshLanguage() => WriteBest(_lastBest);
+        /// <summary>Viết lại các chữ phụ thuộc ngôn ngữ (dòng kỷ lục, số có dấu phân cách).</summary>
+        public void RefreshLanguage()
+        {
+            WriteBest(_lastBest);
+            if (groupDigits && scoreText != null && _countRoutine == null) WriteScore(_lastScore);
+            if (scoreBar != null) scoreBar.RefreshLanguage();
+        }
 
         private static void SetActive(Transform t, bool on)
         {
@@ -138,11 +166,12 @@ namespace SuitMerge.View.Hud
             var second = (RectTransform)_nextSecond.transform;
             nextCard.SetCard(piece?.First);
             _nextSecond.SetCard(piece != null && piece.IsPair ? piece.Second : null);
-            first.localScale = second.localScale = Vector3.one;
+            _nextScale = piece != null && piece.IsPair ? pairNextScale : 1f;
+            first.localScale = second.localScale = Vector3.one * _nextScale;
             first.anchoredPosition = _nextHome;
             if (piece == null || !piece.IsPair) return;
 
-            Vector2 size = first.rect.size;
+            Vector2 size = first.rect.size * _nextScale;
             if (piece.IsVertical)
                 second.anchoredPosition = _nextHome + new Vector2(0f, -(size.y + PairNextGap));
             else
@@ -169,15 +198,16 @@ namespace SuitMerge.View.Hud
         {
             SetNext(piece);
             if (piece == null) yield break;
-            if (piece.IsPair) StartCoroutine(Tween.Scale(_nextSecond.transform, Vector3.zero, Vector3.one, duration, Ease.OutBack));
-            yield return Tween.Scale(nextCard.transform, Vector3.zero, Vector3.one, duration, Ease.OutBack);
+            Vector3 full = Vector3.one * _nextScale;
+            if (piece.IsPair) StartCoroutine(Tween.Scale(_nextSecond.transform, Vector3.zero, full, duration, Ease.OutBack));
+            yield return Tween.Scale(nextCard.transform, Vector3.zero, full, duration, Ease.OutBack);
         }
 
         /// <summary>Animation phần 4 (màn vào level): lá UP NEXT hiện dần — 0 = ẩn, 1 = đúng cỡ (vượt 1 = nảy).</summary>
         public void SetNextAppear(float k)
         {
             EnsureSecondNext();
-            Vector3 s = Vector3.one * Mathf.Max(0f, k);
+            Vector3 s = Vector3.one * (Mathf.Max(0f, k) * _nextScale);
             nextCard.transform.localScale = s;
             _nextSecond.transform.localScale = s;
         }
@@ -212,17 +242,23 @@ namespace SuitMerge.View.Hud
             _countRoutine = null;
         }
 
+        private int _lastScore;
+
         private void WriteScore(int score)
         {
-            string s = score.ToString();
+            _lastScore = score;
+            string s = groupDigits ? Loc.Number(score) : score.ToString();
             scoreText.text = s;
             if (scoreShadowText != null) scoreShadowText.text = s;
+            if (scoreBar != null) scoreBar.SetScore(score);
         }
 
         private void WriteBest(int best)
         {
             _lastBest = best;
-            if (bestText != null) bestText.text = _bestLabel ?? Loc.Format("hud.best", best);
+            if (bestText != null)
+                bestText.text = _bestLabel ?? (bestNumberOnly ? (groupDigits ? Loc.Number(best) : best.ToString()) : Loc.Format("hud.best", best));
+            if (_endlessVisible && scoreBar != null) scoreBar.SetTarget(best, alwaysVisible: true);
         }
     }
 }

@@ -49,8 +49,14 @@ namespace SuitMerge.View.Cards
             suitIcon.enabled = suitIcon.sprite != null;
             rankText.text = card.IsJoker ? "★" : card.Rank.ToLabel();
             rankText.color = theme.GetRankColor(card.Suit);
+            if (V4) CardLayoutV4.ApplyCard(theme, card, transform, face, rankText);
             ApplyLayout();
         }
+
+        /// <summary>Bước B1: theme Velvet vẽ lá theo bố cục Figma v4.</summary>
+        private bool V4 => theme != null && theme.v4Layout;
+        private float CurSuitInset => V4 ? CardLayoutV4.SuitInset : SuitInset;
+        private float CurSuitSize => V4 ? CardLayoutV4.SuitSize : SuitSize;
 
         /// <summary>Cho mặt lá nhận chạm/kéo (chỉ lá trên tay cần; lá trên bàn để false).</summary>
         public void SetRaycastTarget(bool value)
@@ -137,10 +143,11 @@ namespace SuitMerge.View.Cards
         private void LayoutSuitGlow()
         {
             if (_suitGlow == null) return;
-            float grow = SuitSize * (SuitGlowScale - 1f) / 2f;
+            float inset = CurSuitInset, sz = CurSuitSize;
+            float grow = sz * (SuitGlowScale - 1f) / 2f;
             SetAnchors(_suitGlow.rectTransform,
-                SuitInset - grow, 1f - SuitInset - SuitSize - grow,
-                SuitInset + SuitSize + grow, 1f - SuitInset + grow);
+                inset - grow, 1f - inset - sz - grow,
+                inset + sz + grow, 1f - inset + grow);
         }
 
         private void OnDisable()
@@ -164,6 +171,14 @@ namespace SuitMerge.View.Cards
 
             if (face != null) SetAnchors(face.rectTransform, 0f, 0f, 1f, 1f);
 
+            if (V4)
+            {
+                CardLayoutV4.Layout((RectTransform)transform, suitIcon, rankText);
+                LayoutSuitGlow();
+                LayoutShadow();
+                return;
+            }
+
             // Icon chất: góc trên-trái, cách 7.5%, cỡ 42.5%
             SetAnchors(suitIcon.rectTransform,
                 SuitInset, 1f - SuitInset - SuitSize,
@@ -183,6 +198,11 @@ namespace SuitMerge.View.Cards
             float size = ((RectTransform)transform).rect.height;
             if (size > 0f) rankText.fontSize = RankFontSize * size;
 
+            LayoutShadow();
+        }
+
+        private void LayoutShadow()
+        {
             if (shadow != null)
             {
                 // Ảnh bóng to 1.12 × lá, dịch xuống 6/112 cạnh lá

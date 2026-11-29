@@ -38,8 +38,12 @@ namespace SuitMerge.View.Cards
             suitIcon.enabled = suitIcon.sprite != null;
             rankText.text = card.IsJoker ? "★" : card.Rank.ToLabel();
             rankText.color = theme.GetRankColor(card.Suit);
+            if (V4) CardLayoutV4.ApplyCard(theme, card, transform, background, rankText);
             ApplyLayout();
         }
+
+        /// <summary>Bước B1: theme Velvet → lá KẾ TIẾP vẽ giống lá thường (mặt lá theo bậc, bố cục Figma v4).</summary>
+        private bool V4 => theme != null && theme.v4Layout;
 
         private void OnEnable() => ApplyLayout();
 
@@ -51,6 +55,12 @@ namespace SuitMerge.View.Cards
             if (suitIcon == null || rankText == null) return;
 
             if (background != null) SetAnchors(background.rectTransform, 0f, 0f, 1f, 1f);
+
+            if (V4)
+            {
+                CardLayoutV4.Layout((RectTransform)transform, suitIcon, rankText);
+                return;
+            }
 
             // Icon chất: góc trên-trái
             SetAnchors(suitIcon.rectTransform,

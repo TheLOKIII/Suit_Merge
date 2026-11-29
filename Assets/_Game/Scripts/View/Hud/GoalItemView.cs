@@ -22,8 +22,16 @@ namespace SuitMerge.View.Hud
             /// <summary>Khung MỤC TIÊU trên HUD: icon 40, chữ trắng 20.</summary>
             Hud,
             /// <summary>Popup Hết lá: icon 51, chữ đậm 34.</summary>
-            Popup
+            Popup,
+            /// <summary>
+            /// Bước B1 (Velvet, Figma 46 ô MỤC TIÊU): icon 38 + "0 / 1" kem 25, không nhãn chữ.
+            /// Mục tiêu ĐIỂM: ngôi sao + mức điểm cần đạt (tiến độ hiện ở thanh điểm).
+            /// </summary>
+            Chip
         }
+
+        /// <summary>Màu chữ kem của Velvet (Figma #FFF4D6).</summary>
+        public static readonly Color ChipCream = new Color32(0xFF, 0xF4, 0xD6, 0xFF);
 
         private GoalData _goal;
         private Style _style;
@@ -88,6 +96,11 @@ namespace SuitMerge.View.Hud
         {
             _goal = goal;
             _style = style;
+            if (style == Style.Chip)
+            {
+                BuildChip(theme, goal);
+                return;
+            }
             bool hud = style == Style.Hud;
             float icon = hud ? 40f : 51.2f;
 
@@ -147,6 +160,33 @@ namespace SuitMerge.View.Hud
             }
         }
 
+        /// <summary>Bước B1: icon 38 + chữ kem 25 (Figma 46: icon ở x 348, chữ "0 / 1" căn giữa quanh x 418).</summary>
+        private void BuildChip(UiTheme theme, GoalData goal)
+        {
+            const float icon = 38f;
+            var layout = gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 4f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+
+            RectTransform iconRoot = NewChild("Icon", transform);
+            _icon = iconRoot;
+            var le = iconRoot.gameObject.AddComponent<LayoutElement>();
+            le.preferredWidth = le.preferredHeight = icon;
+            BuildIcon(iconRoot, theme, goal, icon);
+
+            _check = NewImage("Check", iconRoot, theme.goalCheck);
+            RectTransform c = _check.rectTransform;
+            c.anchorMin = c.anchorMax = new Vector2(0f, 1f);
+            c.pivot = new Vector2(0f, 1f);
+            c.sizeDelta = new Vector2(icon * 0.6f, icon * 0.6f);
+            c.anchoredPosition = new Vector2(icon * 0.55f, -icon * 0.55f);
+            _check.gameObject.SetActive(false);
+
+            _value = AddText(theme, "0", 25f, ChipCream);
+        }
+
         /// <summary>Icon theo loại mục tiêu: lá trống chỉ ghi rank X · Ace · vòng tròn chất · ngôi sao (điểm / M6).</summary>
         private static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size)
         {
@@ -160,6 +200,7 @@ namespace SuitMerge.View.Hud
                     Center(bg.rectTransform, inner);
                     string label = goal.Rank.ToLabel();
                     TextMeshProUGUI r = NewText("Rank", root, theme, label, inner * (label.Length > 1 ? 0.6f : 0.7f), UiTheme.TextDark);
+                    if (theme.rankFont != null) r.font = theme.rankFont;
                     Center(r.rectTransform, inner);
                     r.alignment = TextAlignmentOptions.Center;
                     break;
@@ -169,6 +210,7 @@ namespace SuitMerge.View.Hud
                     Image bg = NewImage("Card", root, theme.cardBlank);
                     Center(bg.rectTransform, inner);
                     TextMeshProUGUI a = NewText("A", root, theme, "A", inner * 0.75f, UiTheme.TextAcePurple);
+                    if (theme.rankFont != null) a.font = theme.rankFont;
                     Center(a.rectTransform, inner);
                     a.alignment = TextAlignmentOptions.Center;
                     break;
@@ -196,8 +238,17 @@ namespace SuitMerge.View.Hud
             int target = _goal.Target;
             bool done = current >= target;
             int shown = Mathf.Min(current, target);
-            _value.text = Loc.Number(shown) + "/" + Loc.Number(target);
-            _value.color = done ? UiTheme.TextTeal : (_style == Style.Hud ? Color.white : UiTheme.TextDark);
+            if (_style == Style.Chip)
+            {
+                // Velvet: "0 / 1"; mục tiêu ĐIỂM chỉ ghi mức cần đạt (tiến độ ở thanh điểm)
+                _value.text = _goal.Type == GoalType.Score ? Loc.Number(target) : Loc.Number(shown) + " / " + Loc.Number(target);
+                _value.color = done ? UiTheme.TextTeal : ChipCream;
+            }
+            else
+            {
+                _value.text = Loc.Number(shown) + "/" + Loc.Number(target);
+                _value.color = done ? UiTheme.TextTeal : (_style == Style.Hud ? Color.white : UiTheme.TextDark);
+            }
             if (_check != null) _check.gameObject.SetActive(done);
             if (_label != null) _label.text = Loc.Get(_goal.Type == GoalType.CreateRank ? "goal.rank" : "goal.score");
             if (animate && increased && isActiveAndEnabled)
