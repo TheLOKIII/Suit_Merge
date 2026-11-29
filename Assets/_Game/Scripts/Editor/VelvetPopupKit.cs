@@ -1,0 +1,284 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using SuitMerge.View.Animation;
+using SuitMerge.View.Localization;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace SuitMerge.EditorTools
+{
+    /// <summary>
+    /// Bộ dựng popup Velvet dùng chung cho bước B2–B4 (Figma "Full Asset Velvet", khung 500×1080, toạ độ trên-trái):
+    /// nền tối viền · hình minh hoạ 190 phía trên khung · khung 430 (9-slice) · ruy băng tiêu đề · ô lõm · chỉ vàng ·
+    /// nút Primary (xanh) / Secondary (tím) / Danger (đỏ) 324 với chữ 24 có bóng cùng màu nút.
+    /// Toạ độ con của "Panel" tính từ góc trên-trái khung (giống Figma).
+    /// </summary>
+    internal static class VelvetPopupKit
+    {
+        public const string Img = "Assets/_Game/ArtV4/Images/";
+        private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
+        private const string MatDir = "Assets/_Game/Fonts/Velvet";
+
+        // Figma tokens
+        public static readonly Color TextBody = new Color32(0xFF, 0xF3, 0xE0, 0xFF);   // nội dung
+        public static readonly Color TextSub = new Color32(0xF4, 0xD9, 0xA0, 0xFF);    // phụ đề vàng nhạt
+        public static readonly Color TextLabel = new Color32(0xE8, 0xC6, 0xF0, 0xFF);  // nhãn dòng
+        public static readonly Color TextValue = new Color32(0xFF, 0xE0, 0x8A, 0xFF);  // số vàng
+
+        public enum ButtonKind { Primary, Secondary, Danger }
+        public enum Mood { Neutral, Lose }
+
+        /// <summary>Khung đặt hình minh hoạ: x 120 (= 155 − 35), cao hơn đỉnh khung 153.</summary>
+        public static readonly Rect HeroRect = new Rect(120f, -153f, 190f, 190f);
+
+        private static TMP_FontAsset _font;
+        private static readonly Dictionary<ButtonKind, Material> _btnMats = new Dictionary<ButtonKind, Material>();
+
+        public static TMP_FontAsset Font => _font != null ? _font : (_font = Load<TMP_FontAsset>(FontPath));
+
+        public static T Load<T>(string path) where T : Object
+        {
+            var a = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (a == null) throw new Exception("Thiếu " + path);
+            return a;
+        }
+
+        public static Sprite S(string rel) => Load<Sprite>(Img + rel + ".png");
+
+        // ------------------------------------------------------------------ khung popup
+
+        /// <summary>Gốc popup phủ toàn Canvas + nền tối viền (chặn chạm). Bản cũ cùng tên bị xoá (chạy lại = dựng lại).</summary>
+        public static RectTransform Root(RectTransform canvas, string name)
+        {
+            Transform old = canvas.Find(name);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var root = NewUI(name, canvas);
+            root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one;
+            root.offsetMin = root.offsetMax = Vector2.zero;
+            var dim = root.gameObject.AddComponent<Image>();
+            dim.sprite = S("Velvet/Popup/PopupDimVignette");
+            dim.type = Image.Type.Simple;
+            dim.preserveAspect = false;
+            dim.raycastTarget = true;
+            return root;
+        }
+
+        /// <summary>"Panel" (PopupView bật / thu khung này): rộng 430, tâm dọc ở <paramref name="centerY"/> của khung 1080.</summary>
+        public static RectTransform Panel(RectTransform root, float height, float centerY, Mood mood, string titleKey, string titleVi)
+        {
+            var panel = NewUI("Panel", root);
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.sizeDelta = new Vector2(430f, height);
+            panel.anchoredPosition = new Vector2(0f, 540f - centerY);
+
+            var frame = NewUI("Khung", panel);
+            frame.anchorMin = Vector2.zero; frame.anchorMax = Vector2.one;
+            frame.offsetMin = frame.offsetMax = Vector2.zero;
+            var fi = frame.gameObject.AddComponent<Image>();
+            fi.sprite = S(mood == Mood.Lose ? "Velvet/Popup/PopupFrame_Lose" : "Velvet/Popup/PopupFrame_Neutral");
+            fi.raycastTarget = true;
+            Sliced(fi);
+
+            NewImage("Ruy băng", panel, S(mood == Mood.Lose ? "Velvet/Popup/PopupTitleBanner_Lose" : "Velvet/Popup/PopupTitleBanner_Neutral"),
+                -12, -14, 454, 97, sliced: true);
+            var title = NewText("Tiêu đề", panel, titleVi, 36, 8, 358, 51, 32, Color.white);
+            Localize(title, titleKey);
+            return panel;
+        }
+
+        /// <summary>Hình minh hoạ nằm SAU khung và ruy băng (Figma: chân hình bị ruy băng che).</summary>
+        public static Image Hero(RectTransform panel, string sprite)
+        {
+            var img = NewImage("Hình minh hoạ", panel, S(sprite), HeroRect.x, HeroRect.y, HeroRect.width, HeroRect.height);
+            img.transform.SetAsFirstSibling();
+            return img;
+        }
+
+        public static Image Inset(Transform parent, float x, float y, float w, float h) =>
+            NewImage("Ô nội dung", parent, S("Velvet/Popup/PopupInsetPanel"), x, y, w, h, sliced: true);
+
+        public static Image Divider(Transform parent, float y) =>
+            NewImage("Dải ngăn", parent, S("Velvet/Popup/PopupDivider"), 55, y, 320, 21);
+
+        /// <summary>Nút Velvet: ảnh 9-slice Normal / Pressed, chữ 24 trắng có bóng cùng màu nút, nhún khi bấm.</summary>
+        public static Button Btn(Transform parent, ButtonKind kind, float x, float y, float w, float h, string key, string vi)
+        {
+            string name = kind == ButtonKind.Primary ? "ButtonPrimary" : kind == ButtonKind.Secondary ? "ButtonSecondary" : "ButtonDanger";
+            var img = NewImage("Nút " + vi, parent, S("Velvet/Button/" + name + "_Normal"), x, y, w, h, sliced: true);
+            img.raycastTarget = true;
+            var btn = img.gameObject.AddComponent<Button>();
+            btn.targetGraphic = img;
+            btn.transition = Selectable.Transition.SpriteSwap;
+            var st = btn.spriteState;
+            st.pressedSprite = S("Velvet/Button/" + name + "_Pressed");
+            st.disabledSprite = S("Velvet/Button/" + name + "_Disabled");
+            btn.spriteState = st;
+            img.gameObject.AddComponent<ButtonPress>();
+
+            // Chữ: canh giữa phần thân (đế dày 8 phía dưới)
+            var label = NewUI("Chữ", img.transform);
+            label.anchorMin = Vector2.zero; label.anchorMax = Vector2.one;
+            label.offsetMin = new Vector2(10f, 6f);
+            label.offsetMax = new Vector2(-10f, 0f);
+            var t = label.gameObject.AddComponent<TextMeshProUGUI>();
+            Style(t, 24f, Color.white);
+            t.text = vi;
+            t.characterSpacing = 2f;
+            t.fontSharedMaterial = ButtonMat(kind);
+            Localize(t, key);
+            return btn;
+        }
+
+        // ------------------------------------------------------------------ chữ / ảnh / bố cục
+
+        public static RectTransform NewUI(string name, Transform parent)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            return (RectTransform)go.transform;
+        }
+
+        /// <summary>Đặt rect theo toạ độ trên-trái trong cha (cha = Panel → toạ độ trong khung popup như Figma).</summary>
+        public static RectTransform Place(Transform t, float x, float y, float w, float h)
+        {
+            var rt = (RectTransform)t;
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(x, -y);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.localScale = Vector3.one;
+            rt.localRotation = Quaternion.identity;
+            return rt;
+        }
+
+        /// <summary>Đổi tâm xoay về giữa mà không xê dịch hình (để nảy / xoay quanh tâm).</summary>
+        public static void CenterPivot(RectTransform rt)
+        {
+            Vector2 size = rt.sizeDelta;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition += new Vector2(size.x / 2f, -size.y / 2f);
+        }
+
+        public static Image NewImage(string name, Transform parent, Sprite sprite, float x, float y, float w, float h, bool sliced = false)
+        {
+            var rt = Place(NewUI(name, parent), x, y, w, h);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = sprite;
+            img.raycastTarget = false;
+            img.type = Image.Type.Simple;
+            img.preserveAspect = !sliced;
+            return sliced ? Sliced(img) : img;
+        }
+
+        /// <summary>Ảnh xuất @2x (PPU 200) → viền 9-slice hiện đúng 1/2 số px trên canvas 100 px/unit.</summary>
+        public static Image Sliced(Image img)
+        {
+            img.type = Image.Type.Sliced;
+            img.preserveAspect = false;
+            if (img.sprite != null) img.pixelsPerUnitMultiplier = 200f / img.sprite.pixelsPerUnit;
+            return img;
+        }
+
+        public static TextMeshProUGUI NewText(string name, Transform parent, string text, float x, float y, float w, float h, float size, Color color)
+        {
+            var rt = Place(NewUI(name, parent), x, y, w, h);
+            var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            Style(t, size, color);
+            t.text = text;
+            return t;
+        }
+
+        public static void Style(TextMeshProUGUI t, float size, Color color)
+        {
+            t.font = Font;
+            t.fontSize = size;
+            t.enableAutoSizing = false;
+            t.color = color;
+            t.alignment = TextAlignmentOptions.Center;
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Overflow;
+            t.raycastTarget = false;
+        }
+
+        /// <summary>Chữ nhiều dòng (xuống dòng theo bề rộng hộp), căn giữa cả 2 chiều.</summary>
+        public static TextMeshProUGUI Wrap(TextMeshProUGUI t)
+        {
+            t.textWrappingMode = TextWrappingModes.Normal;
+            t.alignment = TextAlignmentOptions.Center;
+            t.lineSpacing = -8f;
+            return t;
+        }
+
+        public static void Localize(TMP_Text t, string key)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            var loc = t.gameObject.AddComponent<LocalizedLabel>();
+            var so = new SerializedObject(loc);
+            so.FindProperty("key").stringValue = key;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Material chữ nút: bóng phía dưới cùng màu đế nút (Figma text-shadow 0 2px, 90%).</summary>
+        private static Material ButtonMat(ButtonKind kind)
+        {
+            if (_btnMats.TryGetValue(kind, out var cached) && cached != null) return cached;
+            Color c = kind == ButtonKind.Primary ? new Color32(0x0C, 0x45, 0x18, 0xE6)
+                    : kind == ButtonKind.Secondary ? new Color32(0x2B, 0x0F, 0x60, 0xE6)
+                    : new Color32(0x56, 0x08, 0x0D, 0xE6);
+            Directory.CreateDirectory(MatDir);
+            string path = $"{MatDir}/Baloo2 Velvet Button {kind}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Font.material) { name = "Baloo2 Velvet Button " + kind };
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.EnableKeyword("UNDERLAY_ON");
+            m.SetColor("_UnderlayColor", c);
+            m.SetFloat("_UnderlayOffsetX", 0f);
+            m.SetFloat("_UnderlayOffsetY", -0.6f);
+            m.SetFloat("_UnderlayDilate", 0.15f);
+            m.SetFloat("_UnderlaySoftness", 0f);
+            EditorUtility.SetDirty(m);
+            _btnMats[kind] = m;
+            return m;
+        }
+
+        // ------------------------------------------------------------------ SerializedObject
+
+        private static SerializedProperty Prop(SerializedObject so, string name)
+        {
+            var p = so.FindProperty(name);
+            if (p == null) throw new Exception($"Không có trường \"{name}\" trong {so.targetObject.GetType().Name}");
+            return p;
+        }
+
+        public static void SetRef(Object target, string field, Object value)
+        {
+            var so = new SerializedObject(target);
+            Prop(so, field).objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        public static void SetFloat(Object target, string field, float value)
+        {
+            var so = new SerializedObject(target);
+            Prop(so, field).floatValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        public static void SetArray(Object target, string field, IList<GameObject> items)
+        {
+            var so = new SerializedObject(target);
+            var p = Prop(so, field);
+            p.arraySize = items.Count;
+            for (int i = 0; i < items.Count; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

@@ -24,7 +24,17 @@ namespace SuitMerge.View.Popups
         [Tooltip("Animation phần 4: ảnh tia sáng (FxTheme.rays). Bỏ trống = không có tia sáng.")]
         [SerializeField] private FxTheme fxTheme;
 
+        [Header("Velvet (bước B2, Figma 17 CƠ CHẾ MỚI) — để trống = kiểu cũ")]
+        [Tooltip("Phụ đề \"Màn 03 · Hiệu ứng Rô\". Có ô này thì icon là hình minh hoạ cố định (ổ khoá), không đổi theo chất.")]
+        [SerializeField] private TextMeshProUGUI subtitleText;
+        [Tooltip("Icon chất nhỏ đứng trước phụ đề (con của phụ đề, neo giữa).")]
+        [SerializeField] private Image suitBadge;
+        [SerializeField] private float suitBadgeGap = 6f;
+
         public event Action Closed;
+
+        private Vector2 _subtitleHome;
+        private bool _subtitleSaved;
 
         private static readonly Color RaysColor = new Color32(0xF6, 0xD4, 0x77, 0xFF);
         private const float RaysAlpha = 0.85f;
@@ -39,15 +49,53 @@ namespace SuitMerge.View.Popups
             Closed?.Invoke();
         });
 
-        public void Show(Suit suit)
+        public void Show(Suit suit) => Show(suit, 0);
+
+        /// <summary>Bước B2: <paramref name="levelId"/> = màn mở cơ chế (phụ đề "Màn 03 · Hiệu ứng Rô").</summary>
+        public void Show(Suit suit, int levelId)
         {
             string code = suit.ToCode().ToString();
-            icon.sprite = theme != null ? theme.SuitCircle(suit) : null;
-            nameText.text = Loc.Get($"unlock.{code}.name");
-            nameText.color = suit.IsRed() ? UiTheme.TextRed : UiTheme.TextDark;
+            string name = Loc.Get($"unlock.{code}.name");
+            if (subtitleText == null && icon != null) icon.sprite = theme != null ? theme.SuitCircle(suit) : null;
+            if (nameText != null)
+            {
+                nameText.text = name;
+                nameText.color = suit.IsRed() ? UiTheme.TextRed : UiTheme.TextDark;
+            }
+            if (subtitleText != null)
+            {
+                subtitleText.text = levelId > 0 ? Loc.Format("unlock.sub", levelId.ToString("00"), name) : name;
+                PlaceSuitBadge(theme != null ? theme.SuitCircle(suit) : null);
+            }
             descText.text = Loc.Get($"unlock.{code}.desc");
             if (icon != null) icon.transform.localScale = Vector3.zero;
             Open();
+        }
+
+        /// <summary>Icon chất đứng ngay trước chữ phụ đề; cả cụm (icon + chữ) căn giữa.</summary>
+        private void PlaceSuitBadge(Sprite sprite)
+        {
+            var rt = subtitleText.rectTransform;
+            if (!_subtitleSaved)
+            {
+                _subtitleHome = rt.anchoredPosition;
+                _subtitleSaved = true;
+            }
+            if (suitBadge == null || sprite == null)
+            {
+                if (suitBadge != null) suitBadge.gameObject.SetActive(false);
+                rt.anchoredPosition = _subtitleHome;
+                return;
+            }
+            suitBadge.gameObject.SetActive(true);
+            suitBadge.sprite = sprite;
+            float textW = subtitleText.GetPreferredValues(subtitleText.text).x;
+            float size = suitBadge.rectTransform.rect.width;
+            // dời chữ sang phải nửa (icon + khe) để cụm cân giữa; icon nằm sát mép trái chữ
+            rt.anchoredPosition = _subtitleHome + new Vector2((size + suitBadgeGap) / 2f, 0f);
+            var b = suitBadge.rectTransform;
+            b.anchorMin = b.anchorMax = b.pivot = new Vector2(0.5f, 0.5f);
+            b.anchoredPosition = new Vector2(-(textW / 2f + suitBadgeGap + size / 2f), 0f);
         }
 
         protected override void OnShown()
