@@ -34,9 +34,18 @@ def inst(P, roles, notes, length, gain=-4):
     return render(ns, progs(P, roles), length, gain=gain)
 
 
+# Độ vang chung cho mọi SFX (29/11/2026, giảm vang): lượng vang × REVERB_MIX, cỡ phòng × ROOM_SCALE, phần ngân thêm × TAIL_SCALE.
+# 1, 1, 1 = đúng như bản 24/11. Thử nhanh không sửa file: biến môi trường SFX_VANG="mix,room,tail" (vd "1,1,1").
+# Chốt 29/11 sau khi nghe thử 4 mức: mức 2 "vừa" (vang ⅓, phòng 0,6, phần ngân thêm 0,45).
+REVERB_MIX, ROOM_SCALE, TAIL_SCALE = 0.33, 0.6, 0.45
+if os.environ.get('SFX_VANG'):
+    REVERB_MIX, ROOM_SCALE, TAIL_SCALE = (float(v) for v in os.environ['SFX_VANG'].split(','))
+
+
 def fin(P, x, rev=None, tail=0.4, peak=-1.0, rms=None):
     peak = min(peak, -3.0)
-    y = master(x, reverb=P['reverb'] if rev is None else rev, room=P['room'], lp=P['lp'], tail=tail, peak_db=peak)
+    rev = (P['reverb'] if rev is None else rev) * REVERB_MIX
+    y = master(x, reverb=rev, room=P['room'] * ROOM_SCALE, lp=P['lp'], tail=tail * TAIL_SCALE, peak_db=peak)
     if rms is not None:
         y = loudness_match(y, rms, peak)
     return y
