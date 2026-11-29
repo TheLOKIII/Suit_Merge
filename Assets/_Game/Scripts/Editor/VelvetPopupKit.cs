@@ -130,6 +130,7 @@ namespace SuitMerge.EditorTools
             st.disabledSprite = S("Velvet/Button/" + name + "_Disabled");
             btn.spriteState = st;
             img.gameObject.AddComponent<ButtonPress>();
+            CenterPivot(img.rectTransform); // bản sửa B3: nhún quanh tâm nút, không lệch về góc trên-trái
 
             // Chữ: canh giữa phần thân (đế dày 8 phía dưới)
             var label = NewUI("Chữ", img.transform);

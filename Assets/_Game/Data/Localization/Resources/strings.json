@@ -111,5 +111,6 @@
   "gameover.sub":        { "vi": "Không còn ô để đặt bài", "en": "No space left to place a card" },
   "newbest.title":       { "vi": "KỶ LỤC MỚI!",         "en": "NEW BEST!" },
   "newbest.sub":         { "vi": "Bạn vừa vượt thành tích trước", "en": "You beat your previous best" },
-  "label.old_best":      { "vi": "Kỷ lục cũ",           "en": "Previous best" }
+  "label.old_best":      { "vi": "Kỷ lục cũ",           "en": "Previous best" },
+  "hud.bar_goal":        { "vi": "MỤC TIÊU ĐIỂM  {0}",  "en": "SCORE GOAL  {0}" }
 }

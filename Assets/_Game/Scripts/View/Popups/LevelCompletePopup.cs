@@ -29,6 +29,8 @@ namespace SuitMerge.View.Popups
         [Tooltip("Các ngôi sao (tâm xoay ở giữa) bật lần lượt khi popup hiện xong.")]
         [SerializeField] private RectTransform[] stars;
         [SerializeField] private Button homeButton;
+        [Tooltip("Bản sửa B3: tắt = nút TIẾP TỤC không phập phồng (Velvet: cúp phập phồng — PopupFx).")]
+        [SerializeField] private bool inviteOnButton = true;
 
         public event Action ContinueClicked;
         /// <summary>Bước B3: nút VỀ HOME.</summary>
@@ -102,7 +104,7 @@ namespace SuitMerge.View.Popups
             yield return Tween.Punch(coinRow, Vector3.one, 0.25f, 0.3f, unscaled: true);
             coinRow.localScale = Vector3.one;
             _count = null;
-            _invite = StartCoroutine(Invite());
+            if (inviteOnButton) _invite = StartCoroutine(Invite());
         }
 
         /// <summary>Nút TIẾP TỤC phập phồng nhẹ mời bấm.</summary>

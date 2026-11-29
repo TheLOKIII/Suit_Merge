@@ -105,11 +105,11 @@ namespace SuitMerge.EditorTools
             var root = Root(canvas, CompleteName);
             var panel = Panel(root, h, 371f + h / 2f, Mood.Win, "complete.done", "HOÀN THÀNH!");
             TitleShadow(panel, TitleShadowWin, "Title Win");
-            var (rays, confetti) = HeroWithFx(panel, "Velvet/Hero/HeroTrophy", new Rect(115, -195, 200, 200), -285f, -285f);
+            var (rays, confetti, hero) = HeroWithFx(panel, "Velvet/Hero/HeroTrophy", new Rect(115, -195, 200, 200), -285f, -285f);
 
             var level = NewText("Màn", panel, "Màn 09", 31, 90, 368, 28, 19, TextGold);
             var stars = new List<Object>();
-            foreach (var r in new[] { new Rect(64, 136, 68, 68), new Rect(136, 120, 84, 84), new Rect(224, 136, 68, 68) })
+            foreach (var r in new[] { new Rect(99, 136, 68, 68), new Rect(171, 120, 84, 84), new Rect(259, 136, 68, 68) })
             {
                 var star = NewImage("Sao", panel, S("Velvet/Result/ResultStar_On"), r.x, r.y, r.width, r.height);
                 CenterPivot(star.rectTransform);
@@ -148,7 +148,8 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "levelText", level);
             SetRefs(popup, "stars", stars);
             SetRef(popup, "homeButton", home);
-            AddFx(root, rays, confetti);
+            SetBool(popup, "inviteOnButton", false);
+            AddFx(root, rays, confetti, hero);
             _log.AppendLine("  + " + CompleteName + " (Figma 30: 3 sao bật lần lượt, coin thưởng chỉ hiển thị, VỀ HOME → bảng chọn level)");
             return popup;
         }
@@ -227,11 +228,11 @@ namespace SuitMerge.EditorTools
             var panel = newBest
                 ? Panel(root, h, 371f + h / 2f, Mood.Win, "newbest.title", "KỶ LỤC MỚI!")
                 : Panel(root, h, 371f + h / 2f, Mood.Neutral, "gameover.end", "KẾT THÚC");
-            RectTransform rays = null, confetti = null;
+            RectTransform rays = null, confetti = null, hero = null;
             if (newBest)
             {
                 TitleShadow(panel, TitleShadowWin, "Title Win");
-                (rays, confetti) = HeroWithFx(panel, "Velvet/Hero/HeroRecord", new Rect(120, -150, 190, 190), -245f, -240f);
+                (rays, confetti, hero) = HeroWithFx(panel, "Velvet/Hero/HeroRecord", new Rect(120, -150, 190, 190), -245f, -240f);
             }
             else
             {
@@ -261,7 +262,7 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "homeButton", home);
             SetBool(popup, "showPreviousBest", newBest);
             SetBool(popup, "celebrate", newBest);
-            if (newBest) AddFx(root, rays, confetti);
+            if (newBest) AddFx(root, rays, confetti, hero);
             _log.AppendLine("  + " + name + (newBest
                 ? " (Figma 23: Điểm / Kỷ lục cũ, nút CHƠI LẠI như bạn chốt)"
                 : " (Figma 22: Endless hết chỗ, Điểm / Kỷ lục)"));
@@ -295,23 +296,25 @@ namespace SuitMerge.EditorTools
         /// Hình minh hoạ + tia sáng 380 (tâm xoay ở giữa) + confetti 500×300 — đều nằm SAU khung, thứ tự Figma:
         /// tia sáng → confetti → hình minh hoạ. <paramref name="raysY"/> / <paramref name="confettiY"/> tính từ đỉnh khung.
         /// </summary>
-        private static (RectTransform rays, RectTransform confetti) HeroWithFx(RectTransform panel, string hero, Rect heroRect, float raysY, float confettiY)
+        private static (RectTransform rays, RectTransform confetti, RectTransform hero) HeroWithFx(RectTransform panel, string hero, Rect heroRect, float raysY, float confettiY)
         {
             var heroImg = NewImage("Hình minh hoạ", panel, S(hero), heroRect.x, heroRect.y, heroRect.width, heroRect.height);
+            CenterPivot(heroImg.rectTransform); // phập phồng quanh tâm
             heroImg.transform.SetAsFirstSibling();
             var confetti = NewImage("Confetti", panel, S("Velvet/FX/FXConfetti"), -35, confettiY, 500, 300);
             confetti.transform.SetAsFirstSibling();
             var rays = NewImage("Tia sáng", panel, S("Velvet/FX/FXWinRays"), 25, raysY, 380, 380);
             CenterPivot(rays.rectTransform);
             rays.transform.SetAsFirstSibling();
-            return (rays.rectTransform, confetti.rectTransform);
+            return (rays.rectTransform, confetti.rectTransform, heroImg.rectTransform);
         }
 
-        private static void AddFx(RectTransform root, RectTransform rays, RectTransform confetti)
+        private static void AddFx(RectTransform root, RectTransform rays, RectTransform confetti, RectTransform hero)
         {
             var fx = root.gameObject.AddComponent<PopupFx>();
             SetRef(fx, "rays", rays);
             SetRef(fx, "confetti", confetti);
+            SetRef(fx, "hero", hero);
         }
     }
 }
