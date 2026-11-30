@@ -26,7 +26,7 @@ namespace SuitMerge.EditorTools
     /// 2. Dòng BEST phía trên điểm số
     /// 3. Popup Game Over (ẩn sẵn)
     /// 4. GameBootstrap (nối sẵn Board, Hud, Hand, Popup, game_config.json)
-    /// 5. Tắt (KHÔNG xoá) component MockupPreview
+    /// 5. (Bước K1: đã bỏ công cụ MockupPreview)
     /// Bước 2.5:
     /// 6. Lớp Fx (lá bay + chữ nổi) trên cùng của khung thiết kế
     /// 7. EventPlayer (animation) nối sẵn + gán vào GameBootstrap
@@ -194,16 +194,6 @@ namespace SuitMerge.EditorTools
                 SetRef(bootstrap, "gameOverPopup", popup);
                 log.AppendLine("  + GameBootstrap (đã nối Board, Hud, Hand, Popup, game_config.json)");
             }
-
-            var preview = Object.FindFirstObjectByType<MockupPreview>(FindObjectsInactive.Include);
-            if (preview != null && preview.enabled)
-            {
-                var so = new SerializedObject(preview);
-                so.FindProperty("m_Enabled").boolValue = false;
-                so.ApplyModifiedPropertiesWithoutUndo();
-                log.AppendLine("  + Tắt component MockupPreview (không xoá — tick lại để xem dữ liệu mẫu)");
-            }
-            else log.AppendLine("  = MockupPreview đã tắt / không có");
         }
 
         // Dòng BEST (bản sửa 1 bước 2.5): 17px, hộp (184, 27.6) cao 27.2 → chân chữ cách đỉnh số điểm 44px (≈ 50.9) khoảng 5px.

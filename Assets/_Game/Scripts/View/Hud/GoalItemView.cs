@@ -237,7 +237,7 @@ namespace SuitMerge.View.Hud
         private static readonly Color RowText = new Color32(0xFF, 0xF3, 0xE0, 0xFF);
 
         /// <summary>Bước B3: tên mục tiêu trên hàng màn thua.</summary>
-        private static string RowName(GoalData goal)
+        internal static string RowName(GoalData goal)
         {
             switch (goal.Type)
             {
@@ -258,7 +258,7 @@ namespace SuitMerge.View.Hud
 
         /// <summary>Icon theo loại mục tiêu: lá trống chỉ ghi rank X · Ace · vòng tròn chất · ngôi sao (điểm / M6).</summary>
         /// <param name="chip">Bản sửa B3: ô MỤC TIÊU / hàng màn thua Velvet (Figma 46: lá 30,875 trong ô 38, số 19) — lá nhỏ hơn để không sát chữ MỤC TIÊU.</param>
-        private static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size, bool chip = false)
+        internal static void BuildIcon(RectTransform root, UiTheme theme, GoalData goal, float size, bool chip = false)
         {
             float inner = size * 60f / 64f; // Figma: lá 60 trong ô 64
             float card = chip ? size * 30.875f / 38f : inner; // icon lá bài (Tạo lá / Ace)

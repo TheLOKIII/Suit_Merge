@@ -74,7 +74,7 @@ namespace SuitMerge.EditorTools
                 var miniPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(MiniCardPrefabPath).GetComponent<MiniCardView>();
                 var cellPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CellPrefabPath).GetComponent<CellView>();
 
-                BuildScene(font, cardPrefab, miniPrefab, cellPrefab, withMockupPreview: false);
+                BuildScene(font, cardPrefab, miniPrefab, cellPrefab);
                 log.AppendLine("  + Camera, Canvas, bàn, tay, HUD (giống scene Game)");
 
                 var boardView = Object.FindFirstObjectByType<BoardView>(FindObjectsInactive.Include);

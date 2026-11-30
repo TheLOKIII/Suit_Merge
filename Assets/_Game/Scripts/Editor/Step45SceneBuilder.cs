@@ -35,6 +35,7 @@ namespace SuitMerge.EditorTools
         private const string LevelFolder = Root + "Data/Levels";
         private const string FigmaSuffix = " (Figma)";
         private const string OldSuffix = " (cũ – không dùng)";
+        private const string VelvetSuffix = " (Velvet)";
 
         private static readonly Color Dim = new Color32(0x1A, 0x06, 0x26, 0xB8); // rgba(26,6,38,0.72)
         private static readonly Color Clear = new Color(0f, 0f, 0f, 0f);
@@ -72,8 +73,7 @@ namespace SuitMerge.EditorTools
             LevelCompletePopup complete = EnsurePopup<LevelCompletePopup>("LevelCompletePopup", log, () => BuildComplete(canvasRt));
             LevelFailPopup fail = EnsurePopup<LevelFailPopup>("LevelFailPopup", log, () => BuildFail(canvasRt));
             UnlockPopup unlock = EnsurePopup<UnlockPopup>("UnlockPopup", log, () => BuildUnlock(canvasRt));
-            LevelSelectPopup select = EnsurePopup<LevelSelectPopup>("LevelSelectPopup", log, () => BuildSelect(canvasRt));
-            SettingsPopup settings = EnsurePopup<SettingsPopup>("SettingsPopup", log, () => BuildSettings(canvasRt));
+            // Bước K1: bảng chọn level và Cài đặt đã chuyển sang scene Home → scene Game không dựng nữa
 
             var so = new SerializedObject(bootstrap);
             so.FindProperty("pausePopup").objectReferenceValue = pause;
@@ -83,8 +83,6 @@ namespace SuitMerge.EditorTools
             SetIfEmpty(so, "levelCompletePopup", complete, log);
             SetIfEmpty(so, "levelFailPopup", fail, log);
             SetIfEmpty(so, "unlockPopup", unlock, log);
-            SetIfEmpty(so, "levelSelectPopup", select, log);
-            SetIfEmpty(so, "settingsPopup", settings, log);
             AssignLevelFiles(so, log);
             so.ApplyModifiedPropertiesWithoutUndo();
             log.AppendLine("  + GameBootstrap dùng popup Tạm dừng / Hết chỗ kiểu Figma");
@@ -321,10 +319,19 @@ namespace SuitMerge.EditorTools
 
         // ------------------------------------------------------------------ Popup: tìm / dựng
 
-        /// <summary>Popup đã có bản Figma → dùng lại; chưa có → dựng mới, bản cũ đổi tên "(cũ – không dùng)" và giữ ẩn.</summary>
+        /// <summary>
+        /// Popup đã có bản Velvet (bước B) hoặc Figma → dùng lại; chưa có → dựng mới, bản cũ đổi tên "(cũ – không dùng)" và giữ ẩn.
+        /// Bước K1: nhận bản Velvet để menu này không dựng lại popup cũ.
+        /// </summary>
         private static T EnsureFigmaPopup<T>(string name, StringBuilder log, Func<T> build) where T : Component
         {
             T[] all = Object.FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            T velvet = all.FirstOrDefault(p => p.name.EndsWith(VelvetSuffix));
+            if (velvet != null)
+            {
+                log.AppendLine($"  = {name}{VelvetSuffix} đã có");
+                return velvet;
+            }
             T figma = all.FirstOrDefault(p => p.name.EndsWith(FigmaSuffix));
             if (figma != null)
             {
@@ -344,7 +351,9 @@ namespace SuitMerge.EditorTools
 
         internal static T EnsurePopup<T>(string name, StringBuilder log, Func<T> build) where T : Component
         {
-            T existing = Object.FindFirstObjectByType<T>(FindObjectsInactive.Include);
+            // Bước K1: có bản Velvet thì ưu tiên (không lấy nhầm bản cũ còn sót)
+            T[] all = Object.FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            T existing = all.FirstOrDefault(p => p.name.EndsWith(VelvetSuffix)) ?? all.FirstOrDefault();
             if (existing != null)
             {
                 log.AppendLine($"  = {name} đã có");
@@ -461,51 +470,6 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "nameText", name);
             SetRef(popup, "descText", desc);
             SetRef(popup, "okButton", ok);
-            root.gameObject.SetActive(false);
-            return popup;
-        }
-
-        private static LevelSelectPopup BuildSelect(RectTransform canvas)
-        {
-            (RectTransform root, RectTransform panel, _) = Shell(canvas, "LevelSelectPopup", "select.title", 86);
-            RectTransform grid = NewUI("Grid", panel);
-            grid.sizeDelta = new Vector2(380f, 160f);
-            var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(64f, 70f);
-            layout.spacing = new Vector2(12f, 14f);
-            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 5;
-            layout.childAlignment = TextAnchor.UpperCenter;
-
-            Button template = Button(grid, _theme.buttonPink, null, 64f);
-            template.name = "LevelButtonTemplate";
-            template.GetComponentInChildren<TextMeshProUGUI>().text = "1";
-            template.gameObject.SetActive(false);
-
-            Button endless = Button(panel, _theme.buttonPurple, "btn.endless", 260f);
-            var popup = root.gameObject.AddComponent<LevelSelectPopup>();
-            SetRef(popup, "gridRoot", grid);
-            SetRef(popup, "levelButtonTemplate", template);
-            SetRef(popup, "endlessButton", endless);
-            root.gameObject.SetActive(false);
-            return popup;
-        }
-
-        private static SettingsPopup BuildSettings(RectTransform canvas)
-        {
-            (RectTransform root, RectTransform panel, _) = Shell(canvas, "SettingsPopup", "settings.title", 86);
-            Localized(Text(panel, "Ngôn ngữ", 24f, UiTheme.TextDark, 380f), "settings.language");
-            RectTransform row = NewUI("Languages", panel);
-            row.sizeDelta = new Vector2(380f, 70f);
-            HLayout(row, new RectOffset(0, 0, 0, 0), 16f, TextAnchor.MiddleCenter);
-            Button vi = Button(row, _theme.buttonTeal, "lang.vi", 170f, 24f);
-            Button en = Button(row, _theme.buttonPurple, "lang.en", 170f, 24f);
-            Button close = CloseButton(panel);
-            var popup = root.gameObject.AddComponent<SettingsPopup>();
-            SetRef(popup, "theme", _theme);
-            SetRef(popup, "vietnameseButton", vi);
-            SetRef(popup, "englishButton", en);
-            SetRef(popup, "closeButton", close);
             root.gameObject.SetActive(false);
             return popup;
         }

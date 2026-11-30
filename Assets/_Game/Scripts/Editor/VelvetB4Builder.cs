@@ -14,17 +14,16 @@ using Object = UnityEngine.Object;
 namespace SuitMerge.EditorTools
 {
     /// <summary>
-    /// Bước B4 (29/11): Cài đặt kiểu Velvet trên scene Game — Figma 05 CÀI ĐẶT (4 hàng: Âm thanh · Nhạc nền · Rung · Ngôn ngữ,
-    /// công tắc gạt; bản sửa 1 bỏ hàng Hiệu ứng theo yêu cầu) + 71 NGÔN NGỮ. Nút bánh răng trên bảng chọn level (tạm làm Home tới bước G) mở Cài đặt.
-    /// Dựng popup mới (chạy lại = dựng lại), nối vào GameBootstrap; popup Cài đặt cũ giữ nguyên, ẩn.
-    /// Chạy lại sau mỗi lần "Cập nhật scene Game".
+    /// Bước B4 (29/11): Cài đặt kiểu Velvet — Figma 05 CÀI ĐẶT (4 hàng: Âm thanh · Nhạc nền · Rung · Ngôn ngữ,
+    /// công tắc gạt; bản sửa 1 bỏ hàng Hiệu ứng theo yêu cầu) + 71 NGÔN NGỮ.
+    /// Bước K1 (30/11): Cài đặt nằm ở scene HOME (mở bằng bánh răng trên thanh trên cùng), không còn ở scene Game.
+    /// Dựng popup mới (chạy lại = dựng lại), nối vào HomeController. Menu K1 cũng gọi <see cref="BuildInto"/>.
     /// </summary>
     public static class VelvetB4Builder
     {
-        private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string SettingsName = "SettingsPopup (Velvet)";
-        private const string LanguageName = "LanguagePopup (Velvet)";
-        private const string GearName = "Nút cài đặt (B4)";
+        private const string ScenePath = "Assets/_Game/Scenes/Home.unity";
+        internal const string SettingsName = "SettingsPopup (Velvet)";
+        internal const string LanguageName = "LanguagePopup (Velvet)";
 
         private static readonly Color RowText = new Color32(0xFF, 0xF2, 0xDE, 0xFF);   // tên hàng / dòng điều khoản
         private static readonly Color VersionText = new Color32(0xE8, 0xCF, 0xEF, 0xFF);
@@ -37,12 +36,18 @@ namespace SuitMerge.EditorTools
 
         private static StringBuilder _log;
 
-        [MenuItem("Suit Merge/Velvet/B4 · Cài đặt (scene Game)", priority = 43)]
+        [MenuItem("Suit Merge/Velvet/B4 · Cài đặt (scene Home)", priority = 43)]
         public static void Apply()
         {
             if (EditorApplication.isPlaying)
             {
                 EditorUtility.DisplayDialog("Velvet B4", "Hãy thoát Play mode trước.", "OK");
+                return;
+            }
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null)
+            {
+                EditorUtility.DisplayDialog("Velvet B4", "Chưa có scene Home — chạy menu Suit Merge › Khung › K1 trước.", "OK");
+                VelvetPopupKit.LastFailed = true;
                 return;
             }
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
@@ -55,29 +60,19 @@ namespace SuitMerge.EditorTools
             _log = new StringBuilder("[Velvet B4] Cài đặt:\n");
             try
             {
-                var bootstrap = Object.FindAnyObjectByType<GameBootstrap>(FindObjectsInactive.Include);
+                var home = Object.FindAnyObjectByType<HomeController>(FindObjectsInactive.Include);
                 var canvas = Object.FindAnyObjectByType<Canvas>(FindObjectsInactive.Include);
-                var select = Object.FindAnyObjectByType<LevelSelectPopup>(FindObjectsInactive.Include);
-                if (bootstrap == null || canvas == null) throw new Exception("Không tìm thấy GameBootstrap / Canvas trong scene.");
-                if (select == null) throw new Exception("Không tìm thấy LevelSelectPopup (bảng chọn level) trong scene.");
-                var canvasRt = (RectTransform)canvas.transform;
-
-                LanguagePopup language = BuildLanguage(canvasRt);
-                SettingsPopup settings = BuildSettings(canvasRt, language);
-                AddGear(select);
-
-                SetRef(bootstrap, "settingsPopup", settings);
-                _log.AppendLine("  · Nối GameBootstrap: Cài đặt (Velvet); bánh răng bảng chọn level → Cài đặt");
-
-                settings.gameObject.SetActive(false);
-                language.gameObject.SetActive(false);
+                if (home == null || canvas == null) throw new Exception("Không tìm thấy HomeController / Canvas trong scene Home.");
+                SettingsPopup settings = BuildInto((RectTransform)canvas.transform, _log);
+                SetRef(home, "settingsPopup", settings);
+                _log.AppendLine("  · Nối HomeController: bánh răng → Cài đặt (Velvet)");
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
                 AssetDatabase.SaveAssets();
                 _log.AppendLine("  = Đã lưu " + ScenePath);
                 Debug.Log(_log.ToString());
-                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B4", "Đã dựng Cài đặt + Ngôn ngữ kiểu Velvet và nút bánh răng ở bảng chọn level.\nBấm Play để thử. Chi tiết xem Console.", "OK");
+                if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B4", "Đã dựng Cài đặt + Ngôn ngữ kiểu Velvet trong scene Home.\nBấm Play để thử. Chi tiết xem Console.", "OK");
             }
             catch (Exception e)
             {
@@ -86,6 +81,17 @@ namespace SuitMerge.EditorTools
                 VelvetPopupKit.LastFailed = true;
                 if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog("Velvet B4", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
             }
+        }
+
+        /// <summary>Bước K1: dựng Cài đặt + Ngôn ngữ vào <paramref name="canvas"/> (ẩn sẵn). Chạy lại = dựng lại.</summary>
+        internal static SettingsPopup BuildInto(RectTransform canvas, StringBuilder log)
+        {
+            _log = log;
+            LanguagePopup language = BuildLanguage(canvas);
+            SettingsPopup settings = BuildSettings(canvas, language);
+            settings.gameObject.SetActive(false);
+            language.gameObject.SetActive(false);
+            return settings;
         }
 
         /// <summary>Figma 05 CÀI ĐẶT — khung 452, ruy băng hẹp 410, nút ✕ góc phải; 5 hàng 412×92 cách nhau 106.</summary>
@@ -154,47 +160,17 @@ namespace SuitMerge.EditorTools
             return popup;
         }
 
-        /// <summary>Bánh răng góc trên-phải bảng chọn level (không theo layout của khung). Chạy lại = thay nút cũ.</summary>
-        private static void AddGear(LevelSelectPopup select)
-        {
-            var panel = select.transform.Find("Panel") as RectTransform;
-            if (panel == null) throw new Exception("LevelSelectPopup thiếu Panel.");
-            var old = panel.Find(GearName);
-            if (old != null) Object.DestroyImmediate(old.gameObject);
-
-            var rt = NewUI(GearName, panel);
-            rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            rt.anchorMin = rt.anchorMax = new Vector2(1f, 1f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(64f, 64f);
-            rt.anchoredPosition = new Vector2(-10f, -10f); // tâm nút đè nhẹ góc khung, như nút ✕ của popup Velvet
-            var img = rt.gameObject.AddComponent<Image>();
-            img.sprite = S("Velvet/UI/UISettingsButton_Normal");
-            img.preserveAspect = true;
-            img.raycastTarget = true;
-            var btn = rt.gameObject.AddComponent<Button>();
-            btn.targetGraphic = img;
-            btn.transition = Selectable.Transition.SpriteSwap;
-            var st = btn.spriteState;
-            st.pressedSprite = S("Velvet/UI/UISettingsButton_Pressed");
-            btn.spriteState = st;
-            rt.gameObject.AddComponent<ButtonPress>();
-            rt.SetAsLastSibling();
-            SetRef(select, "settingsButton", btn);
-            _log.AppendLine("  + Bánh răng trên bảng chọn level (tạm, tới bước G chuyển sang Home)");
-        }
-
         // ------------------------------------------------------------------ phần dùng chung
 
         /// <summary>Đổi bề rộng khung và đặt lại ruy băng / tiêu đề (Figma 05 / 71 có ruy băng hẹp hơn khung).</summary>
-        private static void Widen(RectTransform panel, float width, Rect banner, Rect title)
+        internal static void Widen(RectTransform panel, float width, Rect banner, Rect title)
         {
             panel.sizeDelta = new Vector2(width, panel.sizeDelta.y);
             Place(panel.Find("Ruy băng"), banner.x, banner.y, banner.width, banner.height);
             Place(panel.Find("Tiêu đề"), title.x, title.y, title.width, title.height);
         }
 
-        private static Button CloseButton(RectTransform panel, float x, float y)
+        internal static Button CloseButton(RectTransform panel, float x, float y)
         {
             var img = NewImage("Nút đóng", panel, S("Velvet/Popup/PopupCloseButton_Normal"), x, y, 58, 58);
             img.raycastTarget = true;

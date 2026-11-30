@@ -1,0 +1,134 @@
+using SuitMerge.Core.Level;
+using SuitMerge.Core.Progress;
+using SuitMerge.View.Animation;
+using SuitMerge.View.Home;
+using SuitMerge.View.Localization;
+using SuitMerge.View.Popups;
+using UnityEngine;
+
+namespace SuitMerge.App
+{
+    /// <summary>
+    /// Bước K1 (Figma 02 Home): nối màn Home với dữ liệu lưu và luồng scene.
+    /// CHƠI → Trước màn (04) → BẮT ĐẦU → scene Game · VÔ TẬN → Endless · avatar → Hồ sơ (70) · ⚙ → Cài đặt (05)
+    /// · ví coin → tab Cửa hàng. Nhạc nền phát tiếp từ Game (cùng bảng âm).
+    /// </summary>
+    public class HomeController : MonoBehaviour
+    {
+        [Tooltip("Data/Levels/level_0xx.json — giống danh sách của GameBootstrap.")]
+        [SerializeField] private TextAsset[] levelFiles;
+        [SerializeField] private SfxTheme sfxTheme;
+        [Tooltip("6 ảnh avatar (Common/Avatar 1–6) theo thứ tự.")]
+        [SerializeField] private Sprite[] avatars;
+
+        [SerializeField] private HomeView home;
+        [SerializeField] private PreLevelPopup preLevelPopup;
+        [SerializeField] private ProfilePopup profilePopup;
+        [SerializeField] private SettingsPopup settingsPopup;
+        [Tooltip("Công cụ thử chọn level — chỉ hiện trong Editor.")]
+        [SerializeField] private DevLevelPicker devLevelPicker;
+
+        private LevelFlow _levels;
+
+        private void Awake()
+        {
+            Application.targetFrameRate = 60;
+            _levels = new LevelFlow(levelFiles);
+            if (sfxTheme != null) AudioService.Theme = sfxTheme;
+        }
+
+        private void OnEnable()
+        {
+            home.PlayClicked += OnPlay;
+            home.EndlessClicked += OnEndless;
+            home.ProfileClicked += OnProfile;
+            home.SettingsClicked += OnSettings;
+            home.CoinsClicked += OnCoins;
+            if (preLevelPopup != null) preLevelPopup.StartClicked += OnStartLevel;
+            if (profilePopup != null) profilePopup.Saved += OnProfileSaved;
+            if (devLevelPicker != null) devLevelPicker.LevelChosen += OnDevLevel;
+        }
+
+        private void OnDisable()
+        {
+            home.PlayClicked -= OnPlay;
+            home.EndlessClicked -= OnEndless;
+            home.ProfileClicked -= OnProfile;
+            home.SettingsClicked -= OnSettings;
+            home.CoinsClicked -= OnCoins;
+            if (preLevelPopup != null) preLevelPopup.StartClicked -= OnStartLevel;
+            if (profilePopup != null) profilePopup.Saved -= OnProfileSaved;
+            if (devLevelPicker != null) devLevelPicker.LevelChosen -= OnDevLevel;
+        }
+
+        private void Start()
+        {
+            AudioService.PlayMusic();
+            if (devLevelPicker != null) devLevelPicker.SetLevels(_levels.Ids);
+            if (preLevelPopup != null) preLevelPopup.HideImmediate();
+            if (profilePopup != null) profilePopup.HideImmediate();
+            if (settingsPopup != null) settingsPopup.HideImmediate();
+            Refresh();
+        }
+
+        private int CurrentLevelId => ProgressRules.CurrentLevelId(_levels.Ids, SaveData.HighestLevelCleared);
+
+        private void Refresh()
+        {
+            home.SetProfile(Avatar(SaveData.AvatarIndex), SaveData.PlayerName);
+            home.SetCoins(SaveData.Coins);
+            home.SetLevel(CurrentLevelId);
+        }
+
+        private Sprite Avatar(int index) =>
+            avatars != null && index >= 0 && index < avatars.Length ? avatars[index] : null;
+
+        private void OnPlay()
+        {
+            LevelData level = _levels.ById(CurrentLevelId);
+            if (level == null)
+            {
+                Debug.LogError("[Suit Merge] Chưa gán file level cho HomeController — chạy lại menu K1.");
+                return;
+            }
+            if (preLevelPopup != null) preLevelPopup.Show(level);
+            else SceneFlow.PlayLevel(level.Id);
+        }
+
+        private void OnStartLevel(int levelId)
+        {
+            Debug.Log($"[Suit Merge] Home → Level {levelId}");
+            SceneFlow.PlayLevel(levelId);
+        }
+
+        private void OnDevLevel(int levelId)
+        {
+            Debug.Log($"[Suit Merge] (Thử) chọn Level {levelId}");
+            LevelData level = _levels.ById(levelId);
+            if (level != null && preLevelPopup != null) preLevelPopup.Show(level);
+            else SceneFlow.PlayLevel(levelId);
+        }
+
+        private void OnEndless() => SceneFlow.PlayEndless();
+
+        private void OnProfile()
+        {
+            if (profilePopup != null) profilePopup.Show(SaveData.AvatarIndex, SaveData.PlayerName, SaveData.MaxNameLength);
+        }
+
+        private void OnProfileSaved(int avatar, string playerName)
+        {
+            SaveData.AvatarIndex = avatar;
+            // Giữ nguyên chữ mặc định "Người chơi" (không lưu cứng theo ngôn ngữ đang chọn)
+            SaveData.PlayerName = playerName == Loc.Get("home.player") ? "" : playerName;
+            Refresh();
+        }
+
+        private void OnSettings()
+        {
+            if (settingsPopup != null) settingsPopup.Show();
+        }
+
+        private void OnCoins() => home.SelectTab(NavBar.Shop);
+    }
+}

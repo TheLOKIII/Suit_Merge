@@ -121,7 +121,7 @@ namespace SuitMerge.EditorTools
                 Debug.Log(log.ToString());
                 EditorGUIUtility.PingObject(AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath));
                 EditorUtility.DisplayDialog("Tạo scene Game",
-                    "Xong! Scene Game đã được tạo và đang mở.\nBấm Play để chơi Endless.\n(Muốn xem dữ liệu mẫu giống mockup: tick MockupPreview, bỏ tick GameBootstrap.)\n\nChi tiết xem Console.",
+                    "Xong! Scene Game đã được tạo và đang mở.\nBấm Play để chơi Endless.\n\nChi tiết xem Console.",
                     "OK");
             }
             catch (Exception e)
@@ -293,9 +293,8 @@ namespace SuitMerge.EditorTools
 
         // ------------------------------------------------------------------ Scene
 
-        /// <summary>Dựng camera, Canvas, khung thiết kế, bàn, tay, HUD. Scene Sandbox gọi với <paramref name="withMockupPreview"/> = false.</summary>
-        internal static void BuildScene(TMP_FontAsset font, CardView cardPrefab, MiniCardView miniCardPrefab, CellView cellPrefab,
-            bool withMockupPreview = true)
+        /// <summary>Dựng camera, Canvas, khung thiết kế, bàn, tay, HUD. Scene Sandbox dùng chung.</summary>
+        internal static void BuildScene(TMP_FontAsset font, CardView cardPrefab, MiniCardView miniCardPrefab, CellView cellPrefab)
         {
             // Camera (Canvas dùng Overlay nên camera chỉ tô màu nền)
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -336,12 +335,6 @@ namespace SuitMerge.EditorTools
             HandView handView = BuildHand(frame, font, cardPrefab);
             HudView hudView = BuildHud(frame, font, miniCardPrefab);
 
-            // Công cụ dev: dữ liệu mẫu giống mockup
-            if (!withMockupPreview) return;
-            var preview = new GameObject("MockupPreview").AddComponent<MockupPreview>();
-            SetRef(preview, "boardView", boardView);
-            SetRef(preview, "hudView", hudView);
-            SetRef(preview, "handView", handView);
         }
 
         private static BoardView BuildBoard(RectTransform frame, CellView cellPrefab)
