@@ -248,5 +248,9 @@
   "revive.fix_pair":     { "vi": "Khối đôi trên tay thành 1 lá đơn", "en": "The pair in hand becomes a single card" },
   "revive.note":         { "vi": "Xem quảng cáo để chơi tiếp. Mỗi màn chỉ hồi sinh 1 lần.", "en": "Watch an ad to keep playing. One revive per level." },
   "revive.note_endless": { "vi": "Xem quảng cáo để chơi tiếp. Mỗi ván chỉ hồi sinh 1 lần.", "en": "Watch an ad to keep playing. One revive per run." },
-  "btn.skip":            { "vi": "BỎ QUA",              "en": "SKIP" }
+  "btn.skip":            { "vi": "BỎ QUA",              "en": "SKIP" },
+
+  "_ghiChu_C2": "Bước C2: hướng dẫn lần đầu L1 (Figma 65–67). Chữ từng bước nằm trong file level.",
+  "tutorial.step":       { "vi": "{0} / {1}",           "en": "{0} / {1}" },
+  "tutorial.tap_continue": { "vi": "Chạm để chơi tiếp", "en": "Tap to continue" }
 }

@@ -72,7 +72,8 @@ namespace SuitMerge.Tests
                 "theme.owned_body", "theme.not_owned_body", "btn.use_theme", "btn.view_shop", "collection.owned", "collection.using", "btn.got_it",
                 "revive.title", "revive.reason_cards", "revive.reason_board", "revive.reason_pair", "revive.before", "revive.after",
                 "revive.cards_left", "revive.cards_plus", "revive.lowest", "revive.freed", "revive.pair", "revive.single",
-                "revive.fix_cards", "revive.fix_board", "revive.fix_pair", "revive.note", "revive.note_endless", "btn.skip", "btn.watch_ad"
+                "revive.fix_cards", "revive.fix_board", "revive.fix_pair", "revive.note", "revive.note_endless", "btn.skip", "btn.watch_ad",
+                "tutorial.step", "tutorial.tap_continue"
             };
             foreach (string key in used) Assert.IsTrue(table.Contains(key), $"Thiếu key \"{key}\"");
             Assert.AreEqual("TẠM DỪNG", table.Get("pause.title", StringTable.Vietnamese), "Chữ Việt lấy đúng Figma");

@@ -148,6 +148,10 @@ namespace SuitMerge.Core.Level
         public override string ToString() => Vi;
     }
 
+    /// <summary>
+    /// 1 bước gợi ý của level. Bước C2 (Figma 65–67): chữ hiện trong bong bóng Velvet; bước có vùng sáng
+    /// (<see cref="HasSpotlight"/>) thì phủ lớp tối, chỉ chừa các vùng cần chú ý.
+    /// </summary>
     public sealed class TutorialStep
     {
         /// <summary>Lượt hiện gợi ý (đếm từ 1).</summary>
@@ -155,6 +159,20 @@ namespace SuitMerge.Core.Level
         public LocalizedText Text { get; set; }
         /// <summary>Ô bàn tay chỉ vào; null = không có bàn tay.</summary>
         public CellPos? HandPointer { get; set; }
+        /// <summary>Bước C2: vùng sáng trên bàn = hình chữ nhật từ ô <see cref="FocusFrom"/> tới <see cref="FocusTo"/>; null = không có.</summary>
+        public CellPos? FocusFrom { get; set; }
+        public CellPos? FocusTo { get; set; }
+        /// <summary>Bước C2: chừa sáng khay tay.</summary>
+        public bool FocusHand { get; set; }
+        /// <summary>Bước C2: chừa sáng ô MỤC TIÊU trên HUD (bong bóng chỉ lên).</summary>
+        public bool FocusGoal { get; set; }
+        /// <summary>Bước C2: đường nét đứt từ lá trên tay tới <see cref="HandPointer"/>.</summary>
+        public bool Path { get; set; }
+        /// <summary>Bước C2: khoá tay, chạm bất kỳ đâu để tắt bước này ("Chạm để chơi tiếp").</summary>
+        public bool TapToContinue { get; set; }
+
+        /// <summary>Có lớp tối + vùng sáng (không thì chỉ hiện bong bóng).</summary>
+        public bool HasSpotlight => FocusFrom.HasValue || FocusHand || FocusGoal;
     }
 
     public sealed class RewardData
@@ -181,6 +199,10 @@ namespace SuitMerge.Core.Level
         public IReadOnlyList<IReadOnlyList<string>> BoardTokens { get; set; } = Array.Empty<IReadOnlyList<string>>();
         public DeckData Deck { get; set; } = new DeckData();
         public IReadOnlyList<TutorialStep> Tutorial { get; set; } = Array.Empty<TutorialStep>();
+        /// <summary>
+        /// Bước C2: hướng dẫn chỉ hiện LẦN ĐẦU; chơi lại sau khi xem xong thì chơi tự do (bỏ cả ô gợi ý trong deck).
+        /// </summary>
+        public bool TutorialOnce { get; set; }
         public RewardData Reward { get; set; } = new RewardData();
 
         public int Rows => BoardTokens.Count;

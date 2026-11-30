@@ -22,10 +22,13 @@ namespace SuitMerge.Core.Deck
         private int _scriptIndex;
         private int _drawnCards;
         private int _bonusCards; // bước C1: lá thêm khi hồi sinh (luôn ra lá đơn)
+        private readonly bool _hints;
 
-        public LevelDeck(DeckData data)
+        /// <param name="hints">Bước C2: false = bỏ ô gợi ý của đoạn script (chơi lại L1 sau khi đã xem hướng dẫn) — dãy lá giữ nguyên.</param>
+        public LevelDeck(DeckData data, bool hints = true)
         {
             _data = data ?? throw new ArgumentNullException(nameof(data));
+            _hints = hints;
             if (data.RandomCardCount > 0 && data.Random == null)
                 throw new ArgumentException($"Deck còn {data.RandomCardCount} lá phải rút ngẫu nhiên nhưng thiếu \"random\".", nameof(data));
             _rng = new SeededRng(data.Random?.Seed ?? 0);
@@ -52,9 +55,10 @@ namespace SuitMerge.Core.Deck
             {
                 DeckScriptEntry entry = _data.Script[_scriptIndex++];
                 _drawnCards += entry.CardCount;
+                bool hint = _hints && entry.Hint.Count > 0;
                 return entry.IsPair
-                    ? Piece.Pair(entry.Cards[0].Clone(), entry.Cards[1].Clone(), entry.Orientation, entry.Hint)
-                    : Piece.Single(entry.Cards[0].Clone(), entry.Hint.Count > 0 ? entry.Hint[0] : (CellPos?)null);
+                    ? Piece.Pair(entry.Cards[0].Clone(), entry.Cards[1].Clone(), entry.Orientation, hint ? entry.Hint : null)
+                    : Piece.Single(entry.Cards[0].Clone(), hint ? entry.Hint[0] : (CellPos?)null);
             }
 
             RandomDeckData random = _data.Random;

@@ -11,6 +11,7 @@ using SuitMerge.View.Hand;
 using SuitMerge.View.Hud;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
+using SuitMerge.View.Tutorial;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +25,7 @@ namespace SuitMerge.App
     /// thắng level → lưu tiến độ + cộng coin; MÀN TIẾP vào thẳng level kế. Bảng chọn level đã chuyển sang Home (chỉ Editor).
     /// Bước C1 (30/11): thua → popup HỒI SINH (1 lần mỗi level / ván Endless) TRƯỚC hiệu ứng thua; xem quảng cáo (giả lập)
     /// → hồi sinh chơi tiếp; BỎ QUA → hiệu ứng thua → màn thua như cũ.
+    /// Bước C2 (30/11): hướng dẫn L1 3 bước (Figma 65–67) — lớp tối + vùng sáng + bong bóng, chỉ lần đầu; chơi lại L1 = chơi tự do.
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -60,6 +62,9 @@ namespace SuitMerge.App
         [Header("Hồi sinh (bước C1, Figma 72–74) — bỏ trống = thua là vào thẳng màn thua như trước")]
         [SerializeField] private RevivePopup revivePopup;
 
+        [Header("Hướng dẫn (bước C2, Figma 65–67) — bỏ trống = chữ hướng dẫn hiện ở dòng dưới khay như trước")]
+        [SerializeField] private TutorialOverlay tutorialOverlay;
+
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
         [SerializeField] private PairNoSpacePopup pairNoSpacePopup;
@@ -79,6 +84,9 @@ namespace SuitMerge.App
         private CellView _hoverCell;
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
+        private bool _tutorialOn;                // bước C2: level này còn hiện hướng dẫn
+        private int _tutorialDismissedTurn = -1; // lượt đã bấm "Chạm để chơi tiếp"
+        private TutorialStep _shownStep;         // bước đang hiện trên lớp hướng dẫn
 
         public GameSession Session => _session;
         private bool IsLevel => _levelIndex >= 0;
@@ -133,6 +141,7 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked += OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed += ShowNextUnlock;
+            if (tutorialOverlay != null) tutorialOverlay.Continued += OnTutorialContinue;
             if (revivePopup != null)
             {
                 revivePopup.WatchClicked += OnReviveWatch;
@@ -183,6 +192,7 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked -= OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed -= ShowNextUnlock;
+            if (tutorialOverlay != null) tutorialOverlay.Continued -= OnTutorialContinue;
             if (revivePopup != null)
             {
                 revivePopup.WatchClicked -= OnReviveWatch;
@@ -214,6 +224,7 @@ namespace SuitMerge.App
         {
             StopTurn();
             _levelIndex = -1;
+            _tutorialOn = false;
 
             var seed = (uint)System.Environment.TickCount;
             _session.StartEndless(seed);
@@ -291,9 +302,13 @@ namespace SuitMerge.App
         {
             StopTurn();
             LevelData level = _levels[index];
+            // Bước C2: hướng dẫn "chỉ lần đầu" đã xem → chơi tự do (bỏ cả ô gợi ý trong deck, dãy lá giữ nguyên)
+            bool tutorialDone = level.TutorialOnce && SaveData.TutorialSeen(level.Id);
+            _tutorialOn = level.Tutorial.Count > 0 && !tutorialDone;
+            _tutorialDismissedTurn = -1;
             try
             {
-                _session.StartLevel(level);
+                _session.StartLevel(level, hints: !tutorialDone);
             }
             catch (System.NotSupportedException e)
             {
@@ -436,6 +451,7 @@ namespace SuitMerge.App
 
         private void OnLanguageChanged()
         {
+            _shownStep = null; // vẽ lại bong bóng bằng ngôn ngữ mới
             hudView.RefreshLanguage();
             if (!IsLevel || !_session.IsStarted) return;
             levelHud.RefreshLanguage();
@@ -466,6 +482,7 @@ namespace SuitMerge.App
             if (!IsLevel || !_session.IsStarted)
             {
                 boardView.SetHints(null);
+                ShowTutorial(null);
                 return;
             }
             Piece piece = _session.CurrentPiece;
@@ -473,15 +490,88 @@ namespace SuitMerge.App
             boardView.SetHints(playing && piece != null && piece.HasHint ? piece.Hint : null);
 
             TutorialStep step = null;
-            foreach (TutorialStep t in CurrentLevel.Tutorial)
-                if (t.Turn == _session.Turn + 1) step = t;
+            if (_tutorialOn)
+                foreach (TutorialStep t in CurrentLevel.Tutorial)
+                    if (t.Turn == _session.Turn + 1) step = t;
+            if (step != null && step.TapToContinue && _tutorialDismissedTurn == _session.Turn) step = null;
+            ShowTutorial(playing ? step : null);
             if (hintPointer == null) return;
-            hintPointer.SetCaption(playing && step != null ? step.Text.Get(Loc.Language) : null);
+            // Bước C2: chữ hướng dẫn nằm trong bong bóng; chưa dựng lớp hướng dẫn thì vẫn hiện ở dòng dưới khay như trước
+            hintPointer.SetCaption(playing && step != null && tutorialOverlay == null ? step.Text.Get(Loc.Language) : null);
 
             CellPos? target = piece != null && piece.HasHint ? piece.Hint[0] : step?.HandPointer;
             bool pointing = playing && target.HasValue && handView.Interactable && !handView.IsDragging;
             if (pointing) hintPointer.Show(handView.HomeCenterWorld, boardView.CellCenterWorld(target.Value));
             else hintPointer.Hide();
+        }
+
+        // ------------------------------------------------------------------ Hướng dẫn (bước C2)
+
+        /// <summary>
+        /// Hiện / ẩn lớp hướng dẫn cho <paramref name="step"/> (null = ẩn). Vùng sáng trên bàn = khung bao các ô từ FocusFrom tới
+        /// FocusTo, lề 8, bo 16 (1 ô: bo 22) như Figma 65–67; khay tay / ô MỤC TIÊU là vùng cố định do bộ dựng đặt.
+        /// </summary>
+        private void ShowTutorial(TutorialStep step)
+        {
+            if (tutorialOverlay == null) return;
+            if (step == null)
+            {
+                _shownStep = null;
+                if (tutorialOverlay.IsShown) tutorialOverlay.Hide();
+                return;
+            }
+            if (step.TapToContinue) handView.Interactable = false; // "Chạm để chơi tiếp": chưa cho kéo lá
+            if (ReferenceEquals(step, _shownStep) && tutorialOverlay.IsShown) return;
+            _shownStep = step;
+
+            var holes = new List<TutorialOverlay.Hole>();
+            if (step.FocusFrom.HasValue)
+            {
+                CellView a = boardView.GetCell(step.FocusFrom.Value);
+                CellView b = boardView.GetCell(step.FocusTo ?? step.FocusFrom.Value);
+                if (a != null && b != null) holes.Add(TutorialOverlay.Hole.Span(a.RectTransform, b.RectTransform, 8f, a == b ? 22f : 16f));
+            }
+
+            Vector3? from = null, to = null;
+            CellView target = step.Path && step.HandPointer.HasValue ? boardView.GetCell(step.HandPointer.Value) : null;
+            if (target != null)
+            {
+                // Figma 65: từ mép trên lá trên tay tới mép dưới ô đích
+                var corners = new Vector3[4];
+                target.RectTransform.GetWorldCorners(corners);
+                to = (corners[0] + corners[3]) * 0.5f;
+                Vector3 up = handView.transform.TransformVector(new Vector3(0f, handView.CardSize * 0.5f, 0f));
+                from = handView.HomeCenterWorld + up;
+            }
+
+            int index = 0, count = 0;
+            foreach (TutorialStep t in CurrentLevel.Tutorial)
+            {
+                if (!t.HasSpotlight) continue;
+                count++;
+                if (ReferenceEquals(t, step)) index = count;
+            }
+            string counter = step.HasSpotlight && count > 1 ? Loc.Format("tutorial.step", index, count) : null;
+            tutorialOverlay.Show(step.Text.Get(Loc.Language), holes, step.FocusHand, step.FocusGoal, from, to, counter, step.TapToContinue);
+        }
+
+        /// <summary>"Chạm để chơi tiếp" → tắt bước, mở tay; xong bước cuối của hướng dẫn "chỉ lần đầu" → lưu đã xem.</summary>
+        private void OnTutorialContinue()
+        {
+            if (!IsLevel || !_session.IsStarted) return;
+            _tutorialDismissedTurn = _session.Turn;
+            LevelData level = CurrentLevel;
+            bool later = false;
+            foreach (TutorialStep t in level.Tutorial)
+                if (t.Turn > _session.Turn + 1) later = true;
+            if (level.TutorialOnce && !later)
+            {
+                SaveData.SetTutorialSeen(level.Id, true);
+                Debug.Log($"[Suit Merge] Đã xem xong hướng dẫn L{level.Id} — lần sau chơi tự do");
+            }
+            ShowTutorial(null);
+            handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null;
+            UpdateHint();
         }
 
         // ------------------------------------------------------------------ Kéo-thả
@@ -555,6 +645,7 @@ namespace SuitMerge.App
                 return;
             }
             handView.ClaimDrop(); // Animation phần 2: lá đứng yên chỗ thả → EventPlayer cho trượt vào ô
+            ShowTutorial(null);   // bước C2: đặt xong → tắt lớp hướng dẫn trong lúc diễn lượt
 
             if (eventPlayer != null) _turnRoutine = StartCoroutine(PlayTurn(result));
             else
@@ -811,6 +902,7 @@ namespace SuitMerge.App
             if (levelNoSpacePopup != null) levelNoSpacePopup.HideImmediate();
             if (newBestPopup != null) newBestPopup.HideImmediate();
             if (revivePopup != null) revivePopup.HideImmediate();
+            ShowTutorial(null);
         }
 
         private void HandleGameOver()
