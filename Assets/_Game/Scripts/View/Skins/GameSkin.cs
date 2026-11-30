@@ -1,0 +1,53 @@
+using System;
+using SuitMerge.View.Animation;
+using SuitMerge.View.Cards;
+using UnityEngine;
+
+namespace SuitMerge.View.Skins
+{
+    /// <summary>Các ô ảnh của màn chơi đổi theo theme — tên file trùng nhau ở Images/Velvet/Game, Images/Ink, Images/Neon.</summary>
+    public enum GameSkinSlot
+    {
+        Background, BoardPanel, CellEmpty, CellVoid, HudPanel, HudChip, NextSlot, DeckStack, HandStation,
+        PauseNormal, PausePressed, GoalTrack, GoalFill, GoalStar,
+        BoosterNormal, BoosterPressed, BoosterSelected, BoosterDisabled, BadgeCount, BadgeLock
+    }
+
+    /// <summary>
+    /// Bước K3b: bộ ảnh + bộ lá + bảng âm của 1 theme cho MÀN CHƠI (Home / Shop / popup vẫn Velvet — đã chốt).
+    /// Bộ dựng K3b tạo 3 file ArtV4/Data/&lt;Theme&gt;/GameSkin.asset; <see cref="ThemeRegistry"/> giữ danh sách.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Suit Merge/Game Skin", fileName = "GameSkin")]
+    public class GameSkin : ScriptableObject
+    {
+        /// <summary>Tên file ảnh của từng ô (không đuôi .png).</summary>
+        public static readonly string[] FileNames =
+        {
+            "GameBackground", "GameBoardPanel", "GameCell_Empty", "GameCell_Void", "GameHudPanel", "GameHudChip", "GameNextSlot",
+            "GameDeckStack", "GameHandStation", "GamePauseButton_Normal", "GamePauseButton_Pressed", "GameGoalBar_Track",
+            "GameGoalBar_Fill", "GameGoalStar", "GameBoosterTile_Normal", "GameBoosterTile_Pressed", "GameBoosterTile_Selected",
+            "GameBoosterTile_Disabled", "GameBadgeCount", "GameBadgeLock"
+        };
+
+        [Tooltip("velvet · ink · neon (ThemeCatalog).")]
+        public string themeId;
+        [Tooltip("Theo thứ tự GameSkinSlot.")]
+        public Sprite[] sprites = Array.Empty<Sprite>();
+        [Tooltip("Mặt lá 4 bậc + 4 chất của theme (bố cục lá v4).")]
+        public CardTheme cards;
+        [Tooltip("Nhạc + 36 âm của theme — dùng ở MỌI màn (Home, màn chơi).")]
+        public SfxTheme audio;
+
+        [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
+        public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);
+        public Color backgroundTextColor = Color.white;
+        [Tooltip("Giữ bóng chữ tím (nền tối). Tắt = chữ phẳng (nền sáng — Thủy Mặc).")]
+        public bool backgroundTextShadow = true;
+
+        public Sprite Get(GameSkinSlot slot)
+        {
+            int i = (int)slot;
+            return sprites != null && i < sprites.Length ? sprites[i] : null;
+        }
+    }
+}

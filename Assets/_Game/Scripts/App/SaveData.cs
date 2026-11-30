@@ -236,6 +236,15 @@ namespace SuitMerge.App
             }
         }
 
+        /// <summary>Bước K3b (menu thử): xoá mọi theme đã mua, dùng lại Velvet.</summary>
+        public static void ResetThemes()
+        {
+            PlayerPrefs.DeleteKey(OwnedThemesKey);
+            PlayerPrefs.DeleteKey(EquippedThemeKey);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         public static void AddOwnedTheme(string id)
         {
             var list = OwnedThemes;

@@ -37,6 +37,10 @@ namespace SuitMerge.View.Board
         [SerializeField] private Image background;
         [SerializeField] private Sprite emptySprite;
         [SerializeField] private Sprite lockedSprite;
+
+        /// <summary>Bước K3b: ảnh ô trống / ô khoá của theme màn chơi (null = dùng ảnh gán sẵn trong prefab).</summary>
+        public static Sprite SkinEmpty { get; set; }
+        public static Sprite SkinLocked { get; set; }
         [SerializeField] private CardView cardView;
 
         // Bước 1.4 — lớp phủ vùng hiệu ứng chất (nằm TRÊN lá để thấy được cả khi ô có lá)
@@ -80,7 +84,7 @@ namespace SuitMerge.View.Board
         public void Render(Cell cell)
         {
             bool locked = cell == null || !cell.Exists;
-            background.sprite = locked ? lockedSprite : emptySprite;
+            background.sprite = locked ? (SkinLocked != null ? SkinLocked : lockedSprite) : (SkinEmpty != null ? SkinEmpty : emptySprite);
             // 27/11 (Trọng): ô không đặt được thì không vẽ gì — bàn chỉ hiện ô chơi được.
             background.enabled = !locked;
             ShowCard(locked ? null : cell.Card);

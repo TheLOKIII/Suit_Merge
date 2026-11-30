@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 440b21268b984b348a41ccbf1cd2a065
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 6278424272783687995
-    second: GameBoosterTile_Normal_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,29 +121,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: GameBoosterTile_Normal_0
-      rect:
-        serializedVersion: 2
-        x: 14
-        y: 11
-        width: 272
-        height: 278
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b3146709c91712750800000000000000
-      internalID: 6278424272783687995
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -161,7 +136,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GameBoosterTile_Normal_0: 6278424272783687995
+      Glow_0: -676628513636133388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

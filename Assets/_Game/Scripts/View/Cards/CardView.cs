@@ -36,7 +36,8 @@ namespace SuitMerge.View.Cards
         private Card _card;
 
         public Card Card => _card;
-        public CardTheme Theme => theme;
+        /// <summary>Bộ lá đang dùng: bước K3b ưu tiên <see cref="CardTheme.Active"/> (theme màn chơi).</summary>
+        public CardTheme Theme => CardTheme.Active != null ? CardTheme.Active : theme;
 
         /// <summary>Hiện lá <paramref name="card"/>; null = ẩn lá.</summary>
         public void SetCard(Card card)
@@ -45,16 +46,16 @@ namespace SuitMerge.View.Cards
             gameObject.SetActive(card != null);
             if (card == null) return;
 
-            suitIcon.sprite = theme.GetSuitSprite(card.Suit);
+            suitIcon.sprite = Theme.GetSuitSprite(card.Suit);
             suitIcon.enabled = suitIcon.sprite != null;
             rankText.text = card.IsJoker ? "★" : card.Rank.ToLabel();
-            rankText.color = theme.GetRankColor(card.Suit);
-            if (V4) CardLayoutV4.ApplyCard(theme, card, transform, face, rankText);
+            rankText.color = Theme.GetRankColor(card.Suit);
+            if (V4) CardLayoutV4.ApplyCard(Theme, card, transform, face, rankText);
             ApplyLayout();
         }
 
         /// <summary>Bước B1: theme Velvet vẽ lá theo bố cục Figma v4.</summary>
-        private bool V4 => theme != null && theme.v4Layout;
+        private bool V4 => Theme != null && Theme.v4Layout;
         private float CurSuitInset => V4 ? CardLayoutV4.SuitInset : SuitInset;
         private float CurSuitSize => V4 ? CardLayoutV4.SuitSize : SuitSize;
 
@@ -100,7 +101,7 @@ namespace SuitMerge.View.Cards
         /// <summary>Bật/tắt hiệu ứng "icon chất sáng lên": nền vàng nhấp nháy sau icon chất + icon phập phồng.</summary>
         public void SetSuitHighlight(bool on)
         {
-            if (on && _suitGlow == null && theme != null && suitIcon != null)
+            if (on && _suitGlow == null && Theme != null && suitIcon != null)
             {
                 // Ảnh mặt lá (kem) tô vàng → ô vàng bo góc sau icon (tint là phép nhân màu nên phải dùng ảnh sáng)
                 var go = new GameObject("SuitGlow", typeof(RectTransform));
@@ -109,7 +110,7 @@ namespace SuitMerge.View.Cards
                 rt.SetParent(suitIcon.transform.parent, false);
                 rt.SetSiblingIndex(suitIcon.transform.GetSiblingIndex()); // ngay dưới icon
                 _suitGlow = go.AddComponent<Image>();
-                _suitGlow.sprite = theme.cardFace;
+                _suitGlow.sprite = Theme.cardFace;
                 _suitGlow.color = SuitGlowColor;
                 _suitGlow.raycastTarget = false;
                 LayoutSuitGlow();

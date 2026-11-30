@@ -303,7 +303,7 @@ namespace SuitMerge.EditorTools
             Hook(card.gameObject, productId, details: true);
         }
 
-        private static void Hook(GameObject go, string productId, bool details)
+        internal static void Hook(GameObject go, string productId, bool details)
         {
             var hook = go.AddComponent<ShopProductHook>();
             var so = new SerializedObject(hook);
@@ -378,7 +378,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Ô vật phẩm vuông (ItemSlot) + icon + số lượng góc dưới-phải.</summary>
-        private static void ItemSlot(Transform parent, string name, float x, float y, float size, Sprite icon, float iconSize, float iconDx, float iconDy, string count, float countSize)
+        internal static void ItemSlot(Transform parent, string name, float x, float y, float size, Sprite icon, float iconSize, float iconDx, float iconDy, string count, float countSize)
         {
             var slot = Place(NewUI(name, parent), x, y, size, size);
             NewImage("Ô", slot, S("Velvet/Shop/ShopItemSlot"), 0, 0, size, size);
@@ -387,7 +387,7 @@ namespace SuitMerge.EditorTools
             CardText(slot, "Số lượng", count, 0, size - h - 2f, size - 4f, h, countSize, Color.white, TextAlignmentOptions.MidlineRight, _matCard);
         }
 
-        private static Image CornerTag(Transform parent, float x, float y, float w, float h, string text, float size, string key = null)
+        internal static Image CornerTag(Transform parent, float x, float y, float w, float h, string text, float size, string key = null)
         {
             var tag = NewImage("Nhãn góc", parent, S("Common/Shop/CommonShopCornerTag"), x, y, w, h);
             var t = CardText(tag.transform, "Chữ", text, 0, h * 0.25f, w, h * 0.42f, size, Color.white, TextAlignmentOptions.Center, _matCard);
@@ -395,9 +395,9 @@ namespace SuitMerge.EditorTools
             return tag;
         }
 
-        private static Sprite BoosterIcon(int i) => S("Velvet/Booster/BoosterIcon_" + BoosterNames[i]);
+        internal static Sprite BoosterIcon(int i) => S("Velvet/Booster/BoosterIcon_" + BoosterNames[i]);
 
-        private static string Vnd(int amount) => amount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.') + "₫";
+        internal static string Vnd(int amount) => amount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.') + "₫";
 
         // ---- Ưu đãi đặc biệt (Gói khởi đầu) — mục 491
 
@@ -432,7 +432,7 @@ namespace SuitMerge.EditorTools
             return sec;
         }
 
-        private static string Num(int n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.');
+        internal static string Num(int n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.');
 
         // ---- Không quảng cáo — mục 288
 
@@ -625,7 +625,7 @@ namespace SuitMerge.EditorTools
         // ------------------------------------------------------------------ 3. Popup
 
         /// <summary>Nút "Nút b" (ButtonBuy 324×64): ô trái cho icon coin / "₫", chữ bên phải icon.</summary>
-        private static (Button btn, TextMeshProUGUI label) BuyButton(RectTransform panel, float x, float y, float w, float h)
+        internal static (Button btn, TextMeshProUGUI label) BuyButton(RectTransform panel, float x, float y, float w, float h)
         {
             var img = NewImage("Nút mua", panel, S("Velvet/Button/ButtonBuy_Normal"), x, y, w, h, sliced: true);
             img.raycastTarget = true;
@@ -650,7 +650,7 @@ namespace SuitMerge.EditorTools
             return (btn, t);
         }
 
-        private static TextMeshProUGUI AutoTitle(RectTransform panel)
+        internal static TextMeshProUGUI AutoTitle(RectTransform panel)
         {
             var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
             title.enableAutoSizing = true;

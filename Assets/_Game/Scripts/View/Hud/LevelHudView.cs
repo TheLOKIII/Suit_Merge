@@ -184,6 +184,14 @@ namespace SuitMerge.View.Hud
         /// <summary>
         /// BỘ BÀI ≤ <see cref="DeckWarnAt"/>: số đỏ + đập nhịp tim 1 ↔ 1,2 mỗi 0,8s (Cài đặt GIẢM BỚT: chỉ đỏ, đứng yên).
         /// </summary>
+        /// <summary>Bước K3b: màu thường của số BỘ BÀI theo theme (còn ≤ 3 lá vẫn đỏ).</summary>
+        public void SetDeckBaseColor(Color color)
+        {
+            _deckColor = color;
+            _deckColorSaved = true;
+            UpdateDeckWarning();
+        }
+
         private void UpdateDeckWarning()
         {
             if (deckText == null) return;

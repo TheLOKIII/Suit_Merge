@@ -11,6 +11,7 @@ using SuitMerge.View.Hand;
 using SuitMerge.View.Hud;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
+using SuitMerge.View.Skins;
 using SuitMerge.View.Tutorial;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,6 +26,8 @@ namespace SuitMerge.App
     /// thắng level → lưu tiến độ + cộng coin; MÀN TIẾP vào thẳng level kế. Bảng chọn level đã chuyển sang Home (chỉ Editor).
     /// Bước C1 (30/11): thua → popup HỒI SINH (1 lần mỗi level / ván Endless) TRƯỚC hiệu ứng thua; xem quảng cáo (giả lập)
     /// → hồi sinh chơi tiếp; BỎ QUA → hiệu ứng thua → màn thua như cũ.
+    /// Bước K3b (30/11): màn chơi đổi ảnh + lá + âm theo theme đang dùng; chơi thử theme = 1 ván Vô tận, không kỷ lục,
+    /// hết ván (thua / rời ván) → về Cửa hàng + popup "THÍCH THEME NÀY?".
     /// Bước C2 (30/11): hướng dẫn L1 3 bước (Figma 65–67) — lớp tối + vùng sáng + bong bóng, chỉ lần đầu; chơi lại L1 = chơi tự do.
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
@@ -62,6 +65,9 @@ namespace SuitMerge.App
         [Header("Hồi sinh (bước C1, Figma 72–74) — bỏ trống = thua là vào thẳng màn thua như trước")]
         [SerializeField] private RevivePopup revivePopup;
 
+        [Header("Theme màn chơi (bước K3b) — bỏ trống = luôn Velvet như trước")]
+        [SerializeField] private GameSkinApplier skinApplier;
+
         [Header("Hướng dẫn (bước C2, Figma 65–67) — bỏ trống = chữ hướng dẫn hiện ở dòng dưới khay như trước")]
         [SerializeField] private TutorialOverlay tutorialOverlay;
 
@@ -90,6 +96,8 @@ namespace SuitMerge.App
 
         public GameSession Session => _session;
         private bool IsLevel => _levelIndex >= 0;
+        /// <summary>Bước K3b: ván Vô tận chơi thử theme chưa mua.</summary>
+        private static bool IsTrial => SceneFlow.TrialTheme != null;
         private LevelData CurrentLevel => IsLevel ? _levels[_levelIndex] : null;
 
         private void Awake()
@@ -205,6 +213,9 @@ namespace SuitMerge.App
         private void Start()
         {
             hudView.SetCoins(SaveData.Coins);
+            // Bước K3b: ảnh + lá + âm theo theme đang dùng (hoặc theme đang chơi thử) — trước khi vẽ bàn / phát nhạc
+            if (skinApplier != null) skinApplier.Apply(ThemeRegistry.Get(SceneFlow.TrialTheme ?? SaveData.EquippedTheme));
+            if (IsTrial) Debug.Log($"[Suit Merge] Chơi thử theme {SceneFlow.TrialTheme}: 1 ván Vô tận, không tính kỷ lục");
             AudioService.PlayMusic(); // Animation phần 5: nhạc nền (Cài đặt NHẠC: TẮT → im)
             // Bước K1: vào theo yêu cầu từ Home. Bấm Play thẳng ở scene Game → level đang chơi theo tiến độ.
             if (SceneFlow.Mode == LaunchMode.Endless || _levels.Count == 0)
@@ -421,6 +432,11 @@ namespace SuitMerge.App
         /// <summary>Chơi lại từ popup tạm dừng: điểm ván Endless đang chơi VẪN được tính vào kỷ lục (quyết định bước 2.6).</summary>
         private void RestartFromPause()
         {
+            if (IsTrial) // bước K3b: chơi thử chỉ 1 ván → CHƠI LẠI cũng là hết lượt thử
+            {
+                EndTrial();
+                return;
+            }
             if (IsLevel)
             {
                 Transition(() => StartLevel(_levelIndex, retry: true));
@@ -433,6 +449,11 @@ namespace SuitMerge.App
         /// <summary>Về Home. Endless: điểm ván đang chơi vẫn tính kỷ lục như Chơi lại.</summary>
         private void HomeFromPause()
         {
+            if (IsTrial)
+            {
+                EndTrial();
+                return;
+            }
             if (!IsLevel) SubmitEndlessScore("Về màn chính từ MENU");
             GoHome();
         }
@@ -905,8 +926,23 @@ namespace SuitMerge.App
             ShowTutorial(null);
         }
 
+        /// <summary>Bước K3b: hết ván chơi thử → về Cửa hàng + popup "THÍCH THEME NÀY?" (không kỷ lục, không màn KẾT THÚC).</summary>
+        private void EndTrial()
+        {
+            StopTurn();
+            handView.Interactable = false;
+            ClearDragFeedback();
+            Debug.Log($"[Suit Merge] Hết ván chơi thử {SceneFlow.TrialTheme} — điểm {_session.Score} (không tính kỷ lục)");
+            SceneFlow.EndTrial();
+        }
+
         private void HandleGameOver()
         {
+            if (IsTrial)
+            {
+                EndTrial();
+                return;
+            }
             handView.Interactable = false;
             int score = _session.Score;
             int previousBest = SaveData.EndlessBest; // bước B3: popup 23 hiện "Kỷ lục cũ"
