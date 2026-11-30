@@ -354,10 +354,13 @@ namespace SuitMerge.Core.Session
         public Piece NextPiece { get; }
         /// <summary>Số lần còn lùi được tiếp.</summary>
         public int StepsLeft { get; }
+        /// <summary>Bước D3: ô lá ① (và lá ② của khối đôi) đã đặt ở lượt vừa lùi — lá bay ngược từ đây về tay.</summary>
+        public IReadOnlyList<CellPos> PlacedCells { get; }
 
         public UndoEvent(int turnBefore, int turnAfter, int scoreBefore, int scoreAfter, Piece currentPiece, Piece nextPiece,
-            int stepsLeft)
+            int stepsLeft, IReadOnlyList<CellPos> placedCells = null)
         {
+            PlacedCells = placedCells ?? System.Array.Empty<CellPos>();
             TurnBefore = turnBefore;
             TurnAfter = turnAfter;
             ScoreBefore = scoreBefore;

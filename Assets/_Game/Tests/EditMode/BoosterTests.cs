@@ -258,6 +258,19 @@ namespace SuitMerge.Tests
             Assert.AreEqual(1, s.UndoSteps, "Booster không ghi thêm lịch sử");
         }
 
+        [Test]
+        public void Undo_ReportsPlacedCells_SingleAndPair()
+        {
+            GameSession s = Pieces(". . .\n. . .", null, Single("2H"), Pair("3C", "4D"), Single("5S"));
+            s.PlacePiece(new CellPos(1, 2));
+            s.RotateCurrentPiece(); // khối đôi dọc
+            s.PlacePiece(new CellPos(0, 0));
+            UndoEvent pair = s.UseUndo();
+            CollectionAssert.AreEqual(new[] { new CellPos(0, 0), new CellPos(1, 0) }, pair.PlacedCells, "Bước D3: ô lá ① + lá ② về tay");
+            UndoEvent single = s.UseUndo();
+            CollectionAssert.AreEqual(new[] { new CellPos(1, 2) }, single.PlacedCells);
+        }
+
         // ================================================================== Đổi lá
 
         [Test]

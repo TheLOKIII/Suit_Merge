@@ -7,7 +7,8 @@ namespace SuitMerge.EditorTools
 {
     /// <summary>
     /// Bước D2: menu thử thanh booster — cộng / xoá lượt trong kho, cộng / xoá coin, mở sớm cả 4 booster ở Level
-    /// (game mới có L1–L13, Búa L18 / Joker L23 chưa tới được). Dùng được cả khi không Play (kho lưu trong PlayerPrefs).
+    /// (game mới có L1–L13, Búa L18 / Joker L23 chưa tới được), xoá cờ mở khoá / hướng dẫn (bước D3).
+    /// Dùng được cả khi không Play (kho lưu trong PlayerPrefs).
     /// </summary>
     public static class BoosterDevMenu
     {
@@ -53,6 +54,18 @@ namespace SuitMerge.EditorTools
         {
             Menu.SetChecked(Root + "Mở sớm cả 4 ở Level (bật / tắt)", BoosterController.DevUnlockAll);
             return true;
+        }
+
+        [MenuItem(Root + "Xoá cờ mở khoá / hướng dẫn / gợi ý (xem lại popup 28 · 37 · 38)", priority = 60)]
+        private static void ResetFlags()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                SaveData.SetBoosterUnlockSeen((BoosterType)i, false);
+                SaveData.SetBoosterGuideSeen((BoosterType)i, false);
+                SaveData.SetBoosterHintSeen((BoosterType)i, false);
+            }
+            Done("xoá cờ: vào L4 / L12 sẽ hiện lại MỞ KHÓA (+ quà), lần đầu bấm ô hiện hướng dẫn, L4 lượt 5 hiện gợi ý");
         }
 
         private static void Done(string what)

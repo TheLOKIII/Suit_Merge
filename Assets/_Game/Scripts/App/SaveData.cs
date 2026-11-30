@@ -113,6 +113,40 @@ namespace SuitMerge.App
             Changed?.Invoke();
         }
 
+        // ------------------------------------------------------------------ Bước D3: mở khoá + hướng dẫn booster
+
+        private static string UnlockSeenKey(BoosterType type) => BoosterKeyPrefix + "unlock_seen." + type.ToString().ToLowerInvariant();
+        private static string GuideSeenKey(BoosterType type) => BoosterKeyPrefix + "guide_seen." + type.ToString().ToLowerInvariant();
+
+        /// <summary>Đã hiện popup MỞ KHÓA (Figma 28) + nhận quà của booster này (chỉ 1 lần).</summary>
+        public static bool BoosterUnlockSeen(BoosterType type) => PlayerPrefs.GetInt(UnlockSeenKey(type), 0) == 1;
+
+        public static void SetBoosterUnlockSeen(BoosterType type, bool seen)
+        {
+            PlayerPrefs.SetInt(UnlockSeenKey(type), seen ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        private static string HintSeenKey(BoosterType type) => BoosterKeyPrefix + "hint_seen." + type.ToString().ToLowerInvariant();
+
+        /// <summary>Đã hiện gợi ý trong màn của booster này (L4 lượt 5: Hoàn tác) — chỉ lần chơi đầu.</summary>
+        public static bool BoosterHintSeen(BoosterType type) => PlayerPrefs.GetInt(HintSeenKey(type), 0) == 1;
+
+        public static void SetBoosterHintSeen(BoosterType type, bool seen)
+        {
+            PlayerPrefs.SetInt(HintSeenKey(type), seen ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        /// <summary>Đã xem popup hướng dẫn (Figma 37–40) của booster này — lần đầu bấm ô mới hiện.</summary>
+        public static bool BoosterGuideSeen(BoosterType type) => PlayerPrefs.GetInt(GuideSeenKey(type), 0) == 1;
+
+        public static void SetBoosterGuideSeen(BoosterType type, bool seen)
+        {
+            PlayerPrefs.SetInt(GuideSeenKey(type), seen ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
         /// <summary>Số lượt 4 booster theo thứ tự <see cref="BoosterType"/> (Undo, Swap, Hammer, Joker).</summary>
         public static int[] BoosterCounts()
         {

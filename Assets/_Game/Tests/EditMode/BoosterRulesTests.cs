@@ -76,5 +76,18 @@ namespace SuitMerge.Tests
             Assert.AreEqual(0, BoosterRules.Shortfall(500, BoosterType.Joker));
             Assert.AreEqual(150, ShopCatalog.BoosterPrice(BoosterType.Joker), "Joker 150 (spec 9)");
         }
+
+        [Test]
+        public void Unlock_GiftAndOfferOnce()
+        {
+            Assert.AreEqual(3, BoosterRules.UnlockGift(BoosterType.Undo), "Spec: L4 tặng Hoàn tác ×3");
+            Assert.AreEqual(1, BoosterRules.UnlockGift(BoosterType.Swap), "Figma 28: Đổi lá ×1");
+            Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 3, false));
+            Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 4, false));
+            Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 9, false), "Đã qua L4 trước bản này → vẫn nhận 1 lần");
+            Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 4, true), "Chỉ 1 lần");
+            Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 11, false));
+            Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 12, false));
+        }
     }
 }

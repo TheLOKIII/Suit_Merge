@@ -86,6 +86,29 @@ namespace SuitMerge.View.Boosters
             Refresh();
         }
 
+        private Coroutine _pulse;
+
+        /// <summary>Bước D3: nhịp phóng to / thu nhỏ + viền sáng mời bấm (sau DÙNG THỬ NGAY, gợi ý L4).</summary>
+        public void SetPulse(bool on)
+        {
+            if (_pulse != null) StopCoroutine(_pulse);
+            _pulse = null;
+            transform.localScale = Vector3.one;
+            if (on && isActiveAndEnabled) _pulse = StartCoroutine(PulseRoutine());
+            else SetSelected(false);
+        }
+
+        private IEnumerator PulseRoutine()
+        {
+            for (float t = 0f; ; t += Time.unscaledDeltaTime)
+            {
+                float k = 0.5f - 0.5f * Mathf.Cos(t * Mathf.PI * 2f / 0.9f); // 0 → 1 → 0 mỗi 0,9 giây
+                transform.localScale = Vector3.one * (1f + 0.08f * k);
+                SetSelected(k > 0.5f);
+                yield return null;
+            }
+        }
+
         /// <summary>Lắc ngang ngắn khi bấm ô khoá / không dùng được.</summary>
         public void Shake()
         {
@@ -114,6 +137,9 @@ namespace SuitMerge.View.Boosters
 
         private void OnDisable()
         {
+            if (_pulse != null) StopCoroutine(_pulse);
+            _pulse = null;
+            transform.localScale = Vector3.one;
             if (_shake != null && _homeSaved) Rect.anchoredPosition = _home;
             _shake = null;
             _pressed = false;

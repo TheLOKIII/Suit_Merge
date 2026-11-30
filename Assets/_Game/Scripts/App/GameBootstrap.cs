@@ -31,6 +31,8 @@ namespace SuitMerge.App
     /// hết ván (thua / rời ván) → về Cửa hàng + popup "THÍCH THEME NÀY?".
     /// Bước C2 (30/11): hướng dẫn L1 3 bước (Figma 65–67) — lớp tối + vùng sáng + bong bóng, chỉ lần đầu; chơi lại L1 = chơi tự do.
     /// Bước D2 (30/11): thanh booster dùng thật (BoosterController) — Hoàn tác / Đổi lá vẽ lại bàn ngay (hiệu ứng ở D3).
+    /// Bước D3 (30/11): hiệu ứng Hoàn tác / Đổi lá; popup MỞ KHÓA booster (sau mở chất / khối đôi) + quà; bàn tay chỉ ô
+    /// booster (DÙNG THỬ NGAY, gợi ý L4 lượt 5).
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -96,6 +98,7 @@ namespace SuitMerge.App
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
         private bool _pairUnlockPending; // bước C3: level đầu tiên có Khối đôi → MỞ KHÓA sau các chất
+        private readonly Queue<BoosterType> _boosterUnlocks = new Queue<BoosterType>(); // bước D3: MỞ KHÓA booster sau cùng
         private bool _boosterModal;              // bước D2: đang mở popup booster (26 / 27 / 29)
         private bool _tutorialOn;                // bước C2: level này còn hiện hướng dẫn
         private int _tutorialDismissedTurn = -1; // lượt đã bấm "Chạm để chơi tiếp"
@@ -163,6 +166,11 @@ namespace SuitMerge.App
                 revivePopup.SkipClicked += OnReviveSkip;
             }
             Loc.Changed += OnLanguageChanged;
+            if (boosters != null)
+            {
+                boosters.UnlockClosed += OnBoosterUnlockClosed;
+                boosters.PointingChanged += UpdateHint;
+            }
         }
 
         private void OnDisable()
@@ -214,6 +222,11 @@ namespace SuitMerge.App
                 revivePopup.SkipClicked -= OnReviveSkip;
             }
             Loc.Changed -= OnLanguageChanged;
+            if (boosters != null)
+            {
+                boosters.UnlockClosed -= OnBoosterUnlockClosed;
+                boosters.PointingChanged -= UpdateHint;
+            }
             if (screenFader != null) screenFader.Cancel(); // không để màn đen kẹt lại
         }
 
@@ -349,6 +362,9 @@ namespace SuitMerge.App
 
             _unlockQueue.Clear();
             _pairUnlockPending = !retry && _levels.NewPairs(index);
+            _boosterUnlocks.Clear();
+            if (boosters != null) // bước D3: chỉ 1 lần duy nhất (cờ lưu) → không phụ thuộc chơi lại
+                foreach (BoosterType b in boosters.PendingUnlocks(level.Id)) _boosterUnlocks.Enqueue(b);
             if (!retry)
                 foreach (Suit s in _levels.NewSuits(index)) _unlockQueue.Enqueue(s);
             StartIntro(level: true); // Animation phần 4: MỞ KHÓA hiện SAU màn vào level
@@ -356,16 +372,37 @@ namespace SuitMerge.App
 
         private void ShowNextUnlock()
         {
-            if (unlockPopup == null) return;
             int id = CurrentLevel != null ? CurrentLevel.Id : 0;
-            if (_unlockQueue.Count > 0)
+            if (unlockPopup != null && _unlockQueue.Count > 0)
             {
                 unlockPopup.Show(_unlockQueue.Dequeue(), id);
                 return;
             }
-            if (!_pairUnlockPending) return;
-            _pairUnlockPending = false;
-            unlockPopup.ShowPair(id);
+            if (unlockPopup != null && _pairUnlockPending)
+            {
+                _pairUnlockPending = false;
+                unlockPopup.ShowPair(id);
+                return;
+            }
+            if (boosters != null && _boosterUnlocks.Count > 0) // bước D3 (Figma 28)
+            {
+                handView.Interactable = false;
+                ClearDragFeedback();
+                boosters.ShowUnlock(_boosterUnlocks.Dequeue(), id);
+                return;
+            }
+        }
+
+        /// <summary>Bước D3: đóng popup MỞ KHÓA booster → popup kế (nếu còn) / mở tay.</summary>
+        private void OnBoosterUnlockClosed(BoosterType type, bool tryNow)
+        {
+            if (_boosterUnlocks.Count > 0)
+            {
+                ShowNextUnlock();
+                return;
+            }
+            handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null;
+            UpdateHint();
         }
 
         private void RetryLevel()
@@ -551,7 +588,12 @@ namespace SuitMerge.App
 
             CellPos? target = piece != null && piece.HasHint ? piece.Hint[0] : step?.HandPointer;
             bool pointing = playing && target.HasValue && handView.Interactable && !handView.IsDragging;
+            // Bước D3: không có gợi ý ô bàn → bàn tay chỉ ô booster (DÙNG THỬ NGAY / gợi ý L4)
+            BoosterType? booster = boosters != null ? boosters.Pointing : null;
+            bool boosterPointing = !pointing && booster.HasValue && playing && handView.Interactable && !handView.IsDragging
+                                   && !_boosterModal;
             if (pointing) hintPointer.Show(handView.HomeCenterWorld, boardView.CellCenterWorld(target.Value));
+            else if (boosterPointing) hintPointer.Show(boosters.TileTopWorld(booster.Value), boosters.TileCenterWorld(booster.Value));
             else hintPointer.Hide();
         }
 
@@ -695,6 +737,7 @@ namespace SuitMerge.App
                 return;
             }
             handView.ClaimDrop(); // Animation phần 2: lá đứng yên chỗ thả → EventPlayer cho trượt vào ô
+            if (boosters != null) boosters.OnTurnPlayed(); // bước D3: gợi ý 1 lượt (L4) tắt khi đặt lá
             ShowTutorial(null);   // bước C2: đặt xong → tắt lớp hướng dẫn trong lúc diễn lượt
 
             if (eventPlayer != null) _turnRoutine = StartCoroutine(PlayTurn(result));
@@ -727,8 +770,22 @@ namespace SuitMerge.App
             else
             {
                 handView.Interactable = true;
+                TryUndoHint();
                 UpdateHint();
             }
+        }
+
+        /// <summary>
+        /// Bước D3 — gợi ý Hoàn tác (spec 12.4: L4 lượt 5): lần chơi đầu L4, tới lượt 5 → bong bóng "Đặt nhầm? …" + bàn tay
+        /// chỉ ô Hoàn tác (tắt khi đặt lá tiếp / bấm ô). Chỉ khi Hoàn tác đang dùng được.
+        /// </summary>
+        private void TryUndoHint()
+        {
+            const BoosterType undo = BoosterType.Undo;
+            if (boosters == null || !IsLevel || CurrentLevel.Id != ShopCatalog.BoosterUnlockLevel(undo)) return;
+            if (_session.Turn != 4 || SaveData.BoosterHintSeen(undo) || _session.CanUse(undo) != BoosterDenyReason.None) return;
+            SaveData.SetBoosterHintSeen(undo, true);
+            boosters.ShowHint(undo, Loc.Get("booster.hint_undo"));
         }
 
         /// <summary>Ván kết thúc sau lượt vừa rồi: Level → popup Hoàn thành / Hết lá; Endless → Game Over như cũ.</summary>
@@ -804,6 +861,8 @@ namespace SuitMerge.App
         /// </summary>
         public bool UseBooster(BoosterType type)
         {
+            Core.Model.Board boardBefore = _session.Board.Clone();
+            Piece handBefore = _session.CurrentPiece?.Clone();
             BoosterUsedEvent used = null;
             switch (type)
             {
@@ -812,10 +871,35 @@ namespace SuitMerge.App
             }
             if (used == null) return false;
             Debug.Log($"[Suit Merge] Booster — {used}");
-            AudioService.Play(type == BoosterType.Undo ? SfxId.BoosterUndo : SfxId.BoosterSwap);
             ClearDragFeedback();
-            RefreshAll();
+            _previewCache.Clear();
+            if (eventPlayer == null)
+            {
+                AudioService.Play(type == BoosterType.Undo ? SfxId.BoosterUndo : SfxId.BoosterSwap);
+                RefreshAll();
+                return true;
+            }
+            StopTurn();
+            _turnRoutine = StartCoroutine(BoosterRoutine(used, boardBefore, handBefore));
             return true;
+        }
+
+        /// <summary>Bước D3: khoá tay → hiệu ứng Hoàn tác / Đổi lá → vẽ lại từ Core → mở tay.</summary>
+        private IEnumerator BoosterRoutine(BoosterUsedEvent used, Core.Model.Board boardBefore, Piece handBefore)
+        {
+            handView.Interactable = false;
+            if (hintPointer != null) hintPointer.Hide();
+            boardView.SetHints(null);
+            ShowTutorial(null);
+            if (used is UndoEvent undo)
+                yield return eventPlayer.PlayUndo(undo, boardBefore, _session.Board, handBefore,
+                    _session.CardsLeftInDeck ?? -1, SaveData.EndlessBest);
+            else if (used is SwapEvent swap)
+                yield return eventPlayer.PlaySwap(swap, handBefore);
+            _turnRoutine = null;
+            RefreshAll();
+            handView.Interactable = _session.Status == GameStatus.Playing && !_boosterModal;
+            UpdateHint();
         }
 
         /// <summary>Popup 29 MUA COIN → hỏi "RỜI VÁN?" (câu hỏi Cửa hàng); không có popup hỏi thì đi luôn.</summary>
