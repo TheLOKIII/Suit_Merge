@@ -8,6 +8,7 @@ using SuitMerge.Core.Session;
 using SuitMerge.Core.Shop;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Board;
+using SuitMerge.View.Boosters;
 using SuitMerge.View.Hand;
 using SuitMerge.View.Hud;
 using SuitMerge.View.Localization;
@@ -33,6 +34,8 @@ namespace SuitMerge.App
     /// Bước D2 (30/11): thanh booster dùng thật (BoosterController) — Hoàn tác / Đổi lá vẽ lại bàn ngay (hiệu ứng ở D3).
     /// Bước D3 (30/11): hiệu ứng Hoàn tác / Đổi lá; popup MỞ KHÓA booster (sau mở chất / khối đôi) + quà; bàn tay chỉ ô
     /// booster (DÙNG THỬ NGAY, gợi ý L4 lượt 5).
+    /// Bước D4 (30/11): Búa = chế độ chọn mục tiêu (Figma 68: băng gợi ý + lớp tối + ô sáng viền, chạm lá → đập); Joker = lá
+    /// trên tay thành Joker + băng nhắc "Kéo Joker vào một ô trống" (Figma 69) tới khi đặt.
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -77,6 +80,8 @@ namespace SuitMerge.App
 
         [Header("Booster (bước D2, Figma 46 / 26 / 27 / 29) — bỏ trống = thanh booster khoá như B1")]
         [SerializeField] private BoosterController boosters;
+        [Tooltip("Bước D4 (Figma 68 / 69): băng gợi ý + lớp tối khi chọn mục tiêu Búa / nhắc đặt Joker.")]
+        [SerializeField] private BoosterTargetOverlay targetOverlay;
 
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
@@ -100,6 +105,10 @@ namespace SuitMerge.App
         private bool _pairUnlockPending; // bước C3: level đầu tiên có Khối đôi → MỞ KHÓA sau các chất
         private readonly Queue<BoosterType> _boosterUnlocks = new Queue<BoosterType>(); // bước D3: MỞ KHÓA booster sau cùng
         private bool _boosterModal;              // bước D2: đang mở popup booster (26 / 27 / 29)
+        private bool _hammerMode;                // bước D4: đang chọn mục tiêu Búa
+        private System.Action _onHammerHit;      // bước D4: trừ lượt Búa khi đập trúng
+        private bool _jokerNag;                  // bước D4: lá trên tay là Joker vừa biến → nhắc đặt vào ô trống
+        private List<CellPos> _targetCells;      // bước D4: ô sáng viền (mục tiêu Búa / ô trống cho Joker)
         private bool _tutorialOn;                // bước C2: level này còn hiện hướng dẫn
         private int _tutorialDismissedTurn = -1; // lượt đã bấm "Chạm để chơi tiếp"
         private TutorialStep _shownStep;         // bước đang hiện trên lớp hướng dẫn
@@ -171,6 +180,11 @@ namespace SuitMerge.App
                 boosters.UnlockClosed += OnBoosterUnlockClosed;
                 boosters.PointingChanged += UpdateHint;
             }
+            if (targetOverlay != null)
+            {
+                targetOverlay.BoardTapped += OnHammerTap;
+                targetOverlay.Cancelled += CancelHammer;
+            }
         }
 
         private void OnDisable()
@@ -226,6 +240,11 @@ namespace SuitMerge.App
             {
                 boosters.UnlockClosed -= OnBoosterUnlockClosed;
                 boosters.PointingChanged -= UpdateHint;
+            }
+            if (targetOverlay != null)
+            {
+                targetOverlay.BoardTapped -= OnHammerTap;
+                targetOverlay.Cancelled -= CancelHammer;
             }
             if (screenFader != null) screenFader.Cancel(); // không để màn đen kẹt lại
         }
@@ -557,6 +576,8 @@ namespace SuitMerge.App
             hudView.SetNext(_session.NextPiece);
             handView.SetCurrent(_session.CurrentPiece);
             if (IsLevel) levelHud.Sync(_session.Goals, _session.CardsLeftInDeck ?? 0);
+            if (_jokerNag && !(_session.CurrentPiece?.First?.IsJoker ?? false)) EndJokerNag(); // bước D4: đã đặt / đổi đi
+            else if (_jokerNag) _targetCells = EmptyCells();
             UpdateHint();
             if (boosters != null) boosters.Refresh();
         }
@@ -574,7 +595,7 @@ namespace SuitMerge.App
             }
             Piece piece = _session.CurrentPiece;
             bool playing = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null;
-            boardView.SetHints(playing && piece != null && piece.HasHint ? piece.Hint : null);
+            boardView.SetHints(_targetCells != null ? _targetCells : playing && piece != null && piece.HasHint ? piece.Hint : null);
 
             TutorialStep step = null;
             if (_tutorialOn)
@@ -835,7 +856,7 @@ namespace SuitMerge.App
         /// <summary>Đang chờ người chơi (không diễn lượt / màn vào / popup / kéo lá) → bấm ô booster được.</summary>
         public bool BoostersIdle =>
             _session.IsStarted && _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null
-            && handView.Interactable && !handView.IsDragging && !_boosterModal
+            && handView.Interactable && !handView.IsDragging && !_boosterModal && !_hammerMode
             && (screenFader == null || !screenFader.IsRunning);
 
         /// <summary>Popup booster mở / đóng: khoá / mở tay kéo lá.</summary>
@@ -868,6 +889,7 @@ namespace SuitMerge.App
             {
                 case BoosterType.Undo: used = _session.UseUndo(); break;
                 case BoosterType.Swap: used = _session.UseSwap(); break;
+                case BoosterType.Joker: used = _session.UseJoker(); break;
             }
             if (used == null) return false;
             Debug.Log($"[Suit Merge] Booster — {used}");
@@ -896,10 +918,116 @@ namespace SuitMerge.App
                     _session.CardsLeftInDeck ?? -1, SaveData.EndlessBest);
             else if (used is SwapEvent swap)
                 yield return eventPlayer.PlaySwap(swap, handBefore);
+            else if (used is JokerEvent joker)
+                yield return eventPlayer.PlayJoker(joker);
+            else if (used is HammerEvent hammer)
+                yield return eventPlayer.PlayHammer(hammer);
             _turnRoutine = null;
+            if (used is JokerEvent) BeginJokerNag();
             RefreshAll();
             handView.Interactable = _session.Status == GameStatus.Playing && !_boosterModal;
             UpdateHint();
+        }
+
+        // ------------------------------------------------------------------ Bước D4: Búa chọn mục tiêu · Joker nhắc đặt
+
+        public bool InHammerMode => _hammerMode;
+
+        /// <summary>Vào chế độ chọn mục tiêu Búa (Figma 68). <paramref name="onHit"/> = trừ lượt khi đập trúng.</summary>
+        public bool BeginHammer(System.Action onHit)
+        {
+            if (!BoostersIdle || _session.CanUse(BoosterType.Hammer) != BoosterDenyReason.None) return false;
+            _hammerMode = true;
+            _onHammerHit = onHit;
+            _targetCells = new List<CellPos>();
+            foreach (CellPos p in _session.Board.AllPositions())
+                if (_session.CanUse(BoosterType.Hammer, p) == BoosterDenyReason.None) _targetCells.Add(p);
+            handView.Interactable = false;
+            ClearDragFeedback();
+            if (hintPointer != null) hintPointer.Hide();
+            ShowTutorial(null);
+            if (targetOverlay != null) targetOverlay.Show(BoosterType.Hammer, Loc.Get("booster.target_hammer"), choose: true);
+            if (boosters != null) boosters.SetSelected(BoosterType.Hammer);
+            AudioService.Play(SfxId.BoosterHammerReady, vary: false);
+            boardView.SetHints(_targetCells);
+            return true;
+        }
+
+        /// <summary>✕ / chạm ngoài bàn / ô không đập được / bấm lại ô Búa → thoát, không trừ lượt.</summary>
+        public void CancelHammer()
+        {
+            if (!_hammerMode) return;
+            EndHammer();
+            handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null && !_boosterModal;
+            UpdateHint();
+        }
+
+        private void EndHammer()
+        {
+            if (!_hammerMode && (targetOverlay == null || !targetOverlay.IsShown || _jokerNag)) return;
+            _hammerMode = false;
+            _onHammerHit = null;
+            if (!_jokerNag) _targetCells = null;
+            if (targetOverlay != null && !_jokerNag) targetOverlay.Hide();
+            if (boosters != null) boosters.SetSelected(null);
+            boardView.SetHints(null);
+        }
+
+        private void OnHammerTap(Vector2 screenPoint)
+        {
+            if (!_hammerMode) return;
+            if (!boardView.TryGetCellAt(screenPoint, out CellView cell) ||
+                _session.CanUse(BoosterType.Hammer, cell.Pos) != BoosterDenyReason.None)
+            {
+                CancelHammer();
+                return;
+            }
+            System.Action onHit = _onHammerHit;
+            HammerEvent hit = _session.UseHammer(cell.Pos);
+            EndHammer();
+            if (hit == null)
+            {
+                CancelHammer();
+                return;
+            }
+            onHit?.Invoke();
+            Debug.Log($"[Suit Merge] Booster — {hit}");
+            _previewCache.Clear();
+            if (eventPlayer == null)
+            {
+                RefreshAll();
+                handView.Interactable = _session.Status == GameStatus.Playing;
+                return;
+            }
+            StopTurn();
+            _turnRoutine = StartCoroutine(BoosterRoutine(hit, null, null));
+        }
+
+        private List<CellPos> EmptyCells()
+        {
+            var cells = new List<CellPos>();
+            foreach (CellPos p in _session.Board.AllPositions())
+                if (_session.Board.IsPlaceable(p)) cells.Add(p);
+            return cells;
+        }
+
+        /// <summary>Figma 69: băng "Kéo Joker vào một ô trống" + ô trống sáng viền (không chặn chạm) tới khi đặt Joker.</summary>
+        private void BeginJokerNag()
+        {
+            _jokerNag = true;
+            _targetCells = EmptyCells();
+            if (targetOverlay != null) targetOverlay.Show(BoosterType.Joker, Loc.Get("booster.target_joker"), choose: false);
+        }
+
+        private void EndJokerNag()
+        {
+            if (!_jokerNag) return;
+            _jokerNag = false;
+            if (!_hammerMode)
+            {
+                _targetCells = null;
+                if (targetOverlay != null) targetOverlay.Hide();
+            }
         }
 
         /// <summary>Popup 29 MUA COIN → hỏi "RỜI VÁN?" (câu hỏi Cửa hàng); không có popup hỏi thì đi luôn.</summary>
@@ -1111,6 +1239,8 @@ namespace SuitMerge.App
             if (revivePopup != null) revivePopup.HideImmediate();
             if (boosters != null) boosters.HideAll();
             _boosterModal = false;
+            EndHammer();
+            EndJokerNag();
             ShowTutorial(null);
         }
 

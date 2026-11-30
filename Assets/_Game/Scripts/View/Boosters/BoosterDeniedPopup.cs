@@ -23,6 +23,11 @@ namespace SuitMerge.View.Boosters
         [SerializeField] private TextMeshProUGUI bodyText;
         [SerializeField] private TextMeshProUGUI noteText;
         [SerializeField] private Button okButton;
+        [Header("Bước D4 — Figma 27: Joker gặp khối đôi")]
+        [Tooltip("Ô icon booster + dấu gạch chéo + tên (mọi lý do khác).")]
+        [SerializeField] private GameObject genericArt;
+        [Tooltip("\"Lá đơn ✓ / Khối đôi (đang cầm) ✗\" — chỉ khi Joker bị chặn vì đang cầm khối đôi.")]
+        [SerializeField] private GameObject jokerPairArt;
 
         public event Action Closed;
 
@@ -51,6 +56,9 @@ namespace SuitMerge.View.Boosters
                 hero.sprite = icon;
                 slotIcon.sprite = icon;
             }
+            bool pairArt = jokerPairArt != null && type == BoosterType.Joker && reason == BoosterDenyReason.PairPiece;
+            if (jokerPairArt != null) jokerPairArt.SetActive(pairArt);
+            if (genericArt != null) genericArt.SetActive(!pairArt);
             Refresh();
             Open();
         }

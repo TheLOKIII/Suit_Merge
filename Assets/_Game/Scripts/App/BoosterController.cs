@@ -18,7 +18,7 @@ namespace SuitMerge.App
     /// <item>còn lượt → dùng ngay, trừ 1;</item>
     /// <item>hết lượt → popup 26 "MUA 1 LƯỢT": đủ coin thì trừ coin + dùng luôn, thiếu thì popup 29 → MUA COIN → hỏi bỏ ván → Cửa hàng.</item>
     /// </list>
-    /// Búa / Joker: bước D4 mới dùng được (bấm = bong bóng "Sắp có").
+    /// Bước D4: Búa → chế độ chọn mục tiêu (chỉ trừ lượt khi đập trúng, huỷ không mất); Joker → lá đơn trên tay thành Joker.
     /// </summary>
     public class BoosterController : MonoBehaviour
     {
@@ -87,8 +87,14 @@ namespace SuitMerge.App
             BoosterRules.IsUnlocked(type, game.BoosterContext, game.LevelId)
             || (DevUnlockAll && game.BoosterContext == BoosterContext.Level);
 
-        /// <summary>Booster đã có cách dùng trong màn (D2: Hoàn tác, Đổi lá; Búa / Joker ở D4).</summary>
-        public static bool IsPlayable(BoosterType type) => type == BoosterType.Undo || type == BoosterType.Swap;
+        /// <summary>Booster đã có cách dùng trong màn (bước D4: cả 4).</summary>
+        public static bool IsPlayable(BoosterType type) => true;
+
+        /// <summary>Bước D4: ô "đang chọn" (Búa chờ chọn mục tiêu); null = không.</summary>
+        public void SetSelected(BoosterType? type)
+        {
+            if (bar != null) bar.SetSelected(type);
+        }
 
         public bool AnyPopupShown =>
             (outPopup != null && outPopup.IsShown) || (deniedPopup != null && deniedPopup.IsShown) ||
@@ -198,17 +204,17 @@ namespace SuitMerge.App
 
         private void OnTileClicked(BoosterType type)
         {
-            if (game == null || !game.BoostersIdle || AnyPopupShown) return;
+            if (game == null) return;
+            if (type == BoosterType.Hammer && game.InHammerMode) // bấm lại ô Búa = huỷ chọn mục tiêu
+            {
+                game.CancelHammer();
+                return;
+            }
+            if (!game.BoostersIdle || AnyPopupShown) return;
             BoosterContext context = game.BoosterContext;
             bool unlocked = Unlocked(type);
             BoosterTileView tile = bar.Tile(type);
 
-            if (unlocked && !IsPlayable(type))
-            {
-                AudioService.Play(SfxId.Button);
-                bar.ShowBubble(type, Loc.Get("booster.coming_soon"));
-                return;
-            }
             if (unlocked && guidePopup != null && !SaveData.BoosterGuideSeen(type)) // bước D3: lần đầu bấm → hướng dẫn
             {
                 AudioService.Play(SfxId.Button);
@@ -249,10 +255,20 @@ namespace SuitMerge.App
             }
         }
 
-        /// <summary>Trừ 1 lượt rồi dùng (Core từ chối thì không trừ).</summary>
+        /// <summary>Trừ 1 lượt rồi dùng (Core từ chối thì không trừ). Búa: vào chế độ chọn mục tiêu, trừ khi đập trúng.</summary>
         private void Use(BoosterType type)
         {
+            if (type == BoosterType.Hammer)
+            {
+                game.BeginHammer(() => Consume(BoosterType.Hammer));
+                return;
+            }
             if (!game.UseBooster(type)) return;
+            Consume(type);
+        }
+
+        private static void Consume(BoosterType type)
+        {
             Wallet wallet = SaveData.LoadWallet();
             BoosterRules.TryConsume(wallet, type);
             SaveData.StoreWallet(wallet); // → Changed → Refresh
