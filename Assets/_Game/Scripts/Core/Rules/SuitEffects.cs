@@ -15,15 +15,41 @@ namespace SuitMerge.Core.Rules
         /// </summary>
         public static Suit DetermineEffectSuit(Board board, IReadOnlyList<CellPos> group, ICollection<Suit> enabledSuits)
         {
+            Suit suit = CommonSuit(board, group);
+            return suit != Suit.None && enabledSuits != null && enabledSuits.Contains(suit) ? suit : Suit.None;
+        }
+
+        /// <summary>
+        /// Chất chung X của mọi lá không-Joker trong nhóm (Joker là chất trung tính, spec 3.3 bước 1);
+        /// lẫn chất / chỉ có Joker → Suit.None. Không xét chất đã mở hay chưa.
+        /// </summary>
+        public static Suit CommonSuit(Board board, IReadOnlyList<CellPos> group)
+        {
             Suit suit = Suit.None;
             foreach (CellPos p in group)
             {
                 Card card = board.GetCard(p);
-                if (card == null || card.IsJoker) continue; // Joker là chất trung tính
+                if (card == null || card.IsJoker) continue;
                 if (suit == Suit.None) suit = card.Suit;
                 else if (card.Suit != suit) return Suit.None;
             }
-            return suit != Suit.None && enabledSuits != null && enabledSuits.Contains(suit) ? suit : Suit.None;
+            return suit;
+        }
+
+        /// <summary>
+        /// Bước D1 — chất lá kết quả khi lá neo là Joker (spec 3.3 bước 4): nhóm đồng chất X → X; ngược lại chất của
+        /// lá không-Joker đầu tiên theo row-major (<paramref name="group"/> đã sắp row-major).
+        /// </summary>
+        public static Suit JokerResultSuit(Board board, IReadOnlyList<CellPos> group)
+        {
+            Suit common = CommonSuit(board, group);
+            if (common != Suit.None) return common;
+            foreach (CellPos p in group)
+            {
+                Card card = board.GetCard(p);
+                if (card != null && !card.IsJoker) return card.Suit;
+            }
+            return Suit.Spade; // không xảy ra: nhóm luôn có ít nhất 1 lá không-Joker (GroupFinder)
         }
 
         /// <summary>
@@ -57,7 +83,7 @@ namespace SuitMerge.Core.Rules
 
         /// <summary>
         /// Điểm ♠ cho 1 lá bị xóa: RankValue × spadeClearPerRankValue.
-        /// Joker chưa có trên bàn (M5) — tạm tính 0, sẽ hỏi chốt ở M5.
+        /// Joker (bước D1): 0 điểm — spec không ghi số, quyết định giữ 0 (xem Docs/44).
         /// </summary>
         public static int SpadeClearScore(Card card, int perRankValue) =>
             card == null || card.IsJoker ? 0 : card.Rank.Value() * perRankValue;

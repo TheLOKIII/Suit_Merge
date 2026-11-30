@@ -32,7 +32,8 @@ namespace SuitMerge.Core.Model
     }
 
     /// <summary>
-    /// Toàn bộ trạng thái một ván (spec 2.6). Booster, history sẽ thêm ở M5. Vị trí deck nằm ở nguồn lá (Snapshot chụp riêng).
+    /// Toàn bộ trạng thái một ván (spec 2.6). Vị trí deck nằm ở nguồn lá (Snapshot chụp riêng).
+    /// Bước D1: lịch sử Hoàn tác nằm ở GameSession (không chụp lồng vào state); kho booster nằm ở SaveData (App).
     /// </summary>
     public sealed class GameState
     {

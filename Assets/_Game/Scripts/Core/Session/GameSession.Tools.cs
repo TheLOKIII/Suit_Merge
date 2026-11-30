@@ -28,7 +28,7 @@ namespace SuitMerge.Core.Session
 
         /// <summary>
         /// Chụp trạng thái hiện tại, gồm cả vị trí rút của deck Level (Undo xong rút lại đúng lá cũ).
-        /// Nguồn lá Endless chưa chụp được (booster Undo Endless — M5); Sandbox dùng nguồn lá cố định nên không cần.
+        /// Bước D1: nguồn lá Endless cũng chụp được; Sandbox dùng nguồn lá cố định (không chụp) nên không cần.
         /// </summary>
         public Snapshot CaptureSnapshot() =>
             new Snapshot(S.Clone(), Seed, (_pieceSource as IRestorablePieceSource)?.CaptureState());
@@ -40,6 +40,12 @@ namespace SuitMerge.Core.Session
         public void RestoreSnapshot(Snapshot snapshot)
         {
             if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
+            ApplySnapshot(snapshot);
+        }
+
+        /// <summary>Khôi phục ván + vị trí rút (dùng chung cho Sandbox và booster Hoàn tác).</summary>
+        private void ApplySnapshot(Snapshot snapshot)
+        {
             _state = snapshot.State.Clone();
             Seed = snapshot.Seed;
             if (snapshot.DeckState != null && _pieceSource is IRestorablePieceSource deck)

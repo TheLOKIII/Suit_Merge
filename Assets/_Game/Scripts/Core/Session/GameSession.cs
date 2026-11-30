@@ -84,6 +84,7 @@ namespace SuitMerge.Core.Session
             _pieceSource = pieceSource ?? throw new ArgumentNullException(nameof(pieceSource));
             Seed = null;
             CurrentLevel = null;
+            ClearHistory();
 
             _state = new GameState(board, mode);
             if (enabledSuitEffects != null)
@@ -111,8 +112,10 @@ namespace SuitMerge.Core.Session
             if (s.Status != GameStatus.Playing || s.CurrentPiece == null)
                 return TurnResult.Rejected(PlaceRejectReason.GameNotPlaying);
 
+            Snapshot before = CaptureForUndo(); // bước D1: lịch sử Hoàn tác (chụp sau booster của lượt này)
             TurnResult result = _turnResolver.PlacePiece(s, s.CurrentPiece, first, SecondCellOf(s.CurrentPiece, first, second));
             if (!result.Accepted) return result;
+            PushHistory(before);
 
             var events = new List<GameEvent>(result.Events);
 
@@ -208,7 +211,7 @@ namespace SuitMerge.Core.Session
             LoseReason reason = LoseReason.None;
             if (!s.Board.HasPlaceableCell()) reason = LoseReason.BoardFull;
             else if (s.CurrentPiece == null) reason = LoseReason.OutOfCards;
-            // Spec 7 điều kiện 3 — cứu bằng Swap / Hammer sẽ chen vào đây ở M5
+            // Spec 7 điều kiện 3. Quyết định 30/11 (D1): lúc thua chỉ có popup Hồi sinh, không cứu bằng booster.
             else if (s.CurrentPiece.IsPair && !s.Board.HasPairSlot()) reason = LoseReason.NoSpaceForPair;
             if (reason == LoseReason.None) return;
 
