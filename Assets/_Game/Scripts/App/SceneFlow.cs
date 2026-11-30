@@ -86,6 +86,25 @@ namespace SuitMerge.App
             return id;
         }
 
+        // ------------------------------------------------------------------ Bước D2: thiếu coin mua booster → Cửa hàng
+
+        private static bool _shopCoinsRequested;
+
+        /// <summary>Bỏ ván để mua coin (popup 29 MUA COIN) → Home mở tab Cửa hàng, cuộn tới mục Coin.</summary>
+        public static void GoShopCoins()
+        {
+            _shopCoinsRequested = true;
+            Load(HomeScene);
+        }
+
+        /// <summary>Home đọc: vừa bỏ ván để mua coin không — đọc xong thì xoá.</summary>
+        public static bool ConsumeShopCoins()
+        {
+            bool requested = _shopCoinsRequested;
+            _shopCoinsRequested = false;
+            return requested;
+        }
+
         /// <summary>Scene Game ghi lại level đang chơi (MÀN TIẾP chạy trong scene, không qua Home).</summary>
         public static void NoteLevel(int levelId)
         {

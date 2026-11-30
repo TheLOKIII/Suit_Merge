@@ -102,6 +102,11 @@ namespace SuitMerge.App
                     shop.ScrollToThemes();
                     shop.ShowTrialEnded(trial);
                 }
+                else if (SceneFlow.ConsumeShopCoins()) // bước D2: bỏ ván để mua coin (popup 29) → Cửa hàng, mục Coin
+                {
+                    home.SelectTab(NavBar.Shop);
+                    shop.ScrollToCoins();
+                }
                 else shop.OnHomeShown(); // bước K2: Gói khởi đầu tự bật 1 lần sau L8
             }
         }

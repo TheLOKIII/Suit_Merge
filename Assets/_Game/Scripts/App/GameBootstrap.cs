@@ -5,6 +5,7 @@ using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 using SuitMerge.Core.Progress;
 using SuitMerge.Core.Session;
+using SuitMerge.Core.Shop;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Board;
 using SuitMerge.View.Hand;
@@ -29,6 +30,7 @@ namespace SuitMerge.App
     /// Bước K3b (30/11): màn chơi đổi ảnh + lá + âm theo theme đang dùng; chơi thử theme = 1 ván Vô tận, không kỷ lục,
     /// hết ván (thua / rời ván) → về Cửa hàng + popup "THÍCH THEME NÀY?".
     /// Bước C2 (30/11): hướng dẫn L1 3 bước (Figma 65–67) — lớp tối + vùng sáng + bong bóng, chỉ lần đầu; chơi lại L1 = chơi tự do.
+    /// Bước D2 (30/11): thanh booster dùng thật (BoosterController) — Hoàn tác / Đổi lá vẽ lại bàn ngay (hiệu ứng ở D3).
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -71,6 +73,9 @@ namespace SuitMerge.App
         [Header("Hướng dẫn (bước C2, Figma 65–67) — bỏ trống = chữ hướng dẫn hiện ở dòng dưới khay như trước")]
         [SerializeField] private TutorialOverlay tutorialOverlay;
 
+        [Header("Booster (bước D2, Figma 46 / 26 / 27 / 29) — bỏ trống = thanh booster khoá như B1")]
+        [SerializeField] private BoosterController boosters;
+
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
         [SerializeField] private PairNoSpacePopup pairNoSpacePopup;
@@ -91,6 +96,7 @@ namespace SuitMerge.App
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
         private bool _pairUnlockPending; // bước C3: level đầu tiên có Khối đôi → MỞ KHÓA sau các chất
+        private bool _boosterModal;              // bước D2: đang mở popup booster (26 / 27 / 29)
         private bool _tutorialOn;                // bước C2: level này còn hiện hướng dẫn
         private int _tutorialDismissedTurn = -1; // lượt đã bấm "Chạm để chơi tiếp"
         private TutorialStep _shownStep;         // bước đang hiện trên lớp hướng dẫn
@@ -215,7 +221,9 @@ namespace SuitMerge.App
         {
             hudView.SetCoins(SaveData.Coins);
             // Bước K3b: ảnh + lá + âm theo theme đang dùng (hoặc theme đang chơi thử) — trước khi vẽ bàn / phát nhạc
-            if (skinApplier != null) skinApplier.Apply(ThemeRegistry.Get(SceneFlow.TrialTheme ?? SaveData.EquippedTheme));
+            GameSkin skin = ThemeRegistry.Get(SceneFlow.TrialTheme ?? SaveData.EquippedTheme);
+            if (skinApplier != null) skinApplier.Apply(skin);
+            if (boosters != null) boosters.ApplySkin(skin); // bước D2: ô booster đổi ảnh theo trạng thái → tự giữ bộ ảnh theme
             if (IsTrial) Debug.Log($"[Suit Merge] Chơi thử theme {SceneFlow.TrialTheme}: 1 ván Vô tận, không tính kỷ lục");
             AudioService.PlayMusic(); // Animation phần 5: nhạc nền (Cài đặt NHẠC: TẮT → im)
             // Bước K1: vào theo yêu cầu từ Home. Bấm Play thẳng ở scene Game → level đang chơi theo tiến độ.
@@ -422,12 +430,22 @@ namespace SuitMerge.App
         private void OnLeaveStay()
         {
             leavePopup.Hide();
+            if (leavePopup.ForShop) // bước D2: không bỏ ván → chơi tiếp (không quay về Tạm dừng)
+            {
+                SetBoosterModal(false);
+                return;
+            }
             ShowPausePopup();
         }
 
         private void OnLeaveConfirmed()
         {
             leavePopup.Hide();
+            if (leavePopup.ForShop)
+            {
+                LeaveForShop();
+                return;
+            }
             HomeFromPause();
         }
 
@@ -503,6 +521,7 @@ namespace SuitMerge.App
             handView.SetCurrent(_session.CurrentPiece);
             if (IsLevel) levelHud.Sync(_session.Goals, _session.CardsLeftInDeck ?? 0);
             UpdateHint();
+            if (boosters != null) boosters.Refresh();
         }
 
         /// <summary>
@@ -748,6 +767,79 @@ namespace SuitMerge.App
             }
         }
 
+        // ------------------------------------------------------------------ Booster (bước D2)
+
+        /// <summary>Level / Vô tận / chơi thử theme (quyết định mở booster).</summary>
+        public BoosterContext BoosterContext => IsTrial ? BoosterContext.Trial : IsLevel ? BoosterContext.Level : BoosterContext.Endless;
+
+        /// <summary>Level đang chơi (0 = Vô tận).</summary>
+        public int LevelId => CurrentLevel?.Id ?? 0;
+
+        /// <summary>Đang chờ người chơi (không diễn lượt / màn vào / popup / kéo lá) → bấm ô booster được.</summary>
+        public bool BoostersIdle =>
+            _session.IsStarted && _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null
+            && handView.Interactable && !handView.IsDragging && !_boosterModal
+            && (screenFader == null || !screenFader.IsRunning);
+
+        /// <summary>Popup booster mở / đóng: khoá / mở tay kéo lá.</summary>
+        public void SetBoosterModal(bool open)
+        {
+            _boosterModal = open;
+            if (open)
+            {
+                handView.Interactable = false;
+                ClearDragFeedback();
+                if (hintPointer != null) hintPointer.Hide();
+                return;
+            }
+            handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null;
+            UpdateHint();
+        }
+
+        public void RefreshCoins() => hudView.SetCoins(SaveData.Coins);
+
+        /// <summary>
+        /// Dùng booster qua Core (D2: Hoàn tác, Đổi lá) rồi vẽ lại bàn / tay / KẾ TIẾP / HUD / mục tiêu / bộ bài.
+        /// Trả false nếu Core từ chối (không trừ lượt). Hiệu ứng riêng của từng booster: bước D3 / D4.
+        /// </summary>
+        public bool UseBooster(BoosterType type)
+        {
+            BoosterUsedEvent used = null;
+            switch (type)
+            {
+                case BoosterType.Undo: used = _session.UseUndo(); break;
+                case BoosterType.Swap: used = _session.UseSwap(); break;
+            }
+            if (used == null) return false;
+            Debug.Log($"[Suit Merge] Booster — {used}");
+            AudioService.Play(type == BoosterType.Undo ? SfxId.BoosterUndo : SfxId.BoosterSwap);
+            ClearDragFeedback();
+            RefreshAll();
+            return true;
+        }
+
+        /// <summary>Popup 29 MUA COIN → hỏi "RỜI VÁN?" (câu hỏi Cửa hàng); không có popup hỏi thì đi luôn.</summary>
+        public void AskLeaveForShop()
+        {
+            if (leavePopup == null)
+            {
+                LeaveForShop();
+                return;
+            }
+            SetBoosterModal(true);
+            leavePopup.Show(endless: !IsLevel, forShop: true);
+        }
+
+        /// <summary>Bỏ ván (không tính thua; Vô tận vẫn tính kỷ lục) → Home, Cửa hàng mục Coin.</summary>
+        private void LeaveForShop()
+        {
+            if (!IsLevel) SubmitEndlessScore("Bỏ ván để mua coin");
+            StopTurn();
+            handView.Interactable = false;
+            ClearDragFeedback();
+            SceneFlow.GoShopCoins();
+        }
+
         // ------------------------------------------------------------------ Hồi sinh (bước C1)
 
         /// <summary>Ván vừa thua và còn hồi sinh được → mở popup HỒI SINH (trả true). Không thì false (vào màn thua).</summary>
@@ -933,6 +1025,8 @@ namespace SuitMerge.App
             if (levelNoSpacePopup != null) levelNoSpacePopup.HideImmediate();
             if (newBestPopup != null) newBestPopup.HideImmediate();
             if (revivePopup != null) revivePopup.HideImmediate();
+            if (boosters != null) boosters.HideAll();
+            _boosterModal = false;
             ShowTutorial(null);
         }
 

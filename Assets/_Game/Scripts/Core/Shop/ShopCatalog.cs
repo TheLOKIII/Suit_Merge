@@ -130,7 +130,7 @@ namespace SuitMerge.Core.Shop
             return null;
         }
 
-        /// <summary>Giá 1 lượt booster bằng coin (Figma 07 / 18). Joker: Figma chưa có giá → tạm 150.</summary>
+        /// <summary>Giá 1 lượt booster bằng coin (Figma 07 / 18; Joker 150 theo spec 9 — chốt ở bước D2).</summary>
         public static int BoosterPrice(BoosterType type)
         {
             switch (type)
