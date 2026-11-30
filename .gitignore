@@ -61,25 +61,8 @@ Desktop.ini
 __pycache__/
 *.pyc
 
-# ===== ArtV4 workspace (Codex) — ban goc nam tren Figma, chi giu tai lieu/script =====
-/ArtV4/*
-!/ArtV4/*.md
-!/ArtV4/*.json
-!/ArtV4/*.js
-!/ArtV4/*.ps1
-/ArtV4/*-downloads.json
-/ArtV4/production-upload-*.json
-# Lưu trữ nháp (gom 24/11): chỉ giữ tài liệu/script trong git, ảnh/zip/video ở lại máy
-!/ArtV4/_LuuTru/
-/ArtV4/_LuuTru/**
-!/ArtV4/_LuuTru/**/
-!/ArtV4/_LuuTru/**/*.md
-!/ArtV4/_LuuTru/**/*.json
-!/ArtV4/_LuuTru/**/*.js
-!/ArtV4/_LuuTru/**/*.ps1
-!/ArtV4/_LuuTru/README.txt
-/ArtV4/_LuuTru/**/*-downloads.json
-/ArtV4/_LuuTru/**/production-upload-*.json
+# Bước K1 (30/11): kho art gốc (ArtV4/) đã chuyển ra ngoài project: E:\Project Unity\SuitMerge_KhoArt
+/ArtV4/
 
 # Bước Âm thanh: bản nghe thử sinh bởi Tools/audio/sfx.py (không đưa lên Git)
 /Tools/audio/_review/
