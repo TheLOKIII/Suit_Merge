@@ -585,6 +585,60 @@ namespace SuitMerge.View.Animation
             yield return Tween.Run(Scaled(loseDimDuration), k => SetAlpha(dim, loseDimAlpha * k));
         }
 
+        /// <summary>
+        /// Bước C1: hồi sinh sau khi xem quảng cáo (Core đã đổi state; GameBootstrap vẽ lại sau khi xong).
+        /// Bàn đầy → các lá bị bỏ vỡ tan (tia vàng + bay đi như ♠, không có điểm) · khối đôi hết chỗ → lá ② mờ dần bay lên,
+        /// lá ① ở lại · hết bài → BỘ BÀI nảy +5, rồi rút lá như thường. Âm: MỞ KHÓA (hồi sinh) + ♠ (lá vỡ) + rút lá.
+        /// </summary>
+        /// <param name="before">Piece trên tay lúc thua (để biết chỗ lá ② trong khối đôi).</param>
+        public IEnumerator PlayRevive(ReviveEvent revive, Piece before)
+        {
+            AudioService.Play(SfxId.Unlock, vary: false);
+            Haptics.Pulse();
+
+            if (revive.RemovedCells.Count > 0)
+            {
+                PlaySuitSfx(SfxId.Spade, null);
+                float flyTime = Scaled(spadeBlastDuration);
+                foreach (CellPos p in revive.RemovedCells)
+                {
+                    CellView cell = boardView.GetCell(p);
+                    if (cell == null || cell.CardView.Card == null) continue;
+                    CardView flyer = SpawnCard(cell.CardView.Card, cell.CenterWorld, cell.RectTransform.rect.width, false);
+                    cell.ShowCard(null);
+                    if (fxTheme != null && fxTheme.spark != null)
+                        Fx.Burst(fxTheme.spark, cell.CenterWorld, GoldColor, Spray(8, 14f, 26f, 160f, 320f, 200f, 0.5f));
+                    StartCoroutine(FlyAway(flyer, Quaternion.Euler(0f, 0f, Random.Range(-35f, 35f)) * Vector3.up, flyTime));
+                }
+                if (screenShake) Shaker.Shake(shakeLight, Scaled(shakeDuration));
+                yield return Tween.Delay(flyTime);
+            }
+
+            if (revive.SplitPair && before != null && before.IsPair)
+            {
+                int index = ReferenceEquals(before.Second, before.Cards[0]) ? 0 : 1;
+                Vector3 at = handView.HomeCardCenterWorld(before, index);
+                CardView flyer = SpawnCard(revive.DroppedCard, at, handView.CardSizeFor(before), false);
+                handView.SetCurrent(revive.CurrentPiece);
+                if (fxTheme != null && fxTheme.spark != null)
+                    Fx.Burst(fxTheme.spark, at, GoldColor, Spray(6, 12f, 22f, 120f, 260f, 150f, 0.45f));
+                yield return FlyAway(flyer, Vector3.up, Scaled(spadeBlastDuration));
+            }
+
+            if (revive.AddedCards > 0 && revive.CurrentPiece != null)
+            {
+                if (levelHud != null)
+                {
+                    levelHud.SetDeck(levelHud.Deck + revive.AddedCards, animate: true);
+                    yield return Tween.Delay(Scaled(0.3f));
+                    hudView.SetNext(revive.CurrentPiece);
+                    levelHud.TakeFromDeck(revive.CurrentPiece.Count);
+                }
+                yield return PlayDrawn(new CardsDrawnEvent(revive.CurrentPiece, revive.NextPiece));
+                if (levelHud != null) levelHud.TakeFromDeck(revive.NextPiece?.Count ?? 0);
+            }
+        }
+
         // ------------------------------------------------------------------ Từng sự kiện
 
         /// <summary>

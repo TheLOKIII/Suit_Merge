@@ -13,13 +13,15 @@ namespace SuitMerge.Core.Deck
     /// Khối đôi (M4.5, spec 4.9 + 5.1): entry "pair" trong script; phần random với pairRatio &gt; 0 thì mỗi lượt rút
     /// thêm 1 số "ra khối đôi?" TRƯỚC 2 lá — pairRatio = 0 (L1–L12) không rút số này nên dãy lá giữ nguyên như trước.
     /// Deck đếm theo lá: khối đôi tiêu 2 lá; còn 1 lá thì luôn ra lá đơn.
+    /// Bước C1: hồi sinh vì hết bài thêm lá ĐƠN vào cuối deck (<see cref="AddCards"/>), rút tiếp cùng dãy random có seed.
     /// </summary>
-    public sealed class LevelDeck : ICountedPieceSource, IRestorablePieceSource
+    public sealed class LevelDeck : IExtendablePieceSource, IRestorablePieceSource
     {
         private readonly DeckData _data;
         private readonly SeededRng _rng;
         private int _scriptIndex;
         private int _drawnCards;
+        private int _bonusCards; // bước C1: lá thêm khi hồi sinh (luôn ra lá đơn)
 
         public LevelDeck(DeckData data)
         {
@@ -30,7 +32,17 @@ namespace SuitMerge.Core.Deck
         }
 
         /// <summary>Số lá chưa rút (HUD "BỘ BÀI").</summary>
-        public int CardsLeft => Math.Max(0, _data.Size - _drawnCards);
+        public int CardsLeft => Math.Max(0, _data.Size + _bonusCards - _drawnCards);
+
+        /// <summary>Bước C1: thêm lá được khi level có phần random.</summary>
+        public bool CanAddCards => _data.Random != null;
+
+        public void AddCards(int count)
+        {
+            if (count < 0) throw new ArgumentOutOfRangeException(nameof(count));
+            if (!CanAddCards) throw new InvalidOperationException("Deck không có phần \"random\" để thêm lá.");
+            _bonusCards += count;
+        }
 
         public Piece Draw(Board board)
         {
@@ -46,7 +58,8 @@ namespace SuitMerge.Core.Deck
             }
 
             RandomDeckData random = _data.Random;
-            bool pair = random.PairRatio > 0 && CardsLeft >= 2 && _rng.NextDouble() < random.PairRatio;
+            // Lá thêm khi hồi sinh luôn là lá đơn → chỉ xét khối đôi khi phần deck GỐC còn ≥ 2 lá
+            bool pair = random.PairRatio > 0 && _data.Size - _drawnCards >= 2 && _rng.NextDouble() < random.PairRatio;
             Card a = DrawRandomCard(random, _rng);
             if (!pair)
             {
@@ -91,16 +104,18 @@ namespace SuitMerge.Core.Deck
             public readonly int ScriptIndex;
             public readonly int DrawnCards;
             public readonly uint Rng;
+            public readonly int BonusCards;
 
-            public State(int scriptIndex, int drawnCards, uint rng)
+            public State(int scriptIndex, int drawnCards, uint rng, int bonusCards)
             {
                 ScriptIndex = scriptIndex;
                 DrawnCards = drawnCards;
                 Rng = rng;
+                BonusCards = bonusCards;
             }
         }
 
-        public object CaptureState() => new State(_scriptIndex, _drawnCards, _rng.State);
+        public object CaptureState() => new State(_scriptIndex, _drawnCards, _rng.State, _bonusCards);
 
         public void RestoreState(object state)
         {
@@ -108,6 +123,7 @@ namespace SuitMerge.Core.Deck
             _scriptIndex = s.ScriptIndex;
             _drawnCards = s.DrawnCards;
             _rng.State = s.Rng;
+            _bonusCards = s.BonusCards;
         }
 
         // ------------------------------------------------------------------ Xem trước (menu Kiểm tra file level)

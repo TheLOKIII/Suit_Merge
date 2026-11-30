@@ -293,4 +293,41 @@ namespace SuitMerge.Core.Session
 
         public override string ToString() => $"SpadeClear @ {Center} cleared={ClearedCells.Count} +{Bonus}";
     }
+
+    /// <summary>
+    /// Bước C1: hồi sinh sau khi xem quảng cáo (1 lần mỗi level / ván Endless). Một lần hồi sinh chữa MỌI chỗ đang kẹt:
+    /// bàn đầy → bỏ lá hạng thấp nhất; hết bài → thêm lá đơn vào deck rồi rút; khối đôi hết chỗ → giữ lá ①.
+    /// Không cộng điểm, không tính mục tiêu.
+    /// </summary>
+    public sealed class ReviveEvent : GameEvent
+    {
+        /// <summary>Lý do thua chính (popup hiện theo lý do này).</summary>
+        public LoseReason Reason { get; }
+        /// <summary>Ô có lá bị bỏ (cùng thứ tự với <see cref="RemovedCards"/>); rỗng nếu bàn không đầy.</summary>
+        public IReadOnlyList<CellPos> RemovedCells { get; }
+        public IReadOnlyList<Card> RemovedCards { get; }
+        /// <summary>Số lá đơn thêm vào deck (0 nếu không hết bài).</summary>
+        public int AddedCards { get; }
+        /// <summary>Lá ② bị bỏ khi khối đôi thành lá ①; null nếu không tách khối đôi.</summary>
+        public Card DroppedCard { get; }
+        public bool SplitPair => DroppedCard != null;
+        /// <summary>Piece trên tay + UP NEXT sau khi hồi sinh.</summary>
+        public Piece CurrentPiece { get; }
+        public Piece NextPiece { get; }
+
+        public ReviveEvent(LoseReason reason, IReadOnlyList<CellPos> removedCells, IReadOnlyList<Card> removedCards,
+            int addedCards, Card droppedCard, Piece currentPiece, Piece nextPiece)
+        {
+            Reason = reason;
+            RemovedCells = removedCells;
+            RemovedCards = removedCards;
+            AddedCards = addedCards;
+            DroppedCard = droppedCard;
+            CurrentPiece = currentPiece;
+            NextPiece = nextPiece;
+        }
+
+        public override string ToString() =>
+            $"Revive {Reason} removed={RemovedCells.Count} added={AddedCards} split={SplitPair} current={CurrentPiece?.ToString() ?? "-"}";
+    }
 }
