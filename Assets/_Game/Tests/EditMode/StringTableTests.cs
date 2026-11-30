@@ -55,7 +55,18 @@ namespace SuitMerge.Tests
                 "fail.sub", "fail.body_cards", "fail.body_space", "goal.row_rank", "goal.row_ace", "goal.row_score", "goal.row_other",
                 "gameover.end", "gameover.sub", "newbest.title", "newbest.sub", "label.old_best", "hud.bar_goal",
                 "settings.music_bg", "settings.vibrate", "settings.terms", "settings.version", "lang.title", "lang.button", "btn.done",
-                "loading.status", "app.version", "home.player", "home.guest", "home.play", "home.level", "home.endless", "nav.shop", "nav.home", "nav.collection", "page.coming", "prelevel.goals", "prelevel.boosters", "btn.start", "goal.sub_rank", "goal.sub_ace", "goal.sub_trigger", "profile.title", "profile.choose", "profile.name", "btn.change", "btn.save", "dev.levels"
+                "loading.status", "app.version", "home.player", "home.guest", "home.play", "home.level", "home.endless", "nav.shop", "nav.home", "nav.collection", "page.coming", "prelevel.goals", "prelevel.boosters", "btn.start", "goal.sub_rank", "goal.sub_ace", "goal.sub_trigger", "profile.title", "profile.choose", "profile.name", "btn.change", "btn.save", "dev.levels",
+                "shop.sec_offer", "shop.sec_noads", "shop.sec_combo", "shop.sec_booster", "shop.sec_coin", "shop.sec_free",
+                "shop.starter", "shop.starter_sub", "shop.noads", "shop.noads_sub", "shop.combo_mini", "shop.combo_power",
+                "shop.combo_super", "shop.combo_legend", "shop.tag_popular", "shop.tag_best", "booster.undo", "booster.swap",
+                "booster.hammer", "booster.joker", "shop.unlock_at", "shop.daily", "shop.ad", "btn.claim", "shop.watch",
+                "shop.restore", "shop.owned", "shop.buy_title", "shop.price_one", "shop.you_have", "shop.buy_coins",
+                "shop.more_coins", "btn.cancel", "shop.starter_title", "shop.starter_welcome", "shop.time_left", "shop.pack_body",
+                "shop.processing", "shop.processing_body", "shop.success", "shop.success_body", "btn.great", "shop.cancelled",
+                "shop.cancelled_body", "shop.failed", "shop.failed_body", "shop.offline", "shop.offline_body", "btn.retry",
+                "btn.back_shop", "btn.to_shop", "shop.ad_title", "shop.ad_body", "btn.watch_ad", "shop.coins_plus", "shop.ad_left",
+                "shop.daily_body", "shop.noads_body", "shop.expired", "shop.expired_body", "btn.other_packs", "shop.restored",
+                "shop.restored_body", "shop.restored_none", "shop.noads_name", "btn.later"
             };
             foreach (string key in used) Assert.IsTrue(table.Contains(key), $"Thiếu key \"{key}\"");
             Assert.AreEqual("TẠM DỪNG", table.Get("pause.title", StringTable.Vietnamese), "Chữ Việt lấy đúng Figma");

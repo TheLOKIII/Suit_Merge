@@ -1,3 +1,7 @@
+using System;
+using System.Globalization;
+using SuitMerge.Core.Level;
+using SuitMerge.Core.Shop;
 using UnityEngine;
 
 namespace SuitMerge.App
@@ -6,6 +10,7 @@ namespace SuitMerge.App
     /// Dữ liệu lưu giữa các lần chơi (PlayerPrefs).
     /// Xoá để thử lại: Edit → Clear All PlayerPrefs (trong Unity Editor).
     /// Bước K1: thêm tiến độ level (level cao nhất đã qua), avatar, tên người chơi.
+    /// Bước K2: kho 4 booster, Gỡ quảng cáo, Gói khởi đầu (48 giờ), quà mỗi ngày, lượt quảng cáo trong ngày.
     /// </summary>
     public static class SaveData
     {
@@ -14,6 +19,17 @@ namespace SuitMerge.App
         private const string HighestLevelKey = "suitmerge.level.highest_cleared";
         private const string AvatarKey = "suitmerge.profile.avatar";
         private const string NameKey = "suitmerge.profile.name";
+        private const string BoosterKeyPrefix = "suitmerge.booster.";
+        private const string NoAdsKey = "suitmerge.shop.no_ads";
+        private const string StarterBoughtKey = "suitmerge.shop.starter_bought";
+        private const string StarterStartKey = "suitmerge.shop.starter_start_utc";
+        private const string StarterExpiredShownKey = "suitmerge.shop.starter_expired_shown";
+        private const string DailyGiftDayKey = "suitmerge.shop.daily_day";
+        private const string AdGiftDayKey = "suitmerge.shop.ad_day";
+        private const string AdGiftCountKey = "suitmerge.shop.ad_count";
+
+        /// <summary>Bước K2: coin, booster hoặc trạng thái Cửa hàng vừa đổi (ví ở Home / Cửa hàng cập nhật theo).</summary>
+        public static event Action Changed;
 
         /// <summary>Số avatar có sẵn (Figma 70: 6 ảnh Common/Avatar).</summary>
         public const int AvatarCount = 6;
@@ -37,6 +53,7 @@ namespace SuitMerge.App
             {
                 PlayerPrefs.SetInt(CoinsKey, Mathf.Max(0, value));
                 PlayerPrefs.Save();
+                Changed?.Invoke();
             }
         }
 
@@ -78,6 +95,136 @@ namespace SuitMerge.App
         public static void AddCoins(int amount)
         {
             if (amount != 0) Coins += amount;
+        }
+
+        // ------------------------------------------------------------------ Bước K2: kho booster + Cửa hàng
+
+        private static string BoosterKey(BoosterType type) => BoosterKeyPrefix + type.ToString().ToLowerInvariant();
+
+        /// <summary>Số lượt booster đang có (mua ở Cửa hàng; bước D dùng trong trận).</summary>
+        public static int GetBooster(BoosterType type) => Mathf.Max(0, PlayerPrefs.GetInt(BoosterKey(type), 0));
+
+        public static void SetBooster(BoosterType type, int count)
+        {
+            PlayerPrefs.SetInt(BoosterKey(type), Mathf.Max(0, count));
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Số lượt 4 booster theo thứ tự <see cref="BoosterType"/> (Undo, Swap, Hammer, Joker).</summary>
+        public static int[] BoosterCounts()
+        {
+            var counts = new int[4];
+            for (int i = 0; i < counts.Length; i++) counts[i] = GetBooster((BoosterType)i);
+            return counts;
+        }
+
+        /// <summary>Ví (coin + booster) để Core tính toán.</summary>
+        public static Wallet LoadWallet()
+        {
+            var w = new Wallet { Coins = Coins };
+            for (int i = 0; i < 4; i++) w.SetBooster((BoosterType)i, GetBooster((BoosterType)i));
+            return w;
+        }
+
+        /// <summary>Ghi lại ví sau khi Core đã cộng / trừ (báo <see cref="Changed"/> 1 lần).</summary>
+        public static void StoreWallet(Wallet w)
+        {
+            PlayerPrefs.SetInt(CoinsKey, Mathf.Max(0, w.Coins));
+            for (int i = 0; i < 4; i++) PlayerPrefs.SetInt(BoosterKey((BoosterType)i), w.Booster((BoosterType)i));
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        public static bool NoAds
+        {
+            get => PlayerPrefs.GetInt(NoAdsKey, 0) == 1;
+            set => SetFlag(NoAdsKey, value);
+        }
+
+        public static bool StarterBought
+        {
+            get => PlayerPrefs.GetInt(StarterBoughtKey, 0) == 1;
+            set => SetFlag(StarterBoughtKey, value);
+        }
+
+        /// <summary>Lúc Gói khởi đầu hiện lần đầu (giờ UTC); null = chưa hiện.</summary>
+        public static DateTime? StarterStartUtc
+        {
+            get
+            {
+                string s = PlayerPrefs.GetString(StarterStartKey, "");
+                return long.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out long ticks)
+                    ? new DateTime(ticks, DateTimeKind.Utc)
+                    : (DateTime?)null;
+            }
+            set
+            {
+                if (value == null) PlayerPrefs.DeleteKey(StarterStartKey);
+                else PlayerPrefs.SetString(StarterStartKey, value.Value.Ticks.ToString(CultureInfo.InvariantCulture));
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
+        }
+
+        /// <summary>Đã báo "Ưu đãi kết thúc" (Figma 63) chưa — chỉ báo 1 lần.</summary>
+        public static bool StarterExpiredShown
+        {
+            get => PlayerPrefs.GetInt(StarterExpiredShownKey, 0) == 1;
+            set => SetFlag(StarterExpiredShownKey, value);
+        }
+
+        /// <summary>Ngày nhận Quà mỗi ngày gần nhất ("yyyy-MM-dd" giờ máy; rỗng = chưa nhận).</summary>
+        public static string DailyGiftDay
+        {
+            get => PlayerPrefs.GetString(DailyGiftDayKey, "");
+            set
+            {
+                PlayerPrefs.SetString(DailyGiftDayKey, value ?? "");
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
+        }
+
+        /// <summary>Ngày của bộ đếm lượt quảng cáo.</summary>
+        public static string AdGiftDay => PlayerPrefs.GetString(AdGiftDayKey, "");
+
+        /// <summary>Số lượt quảng cáo đã xem trong ngày <see cref="AdGiftDay"/>.</summary>
+        public static int AdGiftCount => PlayerPrefs.GetInt(AdGiftCountKey, 0);
+
+        public static void SetAdGifts(string day, int count)
+        {
+            PlayerPrefs.SetString(AdGiftDayKey, day ?? "");
+            PlayerPrefs.SetInt(AdGiftCountKey, Mathf.Max(0, count));
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Công cụ thử (Editor): Quà mỗi ngày + 3 lượt quảng cáo nhận lại được ngay.</summary>
+        public static void ResetGifts()
+        {
+            PlayerPrefs.DeleteKey(DailyGiftDayKey);
+            PlayerPrefs.DeleteKey(AdGiftDayKey);
+            PlayerPrefs.DeleteKey(AdGiftCountKey);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Công cụ thử (Editor): Gói khởi đầu về như chưa từng hiện / chưa mua.</summary>
+        public static void ResetStarter()
+        {
+            PlayerPrefs.DeleteKey(StarterBoughtKey);
+            PlayerPrefs.DeleteKey(StarterStartKey);
+            PlayerPrefs.DeleteKey(StarterExpiredShownKey);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        private static void SetFlag(string key, bool value)
+        {
+            PlayerPrefs.SetInt(key, value ? 1 : 0);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
         }
 
         /// <summary>Ghi điểm ván Endless vừa kết thúc. Trả true nếu là kỷ lục mới.</summary>

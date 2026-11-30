@@ -269,6 +269,21 @@ namespace SuitMerge.EditorTools
         /// <summary>Bước K1: chữ có bóng dưới cùng màu chỉ định (Figma text-shadow 0 2px) — dùng chung material theo tên.</summary>
         public static void TextShadow(TMP_Text t, string name, Color c) => t.fontSharedMaterial = ShadowMat("Baloo2 Velvet " + name, c);
 
+        /// <summary>
+        /// Bước K2: material chữ viền (Figma stroke 2–3 px) + bóng dưới (Figma drop shadow 0 2px) — chữ trong Cửa hàng.
+        /// Tạo 1 lần trong Fonts/Velvet theo tên, chạy lại thì cập nhật màu.
+        /// </summary>
+        public static Material OutlineMat(string name, Color outline, float width, Color shadow)
+        {
+            Material m = ShadowMat("Baloo2 Velvet " + name, shadow, -0.9f, 0.3f);
+            m.EnableKeyword("OUTLINE_ON");
+            m.SetColor("_OutlineColor", outline);
+            m.SetFloat("_OutlineWidth", width);
+            m.SetFloat("_FaceDilate", width * 0.5f);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
         /// <summary>Material chữ có bóng dưới (underlay) — tạo 1 lần trong Fonts/Velvet, chạy lại thì cập nhật màu.</summary>
         private static Material ShadowMat(string name, Color c, float offsetY = -0.6f, float dilate = 0.15f)
         {

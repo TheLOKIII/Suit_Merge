@@ -1,5 +1,6 @@
 using System;
 using SuitMerge.View.Localization;
+using SuitMerge.View.Shop;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,7 +32,17 @@ namespace SuitMerge.View.Home
         [Tooltip("Nội dung từng tab theo thứ tự NavBar: Cửa hàng, Trang chủ, Bộ sưu tập.")]
         [SerializeField] private GameObject[] pages;
 
+        [Header("Bước K2: thanh trên + nền theo tab")]
+        [Tooltip("Thanh trên của từng tab theo thứ tự NavBar (cùng 1 đối tượng được dùng cho nhiều tab). Trống = không đổi.")]
+        [SerializeField] private GameObject[] tabHeaders;
+        [Tooltip("Ảnh nền phủ kín màn hình (Canvas/Nền).")]
+        [SerializeField] private Image background;
+        [Tooltip("Nền của từng tab theo thứ tự NavBar (trống = giữ nền hiện tại).")]
+        [SerializeField] private Sprite[] tabBackgrounds;
+
         public event Action ProfileClicked;
+        /// <summary>Bước K2: vừa chuyển sang tab (vd mở Cửa hàng → báo ưu đãi hết hạn).</summary>
+        public event Action<int> TabShown;
         public event Action CoinsClicked;
         public event Action SettingsClicked;
         public event Action PlayClicked;
@@ -65,10 +76,16 @@ namespace SuitMerge.View.Home
             Refresh();
         }
 
-        public void SetCoins(int coins)
+        /// <summary>Số coin ở ví; <paramref name="animate"/> = đếm dần (bước K2, khi mua / nhận quà).</summary>
+        public void SetCoins(int coins, bool animate = false)
         {
-            if (coinText != null) coinText.text = Loc.Number(coins);
+            if (coinText == null) return;
+            var counter = coinText.GetComponent<CoinCounter>();
+            if (counter != null) counter.Set(coins, animate);
+            else coinText.text = Loc.Number(coins);
         }
+
+        public int CurrentTab => navBar != null ? navBar.Current : NavBar.Home;
 
         /// <summary>Level nút CHƠI sẽ vào (chữ "MÀN 09").</summary>
         public void SetLevel(int levelId)
@@ -88,6 +105,21 @@ namespace SuitMerge.View.Home
         {
             for (int i = 0; i < pages.Length; i++)
                 if (pages[i] != null) pages[i].SetActive(i == tab);
+
+            if (tabHeaders != null && tabHeaders.Length > 0)
+            {
+                foreach (GameObject h in tabHeaders)
+                    if (h != null) h.SetActive(false);
+                if (tab >= 0 && tab < tabHeaders.Length && tabHeaders[tab] != null) tabHeaders[tab].SetActive(true);
+            }
+
+            if (background != null && tabBackgrounds != null && tab >= 0 && tab < tabBackgrounds.Length && tabBackgrounds[tab] != null)
+            {
+                background.sprite = tabBackgrounds[tab];
+                var fitter = background.GetComponent<AspectRatioFitter>();
+                if (fitter != null) fitter.aspectRatio = background.sprite.rect.width / background.sprite.rect.height;
+            }
+            TabShown?.Invoke(tab);
         }
 
         private void Refresh()

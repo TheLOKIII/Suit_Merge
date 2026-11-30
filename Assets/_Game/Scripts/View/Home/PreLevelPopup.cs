@@ -29,6 +29,9 @@ namespace SuitMerge.View.Home
         [SerializeField] private TextMeshProUGUI[] boosterLevelTexts;
         [SerializeField] private Sprite tileNormal;
         [SerializeField] private Sprite tileDisabled;
+        [Tooltip("Bước K2: huy hiệu số lượt đang có (Figma 04 \"3\" ở Undo) — hiện khi ô đã mở và có ≥ 1 lượt.")]
+        [SerializeField] private GameObject[] boosterCountBadges;
+        [SerializeField] private TextMeshProUGUI[] boosterCountTexts;
 
         [SerializeField] private Button startButton;
         [SerializeField] private Button closeButton;
@@ -41,6 +44,7 @@ namespace SuitMerge.View.Home
         public event Action<int> StartClicked;
 
         private LevelData _level;
+        private int[] _counts;
         private readonly List<float> _rowHomeY = new List<float>();
 
         private bool _ready;
@@ -66,10 +70,12 @@ namespace SuitMerge.View.Home
             if (_ready) Loc.Changed -= Refresh;
         }
 
-        public void Show(LevelData level)
+        /// <param name="boosterCounts">Bước K2: số lượt đang có theo thứ tự Undo, Swap, Hammer, Joker (null = không hiện số).</param>
+        public void Show(LevelData level, int[] boosterCounts = null)
         {
             Init();
             _level = level;
+            _counts = boosterCounts;
             Refresh();
             Open();
         }
@@ -100,6 +106,12 @@ namespace SuitMerge.View.Home
                     boosterLevelTexts[i].gameObject.SetActive(!open);
                     boosterLevelTexts[i].text = "L" + BoosterUnlockLevels[i];
                 }
+                int count = _counts != null && i < _counts.Length ? _counts[i] : 0;
+                bool badge = open && count > 0;
+                if (boosterCountBadges != null && i < boosterCountBadges.Length && boosterCountBadges[i] != null)
+                    boosterCountBadges[i].SetActive(badge);
+                if (badge && boosterCountTexts != null && i < boosterCountTexts.Length && boosterCountTexts[i] != null)
+                    boosterCountTexts[i].text = count > 99 ? "99+" : count.ToString();
             }
         }
 

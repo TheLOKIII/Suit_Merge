@@ -27,6 +27,8 @@ namespace SuitMerge.App
         [SerializeField] private SettingsPopup settingsPopup;
         [Tooltip("Công cụ thử chọn level — chỉ hiện trong Editor.")]
         [SerializeField] private DevLevelPicker devLevelPicker;
+        [Tooltip("Bước K2: tab Cửa hàng.")]
+        [SerializeField] private ShopController shop;
 
         private LevelFlow _levels;
 
@@ -47,6 +49,8 @@ namespace SuitMerge.App
             if (preLevelPopup != null) preLevelPopup.StartClicked += OnStartLevel;
             if (profilePopup != null) profilePopup.Saved += OnProfileSaved;
             if (devLevelPicker != null) devLevelPicker.LevelChosen += OnDevLevel;
+            home.TabShown += OnTabShown;
+            SaveData.Changed += OnSaveChanged;
         }
 
         private void OnDisable()
@@ -59,6 +63,8 @@ namespace SuitMerge.App
             if (preLevelPopup != null) preLevelPopup.StartClicked -= OnStartLevel;
             if (profilePopup != null) profilePopup.Saved -= OnProfileSaved;
             if (devLevelPicker != null) devLevelPicker.LevelChosen -= OnDevLevel;
+            home.TabShown -= OnTabShown;
+            SaveData.Changed -= OnSaveChanged;
         }
 
         private void Start()
@@ -69,6 +75,11 @@ namespace SuitMerge.App
             if (profilePopup != null) profilePopup.HideImmediate();
             if (settingsPopup != null) settingsPopup.HideImmediate();
             Refresh();
+            if (shop != null)
+            {
+                shop.SetCurrentLevel(CurrentLevelId);
+                shop.OnHomeShown(); // bước K2: Gói khởi đầu tự bật 1 lần sau L8
+            }
         }
 
         private int CurrentLevelId => ProgressRules.CurrentLevelId(_levels.Ids, SaveData.HighestLevelCleared);
@@ -91,7 +102,7 @@ namespace SuitMerge.App
                 Debug.LogError("[Suit Merge] Chưa gán file level cho HomeController — chạy lại menu K1.");
                 return;
             }
-            if (preLevelPopup != null) preLevelPopup.Show(level);
+            if (preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts());
             else SceneFlow.PlayLevel(level.Id);
         }
 
@@ -105,7 +116,7 @@ namespace SuitMerge.App
         {
             Debug.Log($"[Suit Merge] (Thử) chọn Level {levelId}");
             LevelData level = _levels.ById(levelId);
-            if (level != null && preLevelPopup != null) preLevelPopup.Show(level);
+            if (level != null && preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts());
             else SceneFlow.PlayLevel(levelId);
         }
 
@@ -129,6 +140,19 @@ namespace SuitMerge.App
             if (settingsPopup != null) settingsPopup.Show();
         }
 
-        private void OnCoins() => home.SelectTab(NavBar.Shop);
+        /// <summary>Nút + ở ví: sang tab Cửa hàng và cuộn tới mục Coin.</summary>
+        private void OnCoins()
+        {
+            home.SelectTab(NavBar.Shop);
+            if (shop != null) shop.ScrollToCoins();
+        }
+
+        private void OnTabShown(int tab)
+        {
+            if (tab == NavBar.Shop && shop != null) shop.OnShopShown();
+        }
+
+        /// <summary>Bước K2: coin đổi (mua, nhận quà) → ví Home đếm dần tới số mới.</summary>
+        private void OnSaveChanged() => home.SetCoins(SaveData.Coins, animate: true);
     }
 }
