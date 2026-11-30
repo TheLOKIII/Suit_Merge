@@ -27,6 +27,8 @@ namespace SuitMerge.App
         private const string DailyGiftDayKey = "suitmerge.shop.daily_day";
         private const string AdGiftDayKey = "suitmerge.shop.ad_day";
         private const string AdGiftCountKey = "suitmerge.shop.ad_count";
+        private const string OwnedThemesKey = "suitmerge.theme.owned";
+        private const string EquippedThemeKey = "suitmerge.theme.equipped";
 
         /// <summary>Bước K2: coin, booster hoặc trạng thái Cửa hàng vừa đổi (ví ở Home / Cửa hàng cập nhật theo).</summary>
         public static event Action Changed;
@@ -218,6 +220,42 @@ namespace SuitMerge.App
             PlayerPrefs.DeleteKey(StarterExpiredShownKey);
             PlayerPrefs.Save();
             Changed?.Invoke();
+        }
+
+        // ------------------------------------------------------------------ Bước K3: theme
+
+        /// <summary>Theme đã mua (không gồm Velvet — Velvet luôn có). Lưu dạng "ink,neon".</summary>
+        public static System.Collections.Generic.List<string> OwnedThemes
+        {
+            get
+            {
+                var list = new System.Collections.Generic.List<string>();
+                foreach (string s in PlayerPrefs.GetString(OwnedThemesKey, "").Split(','))
+                    if (!string.IsNullOrWhiteSpace(s) && !list.Contains(s.Trim())) list.Add(s.Trim());
+                return list;
+            }
+        }
+
+        public static void AddOwnedTheme(string id)
+        {
+            var list = OwnedThemes;
+            if (string.IsNullOrEmpty(id) || list.Contains(id)) return;
+            list.Add(id);
+            PlayerPrefs.SetString(OwnedThemesKey, string.Join(",", list));
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
+        /// <summary>Theme đang dùng (đã kiểm: chưa mở bán / chưa có → Velvet).</summary>
+        public static string EquippedTheme
+        {
+            get => ThemeRules.Effective(PlayerPrefs.GetString(EquippedThemeKey, ThemeCatalog.VelvetId), OwnedThemes);
+            set
+            {
+                PlayerPrefs.SetString(EquippedThemeKey, value ?? ThemeCatalog.VelvetId);
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
         }
 
         private static void SetFlag(string key, bool value)

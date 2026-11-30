@@ -29,6 +29,8 @@ namespace SuitMerge.App
         [SerializeField] private DevLevelPicker devLevelPicker;
         [Tooltip("Bước K2: tab Cửa hàng.")]
         [SerializeField] private ShopController shop;
+        [Tooltip("Bước K3: tab Bộ sưu tập.")]
+        [SerializeField] private CollectionController collection;
 
         private LevelFlow _levels;
 
@@ -51,6 +53,11 @@ namespace SuitMerge.App
             if (devLevelPicker != null) devLevelPicker.LevelChosen += OnDevLevel;
             home.TabShown += OnTabShown;
             SaveData.Changed += OnSaveChanged;
+            if (collection != null)
+            {
+                collection.CoinsClicked += OnCoins;
+                collection.ShopRequested += OnShopThemes;
+            }
         }
 
         private void OnDisable()
@@ -65,6 +72,11 @@ namespace SuitMerge.App
             if (devLevelPicker != null) devLevelPicker.LevelChosen -= OnDevLevel;
             home.TabShown -= OnTabShown;
             SaveData.Changed -= OnSaveChanged;
+            if (collection != null)
+            {
+                collection.CoinsClicked -= OnCoins;
+                collection.ShopRequested -= OnShopThemes;
+            }
         }
 
         private void Start()
@@ -145,6 +157,13 @@ namespace SuitMerge.App
         {
             home.SelectTab(NavBar.Shop);
             if (shop != null) shop.ScrollToCoins();
+        }
+
+        /// <summary>Bước K3: Bộ sưu tập "XEM Ở SHOP" → tab Cửa hàng, cuộn tới mục Theme.</summary>
+        private void OnShopThemes()
+        {
+            home.SelectTab(NavBar.Shop);
+            if (shop != null) shop.ScrollToThemes();
         }
 
         private void OnTabShown(int tab)

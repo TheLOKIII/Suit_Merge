@@ -23,6 +23,8 @@ namespace SuitMerge.View.Shop
         [SerializeField] private ScrollRect scroll;
         [SerializeField] private RectTransform content;
         [SerializeField] private RectTransform starterSection;
+        [Tooltip("Bước K3: mục Theme (Figma 06).")]
+        [SerializeField] private RectTransform themeSection;
         [SerializeField] private RectTransform comboSection;
         [SerializeField] private RectTransform coinSection;
 
@@ -57,7 +59,7 @@ namespace SuitMerge.View.Shop
         public event Action RestoreClicked;
         public event Action CoinsClicked;
 
-        public enum Section { Top, Combo, Coins }
+        public enum Section { Top, Combo, Coins, Theme }
 
         private bool _ready;
         private Coroutine _scrollRun;
@@ -135,7 +137,10 @@ namespace SuitMerge.View.Shop
         public void ScrollTo(Section section)
         {
             if (scroll == null || content == null || !isActiveAndEnabled) return;
-            RectTransform target = section == Section.Coins ? coinSection : section == Section.Combo ? comboSection : null;
+            RectTransform target = section == Section.Coins ? coinSection
+                : section == Section.Combo ? comboSection
+                : section == Section.Theme ? themeSection
+                : null;
             Canvas.ForceUpdateCanvases();
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             float y = target != null ? -target.anchoredPosition.y : 0f;

@@ -141,6 +141,9 @@ namespace SuitMerge.App
 
         public void ScrollToCoins() => page.ScrollTo(ShopPage.Section.Coins);
 
+        /// <summary>Bước K3: Bộ sưu tập "XEM Ở SHOP" → cuộn tới mục Theme.</summary>
+        public void ScrollToThemes() => page.ScrollTo(ShopPage.Section.Theme);
+
         // ------------------------------------------------------------------ hiển thị
 
         private void OnSaveChanged() => Refresh(true);
