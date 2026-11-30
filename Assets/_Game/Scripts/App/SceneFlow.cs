@@ -1,0 +1,137 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace SuitMerge.App
+{
+    /// <summary>Vào màn chơi để làm gì: chơi level hay Endless.</summary>
+    public enum LaunchMode
+    {
+        Level,
+        Endless
+    }
+
+    /// <summary>
+    /// Bước K1 (30/11): chuyển giữa 3 scene Loading → Home → Game, có màn tối mờ dần.
+    /// Ghi nhớ yêu cầu "vào level N / Endless" cho scene Game đọc lúc khởi động.
+    /// Bấm Play thẳng ở scene Game (chưa có yêu cầu) → vào level đang chơi theo tiến độ.
+    /// Lớp chạy sống suốt game (DontDestroyOnLoad) tự tạo khi cần — không phải đặt vào scene nào.
+    /// </summary>
+    public static class SceneFlow
+    {
+        public const string LoadingScene = "Loading";
+        public const string HomeScene = "Home";
+        public const string GameScene = "Game";
+
+        /// <summary>Thời gian tối dần / sáng lại (giây thực).</summary>
+        private const float FadeTime = 0.25f;
+
+        public static LaunchMode Mode { get; private set; } = LaunchMode.Level;
+        /// <summary>Level được yêu cầu; 0 = level đang chơi theo tiến độ.</summary>
+        public static int LevelId { get; private set; }
+
+        private static Host _host;
+
+        /// <summary>Đang chuyển scene (các nút nên bỏ qua lần bấm thứ hai).</summary>
+        public static bool IsBusy => _host != null && _host.Busy;
+
+        public static void PlayLevel(int levelId)
+        {
+            Mode = LaunchMode.Level;
+            LevelId = levelId;
+            Load(GameScene);
+        }
+
+        public static void PlayEndless()
+        {
+            Mode = LaunchMode.Endless;
+            LevelId = 0;
+            Load(GameScene);
+        }
+
+        public static void GoHome() => Load(HomeScene);
+
+        /// <summary>Scene Game ghi lại level đang chơi (MÀN TIẾP chạy trong scene, không qua Home).</summary>
+        public static void NoteLevel(int levelId)
+        {
+            Mode = LaunchMode.Level;
+            LevelId = levelId;
+        }
+
+        public static void NoteEndless()
+        {
+            Mode = LaunchMode.Endless;
+            LevelId = 0;
+        }
+
+        private static void Load(string scene)
+        {
+            if (IsBusy) return;
+            EnsureHost().Load(scene);
+        }
+
+        private static Host EnsureHost()
+        {
+            if (_host != null) return _host;
+            var go = new GameObject("SceneFlow");
+            Object.DontDestroyOnLoad(go);
+            _host = go.AddComponent<Host>();
+            _host.Build();
+            return _host;
+        }
+
+        /// <summary>Canvas riêng nằm trên mọi thứ: tấm đen mờ dần + chặn chạm trong lúc chuyển.</summary>
+        private sealed class Host : MonoBehaviour
+        {
+            private CanvasGroup _group;
+            public bool Busy { get; private set; }
+
+            public void Build()
+            {
+                var canvas = gameObject.AddComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 1000;
+                gameObject.AddComponent<GraphicRaycaster>();
+                _group = gameObject.AddComponent<CanvasGroup>();
+                _group.alpha = 0f;
+                _group.blocksRaycasts = false;
+
+                var black = new GameObject("Đen", typeof(RectTransform));
+                black.transform.SetParent(transform, false);
+                var rt = (RectTransform)black.transform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                var img = black.AddComponent<Image>();
+                img.color = new Color32(0x14, 0x06, 0x22, 0xFF); // tím đen như nền Velvet
+            }
+
+            public void Load(string scene) => StartCoroutine(Run(scene));
+
+            private IEnumerator Run(string scene)
+            {
+                Busy = true;
+                _group.blocksRaycasts = true;
+                yield return Fade(0f, 1f);
+                AsyncOperation op = SceneManager.LoadSceneAsync(scene);
+                if (op == null) Debug.LogError($"[Suit Merge] Không nạp được scene \"{scene}\" — kiểm tra Build Settings (menu K1 tự thêm).");
+                else while (!op.isDone) yield return null;
+                yield return null; // để scene mới chạy Start + dựng giao diện trước khi sáng lại
+                yield return Fade(1f, 0f);
+                _group.blocksRaycasts = false;
+                Busy = false;
+            }
+
+            private IEnumerator Fade(float from, float to)
+            {
+                for (float t = 0f; t < FadeTime; t += Time.unscaledDeltaTime)
+                {
+                    _group.alpha = Mathf.Lerp(from, to, t / FadeTime);
+                    yield return null;
+                }
+                _group.alpha = to;
+            }
+        }
+    }
+}

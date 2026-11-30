@@ -1,0 +1,46 @@
+using System.Collections;
+using SuitMerge.View.Home;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace SuitMerge.App
+{
+    /// <summary>
+    /// Bước K1 (Figma 01): scene đầu tiên khi mở game. Nạp scene Home ở nền; thanh tiến độ chạy theo việc nạp
+    /// nhưng hiện ít nhất <see cref="minDuration"/> giây để logo kịp hiện; xong thì chuyển sang Home.
+    /// </summary>
+    public class LoadingController : MonoBehaviour
+    {
+        [SerializeField] private LoadingView view;
+        [Tooltip("Thời gian hiện tối thiểu (giây).")]
+        [SerializeField] private float minDuration = 1.2f;
+
+        private IEnumerator Start()
+        {
+            Application.targetFrameRate = 60;
+            yield return null; // vẽ khung đầu (logo, thanh 0%) trước khi nạp
+
+            AsyncOperation op = SceneManager.LoadSceneAsync(SceneFlow.HomeScene);
+            if (op == null)
+            {
+                Debug.LogError("[Suit Merge] Chưa có scene Home trong Build Settings — chạy menu Suit Merge › Khung › K1.");
+                yield break;
+            }
+            op.allowSceneActivation = false;
+
+            float t = 0f;
+            while (true)
+            {
+                t += Time.unscaledDeltaTime;
+                float loaded = Mathf.Clamp01(op.progress / 0.9f); // Unity dừng ở 0.9 khi chờ cho phép kích hoạt
+                float shown = Mathf.Min(loaded, minDuration > 0f ? t / minDuration : 1f);
+                if (view != null) view.SetProgress(shown);
+                if (loaded >= 1f && t >= minDuration) break;
+                yield return null;
+            }
+            if (view != null) view.SetProgress(1f);
+            yield return null;
+            op.allowSceneActivation = true;
+        }
+    }
+}

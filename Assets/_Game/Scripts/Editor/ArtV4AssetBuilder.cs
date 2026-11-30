@@ -40,7 +40,7 @@ namespace SuitMerge.EditorTools
             AssetDatabase.CreateAsset(a,path);return a;
         }
 
-        [MenuItem("Suit Merge/Art v4/Build asset pack and preview")]
+        [MenuItem("Suit Merge/Art v4/Build asset pack")]
         public static void Build()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport); aliasMap=null;
@@ -152,18 +152,9 @@ namespace SuitMerge.EditorTools
                     if(sprite==null)throw new Exception("Missing sprite in "+key);
                 if(audio.music==null||audio.win==null||fx.diamond==null||cards.font==null)throw new Exception("Missing audio or font in "+key);
             }
-            var prior=EditorSceneManager.GetSceneManagerSetup();
-            try {
-                var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-                var camera=new GameObject("Camera",typeof(Camera),typeof(AudioListener));camera.GetComponent<Camera>().backgroundColor=Color.black;
-                var preview=new GameObject("Art v4 Preview").AddComponent<ArtV4Preview>();preview.themes=result;
-                new GameObject("EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));
-                Directory.CreateDirectory(Root+"Scenes");EditorSceneManager.SaveScene(scene,Root+"Scenes/ArtV4Preview.unity");
-            } finally {if(prior.Length>0&&!string.IsNullOrEmpty(prior[0].path))EditorSceneManager.RestoreSceneManagerSetup(prior);}
             AssetDatabase.SaveAssets();
-            File.WriteAllText("ArtV4/Export/unity-validation.json",JsonUtility.ToJson(new Report{spriteFiles=imported,themeCount=result.Length,scene=Root+"Scenes/ArtV4Preview.unity",missingReferences=0},true));
+            // Bước K1: bỏ scene xem trước art + báo cáo ArtV4/Export (kho art đã chuyển ra ngoài project)
             Debug.Log("ART_V4_BUILD_OK: "+imported+" sprites, three themes, no missing references.");
         }
-        [Serializable] private class Report {public int spriteFiles,themeCount,missingReferences;public string scene;}
     }
 }

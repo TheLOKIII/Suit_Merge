@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using SuitMerge.Core.Config;
 using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
+using SuitMerge.Core.Progress;
 using SuitMerge.Core.Session;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Board;
@@ -18,7 +19,9 @@ namespace SuitMerge.App
     /// <summary>
     /// Điều phối màn chơi: nạp config → tạo GameSession → nhận lượt thả từ HandView → gọi Core
     /// → phát animation (EventPlayer) → vẽ lại View từ Core.
-    /// Bước 4.5: chơi Endless HOẶC Level (chọn ở bảng chọn level tạm khi mở game); HUD đổi theo chế độ.
+    /// Bước 4.5: chơi Endless HOẶC Level; HUD đổi theo chế độ.
+    /// Bước K1 (30/11): vào scene Game từ Home (SceneFlow: level N / Endless); về Home = chuyển scene Home;
+    /// thắng level → lưu tiến độ + cộng coin; MÀN TIẾP vào thẳng level kế. Bảng chọn level đã chuyển sang Home (chỉ Editor).
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -39,7 +42,6 @@ namespace SuitMerge.App
         [SerializeField] private TextAsset[] levelFiles;
         [SerializeField] private LevelHudView levelHud;
         [SerializeField] private HintPointerView hintPointer;
-        [SerializeField] private LevelSelectPopup levelSelectPopup;
         [SerializeField] private LevelCompletePopup levelCompletePopup;
         [SerializeField] private LevelFailPopup levelFailPopup;
         [SerializeField] private UnlockPopup unlockPopup;
@@ -63,8 +65,6 @@ namespace SuitMerge.App
 
         /// <summary>Android mặc định 30 FPS → animation giật; khoá 60 FPS.</summary>
         private const int TargetFrameRate = 60;
-        /// <summary>Chest ở level chia hết cho 10 (spec 7): +100 coin.</summary>
-        private const int ChestCoins = 100;
 
         private GameSession _session;
         private LevelFlow _levels;
@@ -112,12 +112,6 @@ namespace SuitMerge.App
                 leavePopup.StayClicked += OnLeaveStay;
                 leavePopup.LeaveClicked += OnLeaveConfirmed;
             }
-            if (levelSelectPopup != null)
-            {
-                levelSelectPopup.LevelChosen += OnLevelChosen;
-                levelSelectPopup.EndlessChosen += OnPlayAgain;
-                levelSelectPopup.SettingsClicked += OpenSettings;
-            }
             if (levelCompletePopup != null)
             {
                 levelCompletePopup.ContinueClicked += NextLevel;
@@ -163,12 +157,6 @@ namespace SuitMerge.App
                 leavePopup.StayClicked -= OnLeaveStay;
                 leavePopup.LeaveClicked -= OnLeaveConfirmed;
             }
-            if (levelSelectPopup != null)
-            {
-                levelSelectPopup.LevelChosen -= OnLevelChosen;
-                levelSelectPopup.EndlessChosen -= OnPlayAgain;
-                levelSelectPopup.SettingsClicked -= OpenSettings;
-            }
             if (levelCompletePopup != null)
             {
                 levelCompletePopup.ContinueClicked -= NextLevel;
@@ -193,9 +181,15 @@ namespace SuitMerge.App
         {
             hudView.SetCoins(SaveData.Coins);
             AudioService.PlayMusic(); // Animation phần 5: nhạc nền (Cài đặt NHẠC: TẮT → im)
-            // Bước 4.5: mở game → bảng chọn level (tạm, tới M7 có màn Home). Scene chưa cập nhật → vào Endless như cũ.
-            if (levelSelectPopup != null && _levels.Count > 0) ShowLevelSelect();
-            else StartNewGame();
+            // Bước K1: vào theo yêu cầu từ Home. Bấm Play thẳng ở scene Game → level đang chơi theo tiến độ.
+            if (SceneFlow.Mode == LaunchMode.Endless || _levels.Count == 0)
+            {
+                StartNewGame();
+                return;
+            }
+            int id = SceneFlow.LevelId > 0 ? SceneFlow.LevelId : ProgressRules.CurrentLevelId(_levels.Ids, SaveData.HighestLevelCleared);
+            int index = _levels.IndexOf(id);
+            StartLevel(index >= 0 ? index : 0, retry: false);
         }
 
         // ------------------------------------------------------------------ Endless
@@ -208,6 +202,7 @@ namespace SuitMerge.App
 
             var seed = (uint)System.Environment.TickCount;
             _session.StartEndless(seed);
+            SceneFlow.NoteEndless();
             Debug.Log($"[Suit Merge] Ván Endless mới — seed {seed}");
 
             HideAllPopups();
@@ -236,7 +231,16 @@ namespace SuitMerge.App
 
         private void OnPlayAgain() => Transition(StartNewGame);
 
-        private void OnHome() => Transition(ShowLevelSelect);
+        /// <summary>Bước K1: về màn Home (chuyển scene, có màn tối mờ dần).</summary>
+        private void OnHome() => GoHome();
+
+        private void GoHome()
+        {
+            StopTurn();
+            handView.Interactable = false;
+            ClearDragFeedback();
+            SceneFlow.GoHome();
+        }
 
         /// <summary>
         /// Màn vào level / ván Endless: khoá tay → EventPlayer diễn (chạm để bỏ qua) → MỞ KHÓA (nếu có) → mở tay + gợi ý.
@@ -267,26 +271,6 @@ namespace SuitMerge.App
 
         // ------------------------------------------------------------------ Level (bước 4.5)
 
-        private void ShowLevelSelect()
-        {
-            StopTurn();
-            HideAllPopups();
-            handView.Interactable = false;
-            ClearDragFeedback();
-            if (hintPointer != null) hintPointer.Hide();
-            if (!_session.IsStarted)
-            {
-                // Mở game lần đầu: chưa có ván → tay / UP NEXT trống, HUD Level ẩn
-                handView.SetCurrent((Piece)null);
-                hudView.SetNext((Piece)null);
-                SetLevelMode(false);
-            }
-            if (levelSelectPopup != null) levelSelectPopup.Show(_levels.Ids);
-            else StartNewGame();
-        }
-
-        private void OnLevelChosen(int index) => Transition(() => StartLevel(index, retry: false));
-
         /// <summary>Bắt đầu level thứ <paramref name="index"/>. <paramref name="retry"/> = chơi lại → không hiện lại MỞ KHÓA!.</summary>
         private void StartLevel(int index, bool retry)
         {
@@ -299,10 +283,11 @@ namespace SuitMerge.App
             catch (System.NotSupportedException e)
             {
                 Debug.LogError($"[Suit Merge] Level {level.Id} chưa chơi được: {e.Message}");
-                ShowLevelSelect();
+                GoHome();
                 return;
             }
             _levelIndex = index;
+            SceneFlow.NoteLevel(level.Id);
             Debug.Log($"[Suit Merge] Level {level.Id}{(retry ? " (chơi lại)" : "")} — {LevelLoader.Summary(level)}");
 
             HideAllPopups();
@@ -329,13 +314,11 @@ namespace SuitMerge.App
             if (IsLevel) Transition(() => StartLevel(_levelIndex, retry: true));
         }
 
+        /// <summary>Bước K1: MÀN TIẾP vào thẳng level kế (hết level → về Home).</summary>
         private void NextLevel()
         {
-            Transition(() =>
-            {
-                if (IsLevel && _levels.HasNext(_levelIndex)) StartLevel(_levelIndex + 1, retry: false);
-                else ShowLevelSelect();
-            });
+            if (IsLevel && _levels.HasNext(_levelIndex)) Transition(() => StartLevel(_levelIndex + 1, retry: false));
+            else GoHome();
         }
 
         private void SetLevelMode(bool level)
@@ -360,7 +343,6 @@ namespace SuitMerge.App
         {
             if (pausePopup == null || pausePopup.IsShown || !_session.IsStarted) return;
             if (_turnRoutine != null || _introRoutine != null || _session.Status != GameStatus.Playing) return;
-            if (levelSelectPopup != null && levelSelectPopup.IsShown) return;
             if (screenFader != null && screenFader.IsRunning) return;
             handView.Interactable = false;
             ClearDragFeedback();
@@ -418,11 +400,11 @@ namespace SuitMerge.App
             Transition(StartNewGame);
         }
 
-        /// <summary>Về màn chính (tạm = bảng chọn level). Endless: điểm ván đang chơi vẫn tính kỷ lục như Chơi lại.</summary>
+        /// <summary>Về Home. Endless: điểm ván đang chơi vẫn tính kỷ lục như Chơi lại.</summary>
         private void HomeFromPause()
         {
             if (!IsLevel) SubmitEndlessScore("Về màn chính từ MENU");
-            Transition(ShowLevelSelect);
+            GoHome();
         }
 
         private void OpenSettings()
@@ -613,8 +595,12 @@ namespace SuitMerge.App
             LevelData level = CurrentLevel;
             if (_session.Status == GameStatus.Won)
             {
-                int coins = level.Reward.Coins + (level.Reward.Chest ? ChestCoins : 0);
-                Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}");
+                // Bước K1: lưu tiến độ (mở level kế) + cộng coin thưởng
+                int coins = ProgressRules.RewardCoins(level.Reward);
+                SaveData.HighestLevelCleared = ProgressRules.AfterWin(SaveData.HighestLevelCleared, level.Id);
+                SaveData.AddCoins(coins);
+                hudView.SetCoins(SaveData.Coins);
+                Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}, +{coins} coin (tổng {SaveData.Coins})");
                 levelCompletePopup.Show(level.Id, _session.Score, coins);
             }
             else
@@ -681,12 +667,11 @@ namespace SuitMerge.App
             popup.Show(reason, _session.Goals, CurrentLevel?.Id ?? 0);
         }
 
-        /// <summary>Tắt NGAY mọi popup, không animation (chơi lại / đổi level / về bảng chọn level — Animation phần 1).</summary>
+        /// <summary>Tắt NGAY mọi popup, không animation (chơi lại / đổi level — Animation phần 1).</summary>
         private void HideAllPopups()
         {
             gameOverPopup.HideImmediate();
             if (pausePopup != null) pausePopup.HideImmediate();
-            if (levelSelectPopup != null) levelSelectPopup.HideImmediate();
             if (levelCompletePopup != null) levelCompletePopup.HideImmediate();
             if (levelFailPopup != null) levelFailPopup.HideImmediate();
             if (unlockPopup != null) unlockPopup.HideImmediate();

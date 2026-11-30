@@ -266,6 +266,9 @@ namespace SuitMerge.EditorTools
             label.fontSharedMaterial = ShadowMat("Baloo2 Velvet Button Small", new Color32(0x2B, 0x0F, 0x60, 0xFF), -1f, 0.05f);
         }
 
+        /// <summary>Bước K1: chữ có bóng dưới cùng màu chỉ định (Figma text-shadow 0 2px) — dùng chung material theo tên.</summary>
+        public static void TextShadow(TMP_Text t, string name, Color c) => t.fontSharedMaterial = ShadowMat("Baloo2 Velvet " + name, c);
+
         /// <summary>Material chữ có bóng dưới (underlay) — tạo 1 lần trong Fonts/Velvet, chạy lại thì cập nhật màu.</summary>
         private static Material ShadowMat(string name, Color c, float offsetY = -0.6f, float dilate = 0.15f)
         {
