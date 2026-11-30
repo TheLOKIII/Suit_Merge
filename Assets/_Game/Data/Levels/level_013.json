@@ -6,7 +6,7 @@
   "goals": [
     {
       "type": "SCORE",
-      "score": 4000
+      "score": 3000
     }
   ],
   "enabledSuitEffects": [
@@ -57,7 +57,7 @@
     ]
   ],
   "deck": {
-    "size": 30,
+    "size": 36,
     "script": [
       {
         "pair": [
@@ -75,7 +75,7 @@
       "rankWeights": null,
       "suitWeights": null,
       "pairRatio": 0.2,
-      "seed": 13001
+      "seed": 13002
     }
   },
   "tutorial": [
