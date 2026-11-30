@@ -1,0 +1,89 @@
+{
+  "id": 12,
+  "phase": 2,
+  "type": "Relief",
+  "difficulty": 2,
+  "goals": [
+    {
+      "type": "CREATE_RANK",
+      "rank": "10",
+      "count": 2
+    }
+  ],
+  "enabledSuitEffects": [
+    "D",
+    "C",
+    "S",
+    "H"
+  ],
+  "unlockedBoosters": [
+    "UNDO",
+    "SWAP"
+  ],
+  "board": [
+    [
+      "7H",
+      ".",
+      "7H",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      "9C",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      "6H",
+      ".",
+      "6H",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      "9S",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      "7H",
+      ".",
+      "7H"
+    ]
+  ],
+  "deck": {
+    "size": 26,
+    "script": [
+      {
+        "card": "6H",
+        "hint": [
+          2,
+          2
+        ]
+      }
+    ],
+    "random": {
+      "rankRange": [
+        "4",
+        "7"
+      ],
+      "rankWeights": null,
+      "suitWeights": {
+        "H": 0.4
+      },
+      "pairRatio": 0,
+      "seed": 12032
+    }
+  },
+  "tutorial": [],
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
+}

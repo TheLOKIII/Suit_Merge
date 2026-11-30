@@ -56,14 +56,14 @@ namespace SuitMerge.EditorTools
                     if (EditorUtility.DisplayCancelableProgressBar("Mô phỏng Level", $"Level {level.Id}", i / (float)levels.Count)) return;
                     try
                     {
-                        main.Add(LevelSimulator.Run(level, BotKind.Random, RandomGames, config));
-                        main.Add(LevelSimulator.Run(level, BotKind.Greedy, GreedyGames, config));
+                        main.Add(LevelSimulator.Run(level, BotKind.Random, RandomGames, config, revive: true));
+                        main.Add(LevelSimulator.Run(level, BotKind.Greedy, GreedyGames, config, revive: true));
                         if (level.Deck.Random == null || level.Deck.RandomCardCount == 0) continue;
                         for (uint k = 1; k <= AlternativeSeeds; k++)
                         {
                             LevelData alt = LevelSimulator.WithDeckSeed(level, level.Deck.Random.Seed + k);
-                            alternatives.Add(LevelSimulator.Run(alt, BotKind.Random, RandomGames, config));
-                            alternatives.Add(LevelSimulator.Run(alt, BotKind.Greedy, GreedyGames, config));
+                            alternatives.Add(LevelSimulator.Run(alt, BotKind.Random, RandomGames, config, revive: true));
+                            alternatives.Add(LevelSimulator.Run(alt, BotKind.Greedy, GreedyGames, config, revive: true));
                         }
                     }
                     catch (NotSupportedException e)

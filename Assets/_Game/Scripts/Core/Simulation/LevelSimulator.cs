@@ -21,8 +21,15 @@ namespace SuitMerge.Core.Simulation
         /// <summary>Số lá chưa dùng khi ván kết thúc (deck + lá trên tay + UP NEXT) — "lá dư" khi thắng.</summary>
         public int CardsLeft { get; }
         public LoseReason LoseReason { get; }
+        /// <summary>Bước C3: bot đã hồi sinh (xem quảng cáo) trong ván này.</summary>
+        public bool Revived { get; }
+        /// <summary>Lý do của lần thua ĐẦU TIÊN (= lý do thua nếu không hồi sinh); None nếu thắng mà không thua lần nào.</summary>
+        public LoseReason FirstLoseReason { get; }
+        /// <summary>Thắng mà không cần hồi sinh.</summary>
+        public bool WonWithoutRevive => Won && !Revived;
 
-        public LevelRunStats(uint deckSeed, bool won, int turns, int score, int cardsLeft, LoseReason loseReason)
+        public LevelRunStats(uint deckSeed, bool won, int turns, int score, int cardsLeft, LoseReason loseReason,
+            bool revived = false, LoseReason firstLoseReason = LoseReason.None)
         {
             DeckSeed = deckSeed;
             Won = won;
@@ -30,6 +37,8 @@ namespace SuitMerge.Core.Simulation
             Score = score;
             CardsLeft = cardsLeft;
             LoseReason = loseReason;
+            Revived = revived;
+            FirstLoseReason = revived ? firstLoseReason : loseReason;
         }
     }
 
@@ -50,11 +59,17 @@ namespace SuitMerge.Core.Simulation
         }
 
         public int Games => Runs.Count;
-        public double WinRate => Games == 0 ? 0 : Runs.Count(r => r.Won) / (double)Games;
+        /// <summary>Tỉ lệ thắng KHÔNG hồi sinh (bước C3: mức thắng mục tiêu tính trên số này).</summary>
+        public double WinRate => Games == 0 ? 0 : Runs.Count(r => r.WonWithoutRevive) / (double)Games;
+        /// <summary>Bước C3: tỉ lệ thắng khi bot hồi sinh 1 lần (= WinRate nếu chạy không hồi sinh).</summary>
+        public double WinRateWithRevive => Games == 0 ? 0 : Runs.Count(r => r.Won) / (double)Games;
+        /// <summary>Bước C3: tỉ lệ ván phải hồi sinh.</summary>
+        public double ReviveRate => Games == 0 ? 0 : Runs.Count(r => r.Revived) / (double)Games;
         public double AverageTurns => Games == 0 ? 0 : Runs.Average(r => r.Turns);
-        /// <summary>Lá dư trung bình trong các ván THẮNG (NaN nếu không thắng ván nào).</summary>
-        public double AverageCardsLeftWhenWon => Runs.Any(r => r.Won) ? Runs.Where(r => r.Won).Average(r => r.CardsLeft) : double.NaN;
-        public double LoseRate(LoseReason reason) => Games == 0 ? 0 : Runs.Count(r => !r.Won && r.LoseReason == reason) / (double)Games;
+        /// <summary>Lá dư trung bình trong các ván THẮNG không hồi sinh (NaN nếu không có).</summary>
+        public double AverageCardsLeftWhenWon => Runs.Any(r => r.WonWithoutRevive) ? Runs.Where(r => r.WonWithoutRevive).Average(r => r.CardsLeft) : double.NaN;
+        /// <summary>Tỉ lệ thua (khi KHÔNG hồi sinh) theo lý do = lý do lần thua đầu tiên.</summary>
+        public double LoseRate(LoseReason reason) => Games == 0 ? 0 : Runs.Count(r => !r.WonWithoutRevive && r.FirstLoseReason == reason) / (double)Games;
     }
 
     /// <summary>
@@ -67,21 +82,31 @@ namespace SuitMerge.Core.Simulation
         /// <summary>Giới hạn an toàn (deck level hữu hạn nên thực tế không bao giờ chạm tới).</summary>
         public const int MaxTurns = 500;
 
-        public static LevelSimulationResult Run(LevelData level, BotKind bot, int games, GameConfig config)
+        /// <param name="revive">Bước C3: thua lần đầu thì bot "xem quảng cáo" hồi sinh như người chơi (1 lần / ván).</param>
+        public static LevelSimulationResult Run(LevelData level, BotKind bot, int games, GameConfig config, bool revive = false)
         {
             var runs = new List<LevelRunStats>(games);
-            for (int i = 0; i < games; i++) runs.Add(PlayOne(level, bot, (uint)(i + 1), config));
+            for (int i = 0; i < games; i++) runs.Add(PlayOne(level, bot, (uint)(i + 1), config, revive));
             return new LevelSimulationResult(level, bot, DeckSeedOf(level), runs);
         }
 
-        public static LevelRunStats PlayOne(LevelData level, BotKind bot, uint botSeed, GameConfig config)
+        public static LevelRunStats PlayOne(LevelData level, BotKind bot, uint botSeed, GameConfig config, bool revive = false)
         {
             var session = new GameSession(config);
             session.StartLevel(level);
             var rng = new SeededRng(botSeed ^ 0x9E3779B9u);
+            bool revived = false;
+            LoseReason firstLose = LoseReason.None;
 
-            while (session.Status == GameStatus.Playing && session.Turn < MaxTurns)
+            while (session.Turn < MaxTurns)
             {
+                if (session.Status == GameStatus.Lost && revive && !revived && session.CanRevive)
+                {
+                    firstLose = session.LoseReason;
+                    revived = session.Revive() != null;
+                }
+                if (session.Status != GameStatus.Playing) break;
+
                 if (session.CurrentPiece.IsPair)
                 {
                     List<PairBot.Move> moves = PairBot.ValidMoves(session);
@@ -100,7 +125,7 @@ namespace SuitMerge.Core.Simulation
             }
 
             int left = (session.CardsLeftInDeck ?? 0) + (session.CurrentPiece?.Count ?? 0) + (session.NextPiece?.Count ?? 0);
-            return new LevelRunStats(DeckSeedOf(level), session.IsWon, session.Turn, session.Score, left, session.LoseReason);
+            return new LevelRunStats(DeckSeedOf(level), session.IsWon, session.Turn, session.Score, left, session.LoseReason, revived, firstLose);
         }
 
         /// <summary>Bản sao level với seed deck khác (để thử seed thay thế). Không sửa level gốc.</summary>
@@ -190,9 +215,12 @@ namespace SuitMerge.Core.Simulation
             sb.AppendLine($"Mỗi level: bot **Ngẫu nhiên** chơi {randomGames} ván, bot **Tham lam** chơi {greedyGames} ván (cùng dãy lá theo seed; " +
                           "các ván khác nhau ở lựa chọn của bot). Bot luôn thả đúng ô gợi ý ở lượt tutorial.");
             sb.AppendLine();
+            sb.AppendLine("Bước C3: bot **hồi sinh 1 lần** khi thua (như người chơi xem quảng cáo). \"Thắng\" = thắng KHÔNG cần hồi sinh; " +
+                          "\"+ hồi sinh\" = thắng khi được hồi sinh 1 lần. Lý do thua tính theo lần thua đầu tiên.");
+            sb.AppendLine();
             sb.AppendLine("## Seed trong file");
-            sb.AppendLine("| Lv | Mục tiêu | Seed | Ngẫu nhiên: thắng | Tham lam: thắng | Tham lam: số lượt TB | Tham lam: lá dư TB khi thắng | Tham lam thua vì bàn đầy / hết lá |");
-            sb.AppendLine("|---|---|---|---|---|---|---|---|");
+            sb.AppendLine("| Lv | Loại | Mục tiêu | Seed | Ngẫu nhiên: thắng | Tham lam: thắng | Tham lam: + hồi sinh | Tham lam: số lượt TB | Tham lam: lá dư TB khi thắng | Tham lam thua vì bàn đầy / hết lá / khối đôi |");
+            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
             foreach (IGrouping<int, LevelSimulationResult> lv in main.GroupBy(r => r.Level.Id).OrderBy(g => g.Key))
             {
                 LevelSimulationResult rnd = lv.FirstOrDefault(r => r.Bot == BotKind.Random);
@@ -200,22 +228,23 @@ namespace SuitMerge.Core.Simulation
                 LevelData level = (greedy ?? rnd).Level;
                 string goals = string.Join(" + ", level.Goals.Select(LevelLoader.Describe));
                 string cardsLeft = greedy == null || double.IsNaN(greedy.AverageCardsLeftWhenWon) ? "—" : greedy.AverageCardsLeftWhenWon.ToString("0.0", ci);
-                string loses = greedy == null ? "—" : $"{Percent(greedy.LoseRate(LoseReason.BoardFull))} / {Percent(greedy.LoseRate(LoseReason.OutOfCards))}";
-                sb.AppendLine($"| {lv.Key} | {goals} | {(greedy ?? rnd).DeckSeed} | {(rnd == null ? "—" : Percent(rnd.WinRate))} | " +
-                              $"{(greedy == null ? "—" : Percent(greedy.WinRate))} | {(greedy == null ? "—" : greedy.AverageTurns.ToString("0.0", ci))} | {cardsLeft} | {loses} |");
+                string loses = greedy == null ? "—" : $"{Percent(greedy.LoseRate(LoseReason.BoardFull))} / {Percent(greedy.LoseRate(LoseReason.OutOfCards))} / {Percent(greedy.LoseRate(LoseReason.NoSpaceForPair))}";
+                sb.AppendLine($"| {lv.Key} | {level.Type} | {goals} | {(greedy ?? rnd).DeckSeed} | {(rnd == null ? "—" : Percent(rnd.WinRate))} | " +
+                              $"{(greedy == null ? "—" : Percent(greedy.WinRate))} | {(greedy == null ? "—" : Percent(greedy.WinRateWithRevive))} | " +
+                              $"{(greedy == null ? "—" : greedy.AverageTurns.ToString("0.0", ci))} | {cardsLeft} | {loses} |");
             }
             sb.AppendLine();
 
             if (alternatives.Count > 0)
             {
                 sb.AppendLine("## Seed thay thế (LDD: thử ≥ 3 seed)");
-                sb.AppendLine("| Lv | Seed | Ngẫu nhiên: thắng | Tham lam: thắng |");
-                sb.AppendLine("|---|---|---|---|");
+                sb.AppendLine("| Lv | Seed | Ngẫu nhiên: thắng | Tham lam: thắng | Tham lam: + hồi sinh |");
+                sb.AppendLine("|---|---|---|---|---|");
                 foreach (IGrouping<(int, uint), LevelSimulationResult> g in alternatives.GroupBy(r => (r.Level.Id, r.DeckSeed)).OrderBy(g => g.Key.Item1).ThenBy(g => g.Key.Item2))
                 {
                     LevelSimulationResult rnd = g.FirstOrDefault(r => r.Bot == BotKind.Random);
                     LevelSimulationResult greedy = g.FirstOrDefault(r => r.Bot == BotKind.Greedy);
-                    sb.AppendLine($"| {g.Key.Item1} | {g.Key.Item2} | {(rnd == null ? "—" : Percent(rnd.WinRate))} | {(greedy == null ? "—" : Percent(greedy.WinRate))} |");
+                    sb.AppendLine($"| {g.Key.Item1} | {g.Key.Item2} | {(rnd == null ? "—" : Percent(rnd.WinRate))} | {(greedy == null ? "—" : Percent(greedy.WinRate))} | {(greedy == null ? "—" : Percent(greedy.WinRateWithRevive))} |");
                 }
                 sb.AppendLine();
             }
@@ -224,7 +253,8 @@ namespace SuitMerge.Core.Simulation
             sb.AppendLine("- **Ngẫu nhiên** ≈ người chơi không suy nghĩ; **Tham lam** ≈ người chơi khá nhưng chỉ nhìn 1 nước (không biết chừa chỗ, không thấy bẫy). Người thật thường giỏi hơn bot Tham lam ở level có bẫy (L10).");
             sb.AppendLine("- **Lá dư khi thắng** = số lá chưa dùng lúc thắng — nhiều lá dư = level rộng rãi; gần 0 = sát nút.");
             sb.AppendLine("- Đổi `seed` trong `Data/Levels/level_0xx.json` → chạy lại menu để so sánh. Menu **Kiểm tra file level** in dãy lá của seed.");
-            sb.AppendLine("- Spec chưa có tỉ lệ thắng mục tiêu theo độ khó → bảng chỉ báo số liệu, KHÔNG tự đổi seed / độ khó.");
+            sb.AppendLine("- Mức thắng mục tiêu (bước C3, bot Tham lam, KHÔNG hồi sinh): Onboarding ≥ 90% · Relief ≥ 80% · Buildup 50–80% · Peak 30–60%.");
+            sb.AppendLine("- Bảng chỉ báo số liệu — menu KHÔNG tự đổi seed / độ khó.");
             return sb.ToString();
         }
 

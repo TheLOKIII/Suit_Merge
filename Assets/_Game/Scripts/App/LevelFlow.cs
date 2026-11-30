@@ -42,6 +42,9 @@ namespace SuitMerge.App
             return i >= 0 ? _levels[i] : null;
         }
 
+        /// <summary>Bước C3: level này là level đầu tiên có Khối đôi (→ popup MỞ KHÓA! Khối đôi).</summary>
+        public bool NewPairs(int index) => _levels[index].HasPairs && (index == 0 || !_levels[index - 1].HasPairs);
+
         /// <summary>Chất mở hiệu ứng ở level này mà level liền trước chưa mở (→ popup MỞ KHÓA!).</summary>
         public IReadOnlyList<Suit> NewSuits(int index)
         {

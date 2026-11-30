@@ -1,0 +1,98 @@
+{
+  "id": 13,
+  "phase": 2,
+  "type": "Onboarding",
+  "difficulty": 2,
+  "goals": [
+    {
+      "type": "SCORE",
+      "score": 4000
+    }
+  ],
+  "enabledSuitEffects": [
+    "D",
+    "C",
+    "S",
+    "H"
+  ],
+  "unlockedBoosters": [
+    "UNDO",
+    "SWAP"
+  ],
+  "board": [
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ]
+  ],
+  "deck": {
+    "size": 30,
+    "script": [
+      {
+        "pair": [
+          "5H",
+          "5S"
+        ],
+        "orientation": "H_AB"
+      }
+    ],
+    "random": {
+      "rankRange": [
+        "4",
+        "8"
+      ],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 13001
+    }
+  },
+  "tutorial": [
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Khối đôi: chạm để xoay, kéo để đặt cả 2 lá cùng lúc.",
+        "en": "Pair: tap to rotate, drag to place both cards at once."
+      },
+      "handPointer": [
+        2,
+        2
+      ]
+    }
+  ],
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
+}

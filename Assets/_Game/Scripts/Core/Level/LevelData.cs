@@ -205,6 +205,9 @@ namespace SuitMerge.Core.Level
         public bool TutorialOnce { get; set; }
         public RewardData Reward { get; set; } = new RewardData();
 
+        /// <summary>Bước C3: deck có khối đôi (script hoặc pairRatio &gt; 0) — level đầu tiên có thì hiện MỞ KHÓA Khối đôi.</summary>
+        public bool HasPairs => (Deck.Random != null && Deck.Random.PairRatio > 0) || System.Linq.Enumerable.Any(Deck.Script, e => e.IsPair);
+
         public int Rows => BoardTokens.Count;
         public int Cols => BoardTokens.Count > 0 ? BoardTokens[0].Count : 0;
 

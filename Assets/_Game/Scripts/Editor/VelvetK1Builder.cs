@@ -94,6 +94,11 @@ namespace SuitMerge.EditorTools
             var bootstrap = Object.FindAnyObjectByType<GameBootstrap>(FindObjectsInactive.Include);
             if (bootstrap == null) throw new Exception("Scene Game thiếu GameBootstrap.");
 
+            // Bước C3: màn chơi nạp đủ mọi file level (L11–L13 mới) — trước chỉ menu "Cập nhật scene Game" gán danh sách này
+            List<Object> levels = LevelFiles();
+            SetRefs(bootstrap, "levelFiles", levels);
+            _log.AppendLine($"  · Scene Game: GameBootstrap.levelFiles = {levels.Count} file level");
+
             // GameBootstrap phải trỏ bản Velvet trước khi xoá bản cũ
             Rewire(bootstrap, "pausePopup", "PausePopup (Velvet)");
             Rewire(bootstrap, "gameOverPopup", "GameOverPopup (Velvet)");

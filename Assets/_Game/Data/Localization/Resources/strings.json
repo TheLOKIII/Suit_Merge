@@ -73,6 +73,8 @@
   "unlock.S.desc":       { "vi": "Ghép 3 lá CÙNG CHẤT BÍCH\n→ dọn sạch vùng 3×3", "en": "Merge 3 SPADE cards\n→ clear the 3×3 area" },
   "unlock.H.name":       { "vi": "Hiệu ứng Cơ",         "en": "Heart effect" },
   "unlock.H.desc":       { "vi": "Ghép N lá CÙNG CHẤT CƠ\n→ nhảy lên N rank", "en": "Merge N HEART cards\n→ jump up N ranks" },
+  "unlock.pair.name":    { "vi": "Khối đôi",            "en": "Pairs" },
+  "unlock.pair.desc":    { "vi": "2 lá dính nhau · chạm để xoay\nkéo để đặt cả 2 lá cùng lúc", "en": "2 cards stuck together · tap to rotate\ndrag to place both at once" },
 
   "select.title":        { "vi": "CHỌN LEVEL",          "en": "SELECT LEVEL" },
 
