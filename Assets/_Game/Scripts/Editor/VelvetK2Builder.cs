@@ -43,19 +43,19 @@ namespace SuitMerge.EditorTools
         private static readonly string[] BoosterVi = { "HOÀN TÁC", "ĐỔI LÁ", "BÚA", "JOKER" };
 
         // Figma tokens (Shop v3)
-        private static readonly Color Cream = new Color32(0xFF, 0xF3, 0xD6, 0xFF);
-        private static readonly Color Lilac = new Color32(0xE3, 0xCC, 0xF2, 0xFF);
-        private static readonly Color Gold = new Color32(0xFF, 0xD4, 0x5A, 0xFF);
+        internal static readonly Color Cream = new Color32(0xFF, 0xF3, 0xD6, 0xFF);
+        internal static readonly Color Lilac = new Color32(0xE3, 0xCC, 0xF2, 0xFF);
+        internal static readonly Color Gold = new Color32(0xFF, 0xD4, 0x5A, 0xFF);
         private static readonly Color TimerGold = new Color32(0xFF, 0xE3, 0xA3, 0xFF);
         private static readonly Color OldPrice = new Color32(0xB7, 0x9C, 0xC8, 0xFF);
-        private static readonly Color GrayText = new Color32(0xF1, 0xEE, 0xF5, 0xFF);
+        internal static readonly Color GrayText = new Color32(0xF1, 0xEE, 0xF5, 0xFF);
         private static readonly Color Discount = new Color32(0xFF, 0xE1, 0x4D, 0xFF);
         private static readonly Color PopupTimer = new Color32(0xFF, 0xD2, 0x7A, 0xFF);
         private static readonly Color PopupOld = new Color32(0xB7, 0x9B, 0xC2, 0xFF);
         private static readonly Color ShadowPurple = new Color32(0x3B, 0x0F, 0x5C, 0xE6);
 
         private static StringBuilder _log;
-        private static Material _matCard, _matGold, _matGreen, _matGray, _matPurple;
+        internal static Material _matCard, _matGold, _matGreen, _matGray, _matPurple;
 
         [MenuItem("Suit Merge/Khung/K2 · Cửa hàng (scene Home)", priority = 31)]
         public static void Apply()
@@ -152,7 +152,7 @@ namespace SuitMerge.EditorTools
             _log.AppendLine("  = Đã lưu " + HomePath);
         }
 
-        private static void Materials()
+        internal static void Materials()
         {
             Color shadow = new Color32(0x14, 0x03, 0x1F, 0xB3);
             _matCard = OutlineMat("Shop Outline", new Color32(0x2A, 0x0F, 0x38, 0xFF), 0.2f, shadow);
@@ -273,7 +273,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>1 mục trong trang cuộn: cao cố định (LayoutElement), con đặt theo toạ độ Figma tính từ đỉnh mục.</summary>
-        private static RectTransform Section(RectTransform content, string name, float height)
+        internal static RectTransform Section(RectTransform content, string name, float height)
         {
             var sec = Place(NewUI(name, content), 0, 0, 500, height);
             var le = sec.gameObject.AddComponent<LayoutElement>();
@@ -282,7 +282,7 @@ namespace SuitMerge.EditorTools
             return sec;
         }
 
-        private static void SectionHeader(RectTransform sec, string color, string key, string vi)
+        internal static void SectionHeader(RectTransform sec, string color, string key, string vi)
         {
             NewImage("Dải tiêu đề", sec, S("Velvet/Shop/ShopSectionHeader_" + color), 0, 0, 500, 64);
             var t = NewText("Tiêu đề mục", sec, vi, 0, 16, 500, 30, 27, Color.white);
@@ -290,7 +290,7 @@ namespace SuitMerge.EditorTools
             t.fontSharedMaterial = _matCard;
         }
 
-        private static Image Card(Transform parent, string name, float x, float y, float w, float h, bool featured) =>
+        internal static Image Card(Transform parent, string name, float x, float y, float w, float h, bool featured) =>
             NewImage(name, parent, S(featured ? "Velvet/Shop/ShopPackPanel_Featured" : "Velvet/Shop/ShopPackPanel_Normal"), x, y, w, h, sliced: true);
 
         /// <summary>Thẻ bấm được (mở chi tiết gói) — không nhún để khỏi rung cả thẻ khi kéo cuộn.</summary>
@@ -312,7 +312,7 @@ namespace SuitMerge.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static TextMeshProUGUI CardText(Transform parent, string name, string text, float x, float y, float w, float h, float size, Color color,
+        internal static TextMeshProUGUI CardText(Transform parent, string name, string text, float x, float y, float w, float h, float size, Color color,
             TextAlignmentOptions align = TextAlignmentOptions.Center, Material mat = null)
         {
             var t = NewText(name, parent, text, x, y, w, h, size, color);
@@ -322,7 +322,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Nút Velvet v4 (UIButton_Gold / Primary / Secondary, 9-slice) nhún khi bấm; chữ do nơi gọi thêm vào.</summary>
-        private static Button UiButton(Transform parent, string kind, string name, float x, float y, float w, float h, bool disabled = false)
+        internal static Button UiButton(Transform parent, string kind, string name, float x, float y, float w, float h, bool disabled = false)
         {
             string baseName = "Velvet/Button/UIButton_" + kind;
             var img = NewImage(name, parent, S(baseName + (disabled ? "_Disabled" : "_Default")), x, y, w, h, sliced: true);
@@ -341,7 +341,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Chữ phủ kín nút (chừa đế dày phía dưới), căn giữa.</summary>
-        private static TextMeshProUGUI ButtonLabel(Button btn, string text, float size, Material mat, string key = null)
+        internal static TextMeshProUGUI ButtonLabel(Button btn, string text, float size, Material mat, string key = null)
         {
             var label = NewUI("Chữ", btn.transform);
             label.anchorMin = Vector2.zero;
@@ -358,7 +358,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Hàng "icon coin + số" căn giữa trong khung (x, y, w, h).</summary>
-        private static TextMeshProUGUI CoinRow(Transform parent, string name, float x, float y, float w, float h, float icon, float size, Color color, string text, Material mat)
+        internal static TextMeshProUGUI CoinRow(Transform parent, string name, float x, float y, float w, float h, float icon, float size, Color color, string text, Material mat)
         {
             var row = Place(NewUI(name, parent), x, y, w, h);
             var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -610,7 +610,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Nút ảnh (không 9-slice) nhún khi bấm.</summary>
-        private static Button ImageButton(Transform parent, string name, string sprite, float x, float y, float w, float h)
+        internal static Button ImageButton(Transform parent, string name, string sprite, float x, float y, float w, float h)
         {
             var img = NewImage(name, parent, S(sprite), x, y, w, h);
             img.raycastTarget = true;

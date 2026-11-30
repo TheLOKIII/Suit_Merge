@@ -9,7 +9,9 @@ namespace SuitMerge.Core.Shop
         Starter,
         NoAds,
         Combo,
-        Coins
+        Coins,
+        /// <summary>Bước K3: gói "Theme + quà" / "Trọn bộ theme" (mở bán ở K3b).</summary>
+        ThemeBundle
     }
 
     /// <summary>Phần thưởng của 1 gói: coin + số lượt từng booster (theo thứ tự <see cref="BoosterType"/>).</summary>
