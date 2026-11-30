@@ -50,6 +50,8 @@ namespace SuitMerge.Core.Model
         public List<GoalProgress> Goals { get; set; } = new List<GoalProgress>();
         public GameStatus Status { get; set; } = GameStatus.Playing;
         public LoseReason LoseReason { get; set; } = LoseReason.None;
+        /// <summary>Bước C1: số lần đã hồi sinh trong ván (tối đa 1 mỗi level / ván Endless).</summary>
+        public int RevivesUsed { get; set; }
 
         public GameState(Board board, GameMode mode = GameMode.Level)
         {
@@ -68,7 +70,8 @@ namespace SuitMerge.Core.Model
                 EnabledSuitEffects = new HashSet<Suit>(EnabledSuitEffects),
                 Goals = Goals.ConvertAll(g => g.Clone()),
                 Status = Status,
-                LoseReason = LoseReason
+                LoseReason = LoseReason,
+                RevivesUsed = RevivesUsed
             };
         }
     }

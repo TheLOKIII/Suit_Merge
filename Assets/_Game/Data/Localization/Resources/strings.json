@@ -228,5 +228,25 @@
   "btn.use_theme":       { "vi": "DÙNG THEME",          "en": "USE THEME" },
   "btn.view_shop":       { "vi": "XEM Ở SHOP",          "en": "VIEW IN SHOP" },
   "collection.owned":    { "vi": "Đã có {0}/{1} theme", "en": "{0}/{1} themes owned" },
-  "collection.using":    { "vi": "ĐANG DÙNG {0}",       "en": "USING {0}" }
+  "collection.using":    { "vi": "ĐANG DÙNG {0}",       "en": "USING {0}" },
+
+  "_ghiChu_C1": "Bước C1: popup Hồi sinh (Figma 72–74).",
+  "revive.title":        { "vi": "HỒI SINH",            "en": "REVIVE" },
+  "revive.reason_cards": { "vi": "Bạn đã dùng hết lá trong bộ bài", "en": "You've used every card in the deck" },
+  "revive.reason_board": { "vi": "Bàn đã hết chỗ đặt lá", "en": "The board has no room left" },
+  "revive.reason_pair":  { "vi": "Không còn 2 ô trống kề nhau cho khối đôi", "en": "No two empty cells side by side for the pair" },
+  "revive.before":       { "vi": "TRƯỚC",               "en": "BEFORE" },
+  "revive.after":        { "vi": "SAU",                 "en": "AFTER" },
+  "revive.cards_left":   { "vi": "Còn {0} lá",          "en": "{0} cards left" },
+  "revive.cards_plus":   { "vi": "+{0} lá",             "en": "+{0} cards" },
+  "revive.lowest":       { "vi": "{0} lá thấp nhất",    "en": "{0} lowest cards" },
+  "revive.freed":        { "vi": "Trống {0} ô",         "en": "{0} cells free" },
+  "revive.pair":         { "vi": "Khối đôi",            "en": "Pair" },
+  "revive.single":       { "vi": "Lá đơn",              "en": "Single card" },
+  "revive.fix_cards":    { "vi": "+{0} lá vào bộ bài",  "en": "+{0} cards to the deck" },
+  "revive.fix_board":    { "vi": "Xóa {0} lá hạng thấp nhất trên bàn", "en": "Remove the {0} lowest cards on the board" },
+  "revive.fix_pair":     { "vi": "Khối đôi trên tay thành 1 lá đơn", "en": "The pair in hand becomes a single card" },
+  "revive.note":         { "vi": "Xem quảng cáo để chơi tiếp. Mỗi màn chỉ hồi sinh 1 lần.", "en": "Watch an ad to keep playing. One revive per level." },
+  "revive.note_endless": { "vi": "Xem quảng cáo để chơi tiếp. Mỗi ván chỉ hồi sinh 1 lần.", "en": "Watch an ad to keep playing. One revive per run." },
+  "btn.skip":            { "vi": "BỎ QUA",              "en": "SKIP" }
 }

@@ -26,6 +26,15 @@ namespace SuitMerge.Core.Deck
         void RestoreState(object state);
     }
 
+    /// <summary>Bước C1: nguồn thêm được lá đơn khi hồi sinh vì hết bài (Level).</summary>
+    public interface IExtendablePieceSource : ICountedPieceSource
+    {
+        /// <summary>Có cách sinh thêm lá không (Level phải có phần "random").</summary>
+        bool CanAddCards { get; }
+        /// <summary>Thêm <paramref name="count"/> lá ĐƠN vào cuối deck (rút tiếp từ phần random có seed).</summary>
+        void AddCards(int count);
+    }
+
     /// <summary>
     /// Gói mỗi lá của một <see cref="ICardSource"/> thành Piece 1 lá.
     /// Không gọi thêm số ngẫu nhiên nào → cùng seed vẫn ra đúng dãy lá như trước.

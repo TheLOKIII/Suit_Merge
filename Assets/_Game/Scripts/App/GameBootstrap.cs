@@ -22,6 +22,8 @@ namespace SuitMerge.App
     /// Bước 4.5: chơi Endless HOẶC Level; HUD đổi theo chế độ.
     /// Bước K1 (30/11): vào scene Game từ Home (SceneFlow: level N / Endless); về Home = chuyển scene Home;
     /// thắng level → lưu tiến độ + cộng coin; MÀN TIẾP vào thẳng level kế. Bảng chọn level đã chuyển sang Home (chỉ Editor).
+    /// Bước C1 (30/11): thua → popup HỒI SINH (1 lần mỗi level / ván Endless) TRƯỚC hiệu ứng thua; xem quảng cáo (giả lập)
+    /// → hồi sinh chơi tiếp; BỎ QUA → hiệu ứng thua → màn thua như cũ.
     /// KHÔNG chứa luật chơi — mọi luật nằm trong Core (GameSession).
     /// </summary>
     public class GameBootstrap : MonoBehaviour
@@ -54,6 +56,9 @@ namespace SuitMerge.App
         [SerializeField] private LevelFailPopup levelNoSpacePopup;
         [Tooltip("Figma 23 KỶ LỤC MỚI!: Endless kết thúc với điểm vượt kỷ lục. Bỏ trống = gameOverPopup.")]
         [SerializeField] private GameOverPopup newBestPopup;
+
+        [Header("Hồi sinh (bước C1, Figma 72–74) — bỏ trống = thua là vào thẳng màn thua như trước")]
+        [SerializeField] private RevivePopup revivePopup;
 
         [Header("Khối đôi (M4.5)")]
         [Tooltip("Popup Figma \"HẾT CHỖ!\" khi khối đôi không còn 2 ô trống kề nhau. Bỏ trống = vào thẳng popup thua.")]
@@ -128,6 +133,11 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked += OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed += ShowNextUnlock;
+            if (revivePopup != null)
+            {
+                revivePopup.WatchClicked += OnReviveWatch;
+                revivePopup.SkipClicked += OnReviveSkip;
+            }
             Loc.Changed += OnLanguageChanged;
         }
 
@@ -173,6 +183,11 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked -= OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed -= ShowNextUnlock;
+            if (revivePopup != null)
+            {
+                revivePopup.WatchClicked -= OnReviveWatch;
+                revivePopup.SkipClicked -= OnReviveSkip;
+            }
             Loc.Changed -= OnLanguageChanged;
             if (screenFader != null) screenFader.Cancel(); // không để màn đen kẹt lại
         }
@@ -545,7 +560,7 @@ namespace SuitMerge.App
             else
             {
                 RefreshAll();
-                AfterTurnEnded();
+                if (!TryOfferRevive()) AfterTurnEnded();
             }
         }
 
@@ -562,6 +577,7 @@ namespace SuitMerge.App
             if (_session.Status != GameStatus.Playing)
             {
                 yield return new WaitForSeconds(eventPlayer.GameOverDelay);
+                if (TryOfferRevive()) yield break; // bước C1: hỏi hồi sinh trước, chưa diễn hiệu ứng thua
                 // Animation phần 4: HOÀN THÀNH! + pháo giấy / các lá rung + bàn tối dần — rồi mới hiện popup
                 if (_session.Status == GameStatus.Won) yield return eventPlayer.PlayWin();
                 else yield return eventPlayer.PlayLose();
@@ -608,6 +624,120 @@ namespace SuitMerge.App
                 Debug.Log($"[Suit Merge] Level {level.Id} THUA ({_session.LoseReason}) — điểm {_session.Score}");
                 ShowLevelFail();
             }
+        }
+
+        // ------------------------------------------------------------------ Hồi sinh (bước C1)
+
+        /// <summary>Ván vừa thua và còn hồi sinh được → mở popup HỒI SINH (trả true). Không thì false (vào màn thua).</summary>
+        private bool TryOfferRevive()
+        {
+            if (revivePopup == null || _session.Status != GameStatus.Lost) return false;
+            RevivePlan plan = _session.PlanRevive();
+            if (plan == null) return false;
+            handView.Interactable = false;
+            ClearDragFeedback();
+            if (hintPointer != null) hintPointer.Hide();
+            Debug.Log($"[Suit Merge] Mời hồi sinh — {plan}");
+            revivePopup.Show(plan, endless: !IsLevel);
+            return true;
+        }
+
+        /// <summary>XEM QUẢNG CÁO → quảng cáo thưởng (giả lập: xong ngay) → hồi sinh.</summary>
+        private void OnReviveWatch()
+        {
+            FakeAds.ShowRewarded(watched =>
+            {
+                if (!watched) // quảng cáo thật lỗi / bỏ giữa chừng (sau này): coi như bỏ qua
+                {
+                    OnReviveSkip();
+                    return;
+                }
+                revivePopup.Hide();
+                StopTurn();
+                _turnRoutine = StartCoroutine(ReviveRoutine(_session.CurrentPiece?.Clone()));
+            });
+        }
+
+        private IEnumerator ReviveRoutine(Piece before)
+        {
+            ReviveEvent revive = _session.Revive();
+            if (revive == null) // không hồi sinh được nữa (không xảy ra nếu popup mở đúng lúc) → thua như thường
+            {
+                _turnRoutine = null;
+                AfterTurnEnded();
+                yield break;
+            }
+            Debug.Log($"[Suit Merge] Hồi sinh — {revive}");
+            _previewCache.Clear();
+            if (eventPlayer != null) yield return eventPlayer.PlayRevive(revive, before);
+            _turnRoutine = null;
+            RefreshAll();
+            if (_session.Status != GameStatus.Playing) // phòng hờ: vẫn kẹt → thua (đã dùng lượt hồi sinh)
+            {
+                AfterTurnEnded();
+                yield break;
+            }
+            handView.Interactable = true;
+            UpdateHint();
+        }
+
+#if UNITY_EDITOR
+        /// <summary>
+        /// Bước C1 — chỉ Editor (menu Suit Merge › Hồi sinh (thử)): ép thua ngay để thử popup HỒI SINH.
+        /// Bàn đầy: lấp mọi ô trống bằng lá 2–5 · Hết bài (Level): bỏ lá trên tay + UP NEXT (deck còn lá thì +5 cộng thêm vào số còn lại) ·
+        /// Khối đôi: lấp ô trống xen kẽ (không còn 2 ô kề nhau) + đưa khối đôi lên tay.
+        /// </summary>
+        public void DevForceLose(LoseReason reason)
+        {
+            if (!_session.IsStarted || _session.Status != GameStatus.Playing || _turnRoutine != null || _introRoutine != null)
+            {
+                Debug.LogWarning("[Suit Merge] Thử hồi sinh: chờ ván đang chơi (không có animation / popup) rồi bấm lại.");
+                return;
+            }
+            var rng = new System.Random();
+            Suit[] suits = { Suit.Heart, Suit.Diamond, Suit.Club, Suit.Spade };
+            Card Low() => new Card((Rank)rng.Next(2, 6), suits[rng.Next(suits.Length)]);
+            Board board = _session.Board;
+            switch (reason)
+            {
+                case LoseReason.BoardFull:
+                    foreach (CellPos p in board.AllPositions())
+                        if (board.IsPlaceable(p)) _session.SetCell(p, Low());
+                    break;
+                case LoseReason.OutOfCards:
+                    if (!IsLevel)
+                    {
+                        Debug.LogWarning("[Suit Merge] Thử hồi sinh: Endless không bao giờ hết bài — hãy vào 1 level.");
+                        return;
+                    }
+                    _session.SetHand((Piece)null, null);
+                    break;
+                default:
+                    foreach (CellPos p in board.AllPositions())
+                        if (board.IsPlaceable(p) && (p.Row + p.Col) % 2 == 1) _session.SetCell(p, Low());
+                    _session.SetHand(Piece.Pair(Low(), Low()), _session.NextPiece);
+                    break;
+            }
+            Debug.Log($"[Suit Merge] Thử hồi sinh: ép thua {_session.LoseReason}");
+            RefreshAll();
+            if (_session.Status == GameStatus.Playing) return;
+            if (!TryOfferRevive()) AfterTurnEnded();
+        }
+#endif
+
+        /// <summary>BỎ QUA → hiệu ứng thua (lá rung, bàn tối) → màn thua như trước bước C1.</summary>
+        private void OnReviveSkip()
+        {
+            revivePopup.Hide();
+            StopTurn();
+            _turnRoutine = StartCoroutine(SkipReviveRoutine());
+        }
+
+        private IEnumerator SkipReviveRoutine()
+        {
+            if (eventPlayer != null) yield return eventPlayer.PlayLose();
+            _turnRoutine = null;
+            AfterTurnEnded();
         }
 
         /// <summary>Ô của lá ② khi lá ① nằm ở <paramref name="first"/> (lá đơn / ngoài bàn: null).</summary>
@@ -680,6 +810,7 @@ namespace SuitMerge.App
             if (leavePopup != null) leavePopup.HideImmediate();
             if (levelNoSpacePopup != null) levelNoSpacePopup.HideImmediate();
             if (newBestPopup != null) newBestPopup.HideImmediate();
+            if (revivePopup != null) revivePopup.HideImmediate();
         }
 
         private void HandleGameOver()
