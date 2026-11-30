@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: 5e1dfa5097351bd44a8a43973d6a6510
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: -391573294728014062
-    second: GameBoardPanel_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +49,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 200
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 64, y: 64, z: 64, w: 64}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -124,29 +121,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: GameBoardPanel_0
-      rect:
-        serializedVersion: 2
-        x: 13
-        y: 5
-        width: 910
-        height: 921
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2171530c92ad09af0800000000000000
-      internalID: -391573294728014062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -161,7 +136,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GameBoardPanel_0: -391573294728014062
+      Glow_0: -676628513636133388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

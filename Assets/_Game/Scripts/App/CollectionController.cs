@@ -101,11 +101,7 @@ namespace SuitMerge.App
                 () => ShopRequested?.Invoke());
         }
 
-        private static void Equip(string id)
-        {
-            SaveData.EquippedTheme = id;
-            AudioService.Play(SfxId.ThemeEquip);
-            Debug.Log("[Suit Merge] Dùng theme " + id);
-        }
+        /// <summary>Bước K3b: lưu + đổi nhạc / âm ngay (ThemeService).</summary>
+        private static void Equip(string id) => ThemeService.Equip(id);
     }
 }

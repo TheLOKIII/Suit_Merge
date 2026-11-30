@@ -1,10 +1,7 @@
 fileFormatVersion: 2
 guid: f65d9935341415c41aa22d09ca059db8
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 4300340000185874935
-    second: GameCell_Empty_0
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,29 +121,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: GameCell_Empty_0
-      rect:
-        serializedVersion: 2
-        x: 14
-        y: 14
-        width: 372
-        height: 372
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7f97b7c2270edab30800000000000000
-      internalID: 4300340000185874935
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
@@ -161,7 +136,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GameCell_Empty_0: 4300340000185874935
+      Glow_0: -676628513636133388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

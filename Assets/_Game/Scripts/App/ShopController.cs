@@ -17,6 +17,8 @@ namespace SuitMerge.App
     /// hoặc 57 Đã huỷ · 58 Chưa hoàn tất · 59 Mất kết nối (ép bằng menu thử trong Editor).
     /// Booster mua bằng coin qua popup 18. Quà mỗi ngày 50 coin, quảng cáo 30 coin × 3 lượt / ngày (làm mới 0 giờ).
     /// Gói khởi đầu: sau L8 về Home tự bật 52 một lần + thẻ trong Shop đếm 48 giờ; hết giờ báo 63 một lần.
+    /// Bước K3b (Figma 06, 09–14, 56): mua theme bằng coin (09 chi tiết · 10 thiếu coin · 11 xác nhận · 12 đã mở),
+    /// gói theme + quà / trọn bộ bằng tiền (giả lập → 56), chơi thử (13 → 1 ván Vô tận → 14), DÙNG THEME ngay trong Shop.
     /// </summary>
     public class ShopController : MonoBehaviour
     {
@@ -28,6 +30,8 @@ namespace SuitMerge.App
         [SerializeField] private ShopOfferPopup packPopup;
         [SerializeField] private ShopProcessingPopup processingPopup;
         [SerializeField] private ShopResultPopup resultPopup;
+        [Tooltip("Bước K3b: popup theme Figma 09 / 10 / 11 / 12 / 13 / 14.")]
+        [SerializeField] private ThemeOfferPopup themePopup;
 
         [Header("Hình minh hoạ popup")]
         [SerializeField] private Sprite heroGift;
@@ -40,6 +44,10 @@ namespace SuitMerge.App
         [SerializeField] private Sprite starterHero;
         [Tooltip("Hình 4 gói Combo theo thứ tự Mini, Sức mạnh, Siêu cấp, Huyền thoại.")]
         [SerializeField] private Sprite[] comboHeroes;
+        [Tooltip("Bước K3b: ổ khoá mở (Figma 56 ĐÃ MỞ THEME).")]
+        [SerializeField] private Sprite heroUnlock;
+        [Tooltip("Bước K3b: ảnh xem trước theme theo thứ tự Velvet, Thủy Mặc, Midnight Neon (Common/Theme/CommonThemePreview_*).")]
+        [SerializeField] private Sprite[] themePreviews;
 
         private static readonly string[] ComboKeys = { "shop.combo_mini", "shop.combo_power", "shop.combo_super", "shop.combo_legend" };
         private static readonly string[] BoosterKeys = { "booster.undo", "booster.swap", "booster.hammer", "booster.joker" };
@@ -61,6 +69,10 @@ namespace SuitMerge.App
             boosterPopup.MoreCoinsClicked += ScrollToCoins;
             starterPopup.BuyClicked += OnBuy;
             packPopup.BuyClicked += OnBuy;
+            page.ThemeCoinClicked += OnThemeCoin;
+            page.ThemeTrialClicked += ShowTrial;
+            page.ThemeDetailsClicked += OnThemeDetails;
+            page.ThemeUseClicked += ThemeService.Equip;
             SaveData.Changed += OnSaveChanged;
             Loc.Changed += OnLanguage;
         }
@@ -78,6 +90,10 @@ namespace SuitMerge.App
             boosterPopup.MoreCoinsClicked -= ScrollToCoins;
             starterPopup.BuyClicked -= OnBuy;
             packPopup.BuyClicked -= OnBuy;
+            page.ThemeCoinClicked -= OnThemeCoin;
+            page.ThemeTrialClicked -= ShowTrial;
+            page.ThemeDetailsClicked -= OnThemeDetails;
+            page.ThemeUseClicked -= ThemeService.Equip;
             SaveData.Changed -= OnSaveChanged;
             Loc.Changed -= OnLanguage;
         }
@@ -93,6 +109,7 @@ namespace SuitMerge.App
             packPopup.HideImmediate();
             processingPopup.HideImmediate();
             resultPopup.HideImmediate();
+            if (themePopup != null) themePopup.HideImmediate();
         }
 
         private void Start() => Refresh(false);
@@ -155,6 +172,8 @@ namespace SuitMerge.App
             page.SetCoins(SaveData.Coins, animate);
             page.SetNoAdsOwned(SaveData.NoAds);
             page.SetBoostersUnlocked(t => ShopRules.IsBoosterUnlocked(t, _currentLevel));
+            List<string> owned = SaveData.OwnedThemes;
+            page.SetThemes(id => ThemeRules.IsOwned(id, owned), SaveData.EquippedTheme, ThemeRules.AllThemesForSale(owned));
             RefreshTimers();
         }
 
@@ -211,8 +230,9 @@ namespace SuitMerge.App
 
         private void OnBuy(string id)
         {
-            ShopProduct p = ShopCatalog.ById(id);
+            ShopProduct p = ShopCatalog.ById(id) ?? ThemeCatalog.ProductById(id);
             if (p == null) return;
+            if (p.Kind == ProductKind.ThemeBundle && !BundleForSale(p)) return;
             if (p.Kind == ProductKind.NoAds && SaveData.NoAds) return;
             if (p.Kind == ProductKind.Starter && StarterNow() != StarterState.Active) return;
             StartPurchase(p);
@@ -270,7 +290,14 @@ namespace SuitMerge.App
             SaveData.StoreWallet(w);
             if (p.Kind == ProductKind.Starter) SaveData.StarterBought = true;
             if (p.Kind == ProductKind.NoAds) SaveData.NoAds = true;
+            if (p.Kind == ProductKind.ThemeBundle) ThemeService.Unlock(p);
             AudioService.Play(SfxId.Purchase);
+
+            if (p.Kind == ProductKind.ThemeBundle)
+            {
+                ShowBundleUnlocked(p);
+                return;
+            }
 
             if (p.Kind == ProductKind.NoAds)
             {
@@ -313,7 +340,9 @@ namespace SuitMerge.App
             _busy = false;
             var restored = new List<string>();
             if (SaveData.NoAds) restored.Add(Loc.Get("shop.noads_name"));
-            // Bước K3: thêm theme đã mua vào danh sách này
+            List<string> ownedThemes = SaveData.OwnedThemes;
+            foreach (ThemeInfo t in ThemeCatalog.All)
+                if (!t.IsDefault && ThemeRules.IsOwned(t.Id, ownedThemes)) restored.Add(ThemeName(t.Id));
             ShowResult(new ShopResultPopup.Spec
             {
                 Hero = heroGift,
@@ -396,6 +425,183 @@ namespace SuitMerge.App
                     Body = Loc.Format("shop.ad_left", AdLeft(now), ShopCatalog.AdGiftsPerDay),
                     Primary = Loc.Get("btn.great"),
                 });
+            });
+        }
+
+        // ------------------------------------------------------------------ Bước K3b: theme
+
+        private static readonly string[] ThemeNameKeys = { "theme.velvet", "theme.ink", "theme.neon" };
+        private static readonly string[] ThemeDetailKeys = { "theme.velvet_desc", "theme.ink_detail", "theme.neon_detail" };
+
+        private static string ThemeName(string id)
+        {
+            int i = ThemeCatalog.IndexOf(id);
+            return i >= 0 ? Loc.Get(ThemeNameKeys[i]) : id;
+        }
+
+        private Sprite ThemePreview(string id)
+        {
+            int i = ThemeCatalog.IndexOf(id);
+            return themePreviews != null && i >= 0 && i < themePreviews.Length ? themePreviews[i] : null;
+        }
+
+        /// <summary>Gói theme còn bán: gói lẻ khi chưa có theme đó; trọn bộ khi chưa có theme nào (đã chốt).</summary>
+        private static bool BundleForSale(ShopProduct p)
+        {
+            List<string> owned = SaveData.OwnedThemes;
+            if (p == ThemeCatalog.AllThemes) return ThemeRules.AllThemesForSale(owned);
+            foreach (string id in ThemeCatalog.ThemesOf(p))
+                if (!ThemeRules.ForSale(id, owned)) return false;
+            return true;
+        }
+
+        /// <summary>Nút coin "Chỉ theme" (thẻ / popup 09 / 14): đủ coin → 11 MUA THEME?, thiếu → 10.</summary>
+        private void OnThemeCoin(string id)
+        {
+            if (themePopup == null || !ThemeRules.ForSale(id, SaveData.OwnedThemes)) return;
+            if (ThemeRules.Shortfall(id, SaveData.Coins) > 0) ShowShort(id);
+            else ShowConfirm(id);
+        }
+
+        /// <summary>Bấm ảnh theme trên thẻ: đủ coin → 09 chi tiết, thiếu → 10.</summary>
+        private void OnThemeDetails(string id)
+        {
+            if (themePopup == null || !ThemeRules.ForSale(id, SaveData.OwnedThemes)) return;
+            if (ThemeRules.Shortfall(id, SaveData.Coins) > 0)
+            {
+                ShowShort(id);
+                return;
+            }
+            int price = ThemeCatalog.ById(id).CoinPrice;
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = ThemeName(id).ToUpperInvariant(),
+                Preview = ThemePreview(id),
+                Body = Loc.Get(ThemeDetailKeys[ThemeCatalog.IndexOf(id)]),
+                Primary = Loc.Number(price),
+                OnPrimary = () => ShowConfirm(id),
+                Secondary = Loc.Get("btn.try"),
+                SecondaryTall = true,
+                OnSecondary = () => ShowTrial(id),
+            });
+        }
+
+        /// <summary>Figma 10: Giá / Bạn đang có / Còn thiếu · MUA COIN (cuộn tới mục Coin) · CHƠI THỬ.</summary>
+        private void ShowShort(string id)
+        {
+            int price = ThemeCatalog.ById(id).CoinPrice;
+            int coins = SaveData.Coins;
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = ThemeName(id).ToUpperInvariant(),
+                Preview = ThemePreview(id),
+                Rows = new List<(string, string, bool)>
+                {
+                    (Loc.Get("theme.price"), Loc.Number(price), false),
+                    (Loc.Get("shop.you_have"), Loc.Number(coins), false),
+                    (Loc.Get("theme.short"), Loc.Number(ThemeRules.Shortfall(id, coins)), false),
+                },
+                Primary = Loc.Get("btn.buy_coins"),
+                OnPrimary = ScrollToCoins,
+                Secondary = Loc.Get("btn.try"),
+                SecondaryTall = true,
+                OnSecondary = () => ShowTrial(id),
+            });
+        }
+
+        /// <summary>Figma 11 MUA THEME?: tên theme + giá · còn lại sau khi mua · XÁC NHẬN · HỦY.</summary>
+        private void ShowConfirm(string id)
+        {
+            int price = ThemeCatalog.ById(id).CoinPrice;
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = Loc.Get("theme.buy_title"),
+                Preview = ThemePreview(id),
+                Rows = new List<(string, string, bool)>
+                {
+                    (ThemeName(id), Loc.Number(price), true),
+                    (Loc.Get("theme.left_after"), Loc.Number(SaveData.Coins - price), false),
+                },
+                Primary = Loc.Format("btn.confirm_price", Loc.Number(price)),
+                OnPrimary = () => BuyWithCoins(id),
+                Secondary = Loc.Get("btn.cancel"),
+            });
+        }
+
+        private void BuyWithCoins(string id)
+        {
+            List<string> owned = SaveData.OwnedThemes;
+            Wallet w = SaveData.LoadWallet();
+            if (!ThemeRules.TryBuyWithCoins(w, id, owned))
+            {
+                OnThemeCoin(id); // coin đã đổi trong lúc mở popup → hiện lại đúng màn
+                return;
+            }
+            SaveData.StoreWallet(w);
+            SaveData.AddOwnedTheme(id);
+            AudioService.Play(SfxId.Purchase);
+            Debug.Log($"[Suit Merge] Mua theme {id} bằng coin — còn {w.Coins} coin");
+            // Figma 12 THEME ĐÃ MỞ!: ✓ · DÙNG NGAY / ĐỂ SAU, không có ✕
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = Loc.Get("theme.unlocked"),
+                Preview = ThemePreview(id),
+                Owned = true,
+                Body = Loc.Format("theme.unlocked_body", ThemeName(id)),
+                Kind = ThemeOfferPopup.PrimaryKind.Green,
+                Primary = Loc.Get("btn.use_now"),
+                OnPrimary = () => ThemeService.Equip(id),
+                Secondary = Loc.Get("btn.later"),
+                Close = false,
+            });
+        }
+
+        /// <summary>Figma 13 CHƠI THỬ → 1 ván Vô tận bằng theme này (không thưởng, không kỷ lục).</summary>
+        private void ShowTrial(string id)
+        {
+            if (themePopup == null || ThemeRules.IsOwned(id, SaveData.OwnedThemes)) return;
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = Loc.Get("theme.trial_title"),
+                Preview = ThemePreview(id),
+                Body = Loc.Get("theme.trial_body"),
+                Kind = ThemeOfferPopup.PrimaryKind.Green,
+                Primary = Loc.Get("btn.start_trial"),
+                OnPrimary = () => SceneFlow.PlayTrial(id),
+            });
+        }
+
+        /// <summary>Gọi từ Home sau ván chơi thử: Figma 14 THÍCH THEME NÀY? · nút giá · VỀ CỬA HÀNG.</summary>
+        public void ShowTrialEnded(string id)
+        {
+            Refresh(false);
+            if (themePopup == null || !ThemeRules.ForSale(id, SaveData.OwnedThemes)) return;
+            themePopup.Show(new ThemeOfferPopup.Spec
+            {
+                Title = Loc.Get("theme.like_title"),
+                Preview = ThemePreview(id),
+                Body = Loc.Format("theme.like_body", ThemeName(id)),
+                Primary = Loc.Number(ThemeCatalog.ById(id).CoinPrice),
+                OnPrimary = () => OnThemeCoin(id),
+                Secondary = Loc.Get("btn.back_shop"),
+            });
+        }
+
+        /// <summary>Figma 56 ĐÃ MỞ THEME: khay quà · DÙNG NGAY / ĐỂ SAU. Trọn bộ: TUYỆT! (chọn theme trong Bộ sưu tập).</summary>
+        private void ShowBundleUnlocked(ShopProduct p)
+        {
+            IReadOnlyList<string> ids = ThemeCatalog.ThemesOf(p);
+            bool all = p == ThemeCatalog.AllThemes;
+            string first = ids.Count > 0 ? ids[0] : ThemeCatalog.VelvetId;
+            ShowResult(new ShopResultPopup.Spec
+            {
+                Hero = heroUnlock != null ? heroUnlock : heroGift,
+                Title = Loc.Get("theme.bundle_title"),
+                Body = all ? Loc.Get("theme.all_body") : Loc.Format("theme.bundle_body", ThemeName(first)),
+                Reward = p.Reward,
+                Primary = Loc.Get(all ? "btn.great" : "btn.use_now"),
+                OnPrimary = all ? (Action)null : () => ThemeService.Equip(first),
+                Secondary = all ? null : Loc.Get("btn.later"),
             });
         }
 

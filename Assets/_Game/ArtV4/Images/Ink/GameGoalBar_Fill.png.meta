@@ -3,8 +3,8 @@ guid: 44429dd0c527415438540cf7d60d4719
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7923350592198104472
-    second: GameGoalBar_Fill_0
+      213: -8939506548347562730
+    second: ProgressFill_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 200
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteBorder: {x: 32, y: 18, z: 32, w: 16}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GameGoalBar_Fill_0
+      name: ProgressFill_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 3
-        width: 632
-        height: 58
+        x: 0
+        y: 0
+        width: 1000
+        height: 48
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 89559d6426565fd60800000000000000
-      internalID: 7923350592198104472
+      spriteID: 6151776682e70f380800000000000000
+      internalID: -8939506548347562730
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GameGoalBar_Fill_0: 7923350592198104472
+      ProgressFill_0: -8939506548347562730
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

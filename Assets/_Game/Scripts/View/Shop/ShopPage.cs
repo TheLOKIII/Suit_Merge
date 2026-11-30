@@ -49,6 +49,12 @@ namespace SuitMerge.View.Shop
 
         [SerializeField] private Button restoreButton;
 
+        [Header("Theme (bước K3b, Figma 06)")]
+        [Tooltip("Thẻ Velvet, Thủy Mặc, Midnight Neon theo thứ tự.")]
+        [SerializeField] private ThemeShopCard[] themeCards = System.Array.Empty<ThemeShopCard>();
+        [Tooltip("Thẻ TRỌN BỘ THEME (cao 359) — chỉ hiện khi chưa có theme nào.")]
+        [SerializeField] private RectTransform allThemesCard;
+
         /// <summary>Bấm nút giá của 1 gói (mua ngay).</summary>
         public event Action<string> BuyClicked;
         /// <summary>Bấm thân thẻ của 1 gói (xem chi tiết).</summary>
@@ -58,6 +64,11 @@ namespace SuitMerge.View.Shop
         public event Action AdClicked;
         public event Action RestoreClicked;
         public event Action CoinsClicked;
+        /// <summary>Bước K3b: nút coin "Chỉ theme" / CHƠI THỬ / ảnh theme / DÙNG THEME của 1 thẻ theme.</summary>
+        public event Action<string> ThemeCoinClicked;
+        public event Action<string> ThemeTrialClicked;
+        public event Action<string> ThemeDetailsClicked;
+        public event Action<string> ThemeUseClicked;
 
         public enum Section { Top, Combo, Coins, Theme }
 
@@ -86,6 +97,14 @@ namespace SuitMerge.View.Shop
             if (adButton != null) adButton.onClick.AddListener(() => AdClicked?.Invoke());
             if (restoreButton != null) restoreButton.onClick.AddListener(() => RestoreClicked?.Invoke());
             if (coinPlusButton != null) coinPlusButton.onClick.AddListener(() => CoinsClicked?.Invoke());
+            foreach (ThemeShopCard card in themeCards)
+            {
+                if (card == null) continue;
+                card.CoinClicked += id => ThemeCoinClicked?.Invoke(id);
+                card.TrialClicked += id => ThemeTrialClicked?.Invoke(id);
+                card.DetailsClicked += id => ThemeDetailsClicked?.Invoke(id);
+                card.UseClicked += id => ThemeUseClicked?.Invoke(id);
+            }
         }
 
         private void Awake() => Init();
@@ -134,6 +153,41 @@ namespace SuitMerge.View.Shop
         }
 
         /// <summary>Cuộn tới đầu mục (mượt 0,35 giây).</summary>
+        /// <summary>
+        /// Bước K3b: trạng thái các thẻ theme + xếp lại mục THEME (Figma 06: thẻ đầu y 80, cách nhau 16; thẻ đã có cao 228,
+        /// chưa có 284; TRỌN BỘ 359 cuối mục).
+        /// </summary>
+        public void SetThemes(Func<string, bool> owned, string equipped, bool allThemes)
+        {
+            Init();
+            if (themeSection == null) return;
+            float y = 80f;
+            foreach (ThemeShopCard card in themeCards)
+            {
+                if (card == null) continue;
+                float h = card.Set(owned(card.ThemeId), card.ThemeId == equipped);
+                Top((RectTransform)card.transform, y);
+                y += h + 16f;
+            }
+            if (allThemesCard != null)
+            {
+                allThemesCard.gameObject.SetActive(allThemes);
+                if (allThemes)
+                {
+                    Top(allThemesCard, y);
+                    y += allThemesCard.sizeDelta.y + 16f;
+                }
+            }
+            float height = y - 16f;
+            var le = themeSection.GetComponent<LayoutElement>();
+            if (le != null) le.minHeight = le.preferredHeight = height;
+            themeSection.sizeDelta = new Vector2(themeSection.sizeDelta.x, height);
+            if (content != null) LayoutRebuilder.MarkLayoutForRebuild(content);
+        }
+
+        private static void Top(RectTransform rt, float y) =>
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, -(y + (1f - rt.pivot.y) * rt.sizeDelta.y));
+
         public void ScrollTo(Section section)
         {
             if (scroll == null || content == null || !isActiveAndEnabled) return;

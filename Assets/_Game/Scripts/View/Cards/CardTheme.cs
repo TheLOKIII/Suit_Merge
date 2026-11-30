@@ -11,6 +11,12 @@ namespace SuitMerge.View.Cards
     [CreateAssetMenu(menuName = "Suit Merge/Card Theme", fileName = "CardTheme")]
     public class CardTheme : ScriptableObject
     {
+        /// <summary>
+        /// Bước K3b: bộ lá của theme đang chơi (do <c>GameSkinApplier</c> gán khi vào màn chơi, gỡ khi rời màn).
+        /// Có giá trị thì mọi CardView / MiniCardView vẽ theo bộ này thay cho theme gán sẵn trong prefab.
+        /// </summary>
+        public static CardTheme Active { get; set; }
+
         [Header("Ảnh")]
         public Sprite cardFace;
         public Sprite cardShadow;

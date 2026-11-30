@@ -24,6 +24,9 @@ namespace SuitMerge.View.Cards
         private const float RankFont = 25.5f;      // cỡ chữ (nhỏ hơn Figma 28.9 cho giống ảnh mẫu)
 
         [SerializeField] private CardTheme theme;
+
+        /// <summary>Bước K3b: ưu tiên bộ lá của theme màn chơi (<see cref="CardTheme.Active"/>).</summary>
+        private CardTheme Theme => CardTheme.Active != null ? CardTheme.Active : theme;
         [SerializeField] private Image background;
         [SerializeField] private Image suitIcon;
         [SerializeField] private TextMeshProUGUI rankText;
@@ -34,16 +37,16 @@ namespace SuitMerge.View.Cards
             gameObject.SetActive(card != null);
             if (card == null) return;
 
-            suitIcon.sprite = theme.GetSuitSprite(card.Suit);
+            suitIcon.sprite = Theme.GetSuitSprite(card.Suit);
             suitIcon.enabled = suitIcon.sprite != null;
             rankText.text = card.IsJoker ? "★" : card.Rank.ToLabel();
-            rankText.color = theme.GetRankColor(card.Suit);
-            if (V4) CardLayoutV4.ApplyCard(theme, card, transform, background, rankText);
+            rankText.color = Theme.GetRankColor(card.Suit);
+            if (V4) CardLayoutV4.ApplyCard(Theme, card, transform, background, rankText);
             ApplyLayout();
         }
 
         /// <summary>Bước B1: theme Velvet → lá KẾ TIẾP vẽ giống lá thường (mặt lá theo bậc, bố cục Figma v4).</summary>
-        private bool V4 => theme != null && theme.v4Layout;
+        private bool V4 => Theme != null && Theme.v4Layout;
 
         private void OnEnable() => ApplyLayout();
 

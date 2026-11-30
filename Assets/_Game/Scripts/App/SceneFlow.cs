@@ -40,6 +40,7 @@ namespace SuitMerge.App
         {
             Mode = LaunchMode.Level;
             LevelId = levelId;
+            TrialTheme = null;
             Load(GameScene);
         }
 
@@ -47,10 +48,43 @@ namespace SuitMerge.App
         {
             Mode = LaunchMode.Endless;
             LevelId = 0;
+            TrialTheme = null;
             Load(GameScene);
         }
 
         public static void GoHome() => Load(HomeScene);
+
+        // ------------------------------------------------------------------ Bước K3b: chơi thử theme
+
+        /// <summary>Theme đang chơi thử (1 ván Vô tận, không thưởng, không kỷ lục); null = không chơi thử.</summary>
+        public static string TrialTheme { get; private set; }
+
+        /// <summary>Ván chơi thử vừa xong → Home mở Cửa hàng + popup "THÍCH THEME NÀY?" cho theme này (đọc 1 lần).</summary>
+        private static string _trialEnded;
+
+        public static void PlayTrial(string themeId)
+        {
+            Mode = LaunchMode.Endless;
+            LevelId = 0;
+            TrialTheme = themeId;
+            Load(GameScene);
+        }
+
+        /// <summary>Hết ván chơi thử (thua / rời ván) → về Home.</summary>
+        public static void EndTrial()
+        {
+            _trialEnded = TrialTheme;
+            TrialTheme = null;
+            Load(HomeScene);
+        }
+
+        /// <summary>Home đọc: vừa chơi thử theme nào (null = không) — đọc xong thì xoá.</summary>
+        public static string ConsumeTrialEnded()
+        {
+            string id = _trialEnded;
+            _trialEnded = null;
+            return id;
+        }
 
         /// <summary>Scene Game ghi lại level đang chơi (MÀN TIẾP chạy trong scene, không qua Home).</summary>
         public static void NoteLevel(int levelId)

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using SuitMerge.App;
+using SuitMerge.Core.Level;
 using SuitMerge.Core.Shop;
 using SuitMerge.View.Collection;
 using SuitMerge.View.Home;
@@ -21,8 +22,9 @@ namespace SuitMerge.EditorTools
 {
     /// <summary>
     /// Bước K3 đợt 1 (30/11): scene Home (dựng sau K1 + K2).
-    /// 1. Mục Theme trong Cửa hàng (Figma 06) chèn sau "Không quảng cáo": Velvet ĐANG DÙNG; Thủy Mặc + Neon giữ ảnh / tên / mô tả,
-    ///    phần giá + CHƠI THỬ thay bằng nút xám SẮP RA MẮT (thẻ thấp lại 228 như thẻ Velvet); ẩn thẻ TRỌN BỘ THEME.
+    /// 1. Mục Theme trong Cửa hàng (Figma 06) chèn sau "Không quảng cáo". Bước K3b: dựng đủ bản bán — Thủy Mặc / Neon
+    ///    "Chỉ theme" coin · "Theme + quà" ₫ · CHƠI THỬ, thẻ TRỌN BỘ THEME; mỗi thẻ có phần "đã có" (DÙNG THEME / ĐANG DÙNG),
+    ///    ShopPage.SetThemes bật / tắt lúc chạy. (Đợt 1 cũ: nút xám SẮP RA MẮT.)
     /// 2. Tab Bộ sưu tập (Figma 08) thay trang "Sắp có…".
     /// 3. Popup theme dùng chung cho Figma 15 / 16.
     /// Chạy lại = dựng lại phần K3. Chạy lại K2 thì phải chạy lại K3 (K2 dựng lại cả trang Cửa hàng).
@@ -129,28 +131,106 @@ namespace SuitMerge.EditorTools
             if (old != null) Object.DestroyImmediate(old.gameObject);
             Transform noAds = content.Find("Mục · Không quảng cáo");
 
-            // Header 64 · 3 thẻ 228 cách nhau 16 (Figma: thẻ đầu y 80); thẻ TRỌN BỘ THEME ẩn tới K3b
-            var sec = Section((RectTransform)content, ThemeSectionName, 796);
+            // Bước K3b (Figma 06): header 64 · Velvet 228 · Thủy Mặc / Neon 284 (đã có → 228) · TRỌN BỘ 359; cách nhau 16.
+            // Lúc chạy ShopPage.SetThemes xếp lại theo theme đã có (thẻ co lại, TRỌN BỘ ẩn khi đã có 1 theme).
+            var sec = Section((RectTransform)content, ThemeSectionName, 1283);
             sec.SetSiblingIndex(noAds != null ? noAds.GetSiblingIndex() + 1 : 1);
             SectionHeader(sec, "Purple", "shop.sec_theme", "THEME");
-            float[] ys = { 80, 324, 568 };
-            for (int i = 0; i < 3; i++)
-            {
-                var card = Card(sec, "Thẻ theme · " + NameVi[i], 24, ys[i], 452, 228, featured: false);
-                Transform c = card.transform;
-                NewImage("Ảnh theme", c, S("Common/Theme/CommonThemeThumb_" + Ids[i]), 32, 37, 124, 157);
-                NewImage("Khung vàng", c, S("Velvet/Shop/ShopThemeCoverFrame"), 28, 32, 132, 166, sliced: true);
-                Localize(CardText(c, "Tên", NameVi[i], 174, 32, 250, 34, 30, Cream, TextAlignmentOptions.MidlineLeft, _matCard), NameKeys[i]);
-                Localize(CardText(c, "Mô tả", DescVi[i], 174, 74, 250, 18, 16, Lilac, TextAlignmentOptions.MidlineLeft), DescKeys[i]);
-                bool velvet = i == 0;
-                var btn = UiButton(c, "Secondary", velvet ? "Nút ĐANG DÙNG" : "Nút SẮP RA MẮT", 174, 100, 252, 56, disabled: true);
-                ButtonLabel(btn, velvet ? "ĐANG DÙNG" : "SẮP RA MẮT", 24, _matGray, velvet ? "theme.in_use" : "theme.coming").color = GrayText;
-                var hint = CardText(c, "Gợi ý", velvet ? "Đổi theme trong Bộ sưu tập" : "Có trong bản cập nhật tới", 174, 164, 250, 18, 16,
-                    velvet ? Gold : Lilac, TextAlignmentOptions.MidlineLeft);
-                Localize(hint, velvet ? "theme.change_hint" : "theme.coming_hint");
-            }
-            _log.AppendLine("  + Cửa hàng · mục Theme (Figma 06): Velvet ĐANG DÙNG · Thủy Mặc / Midnight Neon SẮP RA MẮT (ẩn TRỌN BỘ THEME tới K3b)");
+            float[] ys = { 80, 324, 624 };
+            var cards = new List<Object>();
+            for (int i = 0; i < 3; i++) cards.Add(ThemeCard(sec, i, ys[i]));
+            RectTransform all = AllThemesCard(sec, 924);
+            SetRefs(shopPage, "themeCards", cards);
+            SetRef(shopPage, "allThemesCard", all);
+            _log.AppendLine("  + Cửa hàng · mục Theme (Figma 06): Velvet · Thủy Mặc 500 coin / 49.000₫ · Midnight Neon 700 coin / 69.000₫ · CHƠI THỬ · TRỌN BỘ 99.000₫");
             return sec;
+        }
+
+        /// <summary>1 thẻ theme Figma 06: phần BÁN (chưa có, cao 284) + phần ĐÃ CÓ (cao 228) — ThemeShopCard bật / tắt lúc chạy.</summary>
+        private static ThemeShopCard ThemeCard(RectTransform sec, int i, float y)
+        {
+            bool velvet = i == 0;
+            var card = Card(sec, "Thẻ theme · " + NameVi[i], 24, y, 452, velvet ? 228 : 284, featured: false);
+            Transform c = card.transform;
+            var thumb = NewImage("Ảnh theme", c, S("Common/Theme/CommonThemeThumb_" + Ids[i]), 32, 37, 124, 157);
+            thumb.raycastTarget = true;
+            var thumbBtn = thumb.gameObject.AddComponent<Button>();
+            thumbBtn.targetGraphic = thumb;
+            thumbBtn.transition = Selectable.Transition.None;
+            NewImage("Khung vàng", c, S("Velvet/Shop/ShopThemeCoverFrame"), 28, 32, 132, 166, sliced: true);
+            Localize(CardText(c, "Tên", NameVi[i], 174, 32, 250, 34, 30, Cream, TextAlignmentOptions.MidlineLeft, _matCard), NameKeys[i]);
+            Localize(CardText(c, "Mô tả", DescVi[i], 174, 74, 250, 18, 16, Lilac, TextAlignmentOptions.MidlineLeft), DescKeys[i]);
+
+            // Đã có: DÙNG THEME (xanh) / ĐANG DÙNG (xám) + gợi ý
+            var owned = Place(NewUI("Đã có", c), 0, 0, 452, 228);
+            var use = UiButton(owned, "Primary", "Nút DÙNG THEME", 174, 100, 252, 56);
+            ButtonLabel(use, "DÙNG THEME", 24, _matGreen, "btn.use_theme");
+            var inUse = UiButton(owned, "Secondary", "Nút ĐANG DÙNG", 174, 100, 252, 56, disabled: true);
+            ButtonLabel(inUse, "ĐANG DÙNG", 24, _matGray, "theme.in_use").color = GrayText;
+            Localize(CardText(owned, "Gợi ý", "Đổi theme trong Bộ sưu tập", 174, 164, 250, 18, 16, Gold, TextAlignmentOptions.MidlineLeft), "theme.change_hint");
+
+            GameObject sale = null;
+            Button coinBtn = null, trialBtn = null;
+            if (!velvet)
+            {
+                ThemeInfo info = ThemeCatalog.All[i];
+                var g = Place(NewUI("Bán", c), 0, 0, 452, 284);
+                sale = g.gameObject;
+                Localize(CardText(g, "Chỉ theme", "Chỉ theme", 174, 116, 120, 20, 18, Color.white, TextAlignmentOptions.MidlineLeft), "shop.theme_only");
+                coinBtn = UiButton(g, "Gold", "Nút coin", 308, 100, 116, 52);
+                CoinRow(coinBtn.transform, "Giá", 0, 1, 116, 44, 32, 26, Color.white, Num(info.CoinPrice), _matGold);
+                Localize(CardText(g, "Theme + quà", "Theme + quà", 174, 160, 130, 20, 18, Color.white, TextAlignmentOptions.MidlineLeft), "shop.theme_gift");
+                ShopReward r = info.Bundle.Reward;
+                ItemSlot(g, "Ô coin", 174, 184, 52, S("Common/Shop/CommonShopCoinBalance"), 37, 7, 3, Num(r.Coins), 15);
+                for (int b = 0; b < 4; b++)
+                    if (r.Booster((BoosterType)b) > 0)
+                        ItemSlot(g, "Ô booster", 232, 184, 52, BoosterIcon(b), 37, 7, 3, "×" + r.Booster((BoosterType)b), 15);
+                var bundle = UiButton(g, "Gold", "Nút gói", 308, 172, 116, 52);
+                ButtonLabel(bundle, Vnd(info.Bundle.PriceVnd), 22, _matGold);
+                Hook(bundle.gameObject, info.Bundle.Id, details: false);
+                trialBtn = UiButton(g, "Secondary", "Nút CHƠI THỬ", 32, 208, 124, 46);
+                ButtonLabel(trialBtn, "CHƠI THỬ", 19, _matPurple, "btn.try");
+            }
+
+            var view = card.gameObject.AddComponent<ThemeShopCard>();
+            var so = new SerializedObject(view);
+            so.FindProperty("themeId").stringValue = ThemeCatalog.All[i].Id;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            SetRef(view, "thumbButton", thumbBtn);
+            SetRef(view, "saleGroup", sale);
+            SetRef(view, "coinButton", coinBtn);
+            SetRef(view, "trialButton", trialBtn);
+            SetRef(view, "ownedGroup", owned.gameObject);
+            SetRef(view, "useButton", use);
+            SetRef(view, "inUseLook", inUse.gameObject);
+            owned.gameObject.SetActive(velvet);
+            use.gameObject.SetActive(false);
+            return view;
+        }
+
+        /// <summary>Figma 06 "TRỌN BỘ THEME": 2 ảnh theme · 1.000 coin · 4 booster ×3 · "Lẻ: 118.000₫" · nút 99.000₫ · nhãn Tiết kiệm.</summary>
+        private static RectTransform AllThemesCard(RectTransform sec, float y)
+        {
+            ShopProduct p = ThemeCatalog.AllThemes;
+            var card = Card(sec, "Thẻ · TRỌN BỘ THEME", 24, y, 452, 359, featured: true);
+            Transform c = card.transform;
+            Localize(CardText(c, "Tên", "TRỌN BỘ THEME", 0, 32, 452, 36, 32, Cream, TextAlignmentOptions.Center, _matCard), "shop.all_themes");
+            Localize(CardText(c, "Mô tả", "Cả hai theme + coin + đủ 4 booster", 0, 78, 452, 19, 17, Lilac), "shop.all_themes_sub");
+            NewImage("Ảnh Thủy Mặc", c, S("Common/Theme/CommonThemeThumb_Ink"), 39, 132, 86, 109);
+            NewImage("Khung Thủy Mặc", c, S("Velvet/Shop/ShopThemeCoverFrame"), 36, 129, 92, 116, sliced: true);
+            NewImage("Ảnh Neon", c, S("Common/Theme/CommonThemeThumb_Neon"), 92, 119, 86, 109);
+            NewImage("Khung Neon", c, S("Velvet/Shop/ShopThemeCoverFrame"), 90, 115, 92, 116, sliced: true);
+            CoinRow(c, "Số coin", 251, 135, 112, 34, 34, 30, Gold, Num(p.Reward.Coins), _matCard);
+            float[] xs = { 194, 252, 310, 368 };
+            for (int b = 0; b < 4; b++)
+                ItemSlot(c, "Ô booster " + b, xs[b], 177, 52, BoosterIcon(b), 37, 7, 3, "×" + p.Reward.Booster((BoosterType)b), 15);
+            var retail = CardText(c, "Giá lẻ", "Lẻ: " + Vnd(p.FullPriceVnd), 32, 288, 200, 20, 18, new Color32(0xB7, 0x9C, 0xC8, 0xFF), TextAlignmentOptions.MidlineLeft);
+            retail.name = "Giá lẻ (giữ số, không dịch)";
+            var buy = UiButton(c, "Gold", "Nút giá", 244, 267, 176, 62);
+            ButtonLabel(buy, Vnd(p.PriceVnd), 28, _matGold);
+            Hook(buy.gameObject, p.Id, details: false);
+            CornerTag(c, 350, -30, 112, 75, "Tiết kiệm", 25, "shop.tag_save");
+            return card.rectTransform;
         }
 
         // ------------------------------------------------------------------ 2. Tab Bộ sưu tập (Figma 08)

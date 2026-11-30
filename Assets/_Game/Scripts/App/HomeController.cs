@@ -4,6 +4,7 @@ using SuitMerge.View.Animation;
 using SuitMerge.View.Home;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
+using SuitMerge.View.Skins;
 using UnityEngine;
 
 namespace SuitMerge.App
@@ -38,7 +39,10 @@ namespace SuitMerge.App
         {
             Application.targetFrameRate = 60;
             _levels = new LevelFlow(levelFiles);
-            if (sfxTheme != null) AudioService.Theme = sfxTheme;
+            // Bước K3b: âm thanh theo theme đang dùng ở MỌI màn (đã chốt) — chưa dựng ThemeRegistry thì dùng bảng âm gán sẵn
+            GameSkin skin = ThemeRegistry.Get(SaveData.EquippedTheme);
+            if (skin != null && skin.audio != null) AudioService.Theme = skin.audio;
+            else if (sfxTheme != null) AudioService.Theme = sfxTheme;
         }
 
         private void OnEnable()
@@ -90,7 +94,15 @@ namespace SuitMerge.App
             if (shop != null)
             {
                 shop.SetCurrentLevel(CurrentLevelId);
-                shop.OnHomeShown(); // bước K2: Gói khởi đầu tự bật 1 lần sau L8
+                // Bước K3b: vừa chơi thử theme → Cửa hàng, mục Theme + popup "THÍCH THEME NÀY?"
+                string trial = SceneFlow.ConsumeTrialEnded();
+                if (trial != null)
+                {
+                    home.SelectTab(NavBar.Shop);
+                    shop.ScrollToThemes();
+                    shop.ShowTrialEnded(trial);
+                }
+                else shop.OnHomeShown(); // bước K2: Gói khởi đầu tự bật 1 lần sau L8
             }
         }
 

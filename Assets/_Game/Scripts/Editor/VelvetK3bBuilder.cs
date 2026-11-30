@@ -1,0 +1,313 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using SuitMerge.App;
+using SuitMerge.View.Animation;
+using SuitMerge.View.Board;
+using SuitMerge.View.Cards;
+using SuitMerge.View.Hud;
+using SuitMerge.View.Popups;
+using SuitMerge.View.Shop;
+using SuitMerge.View.Skins;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using static SuitMerge.EditorTools.VelvetPopupKit;
+using static SuitMerge.EditorTools.VelvetK2Builder;
+using Object = UnityEngine.Object;
+
+namespace SuitMerge.EditorTools
+{
+    /// <summary>
+    /// Bước K3b (30/11): mở bán Thủy Mặc + Midnight Neon.
+    /// 1. Dữ liệu: bộ lá (GameCards) Ink / Neon từ ảnh Codex Đợt 27 / 27b, 3 GameSkin (ảnh màn chơi + lá + âm + màu chữ trên nền),
+    ///    ThemeRegistry trong Resources.
+    /// 2. Scene Home: popup theme Figma 09–14 (ThemeOfferPopup) + nối ShopController. Mục Theme Figma 06 do menu K3 dựng.
+    /// 3. Scene Game: GameSkinApplier — ghi lại mọi Image đang dùng ảnh màn chơi Velvet để lúc chạy thay theo theme.
+    /// Chạy SAU K1, K2, K3 (K1 dọn scene Game, K3 dựng mục Theme); "Dựng lại tất cả" đã gồm bước này.
+    /// </summary>
+    public static class VelvetK3bBuilder
+    {
+        private const string HomePath = "Assets/_Game/Scenes/Home.unity";
+        private const string GamePath = "Assets/_Game/Scenes/Game.unity";
+        private const string DataDir = "Assets/_Game/ArtV4/Data/";
+        private const string RegistryDir = DataDir + "Resources";
+        private static readonly string[] Themes = { "Velvet", "Ink", "Neon" };
+        private static readonly string[] ThemeIds = { "velvet", "ink", "neon" };
+
+        // Màu chữ nằm trên nền (lấy từ ảnh duyệt Codex Đợt 27b): Velvet giữ như cũ · Thủy Mặc nâu đỏ đậm, không bóng · Neon cyan
+        private static readonly Color[] NextLabel = { new Color32(0xE9, 0xD5, 0xFF, 0xFF), new Color32(0x5E, 0x25, 0x29, 0xFF), new Color32(0x7E, 0xED, 0xFF, 0xFF) };
+        private static readonly Color[] BackgroundText = { Color.white, new Color32(0x5E, 0x25, 0x29, 0xFF), new Color32(0x7E, 0xED, 0xFF, 0xFF) };
+        private static readonly bool[] TextShadowOn = { true, false, true };
+
+        private static StringBuilder _log;
+
+        [MenuItem("Suit Merge/Khung/K3b · Mở bán theme (Home + Game)", priority = 33)]
+        public static void Apply()
+        {
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog("Khung K3b", "Hãy thoát Play mode trước.", "OK");
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            _log = new StringBuilder("[Khung K3b] Mở bán theme:\n");
+            try
+            {
+                BuildData();
+                BuildHome();
+                BuildGame();
+                AssetDatabase.SaveAssets();
+                Debug.Log(_log.ToString());
+                if (!Batch)
+                    EditorUtility.DisplayDialog("Khung K3b",
+                        "Đã mở bán Thủy Mặc + Midnight Neon: dữ liệu 3 theme, popup mua theme (Home), đổi theme màn chơi (Game).\n" +
+                        "Thử nhanh: menu Suit Merge › Theme (thử). Chi tiết xem Console.", "OK");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(_log.ToString());
+                Debug.LogException(e);
+                LastFailed = true;
+                if (!Batch) EditorUtility.DisplayDialog("Khung K3b", "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+            }
+        }
+
+        // ------------------------------------------------------------------ 1. Dữ liệu
+
+        private static string SpritePath(int theme, string file)
+        {
+            if (theme == 0)
+            {
+                string game = Img + "Velvet/Game/" + file + ".png";
+                return File.Exists(game) ? game : Img + "Velvet/Card/" + file + ".png";
+            }
+            return Img + Themes[theme] + "/" + file + ".png";
+        }
+
+        private static Sprite Sp(int theme, string file)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath(theme, file));
+            if (s == null) throw new Exception("Thiếu ảnh " + SpritePath(theme, file) + " (hoặc ảnh chưa nhập dạng Sprite).");
+            return s;
+        }
+
+        private static GameSkin[] BuildData()
+        {
+            var velvetCards = Load<CardTheme>(DataDir + "Velvet/Cards.asset");
+            var skins = new GameSkin[3];
+            for (int t = 0; t < 3; t++)
+            {
+                CardTheme cards = t == 0 ? velvetCards : GameCards(t, velvetCards);
+                string path = DataDir + Themes[t] + "/GameSkin.asset";
+                var skin = AssetDatabase.LoadAssetAtPath<GameSkin>(path);
+                if (skin == null)
+                {
+                    skin = ScriptableObject.CreateInstance<GameSkin>();
+                    AssetDatabase.CreateAsset(skin, path);
+                }
+                skin.themeId = ThemeIds[t];
+                skin.sprites = GameSkin.FileNames.Select(f => Sp(t, f)).ToArray();
+                skin.cards = cards;
+                skin.audio = Load<SfxTheme>(DataDir + Themes[t] + "/Audio.asset");
+                skin.nextLabelColor = NextLabel[t];
+                skin.backgroundTextColor = BackgroundText[t];
+                skin.backgroundTextShadow = TextShadowOn[t];
+                EditorUtility.SetDirty(skin);
+                skins[t] = skin;
+            }
+            _log.AppendLine("  + 3 GameSkin (ArtV4/Data/<Theme>/GameSkin.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
+
+            if (!AssetDatabase.IsValidFolder(RegistryDir)) AssetDatabase.CreateFolder(DataDir.TrimEnd('/'), "Resources");
+            string regPath = RegistryDir + "/" + ThemeRegistry.ResourceName + ".asset";
+            var reg = AssetDatabase.LoadAssetAtPath<ThemeRegistry>(regPath);
+            if (reg == null)
+            {
+                reg = ScriptableObject.CreateInstance<ThemeRegistry>();
+                AssetDatabase.CreateAsset(reg, regPath);
+            }
+            reg.skins = skins;
+            EditorUtility.SetDirty(reg);
+            _log.AppendLine("  + " + regPath + " (Velvet · Thủy Mặc · Midnight Neon)");
+            return skins;
+        }
+
+        /// <summary>Bộ lá v4 của Ink / Neon: chép từ bộ lá Velvet (font số, màu số, bố cục v4) rồi thay mặt lá + chất + bóng.</summary>
+        private static CardTheme GameCards(int t, CardTheme velvet)
+        {
+            string path = DataDir + Themes[t] + "/GameCards.asset";
+            var cards = AssetDatabase.LoadAssetAtPath<CardTheme>(path);
+            if (cards == null)
+            {
+                if (!AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(velvet), path)) throw new Exception("Không chép được " + path);
+                cards = Load<CardTheme>(path);
+            }
+            cards.cardFace = Sp(t, "CardFace_T1");
+            cards.faceT2 = Sp(t, "CardFace_T2");
+            cards.faceT3 = Sp(t, "CardFace_T3");
+            cards.faceAce = Sp(t, "CardFace_Ace");
+            cards.cardShadow = Sp(t, "CardShadow");
+            cards.heart = Sp(t, "SuitH");
+            cards.diamond = Sp(t, "SuitD");
+            cards.club = Sp(t, "SuitC");
+            cards.spade = Sp(t, "SuitS");
+            cards.v4Layout = true;
+            EditorUtility.SetDirty(cards);
+            _log.AppendLine("  + " + path + " (mặt lá 4 bậc + 4 chất + bóng lá " + Themes[t] + ")");
+            return cards;
+        }
+
+        // ------------------------------------------------------------------ 2. Scene Home
+
+        private static void BuildHome()
+        {
+            if (!File.Exists(HomePath)) throw new Exception("Chưa có scene Home — chạy K1, K2, K3 trước.");
+            var scene = EditorSceneManager.OpenScene(HomePath, OpenSceneMode.Single);
+            var shop = Object.FindAnyObjectByType<ShopController>(FindObjectsInactive.Include);
+            var page = Object.FindAnyObjectByType<ShopPage>(FindObjectsInactive.Include);
+            if (shop == null || page == null) throw new Exception("Scene Home chưa có Cửa hàng — chạy K2 + K3 trước.");
+            if (new SerializedObject(page).FindProperty("themeCards").arraySize < 3)
+                throw new Exception("Mục Theme chưa có thẻ bán theme — chạy lại menu K3 (bản K3b) trước.");
+            Materials();
+            var canvas = (RectTransform)page.GetComponentInParent<Canvas>().rootCanvas.transform;
+
+            ThemeOfferPopup popup = BuildOfferPopup(canvas);
+            SetRef(shop, "themePopup", popup);
+            SetRef(shop, "heroUnlock", S("Velvet/Hero/HeroUnlock"));
+            SetRefs(shop, "themePreviews", Themes.Select(t => (Object)S("Common/Theme/CommonThemePreview_" + t)).ToList());
+            _log.AppendLine("  · Nối ShopController: popup theme, hình ổ khoá mở (Figma 56), ảnh xem trước 3 theme");
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            _log.AppendLine("  = Đã lưu " + HomePath);
+        }
+
+        /// <summary>
+        /// Figma 09 (khung 759, tâm 547,5): ảnh theme 191×324 · nội dung y 450 · dải ngăn · nút vàng (icon coin) / nút xanh ·
+        /// nút tím · ✕. Bảng thông số 3 hàng (Figma 10 / 11). ThemeOfferPopup tự xếp lại theo nội dung.
+        /// </summary>
+        private static ThemeOfferPopup BuildOfferPopup(RectTransform canvas)
+        {
+            var root = Root(canvas, "ThemeOfferPopup (Velvet)");
+            var panel = Panel(root, 759f, 547.5f, Mood.Neutral, null, "THỦY MẶC");
+            VelvetB4Builder.Widen(panel, 430f, new Rect(7, -14, 392, 97), new Rect(55, -4, 296, 51));
+            var close = VelvetB4Builder.CloseButton(panel, 386, -10);
+            var title = AutoTitle(panel);
+
+            var preview = NewImage("Ảnh theme", panel, S("Common/Theme/CommonThemePreview_Ink"), 126, 107, 179, 322);
+            preview.preserveAspect = false;
+            NewImage("Khung ảnh theme", panel, S("Velvet/Shop/ShopThemeCoverFrame"), 120, 106, 191, 324, sliced: true);
+            var mark = NewImage("Đã mở", panel, S("Velvet/Tutorial/TutorialCheckMark"), 276, 96, 44, 44);
+
+            var body = Wrap(CardText(panel, "Nội dung", "Giấy dó, sơn mài và hoa mai. Đổi nền, lá bài, HUD và âm thanh.", 40, 450, 350, 64, 20, TextBody));
+            var table = Inset(panel, 31, 450, 368, 144);
+            var labels = new List<Object>();
+            var values = new List<Object>();
+            string[] lv = { "Giá", "Bạn đang có", "Còn thiếu" };
+            string[] vv = { "700", "640", "60" };
+            for (int i = 0; i < 3; i++)
+            {
+                labels.Add(CardText(panel, "Nhãn " + (i + 1), lv[i], 55, 464 + 40 * i, 180, 32, 20, TextLabel, TextAlignmentOptions.MidlineLeft));
+                values.Add(CardText(panel, "Giá trị " + (i + 1), vv[i], 215, 464 + 40 * i, 160, 35, 22, TextValue, TextAlignmentOptions.MidlineRight));
+            }
+            var divider = Divider(panel, 526);
+            (Button buy, TextMeshProUGUI buyLabel) = BuyButton(panel, 53, 561, 324, 64);
+            buyLabel.text = "500";
+            var coin = NewImage("Icon giá", buy.transform, S("Common/Shop/CommonShopCoinBalance"), 10, 6, 50, 50);
+            var green = Btn(panel, ButtonKind.Primary, 53, 561, 324, 64, null, "DÙNG NGAY");
+            var secondary = Btn(panel, ButtonKind.Secondary, 53, 643, 324, 64, null, "CHƠI THỬ");
+
+            var popup = root.gameObject.AddComponent<ThemeOfferPopup>();
+            SetRef(popup, "panel", panel);
+            SetRef(popup, "titleText", title);
+            SetRef(popup, "preview", preview);
+            SetRef(popup, "ownedMark", mark.gameObject);
+            SetRef(popup, "bodyText", body);
+            SetRef(popup, "table", table.rectTransform);
+            SetRefs(popup, "rowLabels", labels);
+            SetRefs(popup, "rowValues", values);
+            SetRef(popup, "divider", divider.rectTransform);
+            SetRef(popup, "buyButton", buy);
+            SetRef(popup, "buyLabel", buyLabel);
+            SetRef(popup, "buyCoinIcon", coin.gameObject);
+            SetRef(popup, "greenButton", green);
+            SetRef(popup, "greenLabel", green.GetComponentInChildren<TextMeshProUGUI>());
+            SetRef(popup, "secondaryButton", secondary);
+            SetRef(popup, "secondaryLabel", secondary.GetComponentInChildren<TextMeshProUGUI>());
+            SetRef(popup, "closeButton", close);
+            SetRef(popup, "ribbon", (RectTransform)panel.Find("Ruy băng"));
+            root.gameObject.SetActive(false);
+            _log.AppendLine("  + ThemeOfferPopup (Velvet) (Figma 09 chi tiết · 10 thiếu coin · 11 MUA THEME? · 12 THEME ĐÃ MỞ! · 13 CHƠI THỬ · 14 THÍCH THEME NÀY?)");
+            return popup;
+        }
+
+        // ------------------------------------------------------------------ 3. Scene Game
+
+        private static void BuildGame()
+        {
+            if (!File.Exists(GamePath)) throw new Exception("Chưa có scene Game.");
+            var scene = EditorSceneManager.OpenScene(GamePath, OpenSceneMode.Single);
+            var bootstrap = Object.FindAnyObjectByType<GameBootstrap>(FindObjectsInactive.Include);
+            if (bootstrap == null) throw new Exception("Scene Game thiếu GameBootstrap.");
+
+            var old = Object.FindAnyObjectByType<GameSkinApplier>(FindObjectsInactive.Include);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var applier = new GameObject("GameSkinApplier").AddComponent<GameSkinApplier>();
+
+            // Ảnh Velvet của từng ô → mọi Image trong scene đang dùng ảnh đó (trừ ô bàn: CellView tự đổi)
+            var bySprite = new Dictionary<Sprite, GameSkinSlot>();
+            for (int i = 0; i < GameSkin.FileNames.Length; i++)
+            {
+                Sprite s = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath(0, GameSkin.FileNames[i]));
+                if (s != null && !bySprite.ContainsKey(s)) bySprite[s] = (GameSkinSlot)i;
+            }
+            var entries = new List<(Image, GameSkinSlot)>();
+            Button pause = null;
+            foreach (Image img in Object.FindObjectsByType<Image>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (img.sprite == null || !bySprite.TryGetValue(img.sprite, out GameSkinSlot slot)) continue;
+                if (img.GetComponentInParent<CellView>(true) != null) continue;
+                if (img.GetComponentInParent<PopupView>(true) != null) continue; // popup giữ Velvet (đã chốt)
+                entries.Add((img, slot));
+                if (slot == GameSkinSlot.PauseNormal) pause = img.GetComponent<Button>();
+            }
+            var so = new SerializedObject(applier);
+            SerializedProperty arr = so.FindProperty("images");
+            arr.arraySize = entries.Count;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                SerializedProperty e = arr.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("image").objectReferenceValue = entries[i].Item1;
+                e.FindPropertyRelative("slot").enumValueIndex = (int)entries[i].Item2;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var nextLabels = new List<Object>();
+            var bgTexts = new List<Object>();
+            foreach (TextMeshProUGUI t in Object.FindObjectsByType<TextMeshProUGUI>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (t.name == "Label" && t.transform.parent != null && t.transform.parent.name == "UpNext") nextLabels.Add(t);
+                else if (t.name == "Bộ bài · số" || t.name.StartsWith("Mở ở ")) bgTexts.Add(t);
+            }
+            SetRef(applier, "pauseButton", pause);
+            SetRefs(applier, "nextLabels", nextLabels);
+            SetRefs(applier, "backgroundTexts", bgTexts);
+            SetRef(applier, "levelHud", Object.FindAnyObjectByType<LevelHudView>(FindObjectsInactive.Include));
+            SetRef(bootstrap, "skinApplier", applier);
+
+            var counts = entries.GroupBy(e => e.Item2).Select(g => g.Key + "×" + g.Count());
+            _log.AppendLine("  + GameSkinApplier (scene Game): " + entries.Count + " ảnh (" + string.Join(", ", counts) + ") · " +
+                            nextLabels.Count + " chữ KẾ TIẾP · " + bgTexts.Count + " chữ trên nền · nút tạm dừng " + (pause != null ? "có" : "KHÔNG THẤY"));
+            if (entries.Count < 10) _log.AppendLine("  ! Ít ảnh hơn dự kiến — chạy lại B1 rồi K3b.");
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            _log.AppendLine("  = Đã lưu " + GamePath);
+        }
+    }
+}
