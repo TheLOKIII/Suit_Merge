@@ -1,0 +1,165 @@
+using System;
+using System.Collections;
+using SuitMerge.Core.Level;
+using SuitMerge.View.Animation;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SuitMerge.View.Shop
+{
+    /// <summary>
+    /// Bước K2 (Figma 49 / 50 / 07 / 51): tab Cửa hàng — tiêu đề + ví coin, trang cuộn dọc gồm Ưu đãi đặc biệt
+    /// (Gói khởi đầu) · Không quảng cáo · Combo · Booster · Coin · Quà miễn phí · Khôi phục giao dịch.
+    /// Chỉ hiển thị + báo sự kiện; ShopController (App) quyết định mua / tặng.
+    /// </summary>
+    public class ShopPage : MonoBehaviour
+    {
+        [Header("Thanh trên")]
+        [SerializeField] private CoinCounter coinCounter;
+        [SerializeField] private Button coinPlusButton;
+
+        [Header("Cuộn")]
+        [SerializeField] private ScrollRect scroll;
+        [SerializeField] private RectTransform content;
+        [SerializeField] private RectTransform starterSection;
+        [SerializeField] private RectTransform comboSection;
+        [SerializeField] private RectTransform coinSection;
+
+        [Header("Gói khởi đầu")]
+        [SerializeField] private TextMeshProUGUI starterTimer;
+
+        [Header("Gỡ quảng cáo")]
+        [SerializeField] private GameObject noAdsBuy;
+        [SerializeField] private GameObject noAdsOwned;
+
+        [Header("Booster")]
+        [SerializeField] private ShopBoosterTile[] boosterTiles;
+
+        [Header("Quà miễn phí")]
+        [SerializeField] private Button dailyButton;
+        [SerializeField] private GameObject dailyWait;
+        [SerializeField] private TextMeshProUGUI dailyWaitText;
+        [SerializeField] private Button adButton;
+        [SerializeField] private TextMeshProUGUI adLabel;
+        [SerializeField] private GameObject adWait;
+        [SerializeField] private TextMeshProUGUI adWaitText;
+
+        [SerializeField] private Button restoreButton;
+
+        /// <summary>Bấm nút giá của 1 gói (mua ngay).</summary>
+        public event Action<string> BuyClicked;
+        /// <summary>Bấm thân thẻ của 1 gói (xem chi tiết).</summary>
+        public event Action<string> DetailsClicked;
+        public event Action<BoosterType> BoosterClicked;
+        public event Action DailyClicked;
+        public event Action AdClicked;
+        public event Action RestoreClicked;
+        public event Action CoinsClicked;
+
+        public enum Section { Top, Combo, Coins }
+
+        private bool _ready;
+        private Coroutine _scrollRun;
+
+        private void Init()
+        {
+            if (_ready) return;
+            _ready = true;
+            foreach (ShopProductHook hook in GetComponentsInChildren<ShopProductHook>(true))
+            {
+                ShopProductHook h = hook;
+                h.Button.onClick.AddListener(() =>
+                {
+                    if (h.Details) DetailsClicked?.Invoke(h.ProductId);
+                    else BuyClicked?.Invoke(h.ProductId);
+                });
+            }
+            foreach (ShopBoosterTile tile in boosterTiles)
+            {
+                ShopBoosterTile t = tile;
+                if (t != null && t.BuyButton != null) t.BuyButton.onClick.AddListener(() => BoosterClicked?.Invoke(t.Type));
+            }
+            if (dailyButton != null) dailyButton.onClick.AddListener(() => DailyClicked?.Invoke());
+            if (adButton != null) adButton.onClick.AddListener(() => AdClicked?.Invoke());
+            if (restoreButton != null) restoreButton.onClick.AddListener(() => RestoreClicked?.Invoke());
+            if (coinPlusButton != null) coinPlusButton.onClick.AddListener(() => CoinsClicked?.Invoke());
+        }
+
+        private void Awake() => Init();
+
+        public void SetCoins(int coins, bool animate)
+        {
+            Init();
+            if (coinCounter != null) coinCounter.Set(coins, animate);
+        }
+
+        /// <summary>Thẻ Gói khởi đầu: ẩn cả mục khi chưa / hết bán.</summary>
+        public void SetStarter(bool visible, string timer)
+        {
+            if (starterSection != null) starterSection.gameObject.SetActive(visible);
+            if (visible && starterTimer != null) starterTimer.text = timer;
+        }
+
+        public void SetNoAdsOwned(bool owned)
+        {
+            if (noAdsBuy != null) noAdsBuy.SetActive(!owned);
+            if (noAdsOwned != null) noAdsOwned.SetActive(owned);
+        }
+
+        /// <summary>Mở / khoá 4 ô booster (theo thứ tự Undo, Swap, Hammer, Joker).</summary>
+        public void SetBoostersUnlocked(Func<BoosterType, bool> unlocked)
+        {
+            foreach (ShopBoosterTile tile in boosterTiles)
+                if (tile != null) tile.SetUnlocked(unlocked(tile.Type));
+        }
+
+        /// <summary>Quà mỗi ngày: sẵn sàng → nút NHẬN; đã nhận → nút xám đếm ngược tới 0 giờ.</summary>
+        public void SetDaily(bool ready, string wait)
+        {
+            if (dailyButton != null) dailyButton.gameObject.SetActive(ready);
+            if (dailyWait != null) dailyWait.SetActive(!ready);
+            if (!ready && dailyWaitText != null) dailyWaitText.text = wait;
+        }
+
+        /// <summary>Quà quảng cáo: còn lượt → "XEM · 2/3"; hết → nút xám đếm ngược.</summary>
+        public void SetAd(bool available, string label, string wait)
+        {
+            if (adButton != null) adButton.gameObject.SetActive(available);
+            if (adWait != null) adWait.SetActive(!available);
+            if (available && adLabel != null) adLabel.text = label;
+            if (!available && adWaitText != null) adWaitText.text = wait;
+        }
+
+        /// <summary>Cuộn tới đầu mục (mượt 0,35 giây).</summary>
+        public void ScrollTo(Section section)
+        {
+            if (scroll == null || content == null || !isActiveAndEnabled) return;
+            RectTransform target = section == Section.Coins ? coinSection : section == Section.Combo ? comboSection : null;
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            float y = target != null ? -target.anchoredPosition.y : 0f;
+            float max = Mathf.Max(0f, content.rect.height - scroll.viewport.rect.height);
+            y = Mathf.Clamp(y, 0f, max);
+            scroll.StopMovement();
+            if (_scrollRun != null) StopCoroutine(_scrollRun);
+            _scrollRun = StartCoroutine(ScrollRun(y));
+        }
+
+        private IEnumerator ScrollRun(float targetY)
+        {
+            const float duration = 0.35f;
+            float from = content.anchoredPosition.y;
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Ease.OutCubic(Mathf.Clamp01(t / duration));
+                content.anchoredPosition = new Vector2(content.anchoredPosition.x, Mathf.Lerp(from, targetY, k));
+                yield return null;
+            }
+            content.anchoredPosition = new Vector2(content.anchoredPosition.x, targetY);
+            _scrollRun = null;
+        }
+    }
+}
