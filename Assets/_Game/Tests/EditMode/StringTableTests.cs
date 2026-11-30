@@ -74,7 +74,8 @@ namespace SuitMerge.Tests
                 "revive.cards_left", "revive.cards_plus", "revive.lowest", "revive.freed", "revive.pair", "revive.single",
                 "revive.fix_cards", "revive.fix_board", "revive.fix_pair", "revive.note", "revive.note_endless", "btn.skip", "btn.watch_ad",
                 "tutorial.step", "tutorial.tap_continue",
-                "shop.theme_only", "shop.theme_gift", "btn.try", "shop.all_themes", "shop.all_themes_sub", "shop.retail", "shop.tag_save", "theme.ink_detail", "theme.neon_detail", "theme.price", "theme.short", "theme.buy_title", "theme.left_after", "btn.confirm_price", "theme.unlocked", "theme.unlocked_body", "btn.use_now", "theme.trial_title", "theme.trial_body", "btn.start_trial", "theme.like_title", "theme.like_body", "theme.bundle_title", "theme.bundle_body", "theme.all_body", "btn.buy_coins"
+                "shop.theme_only", "shop.theme_gift", "btn.try", "shop.all_themes", "shop.all_themes_sub", "shop.retail", "shop.tag_save", "theme.ink_detail", "theme.neon_detail", "theme.price", "theme.short", "theme.buy_title", "theme.left_after", "btn.confirm_price", "theme.unlocked", "theme.unlocked_body", "btn.use_now", "theme.trial_title", "theme.trial_body", "btn.start_trial", "theme.like_title", "theme.like_body", "theme.bundle_title", "theme.bundle_body", "theme.all_body", "btn.buy_coins",
+                "unlock.pair.name", "unlock.pair.desc"
             };
             foreach (string key in used) Assert.IsTrue(table.Contains(key), $"Thiếu key \"{key}\"");
             Assert.AreEqual("TẠM DỪNG", table.Get("pause.title", StringTable.Vietnamese), "Chữ Việt lấy đúng Figma");

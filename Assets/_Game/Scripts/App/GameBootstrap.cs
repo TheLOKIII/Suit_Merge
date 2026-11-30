@@ -90,6 +90,7 @@ namespace SuitMerge.App
         private CellView _hoverCell;
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
+        private bool _pairUnlockPending; // bước C3: level đầu tiên có Khối đôi → MỞ KHÓA sau các chất
         private bool _tutorialOn;                // bước C2: level này còn hiện hướng dẫn
         private int _tutorialDismissedTurn = -1; // lượt đã bấm "Chạm để chơi tiếp"
         private TutorialStep _shownStep;         // bước đang hiện trên lớp hướng dẫn
@@ -339,6 +340,7 @@ namespace SuitMerge.App
             RefreshAll();
 
             _unlockQueue.Clear();
+            _pairUnlockPending = !retry && _levels.NewPairs(index);
             if (!retry)
                 foreach (Suit s in _levels.NewSuits(index)) _unlockQueue.Enqueue(s);
             StartIntro(level: true); // Animation phần 4: MỞ KHÓA hiện SAU màn vào level
@@ -346,8 +348,16 @@ namespace SuitMerge.App
 
         private void ShowNextUnlock()
         {
-            if (unlockPopup == null || _unlockQueue.Count == 0) return;
-            unlockPopup.Show(_unlockQueue.Dequeue(), CurrentLevel != null ? CurrentLevel.Id : 0);
+            if (unlockPopup == null) return;
+            int id = CurrentLevel != null ? CurrentLevel.Id : 0;
+            if (_unlockQueue.Count > 0)
+            {
+                unlockPopup.Show(_unlockQueue.Dequeue(), id);
+                return;
+            }
+            if (!_pairUnlockPending) return;
+            _pairUnlockPending = false;
+            unlockPopup.ShowPair(id);
         }
 
         private void RetryLevel()

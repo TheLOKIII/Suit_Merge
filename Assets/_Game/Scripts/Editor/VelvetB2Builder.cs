@@ -180,6 +180,7 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "fxTheme", Load<FxTheme>("Assets/_Game/Data/Theme/FxTheme.asset"));
             SetRef(popup, "subtitleText", sub);
             SetRef(popup, "suitBadge", badge);
+            SetRef(popup, "pairBadge", S("Velvet/UI/UIPairBadge")); // bước C3: MỞ KHÓA Khối đôi (L13)
             _log.AppendLine("  + " + UnlockName + " (Figma 17: ổ khoá + icon chất cạnh phụ đề; XEM HƯỚNG DẪN ẩn tới bước G)");
             return popup;
         }

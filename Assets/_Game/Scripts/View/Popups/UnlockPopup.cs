@@ -30,6 +30,8 @@ namespace SuitMerge.View.Popups
         [Tooltip("Icon chất nhỏ đứng trước phụ đề (con của phụ đề, neo giữa).")]
         [SerializeField] private Image suitBadge;
         [SerializeField] private float suitBadgeGap = 6f;
+        [Tooltip("Bước C3: hình 2 lá dính nhau cạnh phụ đề \"Màn 13 · Khối đôi\".")]
+        [SerializeField] private Sprite pairBadge;
 
         public event Action Closed;
 
@@ -54,6 +56,7 @@ namespace SuitMerge.View.Popups
         /// <summary>Bước B2: <paramref name="levelId"/> = màn mở cơ chế (phụ đề "Màn 03 · Hiệu ứng Rô").</summary>
         public void Show(Suit suit, int levelId)
         {
+            SetBadgeAspect(1f);
             string code = suit.ToCode().ToString();
             string name = Loc.Get($"unlock.{code}.name");
             if (subtitleText == null && icon != null) icon.sprite = theme != null ? theme.SuitCircle(suit) : null;
@@ -70,6 +73,41 @@ namespace SuitMerge.View.Popups
             descText.text = Loc.Get($"unlock.{code}.desc");
             if (icon != null) icon.transform.localScale = Vector3.zero;
             Open();
+        }
+
+        /// <summary>
+        /// Bước C3: MỞ KHÓA Khối đôi (L13) — cùng khung Figma 17: "Màn 13 · Khối đôi" + hình 2 lá dính nhau, mô tả cách chơi.
+        /// </summary>
+        public void ShowPair(int levelId)
+        {
+            string name = Loc.Get("unlock.pair.name");
+            if (subtitleText == null && icon != null && pairBadge != null) icon.sprite = pairBadge;
+            if (nameText != null)
+            {
+                nameText.text = name;
+                nameText.color = UiTheme.TextDark;
+            }
+            if (subtitleText != null)
+            {
+                subtitleText.text = levelId > 0 ? Loc.Format("unlock.sub", levelId.ToString("00"), name) : name;
+                SetBadgeAspect(2f);
+                PlaceSuitBadge(pairBadge);
+            }
+            descText.text = Loc.Get("unlock.pair.desc");
+            if (icon != null) icon.transform.localScale = Vector3.zero;
+            Open();
+        }
+
+        private Vector2 _badgeBase;
+
+        /// <summary>Icon chất vuông; hình Khối đôi rộng gấp đôi (cùng chiều cao).</summary>
+        private void SetBadgeAspect(float aspect)
+        {
+            if (suitBadge == null) return;
+            RectTransform b = suitBadge.rectTransform;
+            if (_badgeBase == Vector2.zero) _badgeBase = b.sizeDelta;
+            b.sizeDelta = new Vector2(_badgeBase.y * aspect, _badgeBase.y);
+            suitBadge.preserveAspect = true;
         }
 
         /// <summary>Icon chất đứng ngay trước chữ phụ đề; cả cụm (icon + chữ) căn giữa.</summary>
