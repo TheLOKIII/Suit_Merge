@@ -7,7 +7,8 @@ namespace SuitMerge.Core.Rules
 {
     /// <summary>
     /// Bước RESOLVE của một lượt (spec 3.1 bước 4 + 3.3).
-    /// Có: merge, chain, điểm, Ace, hiệu ứng 4 chất (1.4). Blocker / ô ấn (M6) sẽ cắm vào đây.
+    /// Có: merge, chain, điểm, Ace, hiệu ứng 4 chất (1.4), Joker (D1: rank nhóm do GroupFinder chọn, chất trung tính).
+    /// Blocker / ô ấn (M6) sẽ cắm vào đây.
     /// </summary>
     public sealed class MergeResolver
     {
@@ -82,13 +83,14 @@ namespace SuitMerge.Core.Rules
                 CellPos anchor = queue.First.Value;
                 queue.RemoveFirst();
 
-                List<CellPos> group = GroupFinder.FindGroup(board, anchor, excluded);
+                List<CellPos> group = GroupFinder.FindGroup(board, anchor, excluded, out Rank groupRank);
                 if (group.Count < 3) continue;
 
                 chainStep++;
                 Card anchorCard = board.GetCard(anchor);
-                Rank groupRank = anchorCard.Rank;
-                Suit anchorSuit = anchorCard.Suit; // quyết định #2: chất lá kết quả = chất lá neo
+                // Quyết định #2: chất lá kết quả = chất lá neo. Joker neo (spec 3.3 bước 4): nhóm đồng chất X → X,
+                // ngược lại chất lá không-Joker đầu tiên theo row-major.
+                Suit anchorSuit = anchorCard.IsJoker ? SuitEffects.JokerResultSuit(board, group) : anchorCard.Suit;
 
                 // Merge ra Ace bỏ qua mọi hiệu ứng chất (spec 3.3 bước 3, 4.6)
                 Suit effect = groupRank == Rank.King

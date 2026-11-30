@@ -83,6 +83,7 @@ namespace SuitMerge.Core.Session
             if (plan.SplitPair) s.CurrentPiece = Piece.Single(s.CurrentPiece.First.Clone());
 
             s.RevivesUsed++;
+            ClearHistory(); // quyết định D1 (30/11): Hoàn tác không lùi qua mốc hồi sinh
             s.Status = GameStatus.Playing;
             s.LoseReason = LoseReason.None;
             CheckLose(null);

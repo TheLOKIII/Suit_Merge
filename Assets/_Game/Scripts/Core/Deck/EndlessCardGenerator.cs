@@ -8,9 +8,9 @@ namespace SuitMerge.Core.Deck
     /// Sinh lá chế độ Endless (spec 5.2):
     /// H = rank cao nhất đang có trên bàn (bàn trống → endlessStartHighest = 4).
     /// Rank rút đều trong [max(2, H − 4), max(4, H − 1)], chất đều 25%.
-    /// Cùng seed + cùng diễn biến bàn → cùng dãy lá.
+    /// Cùng seed + cùng diễn biến bàn → cùng dãy lá. Bước D1: chụp / khôi phục được (Hoàn tác ở Endless).
     /// </summary>
-    public sealed class EndlessCardGenerator : ICardSource
+    public sealed class EndlessCardGenerator : IRestorableCardSource
     {
         private readonly SeededRng _rng;
         private readonly GameConfig _config;
@@ -27,6 +27,14 @@ namespace SuitMerge.Core.Deck
             var rank = (Rank)_rng.NextInt((int)min, (int)max + 1);
             var suit = (Suit)_rng.NextInt((int)Suit.Heart, (int)Suit.Spade + 1);
             return new Card(rank, suit);
+        }
+
+        public object CaptureState() => _rng.State;
+
+        public void RestoreState(object state)
+        {
+            if (!(state is uint rng)) throw new ArgumentException("Trạng thái không phải của EndlessCardGenerator.", nameof(state));
+            _rng.State = rng;
         }
 
         /// <summary>Khoảng rank (gồm cả 2 đầu) sẽ được rút với bàn hiện tại.</summary>

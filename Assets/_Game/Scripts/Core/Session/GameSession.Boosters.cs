@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using SuitMerge.Core.Deck;
+using SuitMerge.Core.Level;
+using SuitMerge.Core.Model;
+
+namespace SuitMerge.Core.Session
+{
+    /// <summary>Bước D1: lý do không dùng được booster (View làm nút mờ / báo "không dùng được").</summary>
+    public enum BoosterDenyReason
+    {
+        None,
+        /// <summary>Ván đã thắng / thua (quyết định 30/11: lúc thua chỉ có popup Hồi sinh).</summary>
+        NotPlaying,
+        /// <summary>Hoàn tác: chưa có lượt nào để lùi (đầu ván, vừa hồi sinh, hoặc nguồn lá không chụp được).</summary>
+        NothingToUndo,
+        /// <summary>Không có Piece trên tay.</summary>
+        NoCurrentPiece,
+        /// <summary>Đổi lá: không có UP NEXT.</summary>
+        NoNextPiece,
+        /// <summary>Đổi lá / Joker: Piece trên tay hoặc UP NEXT là Piece hướng dẫn (có ô gợi ý).</summary>
+        TutorialPiece,
+        /// <summary>Đổi lá: khối đôi đổi lên tay sẽ không còn 2 ô trống kề nhau (đổi xong là thua ngay).</summary>
+        PairNoSpace,
+        /// <summary>Joker: Piece trên tay là khối đôi (spec 9 — nút mờ).</summary>
+        PairPiece,
+        /// <summary>Joker: lá trên tay đã là Joker.</summary>
+        AlreadyJoker,
+        /// <summary>Búa: bàn không có lá nào để đập.</summary>
+        NoCardOnBoard,
+        /// <summary>Búa: ô ngoài bàn / ô khóa.</summary>
+        InvalidCell,
+        /// <summary>Búa: ô trống.</summary>
+        EmptyCell,
+        /// <summary>Búa: không dùng lên Bom (spec 9 — bước E).</summary>
+        Bomb
+    }
+
+    /// <summary>
+    /// Bước D1 — luật 4 booster (spec 9). Booster KHÔNG phải 1 lượt (không đổi số lượt, không tính mục tiêu).
+    /// Chỉ dùng được khi ván đang chơi. Kho booster / giá coin / mở khóa theo level do App lo (D2).
+    /// <list type="bullet">
+    /// <item><b>Hoàn tác</b>: mỗi lần đặt lá thành công ghi 1 ảnh chụp ván (sau các booster đã dùng trong lượt đó) vào
+    /// ngăn xếp; mỗi lần dùng lùi 1 lượt, lùi liên tiếp được. Hồi sinh / bắt đầu ván xóa lịch sử.</item>
+    /// <item><b>Đổi lá</b>: Piece trên tay ↔ UP NEXT.</item>
+    /// <item><b>Búa</b>: xóa 1 lá trên bàn.</item>
+    /// <item><b>Joker</b>: lá đơn trên tay → Joker.</item>
+    /// </list>
+    /// </summary>
+    public sealed partial class GameSession
+    {
+        /// <summary>Số ảnh chụp tối đa giữ lại (ván Endless dài) — bỏ ảnh cũ nhất khi vượt.</summary>
+        public const int MaxUndoHistory = 100;
+
+        private readonly List<Snapshot> _history = new List<Snapshot>();
+
+        /// <summary>Số lượt còn lùi được bằng Hoàn tác.</summary>
+        public int UndoSteps => _history.Count;
+
+        /// <summary>Dùng được booster <paramref name="type"/> lúc này không (Búa: <paramref name="cell"/> = ô định đập;
+        /// bỏ trống = "có ô nào đập được không").</summary>
+        public BoosterDenyReason CanUse(BoosterType type, CellPos? cell = null)
+        {
+            GameState s = S;
+            if (s.Status != GameStatus.Playing) return BoosterDenyReason.NotPlaying;
+            switch (type)
+            {
+                case BoosterType.Undo:
+                    return _history.Count > 0 ? BoosterDenyReason.None : BoosterDenyReason.NothingToUndo;
+
+                case BoosterType.Swap:
+                    if (s.CurrentPiece == null) return BoosterDenyReason.NoCurrentPiece;
+                    if (s.NextPiece == null) return BoosterDenyReason.NoNextPiece;
+                    if (s.CurrentPiece.HasHint || s.NextPiece.HasHint) return BoosterDenyReason.TutorialPiece;
+                    if (s.NextPiece.IsPair && !s.Board.HasPairSlot()) return BoosterDenyReason.PairNoSpace;
+                    return BoosterDenyReason.None;
+
+                case BoosterType.Hammer:
+                    return cell.HasValue ? CheckHammerCell(s.Board, cell.Value) : AnyHammerTarget(s.Board);
+
+                case BoosterType.Joker:
+                    if (s.CurrentPiece == null) return BoosterDenyReason.NoCurrentPiece;
+                    if (s.CurrentPiece.IsPair) return BoosterDenyReason.PairPiece;
+                    if (s.CurrentPiece.First.IsJoker) return BoosterDenyReason.AlreadyJoker;
+                    if (s.CurrentPiece.HasHint) return BoosterDenyReason.TutorialPiece;
+                    return BoosterDenyReason.None;
+
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), type, null);
+            }
+        }
+
+        /// <summary>Hoàn tác 1 lượt. null (không đổi gì) nếu <see cref="CanUse"/> từ chối.</summary>
+        public UndoEvent UseUndo()
+        {
+            if (CanUse(BoosterType.Undo) != BoosterDenyReason.None) return null;
+            int turnBefore = S.Turn, scoreBefore = S.Score;
+            Snapshot snap = _history[_history.Count - 1];
+            _history.RemoveAt(_history.Count - 1);
+            ApplySnapshot(snap);
+            GameState s = S;
+            return new UndoEvent(turnBefore, s.Turn, scoreBefore, s.Score, s.CurrentPiece?.Clone(), s.NextPiece?.Clone(),
+                _history.Count);
+        }
+
+        /// <summary>Đổi Piece trên tay với UP NEXT. null (không đổi gì) nếu <see cref="CanUse"/> từ chối.</summary>
+        public SwapEvent UseSwap()
+        {
+            if (CanUse(BoosterType.Swap) != BoosterDenyReason.None) return null;
+            GameState s = S;
+            Piece current = s.CurrentPiece;
+            s.CurrentPiece = s.NextPiece;
+            s.NextPiece = current;
+            return new SwapEvent(s.CurrentPiece.Clone(), s.NextPiece.Clone());
+        }
+
+        /// <summary>Đập lá ở <paramref name="cell"/>. null (không đổi gì) nếu <see cref="CanUse"/> từ chối.</summary>
+        public HammerEvent UseHammer(CellPos cell)
+        {
+            if (CanUse(BoosterType.Hammer, cell) != BoosterDenyReason.None) return null;
+            Cell target = S.Board[cell];
+            Card card = target.Card;
+            target.Card = null;
+            return new HammerEvent(cell, card);
+        }
+
+        /// <summary>Biến lá đơn trên tay thành Joker. null (không đổi gì) nếu <see cref="CanUse"/> từ chối.</summary>
+        public JokerEvent UseJoker()
+        {
+            if (CanUse(BoosterType.Joker) != BoosterDenyReason.None) return null;
+            GameState s = S;
+            Card replaced = s.CurrentPiece.First;
+            s.CurrentPiece = Piece.Single(Card.CreateJoker());
+            return new JokerEvent(replaced.Clone(), s.CurrentPiece.Clone());
+        }
+
+        // ------------------------------------------------------------------ nội bộ
+
+        private static BoosterDenyReason CheckHammerCell(Board board, CellPos cell)
+        {
+            if (!board.InBounds(cell) || !board[cell].Exists) return BoosterDenyReason.InvalidCell;
+            Card card = board[cell].Card;
+            if (card == null) return BoosterDenyReason.EmptyCell;
+            if (card.BombCountdown.HasValue) return BoosterDenyReason.Bomb;
+            return BoosterDenyReason.None;
+        }
+
+        private static BoosterDenyReason AnyHammerTarget(Board board)
+        {
+            foreach (CellPos p in board.AllPositions())
+                if (CheckHammerCell(board, p) == BoosterDenyReason.None) return BoosterDenyReason.None;
+            return BoosterDenyReason.NoCardOnBoard;
+        }
+
+        /// <summary>
+        /// Ảnh chụp TRƯỚC lần đặt lá (gọi ngay trước khi resolve). null nếu nguồn lá không chụp được vị trí rút
+        /// (khi đó Hoàn tác sẽ rút sai lá → không ghi lịch sử).
+        /// </summary>
+        private Snapshot CaptureForUndo()
+        {
+            if (!(_pieceSource is IRestorablePieceSource deck)) return null;
+            object deckState = deck.CaptureState();
+            return deckState != null ? new Snapshot(S.Clone(), Seed, deckState) : null;
+        }
+
+        private void PushHistory(Snapshot snap)
+        {
+            if (snap == null) return;
+            _history.Add(snap);
+            if (_history.Count > MaxUndoHistory) _history.RemoveAt(0);
+        }
+
+        private void ClearHistory() => _history.Clear();
+    }
+}

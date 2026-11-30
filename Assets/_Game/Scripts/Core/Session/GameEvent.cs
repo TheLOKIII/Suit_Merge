@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 
 namespace SuitMerge.Core.Session
@@ -329,5 +330,93 @@ namespace SuitMerge.Core.Session
 
         public override string ToString() =>
             $"Revive {Reason} removed={RemovedCells.Count} added={AddedCards} split={SplitPair} current={CurrentPiece?.ToString() ?? "-"}";
+    }
+
+    /// <summary>Bước D1: đã dùng 1 booster (spec 9) — không phải 1 lượt. Lá / Piece trong event là bản sao.</summary>
+    public abstract class BoosterUsedEvent : GameEvent
+    {
+        public abstract BoosterType Booster { get; }
+    }
+
+    /// <summary>
+    /// Hoàn tác: ván quay về ngay trước lần đặt lá gần nhất (bàn, điểm, mục tiêu, lượt, lá trên tay, vị trí rút).
+    /// View dựng lại bàn / HUD từ GameSession.
+    /// </summary>
+    public sealed class UndoEvent : BoosterUsedEvent
+    {
+        public override BoosterType Booster => BoosterType.Undo;
+        /// <summary>Lượt trước / sau khi hoàn tác.</summary>
+        public int TurnBefore { get; }
+        public int TurnAfter { get; }
+        public int ScoreBefore { get; }
+        public int ScoreAfter { get; }
+        public Piece CurrentPiece { get; }
+        public Piece NextPiece { get; }
+        /// <summary>Số lần còn lùi được tiếp.</summary>
+        public int StepsLeft { get; }
+
+        public UndoEvent(int turnBefore, int turnAfter, int scoreBefore, int scoreAfter, Piece currentPiece, Piece nextPiece,
+            int stepsLeft)
+        {
+            TurnBefore = turnBefore;
+            TurnAfter = turnAfter;
+            ScoreBefore = scoreBefore;
+            ScoreAfter = scoreAfter;
+            CurrentPiece = currentPiece;
+            NextPiece = nextPiece;
+            StepsLeft = stepsLeft;
+        }
+
+        public override string ToString() => $"Undo turn {TurnBefore}→{TurnAfter} score {ScoreBefore}→{ScoreAfter} left={StepsLeft}";
+    }
+
+    /// <summary>Đổi lá: Piece trên tay ↔ UP NEXT (đơn ↔ đôi được, giữ hướng xoay).</summary>
+    public sealed class SwapEvent : BoosterUsedEvent
+    {
+        public override BoosterType Booster => BoosterType.Swap;
+        /// <summary>Piece trên tay + UP NEXT SAU khi đổi.</summary>
+        public Piece CurrentPiece { get; }
+        public Piece NextPiece { get; }
+
+        public SwapEvent(Piece currentPiece, Piece nextPiece)
+        {
+            CurrentPiece = currentPiece;
+            NextPiece = nextPiece;
+        }
+
+        public override string ToString() => $"Swap current={CurrentPiece} next={NextPiece}";
+    }
+
+    /// <summary>Búa: xóa 1 lá trên bàn — không điểm, không tính mục tiêu (blocker: bước E).</summary>
+    public sealed class HammerEvent : BoosterUsedEvent
+    {
+        public override BoosterType Booster => BoosterType.Hammer;
+        public CellPos Cell { get; }
+        public Card Card { get; }
+
+        public HammerEvent(CellPos cell, Card card)
+        {
+            Cell = cell;
+            Card = card;
+        }
+
+        public override string ToString() => $"Hammer {Card} @ {Cell}";
+    }
+
+    /// <summary>Joker: lá đơn trên tay thành Joker (khớp mọi rank, chất trung tính).</summary>
+    public sealed class JokerEvent : BoosterUsedEvent
+    {
+        public override BoosterType Booster => BoosterType.Joker;
+        /// <summary>Lá trên tay trước khi thành Joker.</summary>
+        public Card Replaced { get; }
+        public Piece CurrentPiece { get; }
+
+        public JokerEvent(Card replaced, Piece currentPiece)
+        {
+            Replaced = replaced;
+            CurrentPiece = currentPiece;
+        }
+
+        public override string ToString() => $"Joker {Replaced}→{CurrentPiece}";
     }
 }
