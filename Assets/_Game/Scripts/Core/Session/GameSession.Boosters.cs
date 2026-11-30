@@ -52,7 +52,8 @@ namespace SuitMerge.Core.Session
         /// <summary>Số ảnh chụp tối đa giữ lại (ván Endless dài) — bỏ ảnh cũ nhất khi vượt.</summary>
         public const int MaxUndoHistory = 100;
 
-        private readonly List<Snapshot> _history = new List<Snapshot>();
+        /// <summary>Ảnh chụp trước mỗi lượt + ô đã đặt lá ở lượt đó (bước D3: lá bay ngược từ đúng ô về tay).</summary>
+        private readonly List<(Snapshot snap, CellPos[] placed)> _history = new List<(Snapshot, CellPos[])>();
 
         /// <summary>Số lượt còn lùi được bằng Hoàn tác.</summary>
         public int UndoSteps => _history.Count;
@@ -95,12 +96,12 @@ namespace SuitMerge.Core.Session
         {
             if (CanUse(BoosterType.Undo) != BoosterDenyReason.None) return null;
             int turnBefore = S.Turn, scoreBefore = S.Score;
-            Snapshot snap = _history[_history.Count - 1];
+            (Snapshot snap, CellPos[] placed) = _history[_history.Count - 1];
             _history.RemoveAt(_history.Count - 1);
             ApplySnapshot(snap);
             GameState s = S;
             return new UndoEvent(turnBefore, s.Turn, scoreBefore, s.Score, s.CurrentPiece?.Clone(), s.NextPiece?.Clone(),
-                _history.Count);
+                _history.Count, placed);
         }
 
         /// <summary>Đổi Piece trên tay với UP NEXT. null (không đổi gì) nếu <see cref="CanUse"/> từ chối.</summary>
@@ -163,10 +164,11 @@ namespace SuitMerge.Core.Session
             return deckState != null ? new Snapshot(S.Clone(), Seed, deckState) : null;
         }
 
-        private void PushHistory(Snapshot snap)
+        /// <param name="placed">Ô lá ① (và ô lá ② của khối đôi) vừa đặt.</param>
+        private void PushHistory(Snapshot snap, CellPos first, CellPos? second)
         {
             if (snap == null) return;
-            _history.Add(snap);
+            _history.Add((snap, second.HasValue ? new[] { first, second.Value } : new[] { first }));
             if (_history.Count > MaxUndoHistory) _history.RemoveAt(0);
         }
 

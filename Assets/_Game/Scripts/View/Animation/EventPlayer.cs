@@ -66,6 +66,8 @@ namespace SuitMerge.View.Animation
         [SerializeField] private float scoreCountDuration = 0.3f;
         [SerializeField] private float drawDuration = 0.2f;
         [SerializeField] private float gameOverDelay = 0.35f;
+        [Tooltip("Bước D3: lá bay khi Hoàn tác / Đổi lá.")]
+        [SerializeField] private float boosterFlyDuration = 0.3f;
 
         [Header("Lượt chơi (Animation phần 3)")]
         [Tooltip("Độ cong đường bay của lá khi merge (0 = thẳng).")]
@@ -638,6 +640,174 @@ namespace SuitMerge.View.Animation
                 if (levelHud != null) levelHud.TakeFromDeck(revive.NextPiece?.Count ?? 0);
             }
         }
+
+        // ------------------------------------------------------------------ Booster (bước D3)
+
+        /// <summary>
+        /// Bước D3 — Hoàn tác: lá trên tay (rút sau lượt đó) bay lại ô KẾ TIẾP; lá do lượt đó sinh ra mờ đi + co lại;
+        /// lá vừa đặt bay ngược từ ô về tay; lá bị ghép / ♠ dọn mất hiện lại tại chỗ; điểm đếm lùi, BỘ BÀI về số cũ.
+        /// Gọi SAU khi Core đã hoàn tác (<paramref name="after"/> = bàn mới), TRƯỚC khi vẽ lại. Chạm = tua nhanh.
+        /// </summary>
+        /// <param name="before">Bản sao bàn đang hiển thị (trước khi hoàn tác).</param>
+        /// <param name="handBefore">Piece đang trên tay trước khi hoàn tác.</param>
+        /// <param name="deckAfter">Số BỘ BÀI sau khi hoàn tác (Level); âm = không có.</param>
+        public IEnumerator PlayUndo(UndoEvent undo, Core.Model.Board before, Core.Model.Board after, Piece handBefore, int deckAfter, int savedBest)
+        {
+            IsPlaying = true;
+            if (fastForwardCatcher != null) fastForwardCatcher.SetActive(true);
+            AudioService.Play(SfxId.BoosterUndo, vary: false);
+            float d = Scaled(boosterFlyDuration);
+            Piece piece = undo.CurrentPiece;
+
+            // 1. Tay → KẾ TIẾP
+            hudView.SetNext((Piece)null);
+            if (handBefore != null)
+            {
+                float size = handView.CardSizeFor(handBefore);
+                float endScale = size > 0f ? hudView.NextCardRect.rect.width / size : 0.5f;
+                for (int i = 0; i < handBefore.Count; i++)
+                {
+                    Card card = handBefore.Cards[i];
+                    int slot = ReferenceEquals(card, handBefore.First) ? 0 : 1;
+                    Vector3 from = handView.HomeCardCenterWorld(handBefore, i);
+                    StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, hudView.NextCardCenterWorld(slot), 1f, endScale, d, 0f));
+                }
+            }
+            handView.SetCurrent((Piece)null);
+
+            // 2. Ô khác nhau giữa trước / sau
+            var placedCard = new Dictionary<CellPos, Card>();
+            if (piece != null)
+                for (int slot = 0; slot < piece.Count && slot < undo.PlacedCells.Count; slot++)
+                    placedCard[undo.PlacedCells[slot]] = slot == 0 ? piece.First : piece.Second;
+            var restored = new List<(CellView cell, Card card)>();
+            foreach (CellPos p in after.AllPositions())
+            {
+                Card was = before.GetCard(p), now = after.GetCard(p);
+                if (SameCard(was, now)) continue;
+                CellView cell = boardView.GetCell(p);
+                if (cell == null) continue;
+                if (was != null)
+                {
+                    bool isPlacedCard = placedCard.TryGetValue(p, out Card pc) && SameCard(was, pc);
+                    if (!isPlacedCard) StartCoroutine(FadeShrink(SpawnCard(was, cell.CenterWorld, CellSize(p), false), d));
+                    cell.ShowCard(null);
+                }
+                if (now != null) restored.Add((cell, now));
+            }
+
+            // 3. Lá vừa đặt: ô → tay
+            if (piece != null)
+            {
+                float toSize = handView.CardSizeFor(piece);
+                for (int i = 0; i < piece.Count; i++)
+                {
+                    Card card = piece.Cards[i];
+                    int slot = ReferenceEquals(card, piece.First) ? 0 : 1;
+                    if (slot >= undo.PlacedCells.Count) continue;
+                    CellPos at = undo.PlacedCells[slot];
+                    CellView cell = boardView.GetCell(at);
+                    Vector3 from = cell != null ? cell.CenterWorld : handView.HomeCenterWorld;
+                    float fromScale = toSize > 0f ? CellSize(at) / toSize : 1f;
+                    StartCoroutine(FlyCard(SpawnCard(card, from, toSize, true), from, handView.HomeCardCenterWorld(piece, i),
+                        fromScale, 1f, d, 0.25f));
+                }
+            }
+
+            hudView.AnimateScore(undo.ScoreBefore, undo.ScoreAfter, Scaled(scoreCountDuration), savedBest);
+            if (levelHud != null && deckAfter >= 0) levelHud.SetDeck(deckAfter, animate: true);
+            yield return Tween.Delay(d);
+
+            // 4. Lá hiện lại + tay + KẾ TIẾP
+            foreach ((CellView cell, Card card) in restored)
+            {
+                cell.ShowCard(card);
+                Transform t = cell.CardView.transform;
+                StartCoroutine(Tween.Scale(t, Vector3.one * 0.3f, Vector3.one, Scaled(createPopDuration), Ease.OutBack));
+            }
+            handView.SetCurrent(piece);
+            yield return hudView.PopNext(undo.NextPiece, Scaled(drawDuration));
+            foreach ((CellView cell, Card _) in restored)
+                if (cell != null) cell.CardView.transform.localScale = Vector3.one;
+            EndPlaying();
+        }
+
+        /// <summary>
+        /// Bước D3 — Đổi lá: Piece trên tay bay vòng lên ô KẾ TIẾP, Piece KẾ TIẾP bay vòng xuống tay (2 đường cong ngược nhau).
+        /// </summary>
+        public IEnumerator PlaySwap(SwapEvent swap, Piece oldCurrent)
+        {
+            IsPlaying = true;
+            if (fastForwardCatcher != null) fastForwardCatcher.SetActive(true);
+            AudioService.Play(SfxId.BoosterSwap, vary: false);
+            float d = Scaled(boosterFlyDuration * 1.2f);
+            handView.SetCurrent((Piece)null);
+            hudView.SetNext((Piece)null);
+
+            if (oldCurrent != null)
+            {
+                float size = handView.CardSizeFor(oldCurrent);
+                float endScale = size > 0f ? hudView.NextCardRect.rect.width / size : 0.5f;
+                for (int i = 0; i < oldCurrent.Count; i++)
+                {
+                    Card card = oldCurrent.Cards[i];
+                    int slot = ReferenceEquals(card, oldCurrent.First) ? 0 : 1;
+                    Vector3 from = handView.HomeCardCenterWorld(oldCurrent, i);
+                    StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, hudView.NextCardCenterWorld(slot), 1f, endScale, d, 0.35f));
+                }
+            }
+            Piece newCurrent = swap.CurrentPiece;
+            if (newCurrent != null)
+            {
+                float size = handView.CardSizeFor(newCurrent);
+                float startScale = size > 0f ? hudView.NextCardRect.rect.width / size : 0.5f;
+                for (int i = 0; i < newCurrent.Count; i++)
+                {
+                    Card card = newCurrent.Cards[i];
+                    int slot = ReferenceEquals(card, newCurrent.First) ? 0 : 1;
+                    Vector3 from = hudView.NextCardCenterWorld(slot);
+                    StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, handView.HomeCardCenterWorld(newCurrent, i),
+                        startScale, 1f, d, -0.35f));
+                }
+            }
+            yield return Tween.Delay(d);
+            handView.SetCurrent(newCurrent);
+            hudView.SetNext(swap.NextPiece);
+            EndPlaying();
+        }
+
+        /// <summary>Bay theo đường cong (cong = tỉ lệ độ lệch so với quãng đường, dấu = phía cong) rồi tự huỷ.</summary>
+        private IEnumerator FlyCard(CardView flyer, Vector3 from, Vector3 to, float fromScale, float toScale, float duration, float curve)
+        {
+            Transform t = flyer.transform;
+            Vector3 mid = (from + to) * 0.5f;
+            Vector3 dir = to - from;
+            Vector3 control = mid + new Vector3(-dir.y, dir.x, 0f) * curve;
+            yield return Tween.Run(duration, k =>
+            {
+                if (t == null) return;
+                t.position = Tween.Bezier(from, control, to, k);
+                t.localScale = Vector3.one * Mathf.LerpUnclamped(fromScale, toScale, k);
+            }, Ease.OutCubic);
+            if (flyer != null) Despawn(flyer.gameObject);
+        }
+
+        /// <summary>Mờ đi + co lại rồi tự huỷ.</summary>
+        private IEnumerator FadeShrink(CardView flyer, float duration)
+        {
+            var group = flyer.gameObject.AddComponent<CanvasGroup>();
+            Transform t = flyer.transform;
+            yield return Tween.Run(duration, k =>
+            {
+                if (t == null) return;
+                group.alpha = 1f - k;
+                t.localScale = Vector3.one * Mathf.Lerp(1f, 0.6f, k);
+            }, Ease.OutQuad);
+            if (flyer != null) Despawn(flyer.gameObject);
+        }
+
+        private static bool SameCard(Card a, Card b) =>
+            a == null ? b == null : b != null && a.ToString() == b.ToString() && a.FaceDown == b.FaceDown && a.IceLayers == b.IceLayers;
 
         // ------------------------------------------------------------------ Từng sự kiện
 

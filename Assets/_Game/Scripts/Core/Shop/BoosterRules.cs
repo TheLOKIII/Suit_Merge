@@ -84,6 +84,21 @@ namespace SuitMerge.Core.Shop
             return true;
         }
 
+        // ------------------------------------------------------------------ Bước D3: mở khoá booster (Figma 28)
+
+        /// <summary>
+        /// Quà khi mở khoá lần đầu (quyết định 30/11): Hoàn tác ×3 (spec: L4 tặng 3), Đổi lá ×1 (Figma 28).
+        /// Búa / Joker: tạm ×1 — chốt ở bước D4.
+        /// </summary>
+        public static int UnlockGift(BoosterType type) => type == BoosterType.Undo ? 3 : 1;
+
+        /// <summary>
+        /// Vào level <paramref name="levelId"/>: có hiện popup MỞ KHÓA + tặng quà booster này không. Chỉ 1 lần
+        /// (<paramref name="alreadySeen"/>); level ≥ màn mở (người chơi đã đi quá màn mở trước khi có bản này vẫn nhận).
+        /// </summary>
+        public static bool ShouldOfferUnlock(BoosterType type, int levelId, bool alreadySeen) =>
+            !alreadySeen && levelId >= ShopCatalog.BoosterUnlockLevel(type);
+
         /// <summary>Còn thiếu bao nhiêu coin để mua 1 lượt (0 = đủ) — popup 29.</summary>
         public static int Shortfall(int coins, BoosterType type) => Math.Max(0, ShopCatalog.BoosterPrice(type) - Math.Max(0, coins));
     }

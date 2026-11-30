@@ -75,8 +75,32 @@ namespace SuitMerge.View.Boosters
             }
         }
 
+        /// <summary>Bước D3: ô mời bấm (null = tắt hết).</summary>
+        public void SetPulse(BoosterType? type)
+        {
+            for (int i = 0; i < tiles.Length; i++)
+                if (tiles[i] != null) tiles[i].SetPulse(type.HasValue && (int)type.Value == i);
+        }
+
+        /// <summary>Tâm ô (toạ độ thế giới) — bàn tay chỉ vào.</summary>
+        public Vector3 TileCenterWorld(BoosterType type)
+        {
+            BoosterTileView t = Tile(type);
+            return t != null ? t.Rect.TransformPoint(t.Rect.rect.center) : transform.position;
+        }
+
+        /// <summary>Tâm cạnh trên của ô (bàn tay bắt đầu từ phía trên).</summary>
+        public Vector3 TileTopWorld(BoosterType type)
+        {
+            BoosterTileView t = Tile(type);
+            return t != null ? t.Rect.TransformPoint(new Vector2(t.Rect.rect.center.x, t.Rect.rect.yMax + t.Rect.rect.height)) : transform.position;
+        }
+
         /// <summary>Bong bóng nhỏ trên ô <paramref name="type"/>, tự tắt sau vài giây.</summary>
-        public void ShowBubble(BoosterType type, string text)
+        public void ShowBubble(BoosterType type, string text) => ShowBubble(type, text, bubbleSeconds);
+
+        /// <param name="seconds">Bước D3: gợi ý L4 giữ lâu hơn.</param>
+        public void ShowBubble(BoosterType type, string text, float seconds)
         {
             BoosterTileView tile = Tile(type);
             if (bubble == null || tile == null || !isActiveAndEnabled) return;
@@ -92,10 +116,10 @@ namespace SuitMerge.View.Boosters
             p.x = Mathf.Clamp(p.x, Mathf.Min(min, max), Mathf.Max(min, max));
             bubble.anchoredPosition = p;
             if (_bubble != null) StopCoroutine(_bubble);
-            _bubble = StartCoroutine(BubbleRoutine());
+            _bubble = StartCoroutine(BubbleRoutine(seconds));
         }
 
-        private IEnumerator BubbleRoutine()
+        private IEnumerator BubbleRoutine(float seconds)
         {
             bubble.gameObject.SetActive(true);
             bubble.SetAsLastSibling();
@@ -105,7 +129,7 @@ namespace SuitMerge.View.Boosters
                 yield return null;
             }
             bubbleGroup.alpha = 1f;
-            yield return new WaitForSecondsRealtime(bubbleSeconds);
+            yield return new WaitForSecondsRealtime(seconds);
             for (float t = 0f; t < 0.25f; t += Time.unscaledDeltaTime)
             {
                 bubbleGroup.alpha = 1f - t / 0.25f;

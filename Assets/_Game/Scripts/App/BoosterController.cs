@@ -27,6 +27,18 @@ namespace SuitMerge.App
         [SerializeField] private BoosterOutPopup outPopup;
         [SerializeField] private BoosterDeniedPopup deniedPopup;
         [SerializeField] private BoosterNoCoinPopup noCoinPopup;
+        [Header("Bước D3 — Figma 28 / 37–38")]
+        [SerializeField] private BoosterUnlockPopup unlockPopup;
+        [SerializeField] private BoosterGuidePopup guidePopup;
+
+        /// <summary>Bước D3: popup MỞ KHÓA booster đóng (true = DÙNG THỬ NGAY).</summary>
+        public event System.Action<BoosterType, bool> UnlockClosed;
+        /// <summary>Bước D3: ô booster đang được bàn tay chỉ vào đổi.</summary>
+        public event System.Action PointingChanged;
+
+        /// <summary>Bước D3: ô đang mời bấm (bàn tay + nhịp phóng to); null = không.</summary>
+        public BoosterType? Pointing { get; private set; }
+        private bool _pointUntilUsed;
 
         private void OnEnable()
         {
@@ -42,6 +54,8 @@ namespace SuitMerge.App
                 noCoinPopup.BuyCoinsClicked += OnBuyCoins;
                 noCoinPopup.Closed += OnPopupClosed;
             }
+            if (unlockPopup != null) unlockPopup.Closed += OnUnlockClosed;
+            if (guidePopup != null) guidePopup.Closed += OnGuideClosed;
             SaveData.Changed += Refresh;
             Loc.Changed += Refresh;
         }
@@ -60,6 +74,8 @@ namespace SuitMerge.App
                 noCoinPopup.BuyCoinsClicked -= OnBuyCoins;
                 noCoinPopup.Closed -= OnPopupClosed;
             }
+            if (unlockPopup != null) unlockPopup.Closed -= OnUnlockClosed;
+            if (guidePopup != null) guidePopup.Closed -= OnGuideClosed;
             SaveData.Changed -= Refresh;
             Loc.Changed -= Refresh;
         }
@@ -76,7 +92,8 @@ namespace SuitMerge.App
 
         public bool AnyPopupShown =>
             (outPopup != null && outPopup.IsShown) || (deniedPopup != null && deniedPopup.IsShown) ||
-            (noCoinPopup != null && noCoinPopup.IsShown);
+            (noCoinPopup != null && noCoinPopup.IsShown) || (guidePopup != null && guidePopup.IsShown) ||
+            (unlockPopup != null && unlockPopup.IsShown);
 
         public void ApplySkin(GameSkin skin)
         {
@@ -103,7 +120,78 @@ namespace SuitMerge.App
             if (outPopup != null) outPopup.HideImmediate();
             if (deniedPopup != null) deniedPopup.HideImmediate();
             if (noCoinPopup != null) noCoinPopup.HideImmediate();
+            if (unlockPopup != null) unlockPopup.HideImmediate();
+            if (guidePopup != null) guidePopup.HideImmediate();
             if (bar != null) bar.HideBubble();
+            PointAt(null);
+        }
+
+        // ------------------------------------------------------------------ Bước D3: mở khoá + bàn tay chỉ ô
+
+        /// <summary>Booster (đã có cách dùng) vừa tới màn mở khoá mà chưa nhận popup MỞ KHÓA + quà — theo thứ tự.</summary>
+        public System.Collections.Generic.List<BoosterType> PendingUnlocks(int levelId)
+        {
+            var list = new System.Collections.Generic.List<BoosterType>();
+            if (unlockPopup == null || game.BoosterContext != BoosterContext.Level) return list;
+            for (int i = 0; i < 4; i++)
+            {
+                var type = (BoosterType)i;
+                if (IsPlayable(type) && BoosterRules.ShouldOfferUnlock(type, levelId, SaveData.BoosterUnlockSeen(type))) list.Add(type);
+            }
+            return list;
+        }
+
+        /// <summary>Popup MỞ KHÓA (Figma 28): cộng quà + đánh dấu ngay khi hiện (thoát giữa chừng cũng không nhận lại).</summary>
+        public void ShowUnlock(BoosterType type, int levelId)
+        {
+            int gift = BoosterRules.UnlockGift(type);
+            Wallet wallet = SaveData.LoadWallet();
+            wallet.SetBooster(type, wallet.Booster(type) + gift);
+            SaveData.SetBoosterUnlockSeen(type, true);
+            SaveData.StoreWallet(wallet);
+            Debug.Log($"[Suit Merge] MỞ KHÓA {type} ở màn {levelId} — quà ×{gift} (kho {wallet.Booster(type)})");
+            AudioService.Play(SfxId.Unlock, vary: false);
+            unlockPopup.Show(type, levelId, gift);
+        }
+
+        private void OnUnlockClosed(BoosterType type, bool tryNow)
+        {
+            if (tryNow) PointAt(type, untilUsed: true);
+            UnlockClosed?.Invoke(type, tryNow);
+        }
+
+        /// <summary>Bàn tay chỉ + ô nhịp phóng to. <paramref name="untilUsed"/> = giữ tới khi dùng (DÙNG THỬ NGAY);
+        /// false = tắt khi người chơi đặt lá tiếp (gợi ý L4).</summary>
+        public void PointAt(BoosterType? type, bool untilUsed = false)
+        {
+            Pointing = type;
+            _pointUntilUsed = untilUsed;
+            if (bar != null) bar.SetPulse(type);
+            PointingChanged?.Invoke();
+        }
+
+        /// <summary>GameBootstrap gọi sau mỗi lượt đặt lá: gợi ý 1 lượt thì tắt.</summary>
+        public void OnTurnPlayed()
+        {
+            if (Pointing.HasValue && !_pointUntilUsed) PointAt(null);
+        }
+
+        public Vector3 TileCenterWorld(BoosterType type) => bar != null ? bar.TileCenterWorld(type) : Vector3.zero;
+        public Vector3 TileTopWorld(BoosterType type) => bar != null ? bar.TileTopWorld(type) : Vector3.zero;
+
+        /// <summary>Gợi ý L4 lượt 5 (spec 12.4): bong bóng giữ lâu + bàn tay chỉ ô (tắt khi đặt lá tiếp / bấm ô).</summary>
+        public void ShowHint(BoosterType type, string text)
+        {
+            if (bar != null) bar.ShowBubble(type, text, 4f);
+            PointAt(type, untilUsed: false);
+        }
+
+        /// <summary>Lần đầu bấm 1 booster → popup hướng dẫn (Figma 37–40); ĐÃ HIỂU → bấm tiếp như thường.</summary>
+        private void OnGuideClosed(BoosterType type)
+        {
+            SaveData.SetBoosterGuideSeen(type, true);
+            game.SetBoosterModal(false);
+            OnTileClicked(type);
         }
 
         // ------------------------------------------------------------------ bấm ô
@@ -119,6 +207,13 @@ namespace SuitMerge.App
             {
                 AudioService.Play(SfxId.Button);
                 bar.ShowBubble(type, Loc.Get("booster.coming_soon"));
+                return;
+            }
+            if (unlocked && guidePopup != null && !SaveData.BoosterGuideSeen(type)) // bước D3: lần đầu bấm → hướng dẫn
+            {
+                AudioService.Play(SfxId.Button);
+                OpenPopup();
+                guidePopup.Show(type, ShopCatalog.BoosterUnlockLevel(type));
                 return;
             }
 
@@ -142,10 +237,12 @@ namespace SuitMerge.App
                     break;
 
                 case BoosterTapAction.Use:
+                    if (Pointing == type) PointAt(null);
                     Use(type);
                     break;
 
                 case BoosterTapAction.OfferBuy:
+                    if (Pointing == type) PointAt(null);
                     OpenPopup();
                     outPopup.Show(type, ShopCatalog.BoosterPrice(type), SaveData.Coins);
                     break;

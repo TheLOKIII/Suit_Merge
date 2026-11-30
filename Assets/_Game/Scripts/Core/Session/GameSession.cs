@@ -113,9 +113,10 @@ namespace SuitMerge.Core.Session
                 return TurnResult.Rejected(PlaceRejectReason.GameNotPlaying);
 
             Snapshot before = CaptureForUndo(); // bước D1: lịch sử Hoàn tác (chụp sau booster của lượt này)
-            TurnResult result = _turnResolver.PlacePiece(s, s.CurrentPiece, first, SecondCellOf(s.CurrentPiece, first, second));
+            CellPos? secondCell = SecondCellOf(s.CurrentPiece, first, second);
+            TurnResult result = _turnResolver.PlacePiece(s, s.CurrentPiece, first, secondCell);
             if (!result.Accepted) return result;
-            PushHistory(before);
+            PushHistory(before, first, secondCell);
 
             var events = new List<GameEvent>(result.Events);
 
