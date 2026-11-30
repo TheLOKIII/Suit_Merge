@@ -79,15 +79,36 @@
     {
       "turn": 1,
       "text": {
-        "vi": "Ghép 3 lá giống nhau!",
-        "en": "Match 3 same cards!"
+        "vi": "Ghép 3 lá giống nhau! Kéo lá trên tay vào ô sáng.",
+        "en": "Match 3 same cards! Drag the card in your hand to the glowing cell."
       },
-      "handPointer": [
-        0,
-        2
-      ]
+      "handPointer": [0, 2],
+      "focus": [[0, 0], [0, 2]],
+      "focusHand": true,
+      "path": true
+    },
+    {
+      "turn": 2,
+      "text": {
+        "vi": "Đặt lá 3 vào giữa hai lá 3 → 3 lá cùng hạng ghép thành một lá 4.",
+        "en": "Put the 3 between the two 3s → 3 cards of the same rank merge into a 4."
+      },
+      "handPointer": [1, 2],
+      "focus": [[0, 2], [2, 2]],
+      "focusHand": true
+    },
+    {
+      "turn": 3,
+      "text": {
+        "vi": "Mục tiêu màn: tạo 2 lá 4. Xong mục tiêu là thắng!",
+        "en": "Level goal: make two 4s. Finish the goal to win!"
+      },
+      "focus": [[1, 2], [1, 2]],
+      "focusGoal": true,
+      "tapToContinue": true
     }
   ],
+  "tutorialOnce": true,
   "reward": {
     "coins": 20,
     "chest": false

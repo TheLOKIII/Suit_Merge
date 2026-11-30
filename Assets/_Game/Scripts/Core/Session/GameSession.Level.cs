@@ -26,10 +26,11 @@ namespace SuitMerge.Core.Session
         /// Ván Level mới: bàn dựng mới từ file, deck = script rồi random có seed, mở đúng các chất của level.
         /// Gọi lại để chơi lại từ đầu (cùng dãy lá).
         /// </summary>
-        public void StartLevel(LevelData level)
+        /// <param name="hints">Bước C2: false = bỏ ô gợi ý trong deck (thả vào ô nào cũng được) — dãy lá giữ nguyên.</param>
+        public void StartLevel(LevelData level, bool hints = true)
         {
             if (level == null) throw new ArgumentNullException(nameof(level));
-            Start(level.CreateBoard(), new LevelDeck(level.Deck), GameMode.Level, level.EnabledSuitEffects);
+            Start(level.CreateBoard(), new LevelDeck(level.Deck, hints), GameMode.Level, level.EnabledSuitEffects);
             CurrentLevel = level;
             foreach (GoalData goal in level.Goals) _state.Goals.Add(new GoalProgress(goal));
         }

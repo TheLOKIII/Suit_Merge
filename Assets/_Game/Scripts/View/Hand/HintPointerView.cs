@@ -14,13 +14,14 @@ namespace SuitMerge.View.Hand
     public class HintPointerView : MonoBehaviour
     {
         private static readonly Color TutorialColor = new Color32(0xF6, 0xD4, 0x77, 0xFF);
-        private static readonly Vector2 FingerTip = new Vector2(51f / 120f, 1f - 8f / 149f); // pivot của ảnh
 
         [SerializeField] private RectTransform hand;
         [Tooltip("Dòng chữ dưới lá trên tay (có LocalizedLabel \"hud.drag_hint\").")]
         [SerializeField] private TextMeshProUGUI caption;
         [SerializeField] private float moveDuration = 0.9f;
         [SerializeField] private float pauseDuration = 0.45f;
+        [Tooltip("Điểm chạm = đầu ngón trỏ, tính theo tỉ lệ ảnh (pivot). Ảnh cũ 120×149: (51, 8). Bước C2 ảnh Velvet 480×596: (94, 103).")]
+        [SerializeField] private Vector2 fingerTip = new Vector2(51f / 120f, 1f - 8f / 149f);
 
         private Coroutine _loop;
         private Color _captionColor = Color.white;
@@ -30,7 +31,7 @@ namespace SuitMerge.View.Hand
         {
             if (hand != null)
             {
-                hand.pivot = FingerTip;
+                hand.pivot = fingerTip;
                 hand.gameObject.SetActive(false);
             }
         }

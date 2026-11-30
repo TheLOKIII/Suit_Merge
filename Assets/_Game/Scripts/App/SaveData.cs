@@ -258,6 +258,19 @@ namespace SuitMerge.App
             }
         }
 
+        // ------------------------------------------------------------------ Bước C2: hướng dẫn lần đầu
+
+        private const string TutorialKeyPrefix = "suitmerge.tutorial.seen.";
+
+        /// <summary>Đã xem xong hướng dẫn "chỉ lần đầu" của level <paramref name="levelId"/> (L1: 3 bước Figma 65–67).</summary>
+        public static bool TutorialSeen(int levelId) => PlayerPrefs.GetInt(TutorialKeyPrefix + levelId, 0) == 1;
+
+        public static void SetTutorialSeen(int levelId, bool seen)
+        {
+            PlayerPrefs.SetInt(TutorialKeyPrefix + levelId, seen ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
         private static void SetFlag(string key, bool value)
         {
             PlayerPrefs.SetInt(key, value ? 1 : 0);

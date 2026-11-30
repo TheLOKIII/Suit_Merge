@@ -36,7 +36,7 @@ namespace SuitMerge.Core.Level
         private const double Epsilon = 1e-6;
 
         private static readonly string[] RootKeys =
-            { "id", "phase", "type", "difficulty", "goals", "enabledSuitEffects", "unlockedBoosters", "board", "deck", "tutorial", "reward" };
+            { "id", "phase", "type", "difficulty", "goals", "enabledSuitEffects", "unlockedBoosters", "board", "deck", "tutorial", "tutorialOnce", "reward" };
 
         public static LevelLoadResult Load(string json, string fileName = null)
         {
@@ -80,6 +80,7 @@ namespace SuitMerge.Core.Level
             level.Goals = ReadGoals(root, level, ctx);
             level.Deck = ReadDeck(root, board, ctx);
             level.Tutorial = ReadTutorial(root, board, ctx);
+            level.TutorialOnce = ReadBool(root, "tutorialOnce", "tutorialOnce", ctx);
             level.Reward = ReadReward(root, ctx);
 
             CrossCheck(level, ctx);
@@ -541,12 +542,30 @@ namespace SuitMerge.Core.Level
                     ctx.Error($"{path}: phải là object {{ \"turn\": 1, \"text\": {{ \"vi\": \"...\", \"en\": \"...\" }} }}");
                     continue;
                 }
-                ctx.CheckKeys(obj, path, "turn", "text", "handPointer");
+                ctx.CheckKeys(obj, path, "turn", "text", "handPointer", "focus", "focusHand", "focusGoal", "path", "tapToContinue");
                 var step = new TutorialStep { Turn = ctx.Int(obj, "turn", path, required: true, min: 1) ?? 0 };
                 step.Text = ReadText(obj, path, ctx);
                 if (obj.TryGetValue("handPointer", out object hp) && hp != null &&
                     TryReadCell(hp, path + ".handPointer", board, ctx, out CellPos cell))
                     step.HandPointer = cell;
+                if (obj.TryGetValue("focus", out object focus) && focus != null)
+                {
+                    if (focus is List<object> corners && corners.Count == 2
+                        && TryReadCell(corners[0], path + ".focus[0]", board, ctx, out CellPos a)
+                        & TryReadCell(corners[1], path + ".focus[1]", board, ctx, out CellPos b))
+                    {
+                        step.FocusFrom = a;
+                        step.FocusTo = b;
+                    }
+                    else if (!(focus is List<object> c2) || c2.Count != 2)
+                        ctx.Error($"{path}.focus: phải là 2 ô góc [[hàng, cột], [hàng, cột]]");
+                }
+                step.FocusHand = ReadBool(obj, "focusHand", path + ".focusHand", ctx);
+                step.FocusGoal = ReadBool(obj, "focusGoal", path + ".focusGoal", ctx);
+                step.Path = ReadBool(obj, "path", path + ".path", ctx);
+                step.TapToContinue = ReadBool(obj, "tapToContinue", path + ".tapToContinue", ctx);
+                if (step.Path && !step.HandPointer.HasValue)
+                    ctx.Error($"{path}.path: cần \"handPointer\" (đường nét đứt đi tới ô bàn tay chỉ)");
                 steps.Add(step);
             }
             return steps;
@@ -608,6 +627,15 @@ namespace SuitMerge.Core.Level
         }
 
         // ------------------------------------------------------------------ Tiện ích đọc giá trị
+
+        /// <summary>Trường true / false không bắt buộc (thiếu = false).</summary>
+        private static bool ReadBool(Dictionary<string, object> obj, string key, string path, Context ctx)
+        {
+            if (!obj.TryGetValue(key, out object raw) || raw == null) return false;
+            if (raw is bool b) return b;
+            ctx.Error($"{path}: {Show(raw)} phải là true hoặc false");
+            return false;
+        }
 
         private static bool TryReadCell(object raw, string path, Board board, Context ctx, out CellPos cell)
         {

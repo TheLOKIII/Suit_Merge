@@ -5,12 +5,12 @@ using UnityEngine;
 namespace SuitMerge.EditorTools
 {
     /// <summary>
-    /// Bước B5 (29/11): chạy lần lượt B1 → B2 → B3 → K1 (Loading + Home, gồm Cài đặt B4) → K2 (Cửa hàng) → K3 (Bộ sưu tập + Theme) → C1 (Hồi sinh) → Âm thanh v2 bằng 1 lần bấm (dùng sau "Cập nhật scene Game",
+    /// Bước B5 (29/11): chạy lần lượt B1 → B2 → B3 → K1 (Loading + Home, gồm Cài đặt B4) → K2 (Cửa hàng) → K3 (Bộ sưu tập + Theme) → C1 (Hồi sinh) → C2 (Hướng dẫn) → Âm thanh v2 bằng 1 lần bấm (dùng sau "Cập nhật scene Game",
     /// vì menu đó gán lại giao diện cũ). Bước nào lỗi thì dừng và báo tên bước; chi tiết lỗi ở Console.
     /// </summary>
     public static class VelvetAllBuilder
     {
-        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, C1, âm thanh)", priority = 39)]
+        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, C1, C2, âm thanh)", priority = 39)]
         public static void Apply()
         {
             if (EditorApplication.isPlaying)
@@ -27,6 +27,7 @@ namespace SuitMerge.EditorTools
                 ("K2 · Cửa hàng", VelvetK2Builder.Apply),
                 ("K3 · Bộ sưu tập + Theme", VelvetK3Builder.Apply),
                 ("C1 · Hồi sinh", VelvetC1Builder.Apply),
+                ("C2 · Hướng dẫn lần đầu", VelvetC2Builder.Apply),
                 ("Âm thanh v2", VelvetAudioBuilder.Apply),
             };
             VelvetPopupKit.Batch = true;
@@ -40,8 +41,8 @@ namespace SuitMerge.EditorTools
                     EditorUtility.DisplayDialog("Velvet", $"Lỗi ở bước {name} — các bước sau chưa chạy.\nChi tiết xem Console.", "OK");
                     return;
                 }
-                Debug.Log("[Velvet] Đã dựng lại tất cả B1 → B3, K1, K2, K3, C1, âm thanh v2.");
-                EditorUtility.DisplayDialog("Velvet", "Đã dựng lại B1 → B3 (màn chơi, popup trong trận, màn kết quả), K1 (Loading + Home + Cài đặt), K2 (Cửa hàng), K3 (Bộ sưu tập), C1 (Hồi sinh) và gắn âm thanh v2.\nMở scene Loading rồi bấm Play để thử. Chi tiết xem Console.", "OK");
+                Debug.Log("[Velvet] Đã dựng lại tất cả B1 → B3, K1, K2, K3, C1, C2, âm thanh v2.");
+                EditorUtility.DisplayDialog("Velvet", "Đã dựng lại B1 → B3 (màn chơi, popup trong trận, màn kết quả), K1 (Loading + Home + Cài đặt), K2 (Cửa hàng), K3 (Bộ sưu tập), C1 (Hồi sinh), C2 (Hướng dẫn) và gắn âm thanh v2.\nMở scene Loading rồi bấm Play để thử. Chi tiết xem Console.", "OK");
             }
             finally
             {
