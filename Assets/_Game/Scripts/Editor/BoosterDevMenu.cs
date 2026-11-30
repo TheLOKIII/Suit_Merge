@@ -56,6 +56,29 @@ namespace SuitMerge.EditorTools
             return true;
         }
 
+        [MenuItem(Root + "Hiện MỞ KHÓA Búa ngay (đang Play, +1 Búa)", priority = 50)]
+        private static void UnlockHammer() => ShowUnlock(BoosterType.Hammer);
+
+        [MenuItem(Root + "Hiện MỞ KHÓA Joker ngay (đang Play, +1 Joker)", priority = 51)]
+        private static void UnlockJoker() => ShowUnlock(BoosterType.Joker);
+
+        [MenuItem(Root + "Hiện MỞ KHÓA Búa ngay (đang Play, +1 Búa)", true)]
+        [MenuItem(Root + "Hiện MỞ KHÓA Joker ngay (đang Play, +1 Joker)", true)]
+        private static bool CanShowUnlock() => EditorApplication.isPlaying;
+
+        /// <summary>Bước D4: game mới có L1–L13 nên chưa tới L18 / L23 — hiện popup 28 + nhận quà ngay để thử.</summary>
+        private static void ShowUnlock(BoosterType type)
+        {
+            var controller = Object.FindAnyObjectByType<BoosterController>();
+            if (controller == null)
+            {
+                Debug.LogWarning("[Suit Merge] Booster (thử): chỉ dùng được khi đang Play ở scene Game.");
+                return;
+            }
+            controller.ShowUnlock(type, SuitMerge.Core.Shop.ShopCatalog.BoosterUnlockLevel(type));
+            Done("hiện MỞ KHÓA " + type + " (bật thêm \"Mở sớm cả 4 ở Level\" để dùng ở L1–L13)");
+        }
+
         [MenuItem(Root + "Xoá cờ mở khoá / hướng dẫn / gợi ý (xem lại popup 28 · 37 · 38)", priority = 60)]
         private static void ResetFlags()
         {

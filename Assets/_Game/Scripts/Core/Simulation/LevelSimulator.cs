@@ -161,7 +161,7 @@ namespace SuitMerge.Core.Simulation
         private static uint DeckSeedOf(LevelData level) => level.Deck.Random?.Seed ?? 0;
 
         /// <summary>Ô trống mà thả vào được (tôn trọng ô gợi ý của lượt tutorial).</summary>
-        private static List<CellPos> ValidCells(GameSession session)
+        internal static List<CellPos> ValidCells(GameSession session)
         {
             var cells = new List<CellPos>();
             foreach (CellPos p in session.Board.AllPositions())
@@ -170,7 +170,7 @@ namespace SuitMerge.Core.Simulation
         }
 
         /// <summary>Giống bot Tham lam của Endless: nhiều điểm nhất, hoà thì nhiều lá kề cùng rank nhất, còn hoà thì ngẫu nhiên.</summary>
-        private static CellPos ChooseGreedy(GameSession session, List<CellPos> cells, SeededRng rng)
+        internal static CellPos ChooseGreedy(GameSession session, List<CellPos> cells, SeededRng rng)
         {
             Rank current = session.CurrentCard.Rank;
             var best = new List<CellPos>();

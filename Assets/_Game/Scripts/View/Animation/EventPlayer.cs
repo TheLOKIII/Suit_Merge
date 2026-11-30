@@ -68,6 +68,8 @@ namespace SuitMerge.View.Animation
         [SerializeField] private float gameOverDelay = 0.35f;
         [Tooltip("Bước D3: lá bay khi Hoàn tác / Đổi lá.")]
         [SerializeField] private float boosterFlyDuration = 0.3f;
+        [Tooltip("Bước D4: ảnh búa giáng xuống ô (icon Búa Velvet).")]
+        [SerializeField] private Sprite hammerSprite;
 
         [Header("Lượt chơi (Animation phần 3)")]
         [Tooltip("Độ cong đường bay của lá khi merge (0 = thẳng).")]
@@ -774,6 +776,73 @@ namespace SuitMerge.View.Animation
             handView.SetCurrent(newCurrent);
             hudView.SetNext(swap.NextPiece);
             EndPlaying();
+        }
+
+        /// <summary>
+        /// Bước D4 — Búa: búa vàng giáng xuống ô (xoay nhẹ) → lá vỡ văng ra như ♠ + tia lửa + rung nhẹ.
+        /// Gọi SAU khi Core đã xoá lá, TRƯỚC khi vẽ lại.
+        /// </summary>
+        public IEnumerator PlayHammer(HammerEvent hammer)
+        {
+            IsPlaying = true;
+            CellView cell = boardView.GetCell(hammer.Cell);
+            if (cell != null && hammerSprite != null && fxLayer != null)
+            {
+                float size = CellSize(hammer.Cell) * 1.1f;
+                var go = new GameObject("Búa", typeof(RectTransform)) { layer = fxLayer.gameObject.layer };
+                var rt = (RectTransform)go.transform;
+                rt.SetParent(fxLayer, false);
+                rt.sizeDelta = Vector2.one * size;
+                var img = go.AddComponent<Image>();
+                img.sprite = hammerSprite;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                _spawned.Add(go);
+                Vector3 target = cell.CenterWorld + cell.RectTransform.TransformVector(new Vector3(size * 0.35f, size * 0.35f, 0f));
+                Vector3 from = target + cell.RectTransform.TransformVector(new Vector3(size * 0.6f, size * 0.9f, 0f));
+                yield return Tween.Run(Scaled(0.22f), k =>
+                {
+                    if (rt == null) return;
+                    rt.position = Vector3.LerpUnclamped(from, target, k);
+                    rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-35f, 25f, k));
+                }, Ease.InCubic);
+                Despawn(go);
+            }
+
+            AudioService.Play(SfxId.BoosterHammerHit, vary: false);
+            Haptics.Pulse();
+            if (cell != null && hammer.Card != null)
+            {
+                CardView flyer = SpawnCard(hammer.Card, cell.CenterWorld, CellSize(hammer.Cell), false);
+                cell.ShowCard(null);
+                if (fxTheme != null && fxTheme.spark != null)
+                    Fx.Burst(fxTheme.spark, cell.CenterWorld, GoldColor, Spray(10, 14f, 26f, 180f, 340f, 220f, 0.5f));
+                if (screenShake) Shaker.Shake(shakeLight, Scaled(shakeDuration));
+                yield return FlyAway(flyer, Quaternion.Euler(0f, 0f, Random.Range(-35f, 35f)) * Vector3.up, Scaled(spadeBlastDuration));
+            }
+            IsPlaying = false;
+        }
+
+        /// <summary>Bước D4 — Joker: lá trên tay lật (thu hẹp) → mặt Joker lật ra + lấp lánh vàng.</summary>
+        public IEnumerator PlayJoker(JokerEvent joker)
+        {
+            IsPlaying = true;
+            AudioService.Play(SfxId.BoosterJoker, vary: false);
+            Piece piece = joker.CurrentPiece;
+            Vector3 at = handView.HomeCardCenterWorld(piece, 0);
+            float size = handView.CardSizeFor(piece);
+            CardView flyer = SpawnCard(joker.Replaced, at, size, true);
+            handView.SetCurrent((Piece)null);
+            Transform t = flyer.transform;
+            float half = Scaled(0.14f);
+            yield return Tween.Run(half, k => { if (t != null) t.localScale = new Vector3(1f - k, 1f + 0.08f * k, 1f); }, Ease.InCubic);
+            if (flyer != null) flyer.SetCard(piece.First);
+            if (fxTheme != null && fxTheme.spark != null)
+                Fx.Burst(fxTheme.spark, at, GoldColor, Spray(14, 12f, 24f, 160f, 320f, 120f, 0.6f));
+            yield return Tween.Run(half, k => { if (t != null) t.localScale = new Vector3(k, 1.08f - 0.08f * k, 1f); }, Ease.OutBack);
+            if (flyer != null) Despawn(flyer.gameObject);
+            handView.SetCurrent(piece);
+            IsPlaying = false;
         }
 
         /// <summary>Bay theo đường cong (cong = tỉ lệ độ lệch so với quãng đường, dấu = phía cong) rồi tự huỷ.</summary>

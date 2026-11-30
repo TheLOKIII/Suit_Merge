@@ -29,9 +29,9 @@ namespace SuitMerge.View.Cards
             if (theme == null || card == null) return;
             if (face != null)
             {
-                face.sprite = card.IsJoker ? theme.cardFace : theme.GetFace(card.Rank);
+                face.sprite = card.IsJoker && theme.jokerFace != null ? theme.jokerFace : theme.GetFace(card.Rank);
                 face.type = Image.Type.Simple;
-                face.preserveAspect = false;
+                face.preserveAspect = card.IsJoker && theme.jokerFace != null; // bước D4: ảnh Joker giữ tỉ lệ
             }
             if (rankText != null && theme.font != null && rankText.font != theme.font) rankText.font = theme.font;
             SetWatermark(theme, card, root, face);
