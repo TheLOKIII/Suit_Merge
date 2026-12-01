@@ -95,8 +95,8 @@ namespace SuitMerge.View.Animation
         public AudioClip music;
 
         [Header("Âm lượng")]
-        [Range(0f, 1f)] public float sfxVolume = 0.8f;
-        [Range(0f, 1f)] public float musicVolume = 0.28f;
+        [Range(0f, 1f)] public float sfxVolume = 0.45f; // 01/12: 0,8 → 0,45 (≈ −5 dB, SFX to quá)
+        [Range(0f, 1f)] public float musicVolume = 0.36f; // 01/12: 0,28 → 0,36 (≈ +2 dB)
         [Tooltip("Lúc phát âm Thắng / Thua / tạo lá Át: nhạc nền nhỏ đi bấy nhiêu dB rồi lên lại.")]
         [Range(-30f, 0f)] public float duckDb = -10f;
 
