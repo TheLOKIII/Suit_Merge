@@ -7,6 +7,7 @@ using SuitMerge.View.Animation;
 using SuitMerge.View.Boosters;
 using SuitMerge.View.Cards;
 using SuitMerge.View.Popups;
+using SuitMerge.View.Skins;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -174,7 +175,8 @@ namespace SuitMerge.EditorTools
             // Băng gợi ý (Figma 68: 14, 120, 430 × 72) + icon 56 + chữ + nút huỷ 56
             var banner = NewUI("Băng gợi ý", root);
             Place(banner, 0, 0, 500, 1080);
-            NewImage("Băng", banner, S("Velvet/Game/GameHintBanner"), 14, 120, 430, 72, sliced: true);
+            var bannerImg = NewImage("Băng", banner, S("Velvet/Game/GameHintBanner"), 14, 120, 430, 72, sliced: true);
+            RegisterSkinImage(bannerImg, GameSkinSlot.HintBanner); // Đợt 31: băng đổi theo theme
             var icon = NewImage("Icon booster", banner, S("Velvet/Booster/BoosterIcon_Hammer"), 32, 124, 56, 56);
             var text = Line(banner, "Gợi ý", "Chọn một lá hoặc vật cản để phá", 96, 137, 306, 34, 19, Color.white,
                 align: TextAlignmentOptions.MidlineLeft);
@@ -196,6 +198,29 @@ namespace SuitMerge.EditorTools
             root.gameObject.SetActive(false);
             _log.AppendLine("  + " + OverlayName + " (Figma 68 / 69: băng 430×72 ở y 120, icon 56, nút huỷ; lớp tối khoét lỗ 452×452 quanh bàn)");
             return overlay;
+        }
+
+        /// <summary>
+        /// Đợt 31: thêm 1 Image vào GameSkinApplier (đổi ảnh theo theme). K3b chạy trước D4 nên không quét được lớp D4 dựng lại;
+        /// tiện dọn luôn các mục trỏ tới object đã xoá.
+        /// </summary>
+        private static void RegisterSkinImage(Image img, GameSkinSlot slot)
+        {
+            var applier = Object.FindAnyObjectByType<GameSkinApplier>(FindObjectsInactive.Include);
+            if (applier == null) { _log.AppendLine("  ! Chưa có GameSkinApplier (chạy K3b) — băng gợi ý giữ ảnh Velvet"); return; }
+            var so = new SerializedObject(applier);
+            SerializedProperty arr = so.FindProperty("images");
+            for (int i = arr.arraySize - 1; i >= 0; i--)
+            {
+                Object o = arr.GetArrayElementAtIndex(i).FindPropertyRelative("image").objectReferenceValue;
+                if (o == null || o == img) arr.DeleteArrayElementAtIndex(i);
+            }
+            arr.arraySize++;
+            SerializedProperty e = arr.GetArrayElementAtIndex(arr.arraySize - 1);
+            e.FindPropertyRelative("image").objectReferenceValue = img;
+            e.FindPropertyRelative("slot").enumValueIndex = (int)slot;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            _log.AppendLine("  · GameSkinApplier: băng gợi ý đổi theo theme (Thủy Mặc / Neon: GameHintBannerV2)");
         }
 
         // ------------------------------------------------------------------ mặt lá Joker
