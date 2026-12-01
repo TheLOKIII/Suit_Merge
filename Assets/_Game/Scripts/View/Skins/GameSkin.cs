@@ -10,7 +10,9 @@ namespace SuitMerge.View.Skins
     {
         Background, BoardPanel, CellEmpty, CellVoid, HudPanel, HudChip, NextSlot, DeckStack, HandStation,
         PauseNormal, PausePressed, GoalTrack, GoalFill, GoalStar,
-        BoosterNormal, BoosterPressed, BoosterSelected, BoosterDisabled, BadgeCount, BadgeLock
+        BoosterNormal, BoosterPressed, BoosterSelected, BoosterDisabled, BadgeCount, BadgeLock,
+        /// <summary>Đợt 31 (01/12): băng gợi ý khi chọn mục tiêu Búa / Đổi lá.</summary>
+        HintBanner
     }
 
     /// <summary>
@@ -26,7 +28,7 @@ namespace SuitMerge.View.Skins
             "GameBackground", "GameBoardPanel", "GameCell_Empty", "GameCell_Void", "GameHudPanel", "GameHudChip", "GameNextSlot",
             "GameDeckStack", "GameHandStation", "GamePauseButton_Normal", "GamePauseButton_Pressed", "GameGoalBar_Track",
             "GameGoalBar_Fill", "GameGoalStar", "GameBoosterTile_Normal", "GameBoosterTile_Pressed", "GameBoosterTile_Selected",
-            "GameBoosterTile_Disabled", "GameBadgeCount", "GameBadgeLock"
+            "GameBoosterTile_Disabled", "GameBadgeCount", "GameBadgeLock", "GameHintBanner"
         };
 
         [Tooltip("velvet · ink · neon (ThemeCatalog).")]

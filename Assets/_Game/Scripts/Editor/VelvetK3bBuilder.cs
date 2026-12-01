@@ -87,7 +87,9 @@ namespace SuitMerge.EditorTools
                 string game = Img + "Velvet/Game/" + file + ".png";
                 return File.Exists(game) ? game : Img + "Velvet/Card/" + file + ".png";
             }
-            return Img + Themes[theme] + "/" + file + ".png";
+            // Đợt 31 (01/12): bản vẽ lại đặt ở <Theme>/Game/<tên>V2.png (vd băng gợi ý) → ưu tiên bản mới
+            string v2 = Img + Themes[theme] + "/Game/" + file + "V2.png";
+            return File.Exists(v2) ? v2 : Img + Themes[theme] + "/" + file + ".png";
         }
 
         private static Sprite Sp(int theme, string file)
@@ -156,6 +158,7 @@ namespace SuitMerge.EditorTools
             cards.diamond = Sp(t, "SuitD");
             cards.club = Sp(t, "SuitC");
             cards.spade = Sp(t, "SuitS");
+            if (File.Exists(SpritePath(t, "CardFace_Joker"))) cards.jokerFace = Sp(t, "CardFace_Joker"); // Đợt 31: mặt Joker riêng theme
             cards.v4Layout = true;
             EditorUtility.SetDirty(cards);
             _log.AppendLine("  + " + path + " (mặt lá 4 bậc + 4 chất + bóng lá " + Themes[t] + ")");
