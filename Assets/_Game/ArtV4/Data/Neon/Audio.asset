@@ -54,23 +54,23 @@ MonoBehaviour:
   duckDb: -10
   gains:
   - id: 0
-    gainDb: -0.3
+    gainDb: 0.4
   - id: 1
-    gainDb: -0.1
+    gainDb: 0.3
   - id: 2
-    gainDb: -0.1
+    gainDb: -0
   - id: 3
-    gainDb: 0.2
+    gainDb: 0.1
   - id: 4
-    gainDb: 0
+    gainDb: 0.3
   - id: 5
-    gainDb: 0.1
+    gainDb: -0
   - id: 6
-    gainDb: 0.1
+    gainDb: -0
   - id: 7
     gainDb: -0
   - id: 8
-    gainDb: -0.1
+    gainDb: 0.2
   - id: 9
     gainDb: -0
   - id: 10
@@ -78,7 +78,7 @@ MonoBehaviour:
   - id: 11
     gainDb: -0
   - id: 12
-    gainDb: 0.2
+    gainDb: 0
   - id: 13
     gainDb: -0
   - id: 14
@@ -86,42 +86,55 @@ MonoBehaviour:
   - id: 15
     gainDb: -0
   - id: 16
-    gainDb: -0.1
+    gainDb: 0
   - id: 17
-    gainDb: 0
+    gainDb: -0
   - id: 18
-    gainDb: 0.1
+    gainDb: 0
   - id: 19
-    gainDb: 0
+    gainDb: -0
   - id: 20
-    gainDb: -0.1
-  - id: 21
-    gainDb: -0
-  - id: 22
-    gainDb: 0.1
-  - id: 23
     gainDb: 0.2
-  - id: 24
-    gainDb: 0.1
-  - id: 25
-    gainDb: -0
-  - id: 26
+  - id: 21
     gainDb: 0
+  - id: 22
+    gainDb: -0
+  - id: 23
+    gainDb: 0.1
+  - id: 24
+    gainDb: 0.3
+  - id: 25
+    gainDb: -0.1
+  - id: 26
+    gainDb: -0
   - id: 27
     gainDb: -0.1
   - id: 28
-    gainDb: 0.1
+    gainDb: 0
   - id: 29
-    gainDb: 0.1
+    gainDb: -0
   - id: 30
-    gainDb: 0.1
+    gainDb: 0.2
   - id: 31
-    gainDb: 0.1
+    gainDb: 0
   - id: 32
     gainDb: 0
   - id: 33
     gainDb: -0
   - id: 34
-    gainDb: -0
+    gainDb: 0.2
   - id: 35
-    gainDb: 0
+    gainDb: 0.1
+  variants:
+  - id: 0
+    clips:
+    - {fileID: 8300000, guid: dca2d327be7e4a0ca1382f8330db7cc6, type: 3}
+    - {fileID: 8300000, guid: 969f7c13374247f3b4a3a7e9a3e5a21b, type: 3}
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 1e533030807c4b0ebd88e1ed5acf76f9, type: 3}
+    - {fileID: 8300000, guid: 5400f88621714cb3b5cb703a0bae429e, type: 3}
+  - id: 8
+    clips:
+    - {fileID: 8300000, guid: 377f63b5c4ad4647adfcc183ef88005a, type: 3}
+    - {fileID: 8300000, guid: 3fea7725b57146e9a944972bd389f554, type: 3}
