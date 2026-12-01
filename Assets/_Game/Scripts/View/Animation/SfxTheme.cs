@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using SuitMerge.Core.Config;
 using UnityEngine;
 
 namespace SuitMerge.View.Animation
@@ -100,6 +103,68 @@ namespace SuitMerge.View.Animation
         [Tooltip("Lúc phát âm Thắng / Thua / tạo lá Át: nhạc nền nhỏ đi bấy nhiêu dB rồi lên lại.")]
         [Range(-30f, 0f)] public float duckDb = -10f;
 
+        [Header("Cân độ to từng âm (bước A)")]
+        [Tooltip("Độ lợi riêng từng âm (dB, 0 = giữ nguyên). Menu Suit Merge › Âm thanh › Cân độ to tự động điền bảng này theo nhóm âm; chỉnh tay được khi đang Play.")]
+        public List<SfxGain> gains = new List<SfxGain>();
+
+        [Serializable]
+        public struct SfxGain
+        {
+            public SfxId id;
+            [Range(AudioMix.MinGainDb, AudioMix.MaxGainDb)] public float gainDb;
+        }
+
+        private Dictionary<SfxId, float> _gainCache;
+
+        /// <summary>Độ lợi (dB) của âm <paramref name="id"/>; chưa có trong bảng = 0.</summary>
+        public float GainDb(SfxId id)
+        {
+            if (_gainCache == null)
+            {
+                _gainCache = new Dictionary<SfxId, float>();
+                foreach (SfxGain g in gains) _gainCache[g.id] = g.gainDb;
+            }
+            return _gainCache.TryGetValue(id, out float db) ? db : 0f;
+        }
+
+        /// <summary>Ghi độ lợi (menu cân độ to).</summary>
+        public void SetGainDb(SfxId id, float db)
+        {
+            int i = gains.FindIndex(g => g.id == id);
+            var entry = new SfxGain { id = id, gainDb = db };
+            if (i >= 0) gains[i] = entry; else gains.Add(entry);
+            _gainCache = null;
+        }
+
+        /// <summary>Xoá bảng độ lợi (mọi âm về 0 dB).</summary>
+        public void ClearGains()
+        {
+            gains.Clear();
+            _gainCache = null;
+        }
+
+        private void OnValidate() => _gainCache = null;
+
+        /// <summary>Nhóm độ to của mỗi âm (khớp prompt Codex Đợt 29).</summary>
+        public static SfxGroup GroupOf(SfxId id)
+        {
+            switch (id)
+            {
+                case SfxId.Button: case SfxId.ToggleOn: case SfxId.ToggleOff: case SfxId.PopupOpen:
+                    return SfxGroup.Ui;
+                case SfxId.Pick: case SfxId.Place: case SfxId.Rotate: case SfxId.Draw: case SfxId.Invalid: case SfxId.BoosterDenied:
+                    return SfxGroup.Action;
+                case SfxId.Win: case SfxId.Lose: case SfxId.Ace: case SfxId.Unlock: case SfxId.GoalDone:
+                case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip:
+                    return SfxGroup.Big;
+                default:
+                    return SfxGroup.Main;
+            }
+        }
+
+        /// <summary>Âm quan trọng: không bị âm khác cắt ngang khi hết kênh phát.</summary>
+        public static bool IsPriority(SfxId id) => id == SfxId.Win || id == SfxId.Lose || id == SfxId.Ace || id == SfxId.Unlock;
+
         public AudioClip Get(SfxId id)
         {
             switch (id)
@@ -145,6 +210,24 @@ namespace SuitMerge.View.Animation
         }
 
         /// <summary>Âm "lớn" làm nhạc nền nhỏ lại trong lúc phát.</summary>
-        public static bool Ducks(SfxId id) => id == SfxId.Win || id == SfxId.Lose || id == SfxId.Ace;
+        public static bool Ducks(SfxId id) => DuckLevel(id) != 0;
+
+        /// <summary>Mức nhạc nền nhỏ lại: 2 = mạnh (Thắng / Thua / Át, dùng <see cref="duckDb"/>), 1 = vừa (Mở khoá, Xong mục tiêu, Rương, Mua, Đổi theme), 0 = không.</summary>
+        public static int DuckLevel(SfxId id)
+        {
+            switch (id)
+            {
+                case SfxId.Win: case SfxId.Lose: case SfxId.Ace: return 2;
+                case SfxId.Unlock: case SfxId.GoalDone: case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip: return 1;
+                default: return 0;
+            }
+        }
+
+        /// <summary>Số dB nhạc nền nhỏ lại khi phát âm <paramref name="id"/> (0 = không).</summary>
+        public float DuckDbFor(SfxId id)
+        {
+            int level = DuckLevel(id);
+            return level == 2 ? duckDb : level == 1 ? Mathf.Max(duckDb, AudioMix.DuckMediumDb) : 0f;
+        }
     }
 }

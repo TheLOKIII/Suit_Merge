@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SuitMerge.Core.Config;
 using UnityEngine;
 
 namespace SuitMerge.View.Animation
@@ -59,8 +60,12 @@ namespace SuitMerge.View.Animation
         {
             if (Theme == null) return;
             AudioClip clip = Theme.Get(id);
-            Play(clip, volume * Theme.sfxVolume, pitch, vary);
-            if (clip != null && SfxOn && SfxTheme.Ducks(id) && _host != null) _host.Duck(clip.length / Mathf.Max(0.1f, pitch), Theme.duckDb);
+            // Bước A (cân độ to): âm lượng = gọi × mức SFX chung × độ lợi riêng của âm (bảng gains, menu Cân độ to tự động)
+            float v = volume * Theme.sfxVolume * AudioMix.DbToLinear(Theme.GainDb(id));
+            if (clip == null || v <= 0f || !SfxOn) return;
+            EnsureHost().PlayOneShot(clip, v, vary ? pitch * UnityEngine.Random.Range(0.96f, 1.04f) : pitch, SfxTheme.IsPriority(id));
+            float duck = Theme.DuckDbFor(id);
+            if (duck < 0f) _host.Duck(clip.length / Mathf.Max(0.1f, pitch), duck);
         }
 
         /// <summary>Bảng âm có file cho <paramref name="id"/> không (để chọn âm dự phòng).</summary>
@@ -70,7 +75,7 @@ namespace SuitMerge.View.Animation
         public static void Play(AudioClip clip, float volume, float pitch = 1f, bool vary = false)
         {
             if (clip == null || volume <= 0f || !SfxOn) return;
-            EnsureHost().PlayOneShot(clip, volume, vary ? pitch * UnityEngine.Random.Range(0.96f, 1.04f) : pitch);
+            EnsureHost().PlayOneShot(clip, volume, vary ? pitch * UnityEngine.Random.Range(0.96f, 1.04f) : pitch, false);
         }
 
         /// <summary>Bắt đầu nhạc nền của bảng âm (lặp, mờ dần lên). Đang TẮT nhạc thì chỉ ghi nhớ.</summary>
@@ -99,32 +104,72 @@ namespace SuitMerge.View.Animation
         /// <summary>Nơi chứa các AudioSource (MonoBehaviour để mờ / giảm nhạc mỗi khung hình).</summary>
         private sealed class Host : MonoBehaviour
         {
-            private readonly List<AudioSource> _voices = new List<AudioSource>();
+            private readonly List<Voice> _voices = new List<Voice>();
             private readonly Dictionary<AudioClip, float> _lastPlayed = new Dictionary<AudioClip, float>();
             private AudioSource _music;
             private float _musicVolume;
-            private int _next;
             /// <summary>Mờ theo Cài đặt NHẠC (0..1) và mức giảm khi có âm lớn (1 = không giảm).</summary>
             private float _level, _duck = 1f, _duckTo = 1f, _duckUntil;
 
-            public void PlayOneShot(AudioClip clip, float volume, float pitch)
+            /// <summary>
+            /// Phát 1 âm trên 1 trong <see cref="Voices"/> kênh. Bước A — chống chồng âm:
+            /// · cùng 1 file trong <see cref="SameClipGap"/> giây → bỏ (6 lá rơi cùng lúc = 1 tiếng);
+            /// · cùng 1 file phát chồng trong <see cref="AudioMix.StackWindow"/> → nhỏ dần 1/√n (ghép dây chuyền không "nổ");
+            /// · đã có <see cref="AudioMix.MaxSameClip"/> bản đang kêu → thay bản cũ nhất của chính nó;
+            /// · hết kênh → kênh rảnh, rồi kênh cũ nhất KHÔNG ưu tiên; âm ưu tiên (Thắng / Thua / Át / Mở khoá) không bị âm thường cắt.
+            /// </summary>
+            public void PlayOneShot(AudioClip clip, float volume, float pitch, bool priority)
             {
                 float now = Time.unscaledTime;
                 if (_lastPlayed.TryGetValue(clip, out float last) && now - last < SameClipGap) return;
                 _lastPlayed[clip] = now;
+
+                int same = 0, recent = 0;
+                Voice oldestSame = null;
+                foreach (Voice v in _voices)
+                {
+                    if (!v.Source.isPlaying || v.Source.clip != clip) continue;
+                    same++;
+                    if (now - v.Started < AudioMix.StackWindow) recent++;
+                    if (oldestSame == null || v.Started < oldestSame.Started) oldestSame = v;
+                }
+                Voice voice = same >= AudioMix.MaxSameClip ? oldestSame : PickVoice(priority);
+                if (voice == null) return; // mọi kênh đang phát âm ưu tiên → âm thường nhường
+                voice.Source.Stop();
+                voice.Source.clip = clip;
+                voice.Source.pitch = pitch;
+                voice.Source.volume = volume * AudioMix.StackScale(recent + 1);
+                voice.Started = now;
+                voice.Priority = priority;
+                voice.Source.Play();
+            }
+
+            private Voice PickVoice(bool priority)
+            {
+                foreach (Voice v in _voices)
+                    if (!v.Source.isPlaying) return v;
                 if (_voices.Count < Voices)
                 {
                     var s = gameObject.AddComponent<AudioSource>();
                     s.playOnAwake = false;
-                    _voices.Add(s);
+                    var nv = new Voice { Source = s };
+                    _voices.Add(nv);
+                    return nv;
                 }
-                AudioSource src = _voices[_next % _voices.Count];
-                _next++;
-                src.Stop();
-                src.clip = clip;
-                src.pitch = pitch;
-                src.volume = volume;
-                src.Play();
+                Voice oldest = null, oldestAny = null;
+                foreach (Voice v in _voices)
+                {
+                    if (oldestAny == null || v.Started < oldestAny.Started) oldestAny = v;
+                    if (!v.Priority && (oldest == null || v.Started < oldest.Started)) oldest = v;
+                }
+                return oldest ?? (priority ? oldestAny : null);
+            }
+
+            private sealed class Voice
+            {
+                public AudioSource Source;
+                public float Started;
+                public bool Priority;
             }
 
             public void SetMusic(AudioClip clip, float volume)
@@ -156,8 +201,11 @@ namespace SuitMerge.View.Animation
             /// <summary>Nhạc nhỏ đi <paramref name="db"/> trong <paramref name="seconds"/> giây rồi lên lại dần.</summary>
             public void Duck(float seconds, float db)
             {
+                float to = Mathf.Min(1f, AudioMix.DbToLinear(db));
+                // Đang nhỏ mạnh (Thắng) mà có âm vừa (Mua) → giữ mức nhỏ hơn, không bật nhạc to lên giữa chừng
+                bool active = Time.unscaledTime < _duckUntil;
+                _duckTo = active ? Mathf.Min(_duckTo, to) : to;
                 _duckUntil = Mathf.Max(_duckUntil, Time.unscaledTime + seconds);
-                _duckTo = Mathf.Min(1f, Mathf.Pow(10f, db / 20f));
             }
 
             private void Update()
