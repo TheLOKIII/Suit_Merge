@@ -49,6 +49,6 @@ MonoBehaviour:
   themeEquip: {fileID: 8300000, guid: 72cb7fa94015493ab978a0527888e618, type: 3}
   chestOpen: {fileID: 8300000, guid: 8ec0f0d5196949a3ae30ebb7e8ecaf1c, type: 3}
   music: {fileID: 8300000, guid: 814dd52ed85446bbaa8607bf7321e3bb, type: 3}
-  sfxVolume: 0.8
-  musicVolume: 0.28
+  sfxVolume: 0.45
+  musicVolume: 0.36
   duckDb: -10
