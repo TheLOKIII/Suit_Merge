@@ -89,6 +89,21 @@ namespace SuitMerge.View.Tutorial
         public bool IsShown => gameObject.activeSelf;
 
         private const float DashLength = 7f, DashWidth = 5f, DashPeriod = 11f;
+        private const float DesignWidth = 500f;
+
+        /// <summary>
+        /// Bước R (bố cục co giãn): đặt tâm bong bóng theo toạ độ Figma (x trong khung 500, y tính từ mép trên)
+        /// nhưng quy về tâm ngang + mép trên của lớp cha thật — đúng cả khi khung rộng / cao hơn 500×1080, bất kể neo của bong bóng.
+        /// </summary>
+        private void PlaceBubble(float designX, float designY)
+        {
+            var parent = bubble.parent as RectTransform;
+            if (parent == null) { bubble.anchoredPosition = new Vector2(designX, -designY); return; }
+            Rect r = parent.rect;
+            // (designX, designY) là vị trí tâm xoay như anchoredPosition cũ (neo trên-trái) — giữ nguyên nghĩa, chỉ đổi gốc toạ độ
+            Vector2 pivotLocal = new Vector2(r.center.x + designX - DesignWidth * 0.5f, r.yMax - designY);
+            bubble.localPosition = new Vector3(pivotLocal.x, pivotLocal.y, bubble.localPosition.z);
+        }
 
         /// <summary>
         /// Hiện 1 bước. Không có lỗ nào (<paramref name="boardHoles"/> rỗng, không khay tay, không ô MỤC TIÊU) = không có lớp tối
@@ -120,7 +135,7 @@ namespace SuitMerge.View.Tutorial
             if (bubble != null)
             {
                 bubble.gameObject.SetActive(!string.IsNullOrEmpty(text));
-                bubble.anchoredPosition = new Vector2(pointUp ? bubbleUpX : bubbleDownX, -(pointUp ? bubbleUpY : bubbleDownY));
+                PlaceBubble(pointUp ? bubbleUpX : bubbleDownX, pointUp ? bubbleUpY : bubbleDownY);
                 if (bubbleImage != null) bubbleImage.sprite = pointUp ? bubbleUp : bubbleDown;
                 if (bubbleText != null)
                 {

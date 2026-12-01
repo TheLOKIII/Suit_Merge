@@ -50,6 +50,8 @@ namespace SuitMerge.EditorTools
         private static readonly Color OldPrice = new Color32(0xB7, 0x9C, 0xC8, 0xFF);
         internal static readonly Color GrayText = new Color32(0xF1, 0xEE, 0xF5, 0xFF);
         private static readonly Color Discount = new Color32(0xFF, 0xE1, 0x4D, 0xFF);
+        /// <summary>Bản sửa R1: tỉ lệ viền khung ShopPackPanel cho thẻ Coin hẹp 141 (0,3 thay vì 0,5 → lòng rộng 109).</summary>
+        internal const float CoinCardFrameScale = 0.3f;
         private static readonly Color PopupTimer = new Color32(0xFF, 0xD2, 0x7A, 0xFF);
         private static readonly Color PopupOld = new Color32(0xB7, 0x9B, 0xC2, 0xFF);
         private static readonly Color ShadowPurple = new Color32(0x3B, 0x0F, 0x5C, 0xE6);
@@ -212,9 +214,9 @@ namespace SuitMerge.EditorTools
             layout.padding = new RectOffset(0, 0, 14, 48); // U5: dải mục đầu ở y 142 (Figma Đợt 30), không chạm ví treo
             layout.spacing = 30f;
             layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = true;
+            layout.childControlWidth = false; // R3: mục giữ rộng 500, căn giữa trên màn rộng (không giãn ngang)
             layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
+            layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = false;
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
@@ -569,11 +571,18 @@ namespace SuitMerge.EditorTools
             {
                 ShopProduct p = ShopCatalog.CoinPacks[i];
                 var card = Card(sec, "Ô coin · " + Num(p.Reward.Coins), xs[i % 3], ys[i / 3], 141, 209, featured: i >= 4);
+                // Bản sửa R1 (01/12): thẻ hẹp 141 → viền khung mỏng 0,3 (lòng 16…125 × 16…193) thay vì 0,5 (lòng chỉ 27…114);
+                // hình / số / nút dồn vào trong lòng, nút không còn tràn qua viền vàng.
+                card.pixelsPerUnitMultiplier = 100f / (card.sprite.pixelsPerUnit * CoinCardFrameScale);
                 Transform c = card.transform;
-                NewImage("Hình", c, S("Common/Shop/CommonShopCoin" + (i + 1)), 23, 14, 96, 96);
-                CardText(c, "Số coin", Num(p.Reward.Coins), 0, 114, 141, 29, 26, Gold, mat: _matCard);
-                var buy = UiButton(c, "Gold", "Nút giá", 9, 147, 124, 48);
-                ButtonLabel(buy, Vnd(p.PriceVnd), p.PriceVnd >= 999000 ? 18 : 20, _matGold).characterSpacing = 0f;
+                NewImage("Hình", c, S("Common/Shop/CommonShopCoin" + (i + 1)), 26.5f, 18, 88, 88);
+                CardText(c, "Số coin", Num(p.Reward.Coins), 0, 106, 141, 29, 24, Gold, mat: _matCard);
+                var buy = UiButton(c, "Gold", "Nút giá", 20, 140, 101, 44);
+                var price = ButtonLabel(buy, Vnd(p.PriceVnd), 20, _matGold);
+                price.characterSpacing = 0f;
+                price.enableAutoSizing = true; // "999.000₫" tự co trong nút 101
+                price.fontSizeMin = 14f;
+                price.fontSizeMax = 20f;
                 Hook(buy.gameObject, p.Id, details: false);
                 string tag = ShopCatalog.CoinPackTags[i];
                 if (!string.IsNullOrEmpty(tag)) CornerTag(c, 77, -12, 72, 48, tag, 16);
@@ -596,26 +605,27 @@ namespace SuitMerge.EditorTools
             SectionHeader(sec, "Green", "shop.sec_free", "QUÀ MIỄN PHÍ");
             var refs = new GiftRefs();
 
+            // Bản sửa R1 (01/12): lòng thẻ 218×251 là 27…191 × 27…224 (viền vàng trong) — trước đây nút 25…193 × 183…237 tràn ra ngoài.
             var daily = Card(sec, "Ô · Quà mỗi ngày", 24, 80, 218, 251, featured: false).transform;
-            NewImage("Hình", daily, S("Common/Shop/CommonShopGift"), 61, 14, 96, 96);
-            Localize(CardText(daily, "Tên", "QUÀ MỖI NGÀY", 0, 116, 218, 25, 22, Cream, mat: _matCard), "shop.daily");
-            CoinRow(daily, "Số coin", 0, 147, 218, 30, 30, 26, Gold, ShopCatalog.DailyGiftCoins.ToString(), _matCard);
-            refs.DailyButton = UiButton(daily, "Primary", "Nút NHẬN", 25, 183, 168, 54);
-            ButtonLabel(refs.DailyButton, "NHẬN", 26, _matGreen, "btn.claim");
-            var dWait = UiButton(daily, "Secondary", "Chờ", 25, 183, 168, 54, disabled: true);
-            refs.DailyWaitText = ButtonLabel(dWait, "05:12:30", 22, _matGray);
+            NewImage("Hình", daily, S("Common/Shop/CommonShopGift"), 67, 28, 84, 84);
+            Localize(CardText(daily, "Tên", "QUÀ MỖI NGÀY", 0, 114, 218, 25, 22, Cream, mat: _matCard), "shop.daily");
+            CoinRow(daily, "Số coin", 0, 142, 218, 30, 28, 24, Gold, ShopCatalog.DailyGiftCoins.ToString(), _matCard);
+            refs.DailyButton = UiButton(daily, "Primary", "Nút NHẬN", 33, 176, 152, 44);
+            ButtonLabel(refs.DailyButton, "NHẬN", 24, _matGreen, "btn.claim");
+            var dWait = UiButton(daily, "Secondary", "Chờ", 33, 176, 152, 44, disabled: true);
+            refs.DailyWaitText = ButtonLabel(dWait, "05:12:30", 20, _matGray);
             refs.DailyWaitText.color = GrayText;
             refs.DailyWait = dWait.gameObject;
             refs.DailyWait.SetActive(false);
 
             var ad = Card(sec, "Ô · Quà quảng cáo", 258, 80, 218, 251, featured: false).transform;
-            NewImage("Hình", ad, S("Common/Shop/CommonShopIconAd"), 61, 14, 96, 96);
-            Localize(CardText(ad, "Tên", "XEM QUẢNG CÁO", 0, 116, 218, 25, 22, Cream, mat: _matCard), "shop.ad");
-            CoinRow(ad, "Số coin", 0, 147, 218, 30, 30, 26, Gold, ShopCatalog.AdGiftCoins.ToString(), _matCard);
-            refs.AdButton = UiButton(ad, "Primary", "Nút XEM", 25, 183, 168, 54);
-            refs.AdLabel = ButtonLabel(refs.AdButton, "XEM · 3/3", 24, _matGreen);
-            var aWait = UiButton(ad, "Secondary", "Chờ", 25, 183, 168, 54, disabled: true);
-            refs.AdWaitText = ButtonLabel(aWait, "05:12:30", 22, _matGray);
+            NewImage("Hình", ad, S("Common/Shop/CommonShopIconAd"), 67, 28, 84, 84);
+            Localize(CardText(ad, "Tên", "XEM QUẢNG CÁO", 0, 114, 218, 25, 22, Cream, mat: _matCard), "shop.ad");
+            CoinRow(ad, "Số coin", 0, 142, 218, 30, 28, 24, Gold, ShopCatalog.AdGiftCoins.ToString(), _matCard);
+            refs.AdButton = UiButton(ad, "Primary", "Nút XEM", 33, 176, 152, 44);
+            refs.AdLabel = ButtonLabel(refs.AdButton, "XEM · 3/3", 22, _matGreen);
+            var aWait = UiButton(ad, "Secondary", "Chờ", 33, 176, 152, 44, disabled: true);
+            refs.AdWaitText = ButtonLabel(aWait, "05:12:30", 20, _matGray);
             refs.AdWaitText.color = GrayText;
             refs.AdWait = aWait.gameObject;
             refs.AdWait.SetActive(false);
