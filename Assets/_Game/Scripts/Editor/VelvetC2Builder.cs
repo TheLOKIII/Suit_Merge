@@ -125,14 +125,17 @@ namespace SuitMerge.EditorTools
             SetRef(overlay, "bubbleImage", bubbleImg);
             SetRef(overlay, "bubbleText", text);
             SetRef(overlay, "bubbleDown", S("Velvet/UI/UITutorialBubble_Down"));
-            SetRef(overlay, "bubbleUp", S("Velvet/UI/UITutorialBubble_Up"));
+            // Bản sửa UI (01/12): bong bóng chỉ lên dùng ảnh đuôi lệch phải → đỉnh đuôi ngay dưới tâm ô MỤC TIÊU của HUD (x 401, đáy ô y 106)
+            SetRef(overlay, "bubbleUp", S("Velvet/UI/UITutorialBubble_UpRight"));
             SetRef(overlay, "counterText", counter);
             SetRef(overlay, "tapText", tap);
             SetRef(overlay, "pathRoot", path);
             SetRef(overlay, "handArea", handArea);
             SetRef(overlay, "goalArea", goalArea);
             SetFloat(overlay, "bubbleDownY", 72f + 70f);
-            SetFloat(overlay, "bubbleUpY", 200f + 70f);
+            SetFloat(overlay, "bubbleUpY", 102f + 70f);   // đỉnh bong bóng y 102 → đỉnh đuôi y ~111
+            SetFloat(overlay, "bubbleDownX", 70f + 180f);
+            SetFloat(overlay, "bubbleUpX", 101f + 180f);  // đuôi ở 300/360 bề rộng → x 401
             _log.AppendLine("  + " + RootName + " (lớp tối #0B0414 62 %, lỗ bo góc; bong bóng chỉ xuống / lên; nét đứt vàng; \"1 / 3\"; \"Chạm để chơi tiếp\")");
             return overlay;
         }

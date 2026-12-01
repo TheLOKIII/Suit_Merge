@@ -71,6 +71,9 @@ namespace SuitMerge.View.Tutorial
         [Tooltip("Tâm dọc bong bóng 360×140 (tâm xoay ở giữa): Figma chỉ xuống ở y 72 → tâm 142, chỉ lên ở y 200 → tâm 270.")]
         [SerializeField] private float bubbleDownY = 142f;
         [SerializeField] private float bubbleUpY = 270f;
+        [Tooltip("Tâm ngang bong bóng (toạ độ khung 500) khi chỉ xuống / chỉ lên. Bản sửa UI: bong bóng chỉ lên lệch phải để đuôi nằm dưới ô MỤC TIÊU.")]
+        [SerializeField] private float bubbleDownX = 250f;
+        [SerializeField] private float bubbleUpX = 250f;
 
         public event Action Continued;
 
@@ -117,7 +120,7 @@ namespace SuitMerge.View.Tutorial
             if (bubble != null)
             {
                 bubble.gameObject.SetActive(!string.IsNullOrEmpty(text));
-                bubble.anchoredPosition = new Vector2(bubble.anchoredPosition.x, -(pointUp ? bubbleUpY : bubbleDownY));
+                bubble.anchoredPosition = new Vector2(pointUp ? bubbleUpX : bubbleDownX, -(pointUp ? bubbleUpY : bubbleDownY));
                 if (bubbleImage != null) bubbleImage.sprite = pointUp ? bubbleUp : bubbleDown;
                 if (bubbleText != null)
                 {

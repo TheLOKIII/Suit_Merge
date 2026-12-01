@@ -241,7 +241,7 @@ namespace SuitMerge.EditorTools
             NewImage("Bảng tiêu đề", hud, S("Velvet/Shop/ShopTitlePlaque"), 16, 22, 300, 76);
             var title = NewText("CỬA HÀNG", hud, "CỬA HÀNG", 16, 31, 300, 54, 34, Color.white);
             Localize(title, "nav.shop");
-            TextShadow(title, "Shop Title", new Color32(0x33, 0x00, 0x0D, 0xB3));
+            StyleTitle(title, new Color32(0x3A, 0x05, 0x3A, 0xFF), "Shop", 36f); // bản sửa UI 01/12: viền + bóng
             NewImage("Ví", hud, S("Velvet/Currency/CurrencyPill"), 316, 38, 150, 44, sliced: true);
             NewImage("Coin", hud, S("Velvet/Currency/CurrencyCoin"), 302, 34, 52, 52);
             var coinText = NewText("Số coin", hud, "0", 354, 43, 84, 38, 24, Color.white);
@@ -508,12 +508,13 @@ namespace SuitMerge.EditorTools
                 Localize(CardText(c, "Tên", BoosterVi[i], 0, 124, 218, 27, 24, Cream, mat: _matCard), BoosterKeys[i]);
                 var unlock = CardText(c, "Mở từ màn", "Mở từ màn " + ShopCatalog.BoosterUnlockLevel(type), 0, 157, 218, 17, 15, Lilac);
 
-                var buy = UiButton(c, "Gold", "Nút giá", 25, 180, 168, 54);
-                CoinRow(buy.transform, "Giá", 0, 2, 168, 44, 32, 27, Color.white, ShopCatalog.BoosterPrice(type).ToString(), _matGold);
+                // Bản sửa UI (01/12): nút nằm trọn trong viền vàng trong của thẻ (viền trong cách mép 27) — trước đây 25…193 × 180…234 tràn ra ngoài
+                var buy = UiButton(c, "Gold", "Nút giá", 36, 176, 146, 44);
+                CoinRow(buy.transform, "Giá", 0, 1, 146, 36, 28, 24, Color.white, ShopCatalog.BoosterPrice(type).ToString(), _matGold);
 
                 var locked = Place(NewUI("Khoá", c), 0, 0, 218, 248);
-                var lockedBtn = UiButton(locked, "Secondary", "Nút MÀN", 25, 180, 168, 54, disabled: true);
-                var lockedLabel = ButtonLabel(lockedBtn, "MÀN " + ShopCatalog.BoosterUnlockLevel(type), 22, _matGray);
+                var lockedBtn = UiButton(locked, "Secondary", "Nút MÀN", 36, 176, 146, 44, disabled: true);
+                var lockedLabel = ButtonLabel(lockedBtn, "MÀN " + ShopCatalog.BoosterUnlockLevel(type), 20, _matGray);
                 lockedLabel.color = GrayText;
                 var dim = NewImage("Phủ tối", locked, S("Velvet/Shop/ShopPackPanel_Normal"), 0, 0, 218, 248, sliced: true);
                 dim.color = new Color(0f, 0f, 0f, 0.45f);
@@ -655,7 +656,7 @@ namespace SuitMerge.EditorTools
             var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
             title.enableAutoSizing = true;
             title.fontSizeMin = 20f;
-            title.fontSizeMax = 32f;
+            title.fontSizeMax = 40f; // bản sửa UI 01/12: tiêu đề to hơn
             return title;
         }
 

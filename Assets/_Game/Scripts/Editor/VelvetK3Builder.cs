@@ -248,7 +248,7 @@ namespace SuitMerge.EditorTools
             NewImage("Bảng tiêu đề", page, S("Velvet/Shop/ShopTitlePlaque"), 16, 22, 300, 76);
             var title = NewText("BỘ SƯU TẬP", page, "BỘ SƯU TẬP", 16, 33, 300, 45, 28, Color.white);
             Localize(title, "nav.collection");
-            TextShadow(title, "Shop Title", new Color32(0x33, 0x00, 0x0D, 0xB3));
+            StyleTitle(title, new Color32(0x3A, 0x05, 0x3A, 0xFF), "Shop", 36f); // bản sửa UI 01/12: viền + bóng
             NewImage("Ví", page, S("Velvet/Currency/CurrencyPill"), 316, 38, 150, 44, sliced: true);
             NewImage("Coin", page, S("Velvet/Currency/CurrencyCoin"), 302, 34, 52, 52);
             var coinText = NewText("Số coin", page, "0", 354, 43, 84, 38, 24, Color.white);
@@ -334,7 +334,7 @@ namespace SuitMerge.EditorTools
             var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
             title.enableAutoSizing = true;
             title.fontSizeMin = 20f;
-            title.fontSizeMax = 32f;
+            title.fontSizeMax = 40f; // bản sửa UI 01/12: tiêu đề to hơn
 
             var preview = NewImage("Ảnh theme", panel, S("Common/Theme/CommonThemePreview_Ink"), 126, 107, 179, 322);
             preview.preserveAspect = false;

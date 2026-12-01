@@ -97,6 +97,7 @@ namespace SuitMerge.EditorTools
             NewImage("Ruy băng", panel, S("Velvet/Popup/PopupTitleBanner_" + banner), -12, -14, 454, 97, sliced: true);
             // Bản sửa B3: y 8 → −4 — Baloo 2 có khoảng trên dòng lớn nên chữ hoa ở y 8 nằm thấp hơn tâm mặt ruy băng ~12
             var title = NewText("Tiêu đề", panel, titleVi, 36, -4, 358, 51, 32, Color.white);
+            StyleTitle(title, mood == Mood.Lose ? TitleShadowLose : mood == Mood.Win ? TitleShadowWin : TitleShadowNeutral, "Title " + mood);
             Localize(title, titleKey);
             return panel;
         }
@@ -113,7 +114,36 @@ namespace SuitMerge.EditorTools
         public static void TitleShadow(RectTransform panel, Color color, string name)
         {
             var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
-            title.fontSharedMaterial = ShadowMat("Baloo2 Velvet " + name, color);
+            StyleTitle(title, color, name);
+        }
+
+        // Bản sửa UI (01/12) — quy tắc: chữ tiêu đề luôn to, căn giữa theo hình chữ thật, có viền tối + đổ bóng (không phẳng)
+        public static readonly Color TitleShadowNeutral = new Color32(0x3E, 0x07, 0x5C, 0xFF);
+
+        /// <summary>
+        /// Chữ tiêu đề (ruy băng popup, tiêu đề màn): cỡ tự co 26 → 40, căn giữa theo hình chữ (CenterGeoAligned — không lệch
+        /// vì khoảng trên dòng của Baloo 2 hay dấu tiếng Việt), viền tối + bóng đổ cùng màu, chữ dày thêm.
+        /// </summary>
+        public static void StyleTitle(TextMeshProUGUI t, Color shadow, string name, float maxSize = 40f)
+        {
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 26f;
+            t.fontSizeMax = maxSize;
+            t.fontSize = maxSize;
+            t.alignment = TextAlignmentOptions.CenterGeoAligned;
+            t.characterSpacing = 1f;
+            t.fontSharedMaterial = TitleMat("Baloo2 Velvet Title " + name, shadow);
+        }
+
+        private static Material TitleMat(string name, Color c)
+        {
+            Material m = ShadowMat(name, c, -1.1f, 0.35f);
+            m.SetFloat("_FaceDilate", 0.12f);
+            m.SetColor("_OutlineColor", c);
+            m.SetFloat("_OutlineWidth", 0.16f);
+            m.SetFloat("_OutlineSoftness", 0f);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         public static Image Inset(Transform parent, float x, float y, float w, float h) =>
@@ -199,8 +229,31 @@ namespace SuitMerge.EditorTools
         {
             img.type = Image.Type.Sliced;
             img.preserveAspect = false;
-            if (img.sprite != null) img.pixelsPerUnitMultiplier = 200f / img.sprite.pixelsPerUnit;
+            if (img.sprite != null) img.pixelsPerUnitMultiplier = SliceMultiplier(img.sprite, img.rectTransform.sizeDelta);
             return img;
+        }
+
+        /// <summary>
+        /// Bản sửa UI (01/12) — ảnh 9-slice không bao giờ bị bóp méo:
+        /// · Ảnh thường: viền hiện 1/2 số px (@2x) nhưng nếu tổng viền lớn hơn ô thì thu viền theo tỉ lệ (góc nhỏ lại, giữ dáng).
+        /// · Nút (Button* / UIButton*): mọi màu cùng bán kính góc như nút tím CHƠI LẠI (20 đơn vị ở nút cao 64),
+        ///   nút thấp hơn 64 thu góc theo chiều cao → nút nhỏ (ĐỔI, nút giá…) vẫn đúng dáng chữ nhật bo góc.
+        /// </summary>
+        public static float SliceMultiplier(Sprite sprite, Vector2 size)
+        {
+            Vector4 b = sprite.border; // x trái · y dưới · z phải · w trên (px)
+            float scale = 0.5f;        // đơn vị canvas / px ảnh
+            string n = sprite.name;
+            if (n.StartsWith("Button") || n.StartsWith("UIButton"))
+            {
+                float radiusPx = n.Contains("Secondary") ? 40f : n.Contains("PlayXL") ? 56f : 48f;
+                float corner = 20f * Mathf.Min(1f, size.y / 64f);
+                scale = corner / radiusPx;
+            }
+            if (size.y > 0f && b.y + b.w > 0f) scale = Mathf.Min(scale, size.y * 0.98f / (b.y + b.w));
+            if (size.x > 0f && b.x + b.z > 0f) scale = Mathf.Min(scale, size.x * 0.98f / (b.x + b.z));
+            // canvas 100 px/unit: kích thước hiện = px × 100 / (ppu × mult)  →  mult = 100 / (ppu × scale)
+            return 100f / (sprite.pixelsPerUnit * Mathf.Max(scale, 0.05f));
         }
 
         public static TextMeshProUGUI NewText(string name, Transform parent, string text, float x, float y, float w, float h, float size, Color color)

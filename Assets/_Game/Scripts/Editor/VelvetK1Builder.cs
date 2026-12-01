@@ -178,7 +178,9 @@ namespace SuitMerge.EditorTools
             var collectionPage = ComingSoonPage(frame, "Bộ sưu tập", "nav.collection", "BỘ SƯU TẬP");
 
             NewImage("Logo", homePage, S("Velvet/Brand/BrandLogo_A_Large"), 95, 108, 310, 177.1f);
-            NewImage("Bàn Home", homePage, S("Velvet/Home/HomeHero"), -10, 360, 520, 346.3f);
+            var hero = NewImage("Bàn Home", homePage, S("Velvet/Home/HomeHero"), -10, 360, 520, 346.3f);
+            CenterPivot(hero.rectTransform);
+            hero.gameObject.AddComponent<IdleFloat>(); // bản sửa UI 01/12: bàn trôi lên xuống nhẹ, không tĩnh
             (Button play, TextMeshProUGUI playLevel) = PlayButton(homePage);
             Button endless = ImageButton(homePage, "Nút VÔ TẬN", "Velvet/Home/HomeEndlessButton_Normal", "Velvet/Home/HomeEndlessButton_Pressed", 372, 742, 100, 100);
             var endlessLabel = NewText("VÔ TẬN", homePage, "VÔ TẬN", 372, 846, 100, 22, 16, Color.white);
@@ -444,10 +446,11 @@ namespace SuitMerge.EditorTools
             var scoreGroup = Place(NewUI("Kiểu điểm", row), 0, 0, 334, 96);
             var scoreTitle = NewText("Tên", scoreGroup, "Đạt 2.800 điểm", 18, 12, 240, 34, 22, Color.white);
             scoreTitle.alignment = TextAlignmentOptions.MidlineLeft;
-            NewImage("Thanh", scoreGroup, S("Velvet/Game/GameGoalBar_Track"), 18, 54, 262, 28, sliced: true);
+            // Bản sửa UI (01/12): sao 52 → 34, nằm gọn trong chiều cao thanh (28) ở đầu phải, không tràn khung
+            NewImage("Thanh", scoreGroup, S("Velvet/Game/GameGoalBar_Track"), 18, 54, 270, 28, sliced: true);
             NewImage("Thanh · đầy", scoreGroup, S("Velvet/Game/GameGoalBar_Fill"), 18, 54, 40, 28, sliced: true);
-            NewImage("Mốc điểm", scoreGroup, S("Velvet/Game/GameGoalStar"), 262, 42, 52, 52);
-            var barText = NewText("Số điểm", scoreGroup, "0 / 2.800", 18, 57, 262, 22, 14, Color.white);
+            NewImage("Mốc điểm", scoreGroup, S("Velvet/Game/GameGoalStar"), 268, 51, 34, 34);
+            var barText = NewText("Số điểm", scoreGroup, "0 / 2.800", 18, 57, 250, 22, 14, Color.white);
 
             var view = row.gameObject.AddComponent<PreLevelGoalRow>();
             SetRef(view, "iconGroup", iconGroup.gameObject);

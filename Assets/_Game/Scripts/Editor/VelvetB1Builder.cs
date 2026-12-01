@@ -569,7 +569,7 @@ namespace SuitMerge.EditorTools
         {
             img.type = Image.Type.Sliced;
             img.preserveAspect = false;
-            if (img.sprite != null) img.pixelsPerUnitMultiplier = 200f / img.sprite.pixelsPerUnit;
+            if (img.sprite != null) img.pixelsPerUnitMultiplier = VelvetPopupKit.SliceMultiplier(img.sprite, img.rectTransform.sizeDelta);
             return img;
         }
 
