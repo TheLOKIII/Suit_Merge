@@ -102,6 +102,12 @@ namespace SuitMerge.EditorTools
         private static GameSkin[] BuildData()
         {
             var velvetCards = Load<CardTheme>(DataDir + "Velvet/Cards.asset");
+            // 01/12: mặt Joker Velvet cùng kiểu Thủy Mặc / Neon (lá vuông + mặt nạ), thay icon booster lá nghiêng
+            if (File.Exists(SpritePath(0, "CardFace_Joker")))
+            {
+                velvetCards.jokerFace = Sp(0, "CardFace_Joker");
+                EditorUtility.SetDirty(velvetCards);
+            }
             var skins = new GameSkin[3];
             for (int t = 0; t < 3; t++)
             {
