@@ -39,7 +39,7 @@ SRC = {
 GROUP = {
     "Button": "Ui", "ToggleOn": "Ui", "ToggleOff": "Ui", "PopupOpen": "Ui",
     "Pick": "Action", "Place": "Action", "Rotate": "Action", "Draw": "Action", "Invalid": "Action", "BoosterDenied": "Action",
-    "Win": "Big", "Lose": "Big", "Ace": "Big", "Unlock": "Big", "GoalDone": "Big", "ChestOpen": "Big", "Purchase": "Big", "ThemeEquip": "Big",
+    "Win": "Big", "Lose": "Big", "Ace": "Big", "Spade": "Big",   # S9b: ♠ phá 3×3 = khoảnh khắc lớn "Unlock": "Big", "GoalDone": "Big", "ChestOpen": "Big", "Purchase": "Big", "ThemeEquip": "Big",
 }
 TARGET = {"Ui": (-24, -6), "Action": (-22, -4), "Main": (-20, -3), "Big": (-18, -1)}
 STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone", "Spade"}
@@ -108,6 +108,10 @@ RECIPES = {
     #   (cửa gỗ đóng hạ quãng + "bong" rất trầm + va chạm tròn) → lá bài / phỉnh văng tản → lấp lánh nhỏ
     "Spade": [L("C:card-shove-3.ogg", 0.0, SPADE_BOOM, rev=True, last=True, db=-6, flt="lowpass=f=5000"),
               L("D:bfh1_hit_07.ogg", 0.0, 0.12, semi=-3, rev=True, last=True, db=-8, at=SPADE_BOOM - 0.12, flt="lowpass=f=3000"),
+              # S9b (02/12, bạn: "hơi yếu, không lực"): cú đánh sắc đúng đầu BÙM + tầng siêu trầm "ùm"
+              L("D:bfh1_hit_01.ogg", 0.0, 0.08, semi=-3, db=-1, at=SPADE_BOOM, flt="lowpass=f=7000"),
+              L("D:bfh1_rock_hit_01.ogg", 0.0, 0.1, semi=-4, db=-5, at=SPADE_BOOM, flt="lowpass=f=5000"),
+              L("SYN:sub", 0.0, 0.32, db=2, at=SPADE_BOOM),
               L("R:doorClose_4.ogg", 0.123, 0.3, semi=-5, db=3, at=SPADE_BOOM, flt="lowpass=f=1600"),   # bỏ tiếng chốt, lấy cú thịch
               L("I:bong_001.ogg", 0.0, 0.05, semi=-2, at=SPADE_BOOM),
               L("D:bfh1_hit_07.ogg", 0.0, 0.3, semi=-4, db=-1, at=SPADE_BOOM, flt="lowpass=f=3000"),
@@ -247,8 +251,22 @@ def xylo_note(path, k):
     return x[s:e]
 
 
+def synth(kind, dur):
+    """Lớp tự tạo (không phải bản thu): 'sub' = siêu trầm "ùm" — sine trượt 95 → 42 Hz, vào 2 ms, tắt dần mũ."""
+    n = int(dur * SR); t = np.arange(n) / SR
+    if kind == "sub":
+        f = 42 + 53 * np.exp(-t / 0.06)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.minimum(1, t / 0.002) * np.exp(-t / 0.11)
+        return (np.sin(ph) * env * 0.9).astype(np.float32)
+    raise ValueError(kind)
+
+
 def layer(root, ly):
     spec = ly["src"]; note = None
+    if spec.startswith("SYN:"):
+        x = synth(spec[4:], ly["dur"])
+        return fade(x, 0.001, 0.03) * 10 ** (ly["db"] / 20)
     if "#" in spec: spec, note = spec.split("#"); note = int(note)
     key, name = spec.split(":", 1)
     path = Path(root) / SRC[key] / name
@@ -332,6 +350,8 @@ def limit(y, ceil_db):
 
 # Bước S6: âm thao tác lặp mỗi lượt — nhỏ hơn mức nhóm (dB)
 OFFSET = {"Pick": -4.0, "Draw": -4.0}
+# S9b: chừa thêm đỉnh (dB) cho âm có cú đánh rất sắc — bộ nén OGG làm đỉnh vọt ~2 dB sau khi mã hoá
+MARGIN = {"Spade": 2.5}
 
 
 def base(name): return name.split("_")[0]
@@ -351,7 +371,7 @@ def finish(name, mix):
     y = np.stack([fade(c, 0.001, min(0.06, y.shape[1] / SR * 0.35)) for c in y])
     for _ in range(12):  # RMS nhóm + trần đỉnh (lặp tới khi hội tụ)
         rms = np.sqrt(np.mean(y ** 2)); y *= 10 ** ((tgt - 20 * np.log10(rms + 1e-12)) / 20)
-        y = limit(y, ceil - 0.5)
+        y = limit(y, ceil - 0.5 - MARGIN.get(base(name), 0.0))
     return y
 
 

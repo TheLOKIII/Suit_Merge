@@ -220,6 +220,7 @@ namespace SuitMerge.View.Animation
                     return SfxGroup.Action;
                 case SfxId.Win: case SfxId.Lose: case SfxId.Ace: case SfxId.Unlock: case SfxId.GoalDone:
                 case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip:
+                case SfxId.Spade: // bước S9b (02/12): ♠ phá 3×3 là khoảnh khắc lớn
                     return SfxGroup.Big;
                 default:
                     return SfxGroup.Main;
@@ -286,6 +287,7 @@ namespace SuitMerge.View.Animation
             {
                 case SfxId.Win: case SfxId.Lose: case SfxId.Ace: return 2;
                 case SfxId.Unlock: case SfxId.GoalDone: case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip: return 1;
+                case SfxId.Spade: return 1; // bước S9b: nhạc nhỏ đi vừa (−5 dB) lúc ♠ nổ cho tiếng nổ có lực
                 default: return 0;
             }
         }
