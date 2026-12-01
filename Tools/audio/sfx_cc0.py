@@ -114,6 +114,58 @@ RECIPES = {
 }
 FILE = {"HeartStep": "Heart"}
 
+# ------------------------------------------------------------------ biến thể theme (bước S7)
+# Cùng nguồn + công thức Velvet đã duyệt, đổi màu âm:
+#   semi  = cao độ chung (bán cung) — KHÔNG áp cho Combo / HeartStep (giữ gốc C5, game nâng 12 %/nấc)
+#   flt   = bộ lọc thêm cho mọi lớp
+THEMES = {
+    "Velvet": dict(semi=0.0, flt=""),
+    # Thủy Mặc: ấm, mềm — trầm 1,5 bán cung, cắt sáng, ấm dải trầm-trung
+    "Ink": dict(semi=-1.5, flt="lowpass=f=4200,equalizer=f=280:t=q:w=1.2:g=2"),
+    # Neon: sáng, ngân — cao 1,5 bán cung, sáng nhẹ dải cao (vẫn chặn chói > 9 kHz)
+    "Neon": dict(semi=1.5, flt="treble=g=4:f=3500,lowpass=f=9500"),
+}
+KEEP_PITCH = {"Combo", "HeartStep"}
+OVERRIDES = {
+    "Ink": {
+        # nhạc cụ ấm: dây gảy pizzicato thay kèn sax / trống thép
+        "Win": [L("JP:jingles_PIZZA10.ogg", 0.0, 0.8), L(XYLO, 0.0, 1.7, db=-5, at=0.62),
+                L("C:chips-handle-5.ogg", 0.0, 0.8, db=-16, at=0.75, flt="lowpass=f=4500")],
+        "Lose": [L("JP:jingles_PIZZA07.ogg", 0.0, 1.32)],
+        "Ace": [L("JP:jingles_PIZZA02.ogg", 0.0, 0.96), L("B:bell_ding4.wav", 0.0, 0.8, semi=5, db=-4, at=0.8)],
+        "Unlock": [L("R:metalLatch.ogg", 0.0, 0.2, db=-3, flt="lowpass=f=4000"), L("JP:jingles_PIZZA15.ogg", 0.0, 0.81, at=0.12)],
+        "GoalDone": [L("JP:jingles_PIZZA08.ogg", 0.0, 0.57), L("B:bell_ding4.wav", 0.0, 0.7, semi=5, db=-5, at=0.42)],
+        "BoosterJoker": [L(XYLO, 0.0, 1.2, tempo=1.5), L("B:bell_ding4.wav", 0.0, 0.5, semi=9, db=-10, at=0.55)],
+        "BoosterDenied": [L("JP:jingles_PIZZA09.ogg", 0.0, 0.3, flt="lowpass=f=3500")],
+    },
+    "Neon": {
+        # nhạc cụ sáng: trống thép
+        "Win": [L("JT:jingles_STEEL10.ogg", 0.0, 0.91), L(XYLO, 0.0, 1.7, semi=2, db=-6, at=0.62),
+                L("C:chips-handle-5.ogg", 0.0, 0.8, db=-14, at=0.8, flt="lowpass=f=7000")],
+        "Lose": [L("JT:jingles_STEEL07.ogg", 0.0, 1.55)],
+        "Ace": [L("JT:jingles_STEEL02.ogg", 0.0, 1.39), L("B:bell_ding2.wav", 0.0, 0.5, semi=5, db=-8, at=1.0)],
+        "Unlock": [L("R:metalLatch.ogg", 0.0, 0.2, db=-6, flt="lowpass=f=6000"), L("JT:jingles_STEEL04.ogg", 0.0, 0.91, at=0.12)],
+        "GoalDone": [L("JT:jingles_STEEL08.ogg", 0.0, 0.8), L("B:bell_ding2.wav", 0.0, 0.5, semi=4, db=-6, at=0.45)],
+        "BoosterJoker": [L("JT:jingles_STEEL02.ogg", 0.0, 0.95), L(XYLO + "#4", 0.0, 0.3, semi=2, db=-9, at=0.7)],
+        "BoosterDenied": [L("JT:jingles_STEEL09.ogg", 0.0, 0.3, flt="lowpass=f=5000")],
+    },
+}
+
+
+def recipes_for(theme):
+    """Công thức 36 âm (+ biến thể) cho theme: Velvet giữ nguyên; theme khác = thay riêng + cao độ / lọc chung."""
+    cfg = THEMES[theme]; out = {}
+    for name, layers in RECIPES.items():
+        src = OVERRIDES.get(theme, {}).get(name, layers)
+        new = []
+        for l in src:
+            l = dict(l)
+            if base(name) not in KEEP_PITCH: l["semi"] = l["semi"] + cfg["semi"]
+            if cfg["flt"]: l["flt"] = (l["flt"] + "," if l["flt"] else "") + cfg["flt"]
+            new.append(l)
+        out[name] = new
+    return out
+
 
 # ------------------------------------------------------------------ xử lý
 def decode(path, start, dur, semi, tempo, flt, rev):
@@ -199,17 +251,30 @@ def write_wav(path, x):
         w.writeframes((y * 32767).astype("<i2").tobytes())
 
 
+# Vang theo theme: (các phản xạ (giây, mức), đuôi thêm giây)
+ROOMS = {
+    # Velvet: phòng lounge nhỏ, khô
+    "Velvet": ([(0.011, 0.16), (0.019, 0.12), (0.031, 0.09), (0.047, 0.06), (0.071, 0.04)], 0.25),
+    # Thủy Mặc: phòng gỗ thoáng hơn, đuôi dài mềm
+    "Ink": ([(0.017, 0.2), (0.029, 0.16), (0.043, 0.13), (0.061, 0.1), (0.089, 0.08), (0.13, 0.06), (0.18, 0.04), (0.24, 0.025)], 0.45),
+    # Neon: phòng nhỏ + tiếng vọng "ping" ngắn
+    "Neon": ([(0.009, 0.12), (0.017, 0.09), (0.029, 0.06), (0.095, 0.2), (0.19, 0.09), (0.285, 0.04)], 0.4),
+}
+THEME = "Velvet"
+
+
 def room(x, stereo):
-    """Vang phòng nhỏ kiểu lounge (vài phản xạ sớm + đuôi ngắn), giữ khô là chính."""
-    taps = [(0.011, 0.16), (0.019, 0.12), (0.031, 0.09), (0.047, 0.06), (0.071, 0.04)]
-    n = len(x) + int(0.25 * SR)
+    """Vang phòng theo theme (vài phản xạ sớm + đuôi ngắn), giữ khô là chính."""
+    taps, extra = ROOMS[THEME]
+    n = len(x) + int(extra * SR)
     left = np.zeros(n, np.float32); left[: len(x)] += x
     right = left.copy()
     for i, (t, g) in enumerate(taps):
         d = int(t * SR)
         tgt = left if i % 2 == 0 else right
-        tgt[d: d + len(x)] += x * g
-        (right if i % 2 == 0 else left)[int(d * 1.13): int(d * 1.13) + len(x)] += x * g * 0.7
+        tgt[d: d + len(x)] += x[: max(0, n - d)] * g
+        d2 = int(d * 1.13)
+        (right if i % 2 == 0 else left)[d2: d2 + len(x)] += x[: max(0, n - d2)] * g * 0.7
     if stereo:
         hd = int(0.012 * SR)  # Haas mở rộng nhẹ
         right = np.concatenate([np.zeros(hd, np.float32), right[:-hd]]) * 0.92 + right * 0.08
@@ -263,10 +328,12 @@ def encode(path, y):
                     "-c:a", "libvorbis", "-q:a", "6", str(path)], input=raw, check=True)
 
 
-def build(root, out, only=None):
+def build(root, out, only=None, theme="Velvet"):
+    global THEME
+    THEME = theme
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     done = {}
-    for name, layers in RECIPES.items():
+    for name, layers in recipes_for(theme).items():
         if only and name not in only: continue
         parts = [(int(l["at"] * SR), layer(root, l)) for l in layers]
         n = max(o + len(p) for o, p in parts)
@@ -322,8 +389,8 @@ def turns(done, path, n=10, seed=7):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--demo"); ap.add_argument("--only", nargs="*"); ap.add_argument("--turns")
+    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--demo"); ap.add_argument("--only", nargs="*"); ap.add_argument("--turns"); ap.add_argument("--theme", default="Velvet", choices=list(ROOMS))
     a = ap.parse_args()
-    d = build(a.src, a.out, set(a.only) if a.only else None)
+    d = build(a.src, a.out, set(a.only) if a.only else None, a.theme)
     if a.demo: demo({k: v for k, v in d.items() if "_" not in k}, a.demo); print("demo:", a.demo)
     if a.turns: turns(d, a.turns); print("lượt đi:", a.turns)
