@@ -53,6 +53,37 @@ namespace SuitMerge.View.Hud
 
         public int Deck => _deck;
 
+        /// <summary>Bước V1: chỗ đứng gốc của khung MÀN / MỤC TIÊU (lưu lúc mở scene) để lưới an toàn trả về.</summary>
+        private readonly List<(RectTransform rt, Vector2 pos, Vector3 scale)> _homes = new List<(RectTransform, Vector2, Vector3)>();
+
+        private void Awake()
+        {
+            foreach (RectTransform rt in new[] { TitlePanel, ObjectivePanel })
+                if (rt != null) _homes.Add((rt, rt.anchoredPosition, rt.localScale));
+        }
+
+        /// <summary>
+        /// Bước V1 — lưới an toàn sau màn vào level: khung MÀN / MỤC TIÊU phải hiện rõ, đúng chỗ, đúng cỡ.
+        /// Lệch thì đặt lại và ghi cảnh báo (để biết còn chỗ nào làm khung trôi).
+        /// </summary>
+        public void EnsurePanelsVisible()
+        {
+            foreach ((RectTransform rt, Vector2 pos, Vector3 scale) in _homes)
+            {
+                if (rt == null) continue;
+                var group = rt.GetComponent<CanvasGroup>();
+                bool hidden = group != null && group.alpha < 0.99f;
+                bool moved = (rt.anchoredPosition - pos).sqrMagnitude > 1f || (rt.localScale - scale).sqrMagnitude > 1e-4f;
+                if (!hidden && !moved) continue;
+                if (group != null) group.alpha = 1f;
+                rt.anchoredPosition = pos;
+                rt.localScale = scale;
+                Debug.LogWarning($"[Suit Merge] HUD level {_levelId}: khung \"{rt.name}\" {(hidden ? "bị mờ" : "lệch chỗ")} sau màn vào level — đã đặt lại.");
+            }
+            if (goalsRoot != null && _goals.Count > 0 && goalsRoot.childCount == 0)
+                Debug.LogWarning($"[Suit Merge] HUD level {_levelId}: hàng mục tiêu rỗng.");
+        }
+
         /// <summary>Animation phần 4: khung "LEVEL N" (bay từ giữa màn lên chỗ cũ trong màn vào level).</summary>
         public RectTransform TitlePanel
         {

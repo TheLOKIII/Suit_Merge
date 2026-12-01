@@ -92,8 +92,8 @@ namespace SuitMerge.View.Hud
             if (endlessOnly != null)
                 foreach (GameObject go in endlessOnly)
                     if (go != null && go.activeSelf != visible) go.SetActive(visible);
-            // Level: LevelHudView đặt mức của thanh điểm (mục tiêu ĐIỂM)
-            if (visible && scoreBar != null) scoreBar.SetTarget(_lastBest, alwaysVisible: true);
+            // Bước V3 (01/12): Vô tận KHÔNG có thanh điểm (không gợi ý "phải đạt mốc"); Level: LevelHudView đặt mức (mục tiêu ĐIỂM)
+            if (visible && scoreBar != null) scoreBar.SetTarget(0);
         }
 
         /// <summary>Ô điểm đang hiện — chữ điểm ♦ chỉ bay vào khi ô điểm hiện.</summary>
@@ -251,6 +251,63 @@ namespace SuitMerge.View.Hud
             scoreText.text = s;
             if (scoreShadowText != null) scoreShadowText.text = s;
             if (scoreBar != null) scoreBar.SetScore(score);
+            if (_endlessVisible && _runBest > 0 && !_recordShown && score > _runBest && isActiveAndEnabled)
+            {
+                _recordShown = true;
+                StartCoroutine(RecordFlash());
+            }
+        }
+
+        // ------------------------------------------------------------------ Bước V3: phá kỷ lục trong ván Vô tận
+
+        private int _runBest = -1;
+        private bool _recordShown;
+        private static readonly Color RecordGold = new Color32(0xFF, 0xD4, 0x4D, 0xFF);
+
+        /// <summary>Ván Vô tận mới: nhớ kỷ lục lúc bắt đầu — vượt qua lần đầu trong ván thì ô KỶ LỤC nháy + chữ "KỶ LỤC MỚI!".</summary>
+        public void BeginEndlessRun(int savedBest)
+        {
+            _runBest = savedBest;
+            _recordShown = false;
+        }
+
+        private IEnumerator RecordFlash()
+        {
+            if (bestText == null) yield break;
+            AudioService.Play(SfxId.GoalDone, vary: false);
+            Transform best = bestText.transform;
+            Color baseColor = bestText.color;
+
+            // Chữ "KỶ LỤC MỚI!" nổi lên phía dưới ô kỷ lục rồi mờ dần
+            TextMeshProUGUI pop = Instantiate(bestText, best.parent);
+            pop.name = "Kỷ lục mới";
+            pop.text = Loc.Get("newbest.title");
+            pop.color = RecordGold;
+            pop.raycastTarget = false;
+            pop.enableAutoSizing = false;
+            pop.fontSize = bestText.fontSize * 0.8f;
+            pop.enableWordWrapping = false;
+            pop.overflowMode = TextOverflowModes.Overflow;
+            var popRt = (RectTransform)pop.transform;
+            Vector2 popHome = ((RectTransform)best).anchoredPosition + new Vector2(0f, -46f);
+
+            yield return Tween.Run(1.4f, k =>
+            {
+                // ô kỷ lục: 2 nhịp nảy + ánh vàng
+                float beat = k < 0.5f ? Mathf.Sin(k / 0.5f * Mathf.PI * 2f) : 0f;
+                best.localScale = Vector3.one * (1f + 0.22f * Mathf.Abs(beat));
+                bestText.color = Color.Lerp(baseColor, RecordGold, k < 0.7f ? 1f : 1f - (k - 0.7f) / 0.3f);
+                if (pop != null)
+                {
+                    float rise = Ease.OutCubic(Mathf.Clamp01(k / 0.35f));
+                    popRt.anchoredPosition = popHome + new Vector2(0f, -18f * rise);
+                    popRt.localScale = Vector3.one * (k < 0.2f ? Mathf.Lerp(0.4f, 1.1f, k / 0.2f) : Mathf.Lerp(1.1f, 1f, Mathf.Clamp01((k - 0.2f) / 0.15f)));
+                    pop.alpha = k < 0.75f ? 1f : 1f - (k - 0.75f) / 0.25f;
+                }
+            }, unscaled: true);
+            best.localScale = Vector3.one;
+            bestText.color = baseColor;
+            if (pop != null) Destroy(pop.gameObject);
         }
 
         private void WriteBest(int best)
@@ -258,7 +315,7 @@ namespace SuitMerge.View.Hud
             _lastBest = best;
             if (bestText != null)
                 bestText.text = _bestLabel ?? (bestNumberOnly ? (groupDigits ? Loc.Number(best) : best.ToString()) : Loc.Format("hud.best", best));
-            if (_endlessVisible && scoreBar != null) scoreBar.SetTarget(best, alwaysVisible: true);
+            if (_endlessVisible && scoreBar != null) scoreBar.SetTarget(0); // bước V3: Vô tận không có thanh điểm
         }
     }
 }
