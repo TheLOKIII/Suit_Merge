@@ -196,8 +196,8 @@ namespace SuitMerge.EditorTools
             page.SetSiblingIndex(index);
             var view = page.gameObject.AddComponent<ShopPage>();
 
-            // Vùng cuộn (Figma "Shop / Scroll viewport" 0,110 500×834) — mép trên / dưới mờ dần
-            var viewport = Place(NewUI("Vùng cuộn", page), 0, 110, 500, 834);
+            // Vùng cuộn (Figma Đợt 30 "Shop / Scroll viewport" 0,128 500×822: dưới vùng tiêu đề, trên thanh điều hướng) — mép trên / dưới mờ dần
+            var viewport = Place(NewUI("Vùng cuộn", page), 0, 128, 500, 822);
             var hit = viewport.gameObject.AddComponent<Image>();
             hit.color = new Color(1f, 1f, 1f, 0f);
             var mask = viewport.gameObject.AddComponent<RectMask2D>();
@@ -209,7 +209,7 @@ namespace SuitMerge.EditorTools
             content.anchoredPosition = Vector2.zero;
             content.sizeDelta = Vector2.zero;
             var layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(0, 0, 8, 48);
+            layout.padding = new RectOffset(0, 0, 14, 48); // U5: dải mục đầu ở y 142 (Figma Đợt 30), không chạm ví treo
             layout.spacing = 30f;
             layout.childAlignment = TextAnchor.UpperCenter;
             layout.childControlWidth = true;
@@ -236,18 +236,8 @@ namespace SuitMerge.EditorTools
             GiftRefs gifts = GiftSection(content);
             Button restore = RestoreSection(content);
 
-            // Thanh trên Cửa hàng (Figma "Shop / HUD")
-            var hud = Place(NewUI("Thanh trên · Cửa hàng", page), 0, 0, 500, 110);
-            NewImage("Bảng tiêu đề", hud, S("Velvet/Shop/ShopTitlePlaque"), 16, 22, 300, 76);
-            var title = NewText("CỬA HÀNG", hud, "CỬA HÀNG", 16, 31, 300, 54, 34, Color.white);
-            Localize(title, "nav.shop");
-            StyleTitle(title, new Color32(0x3A, 0x05, 0x3A, 0xFF), "Shop", 36f); // bản sửa UI 01/12: viền + bóng
-            NewImage("Ví", hud, S("Velvet/Currency/CurrencyPill"), 316, 38, 150, 44, sliced: true);
-            NewImage("Coin", hud, S("Velvet/Currency/CurrencyCoin"), 302, 34, 52, 52);
-            var coinText = NewText("Số coin", hud, "0", 354, 43, 84, 38, 24, Color.white);
-            TextShadow(coinText, "Shadow Purple", ShadowPurple);
-            var counter = coinText.gameObject.AddComponent<CoinCounter>();
-            Button plus = ImageButton(hud, "Nút +", "Velvet/Currency/CurrencyPlus", 436, 40, 40, 40);
+            // Thanh trên Cửa hàng (Figma Đợt 30 "Tiêu đề màn · tràn ngang")
+            CoinCounter counter = ScreenHeader(page, "Thanh trên · Cửa hàng", "CỬA HÀNG", "nav.shop", out Button plus);
 
             SetRef(view, "coinCounter", counter);
             SetRef(view, "coinPlusButton", plus);
@@ -272,6 +262,26 @@ namespace SuitMerge.EditorTools
             return view;
         }
 
+        /// <summary>
+        /// Bản sửa UI U5 (Figma Đợt 30 "Tiêu đề màn · tràn ngang"): dải tím tràn hết chiều ngang ở mép trên (500×114, mép dưới viền vàng),
+        /// tiêu đề 48 căn giữa có viền + bóng, ví coin treo ở mép dưới bên phải (y 92…148). Dùng chung Cửa hàng + Bộ sưu tập.
+        /// </summary>
+        internal static CoinCounter ScreenHeader(RectTransform page, string name, string vi, string key, out Button plus)
+        {
+            var hud = Place(NewUI(name, page), 0, 0, 500, 150);
+            // Thân dải kéo dài thêm 300 lên trên khung thiết kế: màn cao hơn 1080 vẫn kín tới mép trên.
+            NewImage("Dải tiêu đề", hud, S("Velvet/UI/ScreenHeaderBand"), 0, -300, 500, 114 + 300, sliced: true);
+            var title = NewText(vi, hud, vi, 0, 22, 500, 70, 48, Color.white);
+            Localize(title, key);
+            StyleTitle(title, new Color32(0x3A, 0x05, 0x3A, 0xFF), "Shop", 48f);
+            NewImage("Ví", hud, S("Velvet/Currency/CurrencyPillV2"), 326, 98, 150, 44, sliced: true);
+            NewImage("Coin", hud, S("Velvet/Currency/CurrencyCoin"), 312, 94, 52, 52);
+            var coinText = NewText("Số coin", hud, "0", 364, 103, 84, 38, 24, Color.white);
+            TextShadow(coinText, "Shadow Purple", ShadowPurple);
+            plus = ImageButton(hud, "Nút +", "Velvet/Currency/CurrencyPlus", 446, 100, 40, 40);
+            return coinText.gameObject.AddComponent<CoinCounter>();
+        }
+
         /// <summary>1 mục trong trang cuộn: cao cố định (LayoutElement), con đặt theo toạ độ Figma tính từ đỉnh mục.</summary>
         internal static RectTransform Section(RectTransform content, string name, float height)
         {
@@ -284,8 +294,9 @@ namespace SuitMerge.EditorTools
 
         internal static void SectionHeader(RectTransform sec, string color, string key, string vi)
         {
-            NewImage("Dải tiêu đề", sec, S("Velvet/Shop/ShopSectionHeader_" + color), 0, 0, 500, 64);
-            var t = NewText("Tiêu đề mục", sec, vi, 0, 16, 500, 30, 27, Color.white);
+            // U5: dải mục sạch Đợt 30 (viên thuốc lõi phẳng, viền vàng), chữ 30 căn giữa phần lõi
+            NewImage("Dải tiêu đề", sec, S("Velvet/Shop/ShopSectionBandV2_" + color), 0, 0, 500, 64, sliced: true);
+            var t = NewText("Tiêu đề mục", sec, vi, 0, 0, 500, 60, 30, Color.white);
             Localize(t, key);
             t.fontSharedMaterial = _matCard;
         }
@@ -464,25 +475,36 @@ namespace SuitMerge.EditorTools
 
         private static RectTransform ComboSection(RectTransform content)
         {
-            var sec = Section(content, "Mục · Combo", 1036);
+            // Bản sửa UI U5 (Figma Đợt 30 "PackCardV2"): thẻ 452×262 chia 2 phần rõ — vùng sáng (hình gói + coin + 4 ô booster)
+            // và dải tím (tên gói + nút giá) — khung vàng ruột trong suốt phủ lên trên; thẻ cách nhau 16.
+            const float cardH = 262f, step = 278f, first = 78f;
+            var sec = Section(content, "Mục · Combo", first + 3 * step + cardH);
             SectionHeader(sec, "Blue", "shop.sec_combo", "COMBO");
-            float[] ys = { 80, 323, 566, 809 };
             string[] keys = { "shop.combo_mini", "shop.combo_power", "shop.combo_super", "shop.combo_legend" };
             string[] vi = { "GÓI MINI", "GÓI SỨC MẠNH", "GÓI SIÊU CẤP", "GÓI HUYỀN THOẠI" };
             for (int k = 0; k < 4; k++)
             {
                 ShopProduct p = ShopCatalog.Combos[k];
-                var card = Card(sec, "Thẻ · " + vi[k], 24, ys[k], 452, 227, featured: k >= 2);
+                bool featured = k >= 2; // Phổ biến / Tốt nhất
+                var card = NewImage("Thẻ · " + vi[k], sec, null, 24, first + k * step, 452, cardH);
+                card.color = new Color(1f, 1f, 1f, 0f); // vùng bấm trong suốt (mở chi tiết gói)
                 CardHook(card, p.Id);
                 Transform c = card.transform;
-                NewImage("Hình gói", c, S("Common/Shop/CommonShopCombo" + (k + 1)), 41, 45, 108, 108);
-                CoinRow(c, "Số coin", 31, 155, 128, 30, 30, 23, Gold, Num(p.Reward.Coins), _matCard);
-                Localize(CardText(c, "Tên gói", vi[k], 161, 32, 270, 27, 24, Cream, TextAlignmentOptions.MidlineLeft, _matCard), keys[k]);
-                float[] xs = { 161, 225, 289, 353 };
+                NewImage("Vùng sáng", c, S("Velvet/Shop/ShopPackCardV2_Content"), 9, 9, 434, 160, sliced: true);
+                NewImage("Dải tên", c, S("Velvet/Shop/ShopPackCardV2_Band"), 9, 169, 434, 84, sliced: true);
+                NewImage("Khung", c, S(featured ? "Velvet/Shop/ShopPackCardV2_FrameFeatured" : "Velvet/Shop/ShopPackCardV2_Frame"), 0, 0, 452, cardH, sliced: true);
+                NewImage("Hình gói", c, S("Common/Shop/CommonShopCombo" + (k + 1)), 26, 14, 124, 124);
+                CoinRow(c, "Số coin", 26, 132, 124, 38, 28, 24, Gold, Num(p.Reward.Coins), _matCard);
+                float[] xs = { 178, 242, 306, 370 };
                 for (int i = 0; i < 4; i++)
-                    ItemSlot(c, "Ô " + BoosterNames[i], xs[i], 69, 58, BoosterIcon(i), 42, 8, 4, "×" + p.Reward.Booster((BoosterType)i), 16);
-                var buy = UiButton(c, "Gold", "Nút giá", 235, 137, 176, 60);
-                ButtonLabel(buy, Vnd(p.PriceVnd), 27, _matGold);
+                    ItemSlot(c, "Ô " + BoosterNames[i], xs[i], 54, 58, BoosterIcon(i), 42, 8, 4, "×" + p.Reward.Booster((BoosterType)i), 18);
+                var name = CardText(c, "Tên gói", vi[k], 30, 185, 220, 52, 30, Cream, TextAlignmentOptions.MidlineLeft, _matCard);
+                name.enableAutoSizing = true; // "GÓI HUYỀN THOẠI" / bản dịch dài tự co, không tràn sang nút giá
+                name.fontSizeMin = 18f;
+                name.fontSizeMax = 30f;
+                Localize(name, keys[k]);
+                var buy = UiButton(c, "Gold", "Nút giá", 252, 181, 176, 60);
+                ButtonLabel(buy, Vnd(p.PriceVnd), 26, _matGold);
                 Hook(buy.gameObject, p.Id, details: false);
                 if (k == 2) CornerTag(c, 358, -30, 104, 69, "Phổ biến", 23, "shop.tag_popular");
                 if (k == 3) CornerTag(c, 358, -30, 104, 69, "Tốt nhất", 23, "shop.tag_best");

@@ -2338,6 +2338,201 @@
       ],
       "theme": "Velvet",
       "name": "ShopThemeCoverFrame"
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Nav/NavBarFull.png",
+      "border": [
+        24,
+        24,
+        24,
+        40
+      ],
+      "theme": "Velvet",
+      "name": "NavBarFull",
+      "width": 1000,
+      "height": 212
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/UI/ScreenHeaderBand.png",
+      "border": [
+        24,
+        40,
+        24,
+        24
+      ],
+      "theme": "Velvet",
+      "name": "ScreenHeaderBand",
+      "width": 1000,
+      "height": 228
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Home/HomeProfileCardV2.png",
+      "border": [
+        68,
+        67,
+        68,
+        67
+      ],
+      "theme": "Velvet",
+      "name": "HomeProfileCardV2",
+      "width": 452,
+      "height": 136
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Currency/CurrencyPillV2.png",
+      "border": [
+        44,
+        43,
+        44,
+        43
+      ],
+      "theme": "Velvet",
+      "name": "CurrencyPillV2",
+      "width": 300,
+      "height": 88
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFieldClean.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "theme": "Velvet",
+      "name": "PopupFieldClean",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalRowClean.png",
+      "border": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "theme": "Velvet",
+      "name": "GameGoalRowClean",
+      "width": 200,
+      "height": 200
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Frame.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackCardV2_Frame",
+      "width": 904,
+      "height": 524
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_FrameFeatured.png",
+      "border": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackCardV2_FrameFeatured",
+      "width": 904,
+      "height": 524
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Content.png",
+      "border": [
+        40,
+        16,
+        40,
+        40
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackCardV2_Content",
+      "width": 868,
+      "height": 320
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Band.png",
+      "border": [
+        40,
+        40,
+        40,
+        16
+      ],
+      "theme": "Velvet",
+      "name": "ShopPackCardV2_Band",
+      "width": 868,
+      "height": 168
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Purple.png",
+      "border": [
+        64,
+        32,
+        64,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "ShopSectionBandV2_Purple",
+      "width": 1000,
+      "height": 128
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Red.png",
+      "border": [
+        64,
+        32,
+        64,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "ShopSectionBandV2_Red",
+      "width": 1000,
+      "height": 128
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Orange.png",
+      "border": [
+        64,
+        32,
+        64,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "ShopSectionBandV2_Orange",
+      "width": 1000,
+      "height": 128
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Blue.png",
+      "border": [
+        64,
+        32,
+        64,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "ShopSectionBandV2_Blue",
+      "width": 1000,
+      "height": 128
+    },
+    {
+      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Green.png",
+      "border": [
+        64,
+        32,
+        64,
+        32
+      ],
+      "theme": "Velvet",
+      "name": "ShopSectionBandV2_Green",
+      "width": 1000,
+      "height": 128
     }
   ]
 }

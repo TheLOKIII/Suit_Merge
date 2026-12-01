@@ -147,7 +147,8 @@ namespace SuitMerge.EditorTools
         }
 
         public static Image Inset(Transform parent, float x, float y, float w, float h) =>
-            NewImage("Ô nội dung", parent, S("Velvet/Popup/PopupInsetPanel"), x, y, w, h, sliced: true);
+            // Bản sửa UI (U5, 01/12): khung sạch Đợt 30 — lõi phẳng, không vệt mờ (thay PopupInsetPanel viền nhoè)
+            NewImage("Ô nội dung", parent, S("Velvet/Popup/PopupFieldClean"), x, y, w, h, sliced: true);
 
         public static Image Divider(Transform parent, float y) =>
             NewImage("Dải ngăn", parent, S("Velvet/Popup/PopupDivider"), 55, y, 320, 21);
