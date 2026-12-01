@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using SuitMerge.Core.Config;
 using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 using SuitMerge.Core.Session;
@@ -146,6 +147,8 @@ namespace SuitMerge.View.Animation
 
         [Header("FX ♠ Nổ quét")]
         [SerializeField] private float spadeChargeDuration = 0.16f;
+        /// <summary>Bước S9: đoạn gom lực trong file âm ♠ (tiếng BÙM ở giây này) — khớp sfx_cc0.py SPADE_BOOM.</summary>
+        private const float SpadeSfxLead = 0.16f;
         [SerializeField] private float spadeBlastDuration = 0.36f;
         [Tooltip("Quãng đường các lá bị dọn văng ra.")]
         [SerializeField] private float spadeFlyDistance = 150f;
@@ -640,7 +643,7 @@ namespace SuitMerge.View.Animation
 
             if (revive.RemovedCells.Count > 0)
             {
-                PlaySuitSfx(SfxId.Spade, null);
+                PlaySuitSfx(SfxId.Spade, null, startAt: SpadeSfxLead); // hồi sinh: lá bay đi ngay → bỏ đoạn gom lực
                 float flyTime = Scaled(spadeBlastDuration);
                 foreach (CellPos p in revive.RemovedCells)
                 {
@@ -1042,9 +1045,9 @@ namespace SuitMerge.View.Animation
         /// <summary>
         /// Bước Âm thanh: âm 4 chất lấy từ bảng âm (SfxTheme); bảng âm không có ô đó thì dùng ô cũ trong FxTheme.
         /// </summary>
-        private void PlaySuitSfx(SfxId id, AudioClip fallback, float pitch = 1f)
+        private void PlaySuitSfx(SfxId id, AudioClip fallback, float pitch = 1f, float startAt = 0f)
         {
-            if (AudioService.Has(id)) AudioService.Play(id, pitch, vary: false);
+            if (AudioService.Has(id)) AudioService.Play(id, pitch, vary: false, startAt: startAt);
             else if (fallback != null && fxTheme != null) Sfx.Play(fallback, fxTheme.volume, pitch);
         }
 
@@ -1799,6 +1802,10 @@ namespace SuitMerge.View.Animation
             Remember(centerCard);
             Vector2 basePos = centerCard != null ? _moved[centerCard].pos : Vector2.zero;
             Image charge = fxTheme != null && fxTheme.glow != null ? Fx.Spawn(fxTheme.glow, center, size, color, "SpadeCharge") : null;
+            // Bước S9: âm ♠ "Nổ phép" có đoạn gom lực SpadeSfxLead giây trước tiếng BÙM → chạy đúng tốc độ thì phát ngay lúc tụ lực;
+            // đang tua nhanh thì phát lúc nổ, bỏ qua đoạn gom lực (BÙM không trễ)
+            float spadeSkip = AudioMix.LeadSkip(SpadeSfxLead, Mathf.Max(0.01f, speed) * Time.timeScale);
+            if (spadeSkip <= 0f) PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null);
             yield return Tween.Run(Scaled(spadeChargeDuration), k =>
             {
                 if (centerCard != null) centerCard.anchoredPosition = basePos + Random.insideUnitCircle * 3f * k;
@@ -1814,7 +1821,7 @@ namespace SuitMerge.View.Animation
             RestoreMoved();
 
             // Nổ
-            PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null);
+            if (spadeSkip > 0f) PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null, startAt: spadeSkip);
             if (fxTheme != null)
             {
                 StartCoroutine(Fx.Ring(fxTheme.ring, center, color, size, size * 4.4f, Scaled(spadeBlastDuration * 0.8f)));

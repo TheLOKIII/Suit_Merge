@@ -56,14 +56,15 @@ namespace SuitMerge.View.Animation
         /// Phát âm <paramref name="id"/> của bảng âm. <paramref name="pitch"/> 1 = gốc; <paramref name="vary"/> = lệch ±4% cho đỡ lặp.
         /// Bước Âm thanh: âm Thắng / Thua / Át làm nhạc nền nhỏ lại trong lúc phát (<see cref="SfxTheme.duckDb"/>).
         /// </summary>
-        public static void Play(SfxId id, float pitch = 1f, bool vary = true, float volume = 1f)
+        /// <param name="startAt">Bước S9: bắt đầu phát từ giây này của file (bỏ đoạn mở đầu, vd ♠ khi tua nhanh).</param>
+        public static void Play(SfxId id, float pitch = 1f, bool vary = true, float volume = 1f, float startAt = 0f)
         {
             if (Theme == null) return;
             AudioClip clip = Theme.PickClip(id); // bước S6: âm có biến thể → chọn ngẫu nhiên, không trùng bản vừa phát
             // Bước A (cân độ to): âm lượng = gọi × mức SFX chung × độ lợi riêng của âm (bảng gains, menu Cân độ to tự động)
             float v = volume * Theme.sfxVolume * AudioMix.DbToLinear(Theme.GainDb(id));
             if (clip == null || v <= 0f || !SfxOn) return;
-            EnsureHost().PlayOneShot(clip, v, vary ? pitch * UnityEngine.Random.Range(0.96f, 1.04f) : pitch, SfxTheme.IsPriority(id));
+            EnsureHost().PlayOneShot(clip, v, vary ? pitch * UnityEngine.Random.Range(0.96f, 1.04f) : pitch, SfxTheme.IsPriority(id), startAt);
             float duck = Theme.DuckDbFor(id);
             if (duck < 0f) _host.Duck(clip.length / Mathf.Max(0.1f, pitch), duck);
         }
@@ -118,7 +119,7 @@ namespace SuitMerge.View.Animation
             /// · đã có <see cref="AudioMix.MaxSameClip"/> bản đang kêu → thay bản cũ nhất của chính nó;
             /// · hết kênh → kênh rảnh, rồi kênh cũ nhất KHÔNG ưu tiên; âm ưu tiên (Thắng / Thua / Át / Mở khoá) không bị âm thường cắt.
             /// </summary>
-            public void PlayOneShot(AudioClip clip, float volume, float pitch, bool priority)
+            public void PlayOneShot(AudioClip clip, float volume, float pitch, bool priority, float startAt = 0f)
             {
                 float now = Time.unscaledTime;
                 if (_lastPlayed.TryGetValue(clip, out float last) && now - last < SameClipGap) return;
@@ -141,6 +142,7 @@ namespace SuitMerge.View.Animation
                 voice.Source.volume = volume * AudioMix.StackScale(recent + 1);
                 voice.Started = now;
                 voice.Priority = priority;
+                voice.Source.time = startAt > 0f ? Mathf.Min(startAt, Mathf.Max(0f, clip.length - 0.01f)) : 0f;
                 voice.Source.Play();
             }
 

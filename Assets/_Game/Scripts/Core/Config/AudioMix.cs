@@ -92,6 +92,13 @@ namespace SuitMerge.Core.Config
         }
 
         /// <summary>
+        /// Bước S9 (02/12): âm có đoạn mở đầu <paramref name="lead"/> giây khớp với hình (♠ gom lực trước tiếng nổ).
+        /// Hình chạy đúng tốc độ (<paramref name="playbackRate"/> ≈ 1) → phát từ đầu, lúc hình bắt đầu (trả 0);
+        /// hình đang tua nhanh → phát lúc nổ và bỏ qua đoạn mở đầu (trả <paramref name="lead"/>) để tiếng nổ không trễ.
+        /// </summary>
+        public static float LeadSkip(float lead, float playbackRate) => playbackRate > 1.01f ? Math.Max(0f, lead) : 0f;
+
+        /// <summary>
         /// Bước S6 (01/12): chọn 1 trong <paramref name="count"/> biến thể của âm, KHÔNG trùng bản vừa phát (<paramref name="last"/>, −1 = chưa phát)
         /// để âm lặp mỗi lượt (nhấc / đặt / rút lá) đỡ nhàm. <paramref name="random01"/> ∈ [0, 1) là số ngẫu nhiên.
         /// </summary>

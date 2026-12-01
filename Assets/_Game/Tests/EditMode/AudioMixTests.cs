@@ -119,5 +119,16 @@ namespace SuitMerge.Tests
             }
             foreach (int c in seen) Assert.Greater(c, 800, "mỗi bản phát khoảng 1/3 số lần");
         }
+
+        // ---- Bước S9: âm có đoạn mở đầu (♠ gom lực)
+
+        [Test]
+        public void LeadSkip_NormalSpeed_PlaysFromStart_FastForward_SkipsLead()
+        {
+            Assert.AreEqual(0f, AudioMix.LeadSkip(0.16f, 1f));       // đúng tốc độ: phát lúc tụ lực, từ đầu file
+            Assert.AreEqual(0f, AudioMix.LeadSkip(0.16f, 1.005f));   // sai số nhỏ vẫn tính là đúng tốc độ
+            Assert.AreEqual(0.16f, AudioMix.LeadSkip(0.16f, 3f));    // tua nhanh ×3: phát lúc nổ, bỏ 0,16 s đầu
+            Assert.AreEqual(0f, AudioMix.LeadSkip(-1f, 3f));         // đoạn mở đầu âm → 0
+        }
     }
 }
