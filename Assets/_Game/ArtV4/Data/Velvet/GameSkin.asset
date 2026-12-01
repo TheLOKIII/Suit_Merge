@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af489ee969764dfe99917365c0e09deb, type: 3}
+  m_Name: GameSkin
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Skins.GameSkin
+  themeId: velvet
+  sprites:
+  - {fileID: 21300000, guid: 89ba93300567c6b4dabf6cf6f5ae372a, type: 3}
+  - {fileID: 21300000, guid: 330d7cbf5cd347e1b94cf261d50bc9ff, type: 3}
+  - {fileID: 21300000, guid: 854739869f5b4ae0bebfdce4a0568e1c, type: 3}
+  - {fileID: 21300000, guid: 74b558010d534b39baea21bb9b9133ca, type: 3}
+  - {fileID: 21300000, guid: 3c1d395056900fa48a3c3d632c541e6c, type: 3}
+  - {fileID: 21300000, guid: 6da91658fd7f4051aae769667de79b23, type: 3}
+  - {fileID: 21300000, guid: 06cff18616404dd6908158325fb2051b, type: 3}
+  - {fileID: 21300000, guid: 4495ed28758d482f83676bdebe171c4a, type: 3}
+  - {fileID: 21300000, guid: 53d01266e87f42318ddb97f8789e6c03, type: 3}
+  - {fileID: 21300000, guid: fab3c34ce6104073ba5d361d6e5d0794, type: 3}
+  - {fileID: 21300000, guid: ce1e29d5152c49af911498c86ee654c2, type: 3}
+  - {fileID: 21300000, guid: 72997b031625f744991adfe114e3951c, type: 3}
+  - {fileID: 21300000, guid: a36bbfb8ea18efc4487f4a2a631af8bf, type: 3}
+  - {fileID: 21300000, guid: 3afa9723eb27459b9674c90ae078ebc2, type: 3}
+  - {fileID: 21300000, guid: 711f94f11bac4972b35a5821e8dbd24c, type: 3}
+  - {fileID: 21300000, guid: 659ed8e9abd34980b906a8da3ec30d63, type: 3}
+  - {fileID: 21300000, guid: d81e5462e80a4c18a7e3a9d1dbbac040, type: 3}
+  - {fileID: 21300000, guid: 472143fbdf744cbe8ca157925736cc78, type: 3}
+  - {fileID: 21300000, guid: caa43a5da9d749ff8f1472c8cade9bc3, type: 3}
+  - {fileID: 21300000, guid: dba85f5a1b8f4f40b7a01b53bdab38f4, type: 3}
+  cards: {fileID: 11400000, guid: caa78003d94d9854095a9c5fe49db710, type: 2}
+  audio: {fileID: 11400000, guid: 5af15066167507b4fb9c356e07b3debf, type: 2}
+  nextLabelColor: {r: 0.9137255, g: 0.8352941, b: 1, a: 1}
+  backgroundTextColor: {r: 1, g: 1, b: 1, a: 1}
+  backgroundTextShadow: 1

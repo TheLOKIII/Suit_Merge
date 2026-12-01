@@ -54,67 +54,67 @@ MonoBehaviour:
   duckDb: -10
   gains:
   - id: 0
-    gainDb: 0.1
+    gainDb: 0.2
   - id: 1
-    gainDb: -0.1
+    gainDb: 0
   - id: 2
     gainDb: -0.1
   - id: 3
-    gainDb: 0.8
-  - id: 4
-    gainDb: -0.1
-  - id: 5
-    gainDb: 0.1
-  - id: 6
     gainDb: -0
+  - id: 4
+    gainDb: 0
+  - id: 5
+    gainDb: 0.2
+  - id: 6
+    gainDb: 0
   - id: 7
     gainDb: -0
   - id: 8
-    gainDb: 0.2
+    gainDb: 0.1
   - id: 9
     gainDb: -0
   - id: 10
-    gainDb: -0.1
+    gainDb: -0
   - id: 11
-    gainDb: -0.1
+    gainDb: -0
   - id: 12
-    gainDb: 0
+    gainDb: 0.1
   - id: 13
     gainDb: -0
   - id: 14
-    gainDb: -0.1
+    gainDb: -0
   - id: 15
     gainDb: -0
   - id: 16
-    gainDb: -0.1
+    gainDb: -0
   - id: 17
     gainDb: -0.1
   - id: 18
-    gainDb: -0.1
+    gainDb: 0
   - id: 19
-    gainDb: -0.1
-  - id: 20
-    gainDb: 0.4
-  - id: 21
-    gainDb: -0.1
-  - id: 22
-    gainDb: 0
-  - id: 23
     gainDb: 0.1
+  - id: 20
+    gainDb: 0.2
+  - id: 21
+    gainDb: -0
+  - id: 22
+    gainDb: 0.1
+  - id: 23
+    gainDb: 0.2
   - id: 24
-    gainDb: 0
+    gainDb: 0.2
   - id: 25
-    gainDb: -0
+    gainDb: 0.1
   - id: 26
-    gainDb: -0
+    gainDb: 0
   - id: 27
-    gainDb: -0
+    gainDb: 0
   - id: 28
     gainDb: -0
   - id: 29
-    gainDb: 0.1
+    gainDb: 0.2
   - id: 30
-    gainDb: 0
+    gainDb: 0.2
   - id: 31
     gainDb: 0.1
   - id: 32
@@ -122,6 +122,6 @@ MonoBehaviour:
   - id: 33
     gainDb: -0
   - id: 34
-    gainDb: -0.1
+    gainDb: -0
   - id: 35
-    gainDb: -0.1
+    gainDb: 0.1

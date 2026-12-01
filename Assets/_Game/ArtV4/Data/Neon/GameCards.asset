@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf34fcd3b9afb84cab357a9a322c55d, type: 3}
+  m_Name: GameCards
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Cards.CardTheme
+  cardFace: {fileID: 21300000, guid: 26cc9bdde9364f6a91d2244367b459d7, type: 3}
+  cardShadow: {fileID: 21300000, guid: f9521a3ea9af32c48aad7e0438758092, type: 3}
+  heart: {fileID: 21300000, guid: 71858ad5249482a4f87683ceb8d3e528, type: 3}
+  diamond: {fileID: 21300000, guid: 38d59cb205e58d646a562acb03983dca, type: 3}
+  club: {fileID: 21300000, guid: 5c4563a5c935e0a47b3dd21841d285dd, type: 3}
+  spade: {fileID: 21300000, guid: 0f24b62193bf21c4a8b466bad57075dc, type: 3}
+  faceT2: {fileID: 21300000, guid: 73c190e0d6654a4bb40404558c693722, type: 3}
+  faceT3: {fileID: 21300000, guid: cb3ee8bed5a64189a75a2aa10a6f97ad, type: 3}
+  faceAce: {fileID: 21300000, guid: 158156e700d64369acfd8e7737ef5992, type: 3}
+  ornT2: {fileID: 0}
+  ornJ: {fileID: 0}
+  ornQ: {fileID: 0}
+  ornK: {fileID: 0}
+  ornA: {fileID: 0}
+  tierWatermark: {r: 0.65, g: 0.48, b: 0.18, a: 0.16}
+  jokerFace: {fileID: 21300000, guid: 9bdafaec1ec111c4fb8a35bf72b5f61b, type: 3}
+  v4Layout: 1
+  font: {fileID: 11400000, guid: 27f645931c8b3f6468704f5b7c18bfc8, type: 2}
+  redRankColor: {r: 0.7411765, g: 0.16078432, b: 0.14117648, a: 1}
+  blackRankColor: {r: 0.14117648, g: 0.13725491, b: 0.14901961, a: 1}
