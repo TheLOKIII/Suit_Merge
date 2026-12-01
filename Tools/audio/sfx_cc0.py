@@ -33,6 +33,7 @@ SRC = {
     "B": "pwl_bell/",
     "P": "wubitog_pops/3pops/",
     "K": "starninjas_coins/",
+    "F": "farfadet46_pop/",
 }
 
 GROUP = {
@@ -41,12 +42,15 @@ GROUP = {
     "Win": "Big", "Lose": "Big", "Ace": "Big", "Unlock": "Big", "GoalDone": "Big", "ChestOpen": "Big", "Purchase": "Big", "ThemeEquip": "Big",
 }
 TARGET = {"Ui": (-24, -6), "Action": (-22, -4), "Main": (-20, -3), "Big": (-18, -1)}
-STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone"}
+STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone", "Spade"}
+# Bước S9: âm có đoạn mở đầu cố ý (♠ gom lực 0,16 s trước tiếng BÙM) — không cắt lặng đầu, không đo "âm vào ≤ 1 ms"
+KEEP_LEAD = {"Spade"}
+SPADE_BOOM = 0.16
 
 
-def L(src, start=0.0, dur=None, semi=0.0, tempo=1.0, db=0.0, at=0.0, flt="", rev=False):
-    """1 lớp âm."""
-    return dict(src=src, start=start, dur=dur, semi=semi, tempo=tempo, db=db, at=at, flt=flt, rev=rev)
+def L(src, start=0.0, dur=None, semi=0.0, tempo=1.0, db=0.0, at=0.0, flt="", rev=False, last=False):
+    """1 lớp âm. last = lấy <dur> giây CUỐI (vd âm đảo ngược: đoạn to dồn về cuối, khớp đúng điểm nổ)."""
+    return dict(src=src, start=start, dur=dur, semi=semi, tempo=tempo, db=db, at=at, flt=flt, rev=rev, last=last)
 
 
 # Nốt xylophone đồ chơi (file -2: D5 E5 G5 A5 D6) — cắt theo điểm vào nốt tự dò (xem xylo_note)
@@ -87,11 +91,32 @@ RECIPES = {
     "Win": [L("JS:jingles_SAX10.ogg", 0.0, 0.64), L(XYLO, 0.0, 1.7, db=-5, at=0.5),
             L("C:chips-handle-5.ogg", 0.0, 0.8, db=-14, at=0.62, flt="lowpass=f=6000")],
     "Lose": [L("JS:jingles_SAX07.ogg", 0.0, 1.74)],
-    # --- hiệu ứng 4 chất
-    "Diamond": [L(XYLO + "#4", 0.0, 0.4, db=-2), L("B:bell_ding2.wav", 0.0, 0.5, semi=3, db=-6, at=0.04)],
-    "HeartStep": [L("P:pop1.ogg", 0.0, 0.2, semi=8)],                                            # game nâng 12 %/nấc
-    "Club": [L("C:card-fan-1.ogg", 0.0, 0.42, flt="lowpass=f=6500"), L("P:pop3.ogg", 0.0, 0.14, db=-8, at=0.2)],
-    "Spade": [L("R:knifeSlice2.ogg", 0.0, 0.38, semi=-3, db=-2, flt="lowpass=f=4000")],
+    # --- hiệu ứng 4 chất (bước S9, 02/12 — bạn chốt: ♠ Nổ phép · ♦ Xu rơi + ting · ♥ Nảy bong bóng · ♣ Chia bài)
+    # ♦ 3 tiếng xu leng keng cách 70 ms (×3), cao dần, rồi "ting" pha lê
+    "Diamond": [L("K:coin.1.ogg", 0.0, 0.12, semi=-3, flt="lowpass=f=6500"), L("C:chips-collide-1.ogg", 0.0, 0.05, db=-10),
+                L("K:coin.4.ogg", 0.0, 0.12, semi=-2, at=0.07, flt="lowpass=f=6500"), L("C:chips-collide-3.ogg", 0.0, 0.05, db=-10, at=0.07),
+                L("K:coin.7.ogg", 0.0, 0.12, semi=-1, at=0.14, flt="lowpass=f=6500"), L("C:chips-collide-1.ogg", 0.0, 0.05, semi=2, db=-10, at=0.14),
+                L("B:bell_ding2.wav", 0.0, 0.45, semi=5, db=-3, at=0.22), L("I:glass_002.ogg", 0.0, 0.06, semi=12, db=-12, at=0.22)],
+    # ♥ "bóp" dày, tròn: pop C5 (như cũ) + pop thấp làm thân + đuôi ngân C5 rất nhỏ; cắt chói > 5 kHz để nấc 3 (+24 %) vẫn êm
+    "HeartStep": [L("P:pop1.ogg", 0.0, 0.2, semi=8, flt="lowpass=f=5000"), L("P:pop1.ogg", 0.0, 0.18, semi=-4, db=-5, flt="lowpass=f=3000"),
+                  L("F:pop.ogg", 0.0, 0.05, semi=-2, db=-9, flt="lowpass=f=5000"),
+                  L("P:pop1.ogg", 0.0, 0.14, semi=10, db=-13, at=0.045, flt="lowpass=f=5000")],   # bóp đôi nhỏ dội lại · game nâng 12 %/nấc
+    # ♣ búng 1 lá bài ra bàn "tách" gọn + "ting" nhỏ
+    "Club": [L("C:card-slide-6.ogg", 0.0, 0.09, semi=1, flt="lowpass=f=7000"), L("C:card-place-3.ogg", 0.0, 0.13, db=-2, at=0.03, flt="lowpass=f=6500"),
+             L(XYLO + "#4", 0.0, 0.22, db=-12, at=0.07)],
+    # ♠ Nổ phép: gom lực 0–0,16 s (âm đẩy lá + va chạm ĐẢO NGƯỢC, to dần về điểm nổ) → BÙM trầm ở 0,16 s
+    #   (cửa gỗ đóng hạ quãng + "bong" rất trầm + va chạm tròn) → lá bài / phỉnh văng tản → lấp lánh nhỏ
+    "Spade": [L("C:card-shove-3.ogg", 0.0, SPADE_BOOM, rev=True, last=True, db=-6, flt="lowpass=f=5000"),
+              L("D:bfh1_hit_07.ogg", 0.0, 0.12, semi=-3, rev=True, last=True, db=-8, at=SPADE_BOOM - 0.12, flt="lowpass=f=3000"),
+              L("R:doorClose_4.ogg", 0.123, 0.3, semi=-5, db=3, at=SPADE_BOOM, flt="lowpass=f=1600"),   # bỏ tiếng chốt, lấy cú thịch
+              L("I:bong_001.ogg", 0.0, 0.05, semi=-2, at=SPADE_BOOM),
+              L("D:bfh1_hit_07.ogg", 0.0, 0.3, semi=-4, db=-1, at=SPADE_BOOM, flt="lowpass=f=3000"),
+              L("C:card-shove-1.ogg", 0.0, 0.3, db=-18, at=SPADE_BOOM + 0.04, flt="lowpass=f=6000"),
+              L("C:cards-pack-open-1.ogg", 0.0, 0.25, semi=2, db=-18, at=SPADE_BOOM + 0.1, flt="lowpass=f=6000"),
+              L("C:chips-collide-1.ogg", 0.0, 0.05, db=-17, at=SPADE_BOOM + 0.14),
+              L("C:chips-collide-3.ogg", 0.0, 0.05, semi=-2, db=-19, at=SPADE_BOOM + 0.22),
+              L("B:bell_ding2.wav", 0.0, 0.4, semi=12, db=-20, at=SPADE_BOOM + 0.18),
+              L("I:glass_005.ogg", 0.0, 0.05, semi=7, db=-17, at=SPADE_BOOM + 0.14)],
     "Stamp": [L("R:bookPlace2.ogg", 0.0, 0.2), L("R:chop.ogg", 0.0, 0.12, semi=-4, db=-10, flt="lowpass=f=2000")],
     # --- booster
     "BoosterUndo": [L("C:card-slide-2.ogg", 0.0, 0.48, rev=True, flt="lowpass=f=5500")],
@@ -238,7 +263,16 @@ def layer(root, ly):
     x = trim_lead(x)
     s = int(ly["start"] * SR)
     x = x[s:]
-    if ly["dur"]: x = x[: int(ly["dur"] * SR)]
+    if ly.get("last"):  # bỏ lặng ở cuối (âm đảo ngược: lặng đầu file gốc thành lặng cuối) để đoạn to nằm sát điểm nổ
+        a = np.abs(x); idx = np.where(a > a.max() * 0.02)[0]
+        if len(idx): x = x[: idx[-1] + 1]
+    if ly["dur"]:
+        n = int(ly["dur"] * SR)
+        x = x[-n:] if ly.get("last") else x[:n]
+    if ly.get("last"):  # đoạn cuối âm đảo ngược: mở mềm 20 ms, kết thúc gọn (sát điểm nổ)
+        y = x.copy(); a = min(int(0.02 * SR), len(y)); y[:a] *= np.linspace(0, 1, a) ** 2
+        b = min(int(0.003 * SR), len(y)); y[-b:] *= np.linspace(1, 0, b)
+        return y * 10 ** (ly["db"] / 20)
     x = fade(x, 0.001, min(0.04, len(x) / SR * 0.3))
     return x * 10 ** (ly["db"] / 20)
 
@@ -306,7 +340,7 @@ def base(name): return name.split("_")[0]
 def finish(name, mix):
     grp = GROUP.get(base(name), "Main"); tgt, ceil = TARGET[grp]
     tgt += OFFSET.get(base(name), 0.0)
-    mix = trim_lead(mix)
+    if base(name) not in KEEP_LEAD: mix = trim_lead(mix)
     # tắt đuôi: cắt khi đã nhỏ hơn −55 dB so với đỉnh, rồi tắt dần 25 ms
     a = np.abs(mix); thr = a.max() * 10 ** (-55 / 20); idx = np.where(a > thr)[0]
     mix = mix[: idx[-1] + 1] if len(idx) else mix
