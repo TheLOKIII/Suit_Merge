@@ -403,6 +403,7 @@ namespace SuitMerge.View.Animation
 
         private void OnDisable()
         {
+            FinishIntro(); // bước V1: tắt giữa màn vào level → khung HUD vẫn về đúng chỗ
             // Không bao giờ để game kẹt ở Time.timeScale = 0 (khựng hình) / 3 (tua nhanh) hay khung bị lệch (rung)
             EndHitStop();
             EndFastForward();
@@ -427,12 +428,14 @@ namespace SuitMerge.View.Animation
                 cells.Add((c.RectTransform, card, card != null ? card.anchoredPosition : Vector2.zero, c.Pos.Row + c.Pos.Col));
             }
 
-            var panels = new List<(RectTransform rt, CanvasGroup group, Vector3 home, Vector3 start, Vector3 homeScale, float scale)>();
+            // Bước V1 (01/12): khung LEVEL N + MỤC TIÊU tính theo toạ độ TRONG KHUNG CHA, điểm giữa màn tính lại mỗi frame
+            // → canvas / khung an toàn (SafeAreaFrame) co giãn ở frame đầu scene không còn làm 2 khung đáp sai chỗ.
+            Canvas.ForceUpdateCanvases();
+            var panels = new List<IntroPanel>();
             if (level && levelHud != null && fxLayer != null)
             {
-                Vector3 center = fxLayer.TransformPoint(fxLayer.rect.center);
-                AddIntroPanel(panels, levelHud.TitlePanel, center + fxLayer.TransformVector(new Vector3(0f, 60f, 0f)), 1.6f);
-                AddIntroPanel(panels, levelHud.ObjectivePanel, center + fxLayer.TransformVector(new Vector3(0f, -30f, 0f)), 1.3f);
+                AddIntroPanel(panels, levelHud.TitlePanel, new Vector3(0f, 60f, 0f), 1.6f);
+                AddIntroPanel(panels, levelHud.ObjectivePanel, new Vector3(0f, -30f, 0f), 1.3f);
             }
 
             float handStart = level ? 0.9f : 0.55f;
@@ -447,15 +450,11 @@ namespace SuitMerge.View.Animation
                     card.localScale = Vector3.one * (kc <= 0f ? 0f : Mathf.Lerp(1.15f, 1f, kc));
                     card.anchoredPosition = cardHome + new Vector2(0f, 60f * (1f - Ease.OutCubic(kc)));
                 }
-                foreach ((RectTransform rt, CanvasGroup group, Vector3 home, Vector3 start, Vector3 homeScale, float scale) in panels)
+                foreach (IntroPanel p in panels)
                 {
-                    if (rt == null) continue;
                     float a = Mathf.Clamp01((t - 0.1f) / 0.2f);
                     float fly = Ease.OutCubic(Mathf.Clamp01((t - 0.65f) / 0.3f));
-                    group.alpha = a;
-                    float pop = a < 1f ? Mathf.LerpUnclamped(0.7f, 1f, Ease.OutBack(a)) : 1f;
-                    rt.localScale = homeScale * (Mathf.Lerp(scale, 1f, fly) * pop);
-                    rt.position = Vector3.Lerp(start, home, fly);
+                    p.Apply(fxLayer, a, fly);
                 }
                 float kh = Mathf.Clamp01((t - handStart) / 0.25f);
                 handView.SetAppear(kh <= 0f ? 0f : Ease.OutBack(kh));
@@ -480,20 +479,59 @@ namespace SuitMerge.View.Animation
             FinishIntro();
         }
 
-        /// <summary>
-        /// Khung HUD bay từ giữa màn (<paramref name="target"/> = tâm khung lúc ở giữa, phóng <paramref name="scale"/>) về chỗ cũ.
-        /// Tính theo tâm khung (khung neo góc trên-trái) để phóng to vẫn đúng giữa.
-        /// </summary>
-        private static void AddIntroPanel(List<(RectTransform, CanvasGroup, Vector3, Vector3, Vector3, float)> panels,
-            RectTransform rt, Vector3 target, float scale)
+        /// <summary>Khung HUD bay từ giữa màn (lệch <paramref name="offset"/> so với tâm lớp FX, phóng <paramref name="scale"/>) về chỗ cũ.</summary>
+        private static void AddIntroPanel(List<IntroPanel> panels, RectTransform rt, Vector3 offset, float scale)
         {
             if (rt == null || !rt.gameObject.activeInHierarchy) return;
             LayoutRebuilder.ForceRebuildLayoutImmediate(rt); // khung co theo chữ (ContentSizeFitter) → đúng cỡ trước khi tính tâm
             CanvasGroup group = rt.GetComponent<CanvasGroup>();
             if (group == null) group = rt.gameObject.AddComponent<CanvasGroup>();
-            Vector3 home = rt.position;
-            Vector3 centerOffset = rt.TransformPoint(rt.rect.center) - home;
-            panels.Add((rt, group, home, target - centerOffset * scale, rt.localScale, scale));
+            panels.Add(new IntroPanel(rt, group, offset, scale));
+        }
+
+        /// <summary>
+        /// Bước V1: 1 khung HUD trong màn vào level. "Chỗ cũ" lưu bằng anchoredPosition (không phụ thuộc cỡ màn / tỉ lệ canvas);
+        /// mỗi frame đặt lại chỗ cũ, đọc vị trí hiện tại trong khung cha, rồi mới nội suy từ giữa màn → chỗ cũ.
+        /// fly = 1 → trả nguyên anchoredPosition, cỡ, độ trong suốt = 1.
+        /// </summary>
+        private sealed class IntroPanel
+        {
+            private readonly RectTransform _rt;
+            private readonly CanvasGroup _group;
+            private readonly Vector2 _homeAnchored;
+            private readonly Vector3 _homeScale;
+            private readonly Vector3 _offset;
+            private readonly float _scale;
+
+            public IntroPanel(RectTransform rt, CanvasGroup group, Vector3 offset, float scale)
+            {
+                _rt = rt;
+                _group = group;
+                _homeAnchored = rt.anchoredPosition;
+                _homeScale = rt.localScale;
+                _offset = offset;
+                _scale = scale;
+            }
+
+            public void Apply(RectTransform fxLayer, float alpha, float fly)
+            {
+                if (_rt == null) return;
+                if (_group != null) _group.alpha = alpha;
+                float pop = alpha < 1f ? Mathf.LerpUnclamped(0.7f, 1f, Ease.OutBack(alpha)) : 1f;
+                _rt.anchoredPosition = _homeAnchored;
+                if (fly >= 1f || fxLayer == null || !(_rt.parent is RectTransform parent))
+                {
+                    _rt.localScale = _homeScale * pop;
+                    return;
+                }
+                Vector3 home = _rt.localPosition;
+                Vector3 target = parent.InverseTransformPoint(fxLayer.TransformPoint((Vector3)fxLayer.rect.center + _offset));
+                float k = Mathf.Lerp(_scale, 1f, fly);
+                // tâm khung (khung neo góc trên-trái) nằm đúng điểm giữa màn lúc phóng _scale
+                Vector3 start = target - Vector3.Scale((Vector3)_rt.rect.center, _homeScale) * _scale;
+                _rt.localScale = _homeScale * (k * pop);
+                _rt.localPosition = Vector3.Lerp(start, home, fly);
+            }
         }
 
         /// <summary>Kết thúc màn vào level ngay (bỏ qua / huỷ): mọi thứ về đúng trạng thái cuối.</summary>

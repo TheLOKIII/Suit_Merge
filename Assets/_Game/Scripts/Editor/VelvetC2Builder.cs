@@ -140,23 +140,36 @@ namespace SuitMerge.EditorTools
             return overlay;
         }
 
-        /// <summary>Bàn tay gợi ý: ảnh Velvet Figma "UI/Common/HandPointer" 86,4×107,28, đầu ngón trỏ ở (94, 103) / 480×596.</summary>
+        /// <summary>
+        /// Bàn tay gợi ý 86,4×107,28. Bước V4 (01/12): tay Velvet cũ trông như chỉ bằng ngón GIỮA →
+        /// có ảnh Codex Đợt 31 <c>CommonUIHandPointerV2</c> (ngón trỏ, đầu ngón (94, 103) / 480×596) thì dùng;
+        /// chưa có thì dùng TẠM tay trắng cũ <c>Images/UI/hand-pointer.png</c> (ngón trỏ thẳng đứng, đầu ngón (102, 14) / 240×298).
+        /// </summary>
         private static void SkinHand(HintPointerView pointer)
         {
             var so = new SerializedObject(pointer);
             var hand = so.FindProperty("hand").objectReferenceValue as RectTransform;
             if (hand == null) throw new Exception("HintPointerView chưa có bàn tay (hand).");
-            so.FindProperty("fingerTip").vector2Value = new Vector2(94f / 480f, 1f - 103f / 596f);
+            Sprite v2 = AssetDatabase.LoadAssetAtPath<Sprite>(Img + "Common/UI/CommonUIHandPointerV2.png");
+            Sprite sprite = v2 != null ? v2 : AssetDatabase.LoadAssetAtPath<Sprite>(TempHandPath);
+            if (sprite == null) throw new Exception("Thiếu ảnh bàn tay " + TempHandPath);
+            so.FindProperty("fingerTip").vector2Value = v2 != null
+                ? new Vector2(94f / 480f, 1f - 103f / 596f)
+                : new Vector2(102f / 240f, 1f - 14f / 298f);
             so.ApplyModifiedPropertiesWithoutUndo();
             hand.sizeDelta = new Vector2(86.4f, 107.28f);
             var img = hand.GetComponent<Image>();
             if (img != null)
             {
-                img.sprite = S("Common/UI/CommonUIHandPointer");
+                img.sprite = sprite;
                 img.preserveAspect = true;
             }
-            _log.AppendLine("  · Bàn tay gợi ý: ảnh Velvet CommonUIHandPointer 86×107 (cũ: hand-pointer 120×149)");
+            _log.AppendLine(v2 != null
+                ? "  · Bàn tay gợi ý: ảnh mới CommonUIHandPointerV2 (ngón trỏ, Codex Đợt 31)"
+                : "  · Bàn tay gợi ý: TẠM tay trắng cũ hand-pointer (ngón trỏ) — chờ ảnh Codex Đợt 31 CommonUIHandPointerV2");
         }
+
+        private const string TempHandPath = "Assets/_Game/Images/UI/hand-pointer.png";
 
         private static Image Outside(RectTransform root, string name, Vector2 min, Vector2 max, Vector2 offMin, Vector2 offMax)
         {

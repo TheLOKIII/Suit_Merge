@@ -285,6 +285,7 @@ namespace SuitMerge.App
 
             HideAllPopups();
             SetLevelMode(false);
+            hudView.BeginEndlessRun(SaveData.EndlessBest); // bước V3: phá kỷ lục → ô KỶ LỤC nháy + "KỶ LỤC MỚI!"
             handView.Interactable = true;
             ClearDragFeedback();
             RefreshAll();
@@ -342,6 +343,7 @@ namespace SuitMerge.App
             boardView.SetHints(null);
             yield return eventPlayer.PlayIntro(level);
             _introRoutine = null;
+            if (level && levelHud != null) levelHud.EnsurePanelsVisible(); // bước V1: lưới an toàn khung MÀN / MỤC TIÊU
             handView.Interactable = _session.Status == GameStatus.Playing;
             UpdateHint();
             ShowNextUnlock();
