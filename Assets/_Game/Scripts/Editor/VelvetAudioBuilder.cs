@@ -54,6 +54,7 @@ namespace SuitMerge.EditorTools
                 if (missing == 0) log.AppendLine($"  = Bảng âm đủ {Enum.GetValues(typeof(SfxId)).Length} âm + nhạc nền");
 
                 FixImport(log);
+                AssignVariants(log);
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
@@ -69,6 +70,34 @@ namespace SuitMerge.EditorTools
                 Debug.LogException(e);
                 VelvetPopupKit.LastFailed = true;
                 if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog(Title, "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+            }
+        }
+
+        /// <summary>
+        /// Bước S6: gán biến thể cho bảng âm 3 theme — với mỗi âm, file <c>ArtV4/Audio/&lt;Theme&gt;/&lt;Tên&gt;_2.ogg</c>, <c>_3</c>… (tối đa _9)
+        /// thành danh sách biến thể (phát luân phiên ngẫu nhiên). Không có file biến thể = xoá danh sách (giữ 1 bản như cũ).
+        /// </summary>
+        internal static void AssignVariants(StringBuilder log)
+        {
+            foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
+            {
+                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/ArtV4/Data/" + theme + "/Audio.asset");
+                if (table == null) continue;
+                int sounds = 0, files = 0;
+                foreach (SfxId id in Enum.GetValues(typeof(SfxId)))
+                {
+                    string file = id == SfxId.HeartStep ? "Heart" : id.ToString();
+                    var clips = new System.Collections.Generic.List<AudioClip>();
+                    for (int k = 2; k <= 9; k++)
+                    {
+                        var c = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioRoot}/{theme}/{file}_{k}.ogg");
+                        if (c != null) clips.Add(c);
+                    }
+                    table.SetVariants(id, clips.ToArray());
+                    if (clips.Count > 0) { sounds++; files += clips.Count; }
+                }
+                EditorUtility.SetDirty(table);
+                log.AppendLine(sounds > 0 ? $"  + {theme}: biến thể cho {sounds} âm ({files} file thêm)" : $"  = {theme}: chưa có biến thể");
             }
         }
 

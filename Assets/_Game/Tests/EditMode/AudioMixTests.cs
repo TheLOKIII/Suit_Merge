@@ -57,5 +57,67 @@ namespace SuitMerge.Tests
             Assert.AreEqual(-6.02f, peak, 0.01f);
             Assert.AreEqual((-120f, -120f), AudioMix.Measure(new float[0]));
         }
+
+        [Test]
+        public void AutoGain_OffsetLowersTarget()
+        {
+            // Nhấc / rút lá (nhóm thao tác −22) mục tiêu thấp hơn 4 dB → âm đang −26 không bị nâng lên
+            Assert.AreEqual(0f, AudioMix.AutoGainDb(-26f, -12f, SfxGroup.Action, -4f), 1e-4f);
+            Assert.AreEqual(4f, AudioMix.AutoGainDb(-26f, -12f, SfxGroup.Action), 1e-4f);
+            Assert.AreEqual(-2f, AudioMix.AutoGainDb(-24f, -12f, SfxGroup.Action, -4f), 1e-4f);
+        }
+
+        // ---- Bước S6: biến thể luân phiên
+
+        [Test]
+        public void PickVariant_SingleOrNone_AlwaysZero()
+        {
+            Assert.AreEqual(0, AudioMix.PickVariant(1, -1, 0.7));
+            Assert.AreEqual(0, AudioMix.PickVariant(1, 0, 0.99));
+            Assert.AreEqual(0, AudioMix.PickVariant(0, -1, 0.5));
+        }
+
+        [Test]
+        public void PickVariant_NeverRepeatsLast()
+        {
+            for (int count = 2; count <= 5; count++)
+                for (int last = 0; last < count; last++)
+                    for (double r = 0; r < 1; r += 0.01)
+                    {
+                        int i = AudioMix.PickVariant(count, last, r);
+                        Assert.That(i, Is.InRange(0, count - 1));
+                        Assert.AreNotEqual(last, i, $"count {count} last {last} r {r}");
+                    }
+        }
+
+        [Test]
+        public void PickVariant_CoversAllOthersEvenly()
+        {
+            // 3 biến thể, vừa phát bản 1 → chỉ còn 0 và 2, chia đều theo số ngẫu nhiên
+            Assert.AreEqual(0, AudioMix.PickVariant(3, 1, 0.0));
+            Assert.AreEqual(0, AudioMix.PickVariant(3, 1, 0.49));
+            Assert.AreEqual(2, AudioMix.PickVariant(3, 1, 0.5));
+            Assert.AreEqual(2, AudioMix.PickVariant(3, 1, 0.999));
+            // Chưa phát lần nào → cả 3 đều có thể ra; số ngẫu nhiên ngoài khoảng bị kẹp
+            Assert.AreEqual(0, AudioMix.PickVariant(3, -1, 0.1));
+            Assert.AreEqual(1, AudioMix.PickVariant(3, -1, 0.5));
+            Assert.AreEqual(2, AudioMix.PickVariant(3, -1, 0.9));
+            Assert.AreEqual(2, AudioMix.PickVariant(3, -1, 1.5));
+            Assert.AreEqual(0, AudioMix.PickVariant(3, -1, -2));
+        }
+
+        [Test]
+        public void PickVariant_LongRun_NoBackToBack()
+        {
+            var rng = new System.Random(5);
+            int last = -1; var seen = new int[3];
+            for (int k = 0; k < 3000; k++)
+            {
+                int i = AudioMix.PickVariant(3, last, rng.NextDouble());
+                Assert.AreNotEqual(last, i);
+                seen[i]++; last = i;
+            }
+            foreach (int c in seen) Assert.Greater(c, 800, "mỗi bản phát khoảng 1/3 số lần");
+        }
     }
 }

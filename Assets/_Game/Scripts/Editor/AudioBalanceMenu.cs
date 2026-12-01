@@ -67,7 +67,7 @@ namespace SuitMerge.EditorTools
                             continue;
                         }
                         SfxGroup g = SfxTheme.GroupOf(id);
-                        float gain = AudioMix.AutoGainDb(rms, peak, g);
+                        float gain = AudioMix.AutoGainDb(rms, peak, g, SfxTheme.TargetOffsetDb(id)); // bước S6: nhấc / rút lá thấp hơn nhóm 4 dB
                         theme.SetGainDb(id, gain);
                         md.AppendLine($"| {id} | {g} | {clip.length:0.00} | {rms:0.0} | {peak:0.0} | {gain:+0.0;-0.0;0} | {rms + gain:0.0} |");
                         done++;

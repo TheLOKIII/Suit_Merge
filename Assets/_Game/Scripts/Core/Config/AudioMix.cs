@@ -64,10 +64,11 @@ namespace SuitMerge.Core.Config
         /// Độ lợi (dB) đưa 1 file về mức nhóm: RMS mục tiêu − RMS đo được, nhưng không để đỉnh vượt trần của nhóm,
         /// kẹp trong [<see cref="MinGainDb"/>, <see cref="MaxGainDb"/>]. File im lặng → 0.
         /// </summary>
-        public static float AutoGainDb(float rmsDb, float peakDb, SfxGroup g)
+        /// <param name="offsetDb">Bước S6: âm lặp mỗi lượt (nhấc / rút lá) đặt mục tiêu thấp hơn nhóm (vd −4 dB).</param>
+        public static float AutoGainDb(float rmsDb, float peakDb, SfxGroup g, float offsetDb = 0f)
         {
             if (rmsDb <= -100f) return 0f;
-            float gain = TargetRmsDb(g) - rmsDb;
+            float gain = TargetRmsDb(g) + offsetDb - rmsDb;
             gain = Math.Min(gain, PeakCeilingDb(g) - peakDb);
             gain = Math.Max(MinGainDb, Math.Min(MaxGainDb, gain));
             return (float)Math.Round(gain, 1);
@@ -88,6 +89,22 @@ namespace SuitMerge.Core.Config
                 if (a > peak) peak = a;
             }
             return (LinearToDb((float)Math.Sqrt(sum / samples.Length)), LinearToDb(peak));
+        }
+
+        /// <summary>
+        /// Bước S6 (01/12): chọn 1 trong <paramref name="count"/> biến thể của âm, KHÔNG trùng bản vừa phát (<paramref name="last"/>, −1 = chưa phát)
+        /// để âm lặp mỗi lượt (nhấc / đặt / rút lá) đỡ nhàm. <paramref name="random01"/> ∈ [0, 1) là số ngẫu nhiên.
+        /// </summary>
+        public static int PickVariant(int count, int last, double random01)
+        {
+            if (count <= 1) return 0;
+            if (random01 < 0d) random01 = 0d;
+            if (random01 >= 1d) random01 = 0.999999d;
+            bool hasLast = last >= 0 && last < count;
+            int choices = hasLast ? count - 1 : count;
+            int i = (int)(random01 * choices);
+            if (hasLast && i >= last) i++; // bỏ qua bản vừa phát
+            return i;
         }
     }
 }

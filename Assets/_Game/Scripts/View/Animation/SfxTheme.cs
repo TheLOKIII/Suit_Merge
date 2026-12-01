@@ -143,7 +143,71 @@ namespace SuitMerge.View.Animation
             _gainCache = null;
         }
 
-        private void OnValidate() => _gainCache = null;
+        [Header("Biến thể (bước S6)")]
+        [Tooltip("Âm lặp nhiều (nhấc / đặt / rút lá…) có thêm bản khác: mỗi lần phát chọn ngẫu nhiên 1 bản (ô chính + các bản ở đây), " +
+                 "không trùng bản vừa phát. Builder Âm thanh v2 tự điền từ file <Tên>_2.ogg, <Tên>_3.ogg…")]
+        public List<SfxVariants> variants = new List<SfxVariants>();
+
+        [Serializable]
+        public struct SfxVariants
+        {
+            public SfxId id;
+            public AudioClip[] clips;
+        }
+
+        [NonSerialized] private Dictionary<SfxId, AudioClip[]> _variantCache;
+        [NonSerialized] private readonly Dictionary<SfxId, int> _lastVariant = new Dictionary<SfxId, int>();
+
+        /// <summary>Mọi bản của âm <paramref name="id"/>: ô chính trước, rồi các biến thể (bỏ ô trống).</summary>
+        public AudioClip[] Clips(SfxId id)
+        {
+            if (_variantCache == null)
+            {
+                _variantCache = new Dictionary<SfxId, AudioClip[]>();
+                foreach (SfxVariants v in variants)
+                {
+                    var list = new List<AudioClip>();
+                    if (Get(v.id) != null) list.Add(Get(v.id));
+                    if (v.clips != null)
+                        foreach (AudioClip c in v.clips)
+                            if (c != null && !list.Contains(c)) list.Add(c);
+                    _variantCache[v.id] = list.ToArray();
+                }
+            }
+            if (_variantCache.TryGetValue(id, out AudioClip[] all)) return all;
+            AudioClip main = Get(id);
+            return main != null ? new[] { main } : Array.Empty<AudioClip>();
+        }
+
+        /// <summary>Bản sẽ phát lần này: ngẫu nhiên trong các biến thể, không trùng bản vừa phát (âm không có biến thể = ô chính).</summary>
+        public AudioClip PickClip(SfxId id)
+        {
+            AudioClip[] all = Clips(id);
+            if (all.Length <= 1) return all.Length == 1 ? all[0] : null;
+            int last = _lastVariant.TryGetValue(id, out int l) ? l : -1;
+            int i = AudioMix.PickVariant(all.Length, last, UnityEngine.Random.value);
+            _lastVariant[id] = i;
+            return all[i];
+        }
+
+        /// <summary>Ghi biến thể cho âm <paramref name="id"/> (builder); mảng rỗng = xoá.</summary>
+        public void SetVariants(SfxId id, AudioClip[] clips)
+        {
+            int i = variants.FindIndex(v => v.id == id);
+            if (clips == null || clips.Length == 0) { if (i >= 0) variants.RemoveAt(i); }
+            else
+            {
+                var entry = new SfxVariants { id = id, clips = clips };
+                if (i >= 0) variants[i] = entry; else variants.Add(entry);
+            }
+            _variantCache = null;
+        }
+
+        private void OnValidate()
+        {
+            _gainCache = null;
+            _variantCache = null;
+        }
 
         /// <summary>Nhóm độ to của mỗi âm (khớp prompt Codex Đợt 29).</summary>
         public static SfxGroup GroupOf(SfxId id)
@@ -161,6 +225,9 @@ namespace SuitMerge.View.Animation
                     return SfxGroup.Main;
             }
         }
+
+        /// <summary>Bước S6: lệch mức độ to so với nhóm (dB) — nhấc / rút lá lặp mỗi lượt nên nhỏ hơn đặt lá 4 dB.</summary>
+        public static float TargetOffsetDb(SfxId id) => id == SfxId.Pick || id == SfxId.Draw ? -4f : 0f;
 
         /// <summary>Âm quan trọng: không bị âm khác cắt ngang khi hết kênh phát.</summary>
         public static bool IsPriority(SfxId id) => id == SfxId.Win || id == SfxId.Lose || id == SfxId.Ace || id == SfxId.Unlock;
