@@ -149,6 +149,8 @@ namespace SuitMerge.View.Animation
         [SerializeField] private float spadeChargeDuration = 0.16f;
         /// <summary>Bước S9: đoạn gom lực trong file âm ♠ (tiếng BÙM ở giây này) — khớp sfx_cc0.py SPADE_BOOM.</summary>
         private const float SpadeSfxLead = 0.16f;
+        [Tooltip("Bước S9b: phát âm ♠ sớm hơn bấy nhiêu giây (bù độ trễ phát âm của máy) để tiếng BÙM trùng lúc nổ. Còn trễ thì tăng, sớm thì giảm.")]
+        [SerializeField, Range(0f, 0.12f)] private float spadeSfxEarly = 0.05f;
         [SerializeField] private float spadeBlastDuration = 0.36f;
         [Tooltip("Quãng đường các lá bị dọn văng ra.")]
         [SerializeField] private float spadeFlyDistance = 150f;
@@ -1805,7 +1807,7 @@ namespace SuitMerge.View.Animation
             // Bước S9: âm ♠ "Nổ phép" có đoạn gom lực SpadeSfxLead giây trước tiếng BÙM → chạy đúng tốc độ thì phát ngay lúc tụ lực;
             // đang tua nhanh thì phát lúc nổ, bỏ qua đoạn gom lực (BÙM không trễ)
             float spadeSkip = AudioMix.LeadSkip(SpadeSfxLead, Mathf.Max(0.01f, speed) * Time.timeScale);
-            if (spadeSkip <= 0f) PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null);
+            if (spadeSkip <= 0f) PlaySuitSfx(SfxId.Spade, fxTheme != null ? fxTheme.spade : null, startAt: spadeSfxEarly);
             yield return Tween.Run(Scaled(spadeChargeDuration), k =>
             {
                 if (centerCard != null) centerCard.anchoredPosition = basePos + Random.insideUnitCircle * 3f * k;
