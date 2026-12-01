@@ -1,0 +1,287 @@
+"""Suit Merge — bước S (01/12/2026): bộ SFX Velvet từ âm THU THẬT, giấy phép CC0.
+
+Nguồn (tải về SuitMerge_KhoArt/Audio/_Nguon_CC0/, mỗi bộ 1 thư mục, giữ file giấy phép):
+  kenney_casino, kenney_interface, kenney_rpg, kenney_jingles (Kenney, CC0)
+  rubberduck_breaking (rubberduck, CC0) · antumdeluge_xylophone (CC0) · pwl_bell (CC0)
+  wubitog_pops (CC0) · starninjas_coins (CC0)
+Hướng "pha trộn": thao tác = lá bài / phỉnh thật; ghép / thưởng = xylophone, chuông, pop, kèn sax jazz (hợp nhạc nền lounge).
+
+Mỗi âm = công thức các lớp: (nguồn, bắt đầu s, độ dài s, cao độ bán cung, tốc độ, dB, thời điểm đặt s, bộ lọc thêm).
+Xử lý chung Velvet: lọc thấp ≤ 60 Hz, cắt chói > 8,5 kHz, vang phòng nhỏ (lounge), âm vào ≤ 2 ms, đuôi tắt dần,
+đưa về RMS nhóm (UI −24 / thao tác −22 / chính −20 / lớn −18) với trần đỉnh (−6 / −4 / −3 / −1) bằng bộ hạn biên mềm.
+Chạy: python sfx_cc0.py <thư mục nguồn _Nguon_CC0> <thư mục ra> [--demo]
+Cần: numpy, ffmpeg.
+"""
+import argparse
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+SR = 44100
+
+# ------------------------------------------------------------------ nguồn
+SRC = {
+    "C": "kenney_casino/Audio/",
+    "I": "kenney_interface/Audio/",
+    "R": "kenney_rpg/OGG/",
+    "JS": "kenney_jingles/OGG/jingles_SAX/",
+    "JP": "kenney_jingles/OGG/jingles_PIZZA/",
+    "JT": "kenney_jingles/OGG/jingles_STEEL/",
+    "D": "rubberduck_breaking/",
+    "X": "antumdeluge_xylophone/",
+    "B": "pwl_bell/",
+    "P": "wubitog_pops/3pops/",
+    "K": "starninjas_coins/",
+}
+
+GROUP = {
+    "Button": "Ui", "ToggleOn": "Ui", "ToggleOff": "Ui", "PopupOpen": "Ui",
+    "Pick": "Action", "Place": "Action", "Rotate": "Action", "Draw": "Action", "Invalid": "Action", "BoosterDenied": "Action",
+    "Win": "Big", "Lose": "Big", "Ace": "Big", "Unlock": "Big", "GoalDone": "Big", "ChestOpen": "Big", "Purchase": "Big", "ThemeEquip": "Big",
+}
+TARGET = {"Ui": (-24, -6), "Action": (-22, -4), "Main": (-20, -3), "Big": (-18, -1)}
+STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone"}
+
+
+def L(src, start=0.0, dur=None, semi=0.0, tempo=1.0, db=0.0, at=0.0, flt="", rev=False):
+    """1 lớp âm."""
+    return dict(src=src, start=start, dur=dur, semi=semi, tempo=tempo, db=db, at=at, flt=flt, rev=rev)
+
+
+# Nốt xylophone đồ chơi (file -2: D5 E5 G5 A5 D6) — cắt theo điểm vào nốt tự dò (xem xylo_note)
+XYLO = "X:child's_xylophone-2.wav"
+
+# ------------------------------------------------------------------ công thức 36 âm (Velvet)
+RECIPES = {
+    # --- thao tác: lá bài thật
+    "Pick": [L("C:card-slide-1.ogg", 0.0, 0.13, semi=1)],
+    "Place": [L("C:card-place-1.ogg", 0.0, 0.19), L("R:bookPlace2.ogg", 0.0, 0.12, semi=-5, db=-14, flt="lowpass=f=1500")],
+    "Rotate": [L("C:card-fan-1.ogg", 0.0, 0.15, semi=1, flt="highpass=f=300,lowpass=f=5200")],
+    "Draw": [L("C:card-slide-2.ogg", 0.0, 0.22)],
+    "Invalid": [L("D:bfh1_wood_hit_02.ogg", 0.0, 0.12, semi=-2, flt="lowpass=f=2500"),
+                L("D:bfh1_wood_hit_02.ogg", 0.0, 0.14, semi=-4, db=-3, at=0.1, flt="lowpass=f=2200")],
+    # --- giao diện: phỉnh đặt xuống bàn, giấy / vải
+    "Button": [L("C:chip-lay-3.ogg", 0.0, 0.09, semi=2)],
+    "ToggleOn": [L("C:chip-lay-3.ogg", 0.0, 0.12, semi=5)],
+    "ToggleOff": [L("C:chip-lay-3.ogg", 0.0, 0.12, semi=-3)],
+    "PopupOpen": [L("R:cloth2.ogg", 0.0, 0.2, tempo=1.6), L("C:card-place-1.ogg", 0.0, 0.1, db=-10, at=0.08)],
+    # --- ghép & thưởng: pop + xylophone
+    "Merge": [L("P:pop1.ogg", 0.0, 0.18), L(XYLO + "#2", 0.0, 0.33, db=-4, at=0.02)],          # pop + G5
+    "Create": [L("C:card-place-2.ogg", 0.0, 0.14, db=-3, flt="lowpass=f=6000"), L(XYLO + "#1", 0.0, 0.26, db=-3, at=0.03)],  # E5
+    "Combo": [L("P:pop3.ogg", 0.0, 0.14, db=-6), L(XYLO + "#0", 0.0, 0.4, semi=-2, at=0.01)],   # D5 → C5 (game nâng 12 %/nấc)
+    "TierUp": [L("X:child's_xylophone-1.wav", 0.0, 0.9, tempo=1.7), L("B:bell_ding2.wav", 0.0, 0.3, semi=-3, db=-12, at=0.38)],
+    "GoalStep": [L(XYLO + "#3", 0.0, 0.36)],                                                     # A5
+    "GoalDone": [L("JP:jingles_PIZZA10.ogg", 0.0, 0.8), L("B:bell_ding2.wav", 0.0, 0.5, semi=-1, db=-6, at=0.55)],
+    "Ace": [L("JS:jingles_SAX02.ogg", 0.0, 0.87), L("B:bell_ding2.wav", 0.0, 0.6, db=-4, at=0.72), L(XYLO + "#4", 0.0, 0.4, db=-8, at=0.78)],
+    "Unlock": [L("R:metalLatch.ogg", 0.0, 0.2, db=-6, flt="lowpass=f=5000"), L("JT:jingles_STEEL10.ogg", 0.0, 0.91, db=-1, at=0.12)],
+    "Win": [L("JS:jingles_SAX10.ogg", 0.0, 0.64), L(XYLO, 0.0, 1.7, db=-5, at=0.5),
+            L("C:chips-handle-5.ogg", 0.0, 0.8, db=-14, at=0.62, flt="lowpass=f=6000")],
+    "Lose": [L("JS:jingles_SAX07.ogg", 0.0, 1.74)],
+    # --- hiệu ứng 4 chất
+    "Diamond": [L(XYLO + "#4", 0.0, 0.4, db=-2), L("B:bell_ding2.wav", 0.0, 0.5, semi=3, db=-6, at=0.04)],
+    "HeartStep": [L("P:pop1.ogg", 0.0, 0.2, semi=8)],                                            # game nâng 12 %/nấc
+    "Club": [L("C:card-fan-1.ogg", 0.0, 0.42, flt="lowpass=f=6500"), L("P:pop3.ogg", 0.0, 0.14, db=-8, at=0.2)],
+    "Spade": [L("R:knifeSlice2.ogg", 0.0, 0.38, semi=-3, db=-2, flt="lowpass=f=4000")],
+    "Stamp": [L("R:bookPlace2.ogg", 0.0, 0.2), L("R:chop.ogg", 0.0, 0.12, semi=-4, db=-10, flt="lowpass=f=2000")],
+    # --- booster
+    "BoosterUndo": [L("C:card-slide-2.ogg", 0.0, 0.48, rev=True, flt="lowpass=f=5500")],
+    "BoosterSwap": [L("C:card-slide-3.ogg", 0.0, 0.26, flt="lowpass=f=5500"), L("C:card-slide-2.ogg", 0.0, 0.24, db=-2, at=0.16, flt="lowpass=f=5500")],
+    "BoosterHammerReady": [L("R:metalClick.ogg", 0.0, 0.36, semi=-3, flt="lowpass=f=5500"), L("C:chip-lay-3.ogg", 0.0, 0.1, semi=-2, db=-6)],
+    "BoosterHammerHit": [L("D:bfh1_wood_hit_02.ogg", 0.0, 0.3), L("D:bfh1_wood_breaking_03.ogg", 0.0, 0.3, db=-6, at=0.03, flt="lowpass=f=5000"),
+                         L("D:bfh1_hit_02.ogg", 0.0, 0.5, db=-6)],
+    "BoosterJoker": [L("JP:jingles_PIZZA02.ogg", 0.0, 0.85), L(XYLO + "#4", 0.0, 0.3, db=-9, at=0.6)],
+    "BoosterDenied": [L("JS:jingles_SAX09.ogg", 0.0, 0.3, db=0, flt="lowpass=f=4000")],
+    # --- vật cản
+    "StoneHit": [L("D:bfh1_rock_hit_01.ogg", 0.0, 0.13, flt="lowpass=f=4500"), L("D:bfh1_rock_falling_07.ogg", 0.0, 0.2, db=-3, at=0.03, flt="lowpass=f=4500"), L("D:bfh1_wood_hit_02.ogg", 0.0, 0.15, semi=-5, db=-8)],
+    "StoneBreak": [L("D:bfh1_rock_breaking_02.ogg", 0.0, 0.55, flt="lowpass=f=4500"), L("D:bfh1_rock_hit_01.ogg", 0.0, 0.13, db=-3, flt="lowpass=f=4000"), L("D:bfh1_hit_02.ogg", 0.0, 0.4, db=-8)],
+    # --- kinh tế
+    "CoinGain": [L("R:handleCoins.ogg", 0.05, 0.55, flt="lowpass=f=5000"), L(XYLO + "#3", 0.0, 0.3, db=-10, at=0.05)],
+    "Purchase": [L("R:handleCoins.ogg", 0.05, 0.6, flt="lowpass=f=6500"), L("C:chips-stack-3.ogg", 0.0, 0.35, db=-8, at=0.08, flt="lowpass=f=6000"),
+                 L("B:bell_ding2.wav", 0.0, 0.5, db=-6, at=0.32)],
+    "ThemeEquip": [L("C:card-fan-2.ogg", 0.05, 0.45, db=-4, flt="lowpass=f=6000"), L("X:child's_xylophone-1.wav", 0.0, 0.9, tempo=1.4, at=0.12)],
+    "ChestOpen": [L("R:creak2.ogg", 0.0, 0.7, db=-3), L("R:handleCoins.ogg", 0.05, 0.6, db=-4, at=0.45, flt="lowpass=f=6500"),
+                  L("B:bell_ding2.wav", 0.0, 0.6, db=-6, at=0.7)],
+}
+FILE = {"HeartStep": "Heart"}
+
+
+# ------------------------------------------------------------------ xử lý
+def decode(path, start, dur, semi, tempo, flt, rev):
+    chain = []
+    if semi:
+        r = 2 ** (semi / 12)
+        chain += [f"asetrate={SR * r:.3f}", f"aresample={SR}"]
+    if tempo != 1.0:
+        t = tempo
+        while t > 2.0: chain.append("atempo=2.0"); t /= 2.0
+        chain.append(f"atempo={t:.4f}")
+    if flt: chain.append(flt)
+    if rev: chain.append("areverse")
+    cmd = ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR)]
+    if chain: cmd += ["-af", ",".join(chain)]
+    cmd += ["-f", "f32le", "-"]
+    x = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype=np.float32).copy()
+    return x
+
+
+def trim_lead(x, rel_db=-40):
+    a = np.abs(x)
+    if a.max() <= 0: return x
+    idx = np.where(a > a.max() * 10 ** (rel_db / 20))[0]
+    s = max(0, idx[0] - int(0.001 * SR)) if len(idx) else 0
+    return x[s:]
+
+
+def fade(x, fin=0.001, fout=0.03):
+    n = len(x); x = x.copy()
+    a = min(int(fin * SR), n); b = min(int(fout * SR), n)
+    if a: x[:a] *= np.linspace(0, 1, a)
+    if b: x[-b:] *= np.linspace(1, 0, b) ** 2
+    return x
+
+
+_xylo_cache = {}
+
+
+def xylo_note(path, k):
+    """Nốt thứ k (0-based) của file xylophone: cắt từ điểm vào nốt k tới điểm vào nốt k+1."""
+    if path not in _xylo_cache:
+        x = decode(path, 0, None, 0, 1.0, "", False)
+        hop = 256; e = np.array([np.sqrt(np.mean(x[i:i + 512] ** 2)) for i in range(0, len(x) - 512, hop)])
+        d = np.diff(np.concatenate([[0], e])); thr = e.max() * 0.08
+        on = [i for i in range(1, len(e) - 1) if d[i] > thr and e[i] >= e[i - 1]]
+        ons = []
+        for i in on:
+            if not ons or i - ons[-1] > 8: ons.append(i)
+        _xylo_cache[path] = (x, [max(0, o * hop - 64) for o in ons])
+    x, ons = _xylo_cache[path]
+    s = ons[min(k, len(ons) - 1)]
+    e = ons[k + 1] if k + 1 < len(ons) else len(x)
+    return x[s:e]
+
+
+def layer(root, ly):
+    spec = ly["src"]; note = None
+    if "#" in spec: spec, note = spec.split("#"); note = int(note)
+    key, name = spec.split(":", 1)
+    path = Path(root) / SRC[key] / name
+    if note is not None:
+        x = xylo_note(path, note)
+        if ly["semi"] or ly["flt"]:
+            tmp = Path(root) / "_tmp_note.wav"
+            write_wav(tmp, x)
+            x = decode(tmp, 0, None, ly["semi"], ly["tempo"], ly["flt"], ly["rev"])
+    else:
+        x = decode(path, 0, None, ly["semi"], ly["tempo"], ly["flt"], ly["rev"])
+    x = trim_lead(x)
+    s = int(ly["start"] * SR)
+    x = x[s:]
+    if ly["dur"]: x = x[: int(ly["dur"] * SR)]
+    x = fade(x, 0.001, min(0.04, len(x) / SR * 0.3))
+    return x * 10 ** (ly["db"] / 20)
+
+
+def write_wav(path, x):
+    import wave
+    y = np.clip(x, -1, 1)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((y * 32767).astype("<i2").tobytes())
+
+
+def room(x, stereo):
+    """Vang phòng nhỏ kiểu lounge (vài phản xạ sớm + đuôi ngắn), giữ khô là chính."""
+    taps = [(0.011, 0.16), (0.019, 0.12), (0.031, 0.09), (0.047, 0.06), (0.071, 0.04)]
+    n = len(x) + int(0.25 * SR)
+    left = np.zeros(n, np.float32); left[: len(x)] += x
+    right = left.copy()
+    for i, (t, g) in enumerate(taps):
+        d = int(t * SR)
+        tgt = left if i % 2 == 0 else right
+        tgt[d: d + len(x)] += x * g
+        (right if i % 2 == 0 else left)[int(d * 1.13): int(d * 1.13) + len(x)] += x * g * 0.7
+    if stereo:
+        hd = int(0.012 * SR)  # Haas mở rộng nhẹ
+        right = np.concatenate([np.zeros(hd, np.float32), right[:-hd]]) * 0.92 + right * 0.08
+        return np.stack([left, right])
+    return ((left + right) * 0.5)[None, :]
+
+
+def limit(y, ceil_db):
+    """Hạn biên mềm: không để đỉnh vượt trần (nhìn trước 2 ms, nhả 60 ms)."""
+    ceil = 10 ** (ceil_db / 20)
+    peak = np.max(np.abs(y), axis=0)
+    need = np.minimum(1.0, ceil / np.maximum(peak, 1e-9))
+    la = int(0.002 * SR)
+    need = np.minimum(need, np.concatenate([need[la:], np.ones(la)]))
+    g = np.empty_like(need); cur = 1.0; rel = 1 - np.exp(-1 / (0.06 * SR))
+    for i, v in enumerate(need):
+        cur = v if v < cur else cur + (v - cur) * rel
+        g[i] = cur
+    return y * g
+
+
+def finish(name, mix):
+    grp = GROUP.get(name, "Main"); tgt, ceil = TARGET[grp]
+    mix = trim_lead(mix)
+    # tắt đuôi: cắt khi đã nhỏ hơn −55 dB so với đỉnh, rồi tắt dần 25 ms
+    a = np.abs(mix); thr = a.max() * 10 ** (-55 / 20); idx = np.where(a > thr)[0]
+    mix = mix[: idx[-1] + 1] if len(idx) else mix
+    y = room(mix, name in STEREO)
+    # cắt đuôi vang khi mọi kênh đã nhỏ hơn −50 dB so với đỉnh (không để im lặng thừa)
+    a = np.max(np.abs(y), axis=0); idx = np.where(a > a.max() * 10 ** (-50 / 20))[0]
+    y = y[:, : idx[-1] + 1] if len(idx) else y
+    y = np.stack([fade(c, 0.001, min(0.06, y.shape[1] / SR * 0.35)) for c in y])
+    for _ in range(12):  # RMS nhóm + trần đỉnh (lặp tới khi hội tụ)
+        rms = np.sqrt(np.mean(y ** 2)); y *= 10 ** ((tgt - 20 * np.log10(rms + 1e-12)) / 20)
+        y = limit(y, ceil - 0.5)
+    return y
+
+
+def encode(path, y):
+    raw = (np.clip(y.T, -1, 1)).astype("<f4").tobytes()
+    ch = y.shape[0]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(ch), "-i", "-",
+                    "-c:a", "libvorbis", "-q:a", "6", str(path)], input=raw, check=True)
+
+
+def build(root, out, only=None):
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    done = {}
+    for name, layers in RECIPES.items():
+        if only and name not in only: continue
+        parts = [(int(l["at"] * SR), layer(root, l)) for l in layers]
+        n = max(o + len(p) for o, p in parts)
+        mix = np.zeros(n, np.float32)
+        for o, p in parts: mix[o: o + len(p)] += p
+        y = finish(name, mix)
+        encode(out / f"{FILE.get(name, name)}.ogg", y)
+        done[name] = y
+        print(f"  {name:20s} {y.shape[1] / SR:.2f}s {'stereo' if y.shape[0] == 2 else 'mono'}")
+    tmp = Path(root) / "_tmp_note.wav"
+    if tmp.exists(): tmp.unlink()
+    return done
+
+
+def demo(done, path):
+    """Nối 36 âm, cách nhau 0,6 s (Combo / Heart thêm 4 nấc cao dần như trong game)."""
+    seg = []
+    gap = np.zeros((2, int(0.6 * SR)), np.float32)
+    for name, y in done.items():
+        st = y if y.shape[0] == 2 else np.vstack([y, y])
+        seg += [st, gap]
+        if name in ("Combo", "HeartStep"):
+            for k in range(1, 5):
+                r = 1.12 ** k; idx = np.arange(0, st.shape[1] - 1, r)
+                seg += [np.stack([np.interp(idx, np.arange(st.shape[1]), c) for c in st]).astype(np.float32), gap[:, : int(0.15 * SR)]]
+            seg.append(gap)
+    encode(path, np.concatenate(seg, axis=1))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--demo"); ap.add_argument("--only", nargs="*")
+    a = ap.parse_args()
+    d = build(a.src, a.out, set(a.only) if a.only else None)
+    if a.demo: demo(d, a.demo); print("demo:", a.demo)
