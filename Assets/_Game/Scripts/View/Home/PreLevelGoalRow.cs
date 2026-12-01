@@ -29,6 +29,11 @@ namespace SuitMerge.View.Home
 
         /// <summary>Icon lá 56 trong ô 72 (BuildIcon vẽ lá = size × 60/64).</summary>
         private const float IconSize = 56f * 64f / 60f;
+        /// <summary>
+        /// Bản sửa 01/12: icon chất / ấn / vật cản là hình tràn sát mép ảnh → vẽ 44 để nằm gọn trong khung vàng (≈ 43) của ô vật phẩm 72,
+        /// không đè ra ngoài viền. Icon lá bài (Tạo lá / Ace) giữ cỡ cũ (lá có nền riêng).
+        /// </summary>
+        private const float SymbolIconSize = 44f;
 
         public void Show(UiTheme theme, GoalData goal)
         {
@@ -44,7 +49,8 @@ namespace SuitMerge.View.Home
             }
 
             for (int i = iconHolder.childCount - 1; i >= 0; i--) Destroy(iconHolder.GetChild(i).gameObject);
-            if (theme != null) GoalItemView.BuildIcon(iconHolder, theme, goal, IconSize);
+            bool cardIcon = goal.Type == GoalType.CreateRank || goal.Type == GoalType.Ace;
+            if (theme != null) GoalItemView.BuildIcon(iconHolder, theme, goal, cardIcon ? IconSize : SymbolIconSize);
             titleText.text = GoalItemView.RowName(goal);
             subText.text = SubLine(goal);
             countText.text = "×" + goal.Target;
