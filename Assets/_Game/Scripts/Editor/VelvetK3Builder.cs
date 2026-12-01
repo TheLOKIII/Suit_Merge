@@ -244,19 +244,11 @@ namespace SuitMerge.EditorTools
             page.SetSiblingIndex(index);
             var view = page.gameObject.AddComponent<CollectionPage>();
 
-            // Thanh trên (giống Cửa hàng)
-            NewImage("Bảng tiêu đề", page, S("Velvet/Shop/ShopTitlePlaque"), 16, 22, 300, 76);
-            var title = NewText("BỘ SƯU TẬP", page, "BỘ SƯU TẬP", 16, 33, 300, 45, 28, Color.white);
-            Localize(title, "nav.collection");
-            StyleTitle(title, new Color32(0x3A, 0x05, 0x3A, 0xFF), "Shop", 36f); // bản sửa UI 01/12: viền + bóng
-            NewImage("Ví", page, S("Velvet/Currency/CurrencyPill"), 316, 38, 150, 44, sliced: true);
-            NewImage("Coin", page, S("Velvet/Currency/CurrencyCoin"), 302, 34, 52, 52);
-            var coinText = NewText("Số coin", page, "0", 354, 43, 84, 38, 24, Color.white);
-            TextShadow(coinText, "Shadow Purple", ShadowPurple);
-            var counter = coinText.gameObject.AddComponent<CoinCounter>();
-            Button plus = ImageButton(page, "Nút +", "Velvet/Currency/CurrencyPlus", 436, 40, 40, 40);
+            // Thanh trên: vùng tiêu đề tràn ngang giống Cửa hàng (bản sửa UI U5, Figma Đợt 30)
+            CoinCounter counter = VelvetK2Builder.ScreenHeader(page, "Thanh trên · Bộ sưu tập", "BỘ SƯU TẬP", "nav.collection", out Button plus);
 
-            var owned = CardText(page, "Đã có", "Đã có 1/3 theme", 28, 124, 444, 22, 18, OwnedText);
+            // "Đã có" nằm bên trái, dưới dải tiêu đề, không chạm ví treo (x 312…488, y 92…148)
+            var owned = CardText(page, "Đã có", "Đã có 1/3 theme", 28, 124, 270, 22, 18, OwnedText, TextAlignmentOptions.MidlineLeft);
 
             var preview = NewImage("Ảnh lớn", page, S("Common/Theme/CommonThemePreview_Velvet"), 100, 185, 300, 540);
             preview.preserveAspect = false;

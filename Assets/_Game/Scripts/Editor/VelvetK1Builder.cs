@@ -188,7 +188,7 @@ namespace SuitMerge.EditorTools
             TextShadow(endlessLabel, "Shadow Purple", ShadowPurple);
 
             // Thanh trên: thẻ người chơi · ví coin · bánh răng
-            var card = NewImage("Thẻ người chơi", frame, S("Velvet/Home/HomeProfileCard"), 14, 30, 226, 68, sliced: true);
+            var card = NewImage("Thẻ người chơi", frame, S("Velvet/Home/HomeProfileCardV2"), 14, 30, 226, 68, sliced: true); // U5: thẻ sạch Đợt 30
             card.raycastTarget = true;
             var profileBtn = card.gameObject.AddComponent<Button>();
             profileBtn.targetGraphic = card;
@@ -203,7 +203,7 @@ namespace SuitMerge.EditorTools
             guest.alignment = TextAlignmentOptions.MidlineLeft;
             Localize(guest, "home.guest");
 
-            NewImage("Ví", frame, S("Velvet/Currency/CurrencyPill"), 262, 42, 150, 44, sliced: true);
+            NewImage("Ví", frame, S("Velvet/Currency/CurrencyPillV2"), 262, 42, 150, 44, sliced: true);
             NewImage("Coin", frame, S("Velvet/Currency/CurrencyCoin"), 248, 38, 52, 52);
             var coinText = NewText("Số coin", frame, "0", 300, 45, 84, 34, 24, Color.white);
             TextShadow(coinText, "Shadow Purple", ShadowPurple);
@@ -300,23 +300,29 @@ namespace SuitMerge.EditorTools
             return page;
         }
 
-        /// <summary>Figma Nav/Velvet/Navigation (y 930): khay 480 · tab đang chọn nổi (đế vàng + icon 58 + nhãn) · tab chìm (icon 44).</summary>
+        /// <summary>
+        /// Bản sửa UI U5 (Figma "Điều hướng · tràn viền", y 952): thanh tràn hết chiều ngang sát đáy (NavBarFull 500×106),
+        /// 2 vạch ngăn chia 3 cột đều, tab đang chọn nổi 132×104 (icon 64 + nhãn 17), tab chìm chỉ icon 64.
+        /// </summary>
         private static NavBar BuildNav(RectTransform frame)
         {
-            const float top = 930f;
-            NewImage("Thanh điều hướng", frame, S("Velvet/Nav/NavBar"), 10, top + 38, 480, 92, sliced: true);
+            const float top = 952f;
+            // Thân thanh kéo dài thêm 300 xuống dưới khung thiết kế: màn cao hơn 1080 vẫn kín tới mép đáy, không hở nền.
+            NewImage("Thanh điều hướng", frame, S("Velvet/Nav/NavBarFull"), 0, top + 22, 500, 106 + 300, sliced: true);
+            NewImage("Vạch ngăn 1", frame, S("Velvet/Nav/NavDivider"), 165.5f, top + 44, 4, 70);
+            NewImage("Vạch ngăn 2", frame, S("Velvet/Nav/NavDivider"), 331.5f, top + 44, 4, 70);
             var tabs = new List<Object>();
             var active = new List<GameObject>();
             var idle = new List<GameObject>();
             (string name, string icon, string key, string vi, float center)[] defs =
             {
-                ("Cửa hàng", "Velvet/Nav/NavIconShop", "nav.shop", "CỬA HÀNG", 96f),
+                ("Cửa hàng", "Velvet/Nav/NavIconShop", "nav.shop", "CỬA HÀNG", 84f),
                 ("Trang chủ", "Velvet/Nav/NavIconHome", "nav.home", "TRANG CHỦ", 250f),
-                ("Bộ sưu tập", "Velvet/Nav/NavIconCollection", "nav.collection", "BỘ SƯU TẬP", 404f),
+                ("Bộ sưu tập", "Velvet/Nav/NavIconCollection", "nav.collection", "BỘ SƯU TẬP", 416f),
             };
             foreach (var d in defs)
             {
-                var tab = Place(NewUI("Tab " + d.name, frame), d.center - 72, top, 144, 130);
+                var tab = Place(NewUI("Tab " + d.name, frame), d.center - 83, top, 166, 128);
                 var hit = tab.gameObject.AddComponent<Image>();
                 hit.color = new Color(1f, 1f, 1f, 0f); // vùng bấm trong suốt
                 var btn = tab.gameObject.AddComponent<Button>();
@@ -324,15 +330,14 @@ namespace SuitMerge.EditorTools
                 btn.transition = Selectable.Transition.None;
                 tab.gameObject.AddComponent<ButtonPress>();
 
-                var off = Place(NewUI("Chìm", tab), 0, 0, 144, 130);
-                NewImage("Đế", off, S("Velvet/Nav/NavTabIdle"), 24, 55, 96, 58);
-                var offIcon = NewImage("Icon", off, S(d.icon), 50, 61, 44, 44);
+                var off = Place(NewUI("Chìm", tab), 0, 0, 166, 128);
+                var offIcon = NewImage("Icon", off, S(d.icon), 51, 46, 64, 64);
                 offIcon.color = new Color(1f, 1f, 1f, 0.85f);
 
-                var on = Place(NewUI("Nổi", tab), 0, 0, 144, 130);
-                NewImage("Đế", on, S("Velvet/Nav/NavTabActive"), 10, 4, 124, 104);
-                NewImage("Icon", on, S(d.icon), 43, 12, 58, 58);
-                var label = NewText("Nhãn", on, d.vi, 10, 76, 124, 24, 15, Color.white);
+                var on = Place(NewUI("Nổi", tab), 0, 0, 166, 128);
+                NewImage("Đế", on, S("Velvet/Nav/NavTabActiveV2"), 17, 12, 132, 104);
+                NewImage("Icon", on, S(d.icon), 51, 16, 64, 64);
+                var label = NewText("Nhãn", on, d.vi, 17, 82, 132, 26, 17, Color.white);
                 Localize(label, d.key);
                 TextShadow(label, "Shadow Brown", ShadowBrown);
 
@@ -431,7 +436,7 @@ namespace SuitMerge.EditorTools
         private static PreLevelGoalRow GoalRow(RectTransform panel, float y)
         {
             var row = Place(NewUI("Mục tiêu y" + y, panel), 48, y, 334, 96);
-            Inset(row, 0, 0, 334, 96);
+            NewImage("Ô nội dung", row, S("Velvet/Game/GameGoalRowClean"), 0, 0, 334, 96, sliced: true); // U5: hàng mục tiêu sạch Đợt 30
 
             var iconGroup = Place(NewUI("Kiểu icon", row), 0, 0, 334, 96);
             NewImage("Ô vật phẩm", iconGroup, S("Velvet/Shop/ShopItemSlot"), 14, 12, 72, 72);
