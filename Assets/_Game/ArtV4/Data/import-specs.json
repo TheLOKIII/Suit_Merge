@@ -1803,10 +1803,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonBuy_Disabled"
@@ -1814,10 +1814,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Normal.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonBuy_Normal"
@@ -1825,10 +1825,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonBuy_Pressed"
@@ -1836,10 +1836,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonDanger_Disabled"
@@ -1847,10 +1847,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Normal.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonDanger_Normal"
@@ -1858,10 +1858,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonDanger_Pressed"
@@ -1870,9 +1870,9 @@
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Normal.png",
       "border": [
         64,
-        32,
+        80,
         64,
-        28
+        64
       ],
       "theme": "Velvet",
       "name": "ButtonPlayXL_Normal"
@@ -1881,9 +1881,9 @@
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Pressed.png",
       "border": [
         64,
-        32,
+        80,
         64,
-        28
+        64
       ],
       "theme": "Velvet",
       "name": "ButtonPlayXL_Pressed"
@@ -1891,10 +1891,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonPrimary_Disabled"
@@ -1902,10 +1902,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Normal.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonPrimary_Normal"
@@ -1913,10 +1913,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        72,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "ButtonPrimary_Pressed"
@@ -1924,10 +1924,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Disabled.png",
       "border": [
-        40,
-        28,
-        40,
-        24
+        44,
+        52,
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "ButtonSecondary_Disabled"
@@ -1935,10 +1935,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Normal.png",
       "border": [
-        40,
-        28,
-        40,
-        24
+        44,
+        52,
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "ButtonSecondary_Normal"
@@ -1946,10 +1946,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Pressed.png",
       "border": [
-        40,
-        28,
-        40,
-        24
+        44,
+        52,
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "ButtonSecondary_Pressed"
@@ -1957,10 +1957,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Default.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Danger_Default"
@@ -1968,10 +1968,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Danger_Disabled"
@@ -1979,10 +1979,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Danger_Pressed"
@@ -1990,10 +1990,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Default.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Gold_Default"
@@ -2001,10 +2001,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Gold_Disabled"
@@ -2012,10 +2012,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Gold_Pressed"
@@ -2023,10 +2023,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Default.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Primary_Default"
@@ -2034,10 +2034,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Disabled.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Primary_Disabled"
@@ -2045,10 +2045,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Pressed.png",
       "border": [
-        52,
-        28,
-        52,
-        24
+        56,
+        64,
+        56,
+        56
       ],
       "theme": "Velvet",
       "name": "UIButton_Primary_Pressed"
@@ -2056,10 +2056,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Default.png",
       "border": [
+        44,
         52,
-        28,
-        52,
-        24
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "UIButton_Secondary_Default"
@@ -2067,10 +2067,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Disabled.png",
       "border": [
+        44,
         52,
-        28,
-        52,
-        24
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "UIButton_Secondary_Disabled"
@@ -2078,10 +2078,10 @@
     {
       "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Pressed.png",
       "border": [
+        44,
         52,
-        28,
-        52,
-        24
+        44,
+        44
       ],
       "theme": "Velvet",
       "name": "UIButton_Secondary_Pressed"
