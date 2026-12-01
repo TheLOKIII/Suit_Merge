@@ -27,6 +27,8 @@ MonoBehaviour:
   ornK: {fileID: 0}
   ornA: {fileID: 0}
   tierWatermark: {r: 0.64, g: 0.51, b: 0.19, a: 0.16}
+  jokerFace: {fileID: 21300000, guid: 9bdafaec1ec111c4fb8a35bf72b5f61b, type: 3}
+  v4Layout: 0
   font: {fileID: 11400000, guid: 45094c8967e1c3449a404eea3ade4d99, type: 2}
   redRankColor: {r: 0.7411765, g: 0.16078432, b: 0.14117648, a: 1}
   blackRankColor: {r: 0.14117648, g: 0.13725491, b: 0.14901961, a: 1}
