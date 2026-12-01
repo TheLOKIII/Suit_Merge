@@ -10,7 +10,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class VelvetAllBuilder
     {
-        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, K3b, C1, C2, D2, D3, D4, âm thanh + cân độ to)", priority = 39)]
+        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, K3b, C1, C2, D2, D3, D4, âm thanh + cân độ to, bố cục co giãn)", priority = 39)]
         public static void Apply()
         {
             if (EditorApplication.isPlaying)
@@ -20,6 +20,7 @@ namespace SuitMerge.EditorTools
             }
             var steps = new (string name, Action run)[]
             {
+                ("R0 · Bỏ ghim bố cục (về khung 500×1080 để dựng)", VelvetResponsiveBuilder.Unpin),
                 ("B1 · Màn chơi", VelvetB1Builder.Apply),
                 ("B2 · Popup trong trận", VelvetB2Builder.Apply),
                 ("B3 · Màn kết quả", VelvetB3Builder.Apply),
@@ -34,6 +35,7 @@ namespace SuitMerge.EditorTools
                 ("D4 · Búa + Joker", VelvetD4Builder.Apply),
                 ("Âm thanh v2", VelvetAudioBuilder.Apply),
                 ("Cân độ to (bước A)", () => { if (!AudioBalanceMenu.Balance(false)) VelvetPopupKit.LastFailed = true; }),
+                ("R · Bố cục co giãn (vùng an toàn + ghim theo vùng)", VelvetResponsiveBuilder.Apply),
             };
             VelvetPopupKit.Batch = true;
             try
