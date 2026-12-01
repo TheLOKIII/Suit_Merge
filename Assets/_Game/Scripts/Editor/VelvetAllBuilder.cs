@@ -10,7 +10,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class VelvetAllBuilder
     {
-        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, K3b, C1, C2, D2, D3, D4, âm thanh)", priority = 39)]
+        [MenuItem("Suit Merge/Velvet/Dựng lại tất cả (B1 → B3, K1, K2, K3, K3b, C1, C2, D2, D3, D4, âm thanh + cân độ to)", priority = 39)]
         public static void Apply()
         {
             if (EditorApplication.isPlaying)
@@ -33,6 +33,7 @@ namespace SuitMerge.EditorTools
                 ("D3 · Mở khoá + hướng dẫn booster", VelvetD3Builder.Apply),
                 ("D4 · Búa + Joker", VelvetD4Builder.Apply),
                 ("Âm thanh v2", VelvetAudioBuilder.Apply),
+                ("Cân độ to (bước A)", () => { if (!AudioBalanceMenu.Balance(false)) VelvetPopupKit.LastFailed = true; }),
             };
             VelvetPopupKit.Batch = true;
             try
