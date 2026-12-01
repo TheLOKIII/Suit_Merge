@@ -34,6 +34,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 472143fbdf744cbe8ca157925736cc78, type: 3}
   - {fileID: 21300000, guid: caa43a5da9d749ff8f1472c8cade9bc3, type: 3}
   - {fileID: 21300000, guid: dba85f5a1b8f4f40b7a01b53bdab38f4, type: 3}
+  - {fileID: 21300000, guid: 0467f05080344e6783bd04a1e137da95, type: 3}
   cards: {fileID: 11400000, guid: caa78003d94d9854095a9c5fe49db710, type: 2}
   audio: {fileID: 11400000, guid: 5af15066167507b4fb9c356e07b3debf, type: 2}
   nextLabelColor: {r: 0.9137255, g: 0.8352941, b: 1, a: 1}
