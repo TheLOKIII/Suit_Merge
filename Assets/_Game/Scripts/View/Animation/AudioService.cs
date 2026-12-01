@@ -59,7 +59,7 @@ namespace SuitMerge.View.Animation
         public static void Play(SfxId id, float pitch = 1f, bool vary = true, float volume = 1f)
         {
             if (Theme == null) return;
-            AudioClip clip = Theme.Get(id);
+            AudioClip clip = Theme.PickClip(id); // bước S6: âm có biến thể → chọn ngẫu nhiên, không trùng bản vừa phát
             // Bước A (cân độ to): âm lượng = gọi × mức SFX chung × độ lợi riêng của âm (bảng gains, menu Cân độ to tự động)
             float v = volume * Theme.sfxVolume * AudioMix.DbToLinear(Theme.GainDb(id));
             if (clip == null || v <= 0f || !SfxOn) return;

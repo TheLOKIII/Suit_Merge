@@ -55,10 +55,19 @@ XYLO = "X:child's_xylophone-2.wav"
 # ------------------------------------------------------------------ công thức 36 âm (Velvet)
 RECIPES = {
     # --- thao tác: lá bài thật
-    "Pick": [L("C:card-slide-1.ogg", 0.0, 0.13, semi=1)],
+    # Bước S6 (01/12): Nhấc = "tách" rất ngắn (chỉ khoảnh khắc chạm, không sột soạt), nhỏ hơn Đặt 4 dB; 3 biến thể luân phiên
+    "Pick": [L("C:card-place-2.ogg", 0.0, 0.06, semi=3, flt="highpass=f=1200,lowpass=f=6000")],
+    "Pick_2": [L("C:chips-collide-2.ogg", 0.0, 0.05, semi=-5, db=-3, flt="highpass=f=1200,lowpass=f=5500")],
+    "Pick_3": [L("C:card-slide-4.ogg", 0.0, 0.045, semi=4, flt="highpass=f=1400,lowpass=f=6000")],
+    # Đặt = tiếng chính của lượt (giữ mức); 3 biến thể từ 3 bản thu khác nhau
     "Place": [L("C:card-place-1.ogg", 0.0, 0.19), L("R:bookPlace2.ogg", 0.0, 0.12, semi=-5, db=-14, flt="lowpass=f=1500")],
+    "Place_2": [L("C:card-place-3.ogg", 0.0, 0.19, flt="lowpass=f=6000"), L("R:bookPlace1.ogg", 0.0, 0.12, semi=-5, db=-14, flt="lowpass=f=1500")],
+    "Place_3": [L("C:card-place-4.ogg", 0.0, 0.19, flt="lowpass=f=6000"), L("R:bookPlace3.ogg", 0.0, 0.12, semi=-5, db=-14, flt="lowpass=f=1500")],
     "Rotate": [L("C:card-fan-1.ogg", 0.0, 0.15, semi=1, flt="highpass=f=300,lowpass=f=5200")],
-    "Draw": [L("C:card-slide-2.ogg", 0.0, 0.22)],
+    # Bước S6: Rút = lật / phẩy lá giấy nhẹ (khác hẳn chất trượt của Nhấc), nhỏ hơn Đặt 4 dB; 3 biến thể
+    "Draw": [L("R:bookFlip3.ogg", 0.0, 0.18, semi=-4, flt="lowpass=f=2800")],
+    "Draw_2": [L("R:bookFlip2.ogg", 0.0, 0.18, semi=-3, flt="lowpass=f=2600")],
+    "Draw_3": [L("R:cloth2.ogg", 0.0, 0.18, tempo=1.4, flt="lowpass=f=2800")],
     "Invalid": [L("D:bfh1_wood_hit_02.ogg", 0.0, 0.12, semi=-2, flt="lowpass=f=2500"),
                 L("D:bfh1_wood_hit_02.ogg", 0.0, 0.14, semi=-4, db=-3, at=0.1, flt="lowpass=f=2200")],
     # --- giao diện: phỉnh đặt xuống bàn, giấy / vải
@@ -222,13 +231,21 @@ def limit(y, ceil_db):
     return y * g
 
 
+# Bước S6: âm thao tác lặp mỗi lượt — nhỏ hơn mức nhóm (dB)
+OFFSET = {"Pick": -4.0, "Draw": -4.0}
+
+
+def base(name): return name.split("_")[0]
+
+
 def finish(name, mix):
-    grp = GROUP.get(name, "Main"); tgt, ceil = TARGET[grp]
+    grp = GROUP.get(base(name), "Main"); tgt, ceil = TARGET[grp]
+    tgt += OFFSET.get(base(name), 0.0)
     mix = trim_lead(mix)
     # tắt đuôi: cắt khi đã nhỏ hơn −55 dB so với đỉnh, rồi tắt dần 25 ms
     a = np.abs(mix); thr = a.max() * 10 ** (-55 / 20); idx = np.where(a > thr)[0]
     mix = mix[: idx[-1] + 1] if len(idx) else mix
-    y = room(mix, name in STEREO)
+    y = room(mix, base(name) in STEREO)
     # cắt đuôi vang khi mọi kênh đã nhỏ hơn −50 dB so với đỉnh (không để im lặng thừa)
     a = np.max(np.abs(y), axis=0); idx = np.where(a > a.max() * 10 ** (-50 / 20))[0]
     y = y[:, : idx[-1] + 1] if len(idx) else y
@@ -279,9 +296,34 @@ def demo(done, path):
     encode(path, np.concatenate(seg, axis=1))
 
 
+def turns(done, path, n=10, seed=7):
+    """Bước S6: giả lập n lượt đi như lúc chơi — Nhấc (0 s) → kéo → Đặt (0,85 s) → Rút (1,2 s), lượt dài 1,9 s;
+    biến thể chọn ngẫu nhiên không lặp bản vừa phát (giống SfxTheme), cao độ lệch ±4 % như AudioService; lượt 3 / 6 / 9 có Ghép."""
+    rng = np.random.default_rng(seed)
+    last = {}
+    def pick(base_name):
+        opts = [k for k in (base_name, base_name + "_2", base_name + "_3") if k in done]
+        i = last.get(base_name, -1)
+        j = int(rng.integers(len(opts)))
+        if len(opts) > 1 and j == i: j = (j + 1 + int(rng.integers(len(opts) - 1))) % len(opts)
+        last[base_name] = j
+        y = done[opts[j]]; y = y if y.shape[0] == 2 else np.vstack([y, y])
+        r = rng.uniform(0.96, 1.04); idx = np.arange(0, y.shape[1] - 1, r)
+        return np.stack([np.interp(idx, np.arange(y.shape[1]), c) for c in y]).astype(np.float32)
+    total = int((n * 1.9 + 1.5) * SR); out = np.zeros((2, total), np.float32)
+    def put(t, y):
+        o = int(t * SR); out[:, o: o + y.shape[1]] += y[:, : total - o]
+    for k in range(n):
+        t0 = 0.3 + k * 1.9
+        put(t0, pick("Pick")); put(t0 + 0.85, pick("Place")); put(t0 + 1.2, pick("Draw"))
+        if k % 3 == 2: put(t0 + 0.95, pick("Merge"))
+    encode(path, out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--demo"); ap.add_argument("--only", nargs="*")
+    ap.add_argument("src"); ap.add_argument("out"); ap.add_argument("--demo"); ap.add_argument("--only", nargs="*"); ap.add_argument("--turns")
     a = ap.parse_args()
     d = build(a.src, a.out, set(a.only) if a.only else None)
-    if a.demo: demo(d, a.demo); print("demo:", a.demo)
+    if a.demo: demo({k: v for k, v in d.items() if "_" not in k}, a.demo); print("demo:", a.demo)
+    if a.turns: turns(d, a.turns); print("lượt đi:", a.turns)
