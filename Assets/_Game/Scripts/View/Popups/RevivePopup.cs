@@ -97,6 +97,24 @@ namespace SuitMerge.View.Popups
                     afterCaption.text = Loc.Format("revive.freed", n);
                     break;
 
+                case LoseReason.BombExploded: // bước E5 — Figma 75: lá Bom (TRƯỚC) → lá thường (SAU)
+                {
+                    reasonText.text = Loc.Get("revive.reason_bomb");
+                    fixText.text = Loc.Get(plan.DefusedCards.Count > 1 ? "revive.fix_bombs" : "revive.fix_bomb");
+                    Card bomb = plan.DefusedCards.Count > 0 ? plan.DefusedCards[0] : null;
+                    if (bomb != null)
+                    {
+                        float x = (TrayWidth - PairCardSize) / 2f;
+                        AddCard(beforeRoot, bomb, x, PairCardY, PairCardSize);
+                        Card plain = bomb.Clone();
+                        plain.BombCountdown = null;
+                        AddCard(afterRoot, plain, x, PairCardY, PairCardSize);
+                    }
+                    beforeCaption.text = Loc.Get("revive.bomb_card");
+                    afterCaption.text = Loc.Get("revive.plain_card");
+                    break;
+                }
+
                 default: // NoSpaceForPair
                     reasonText.text = Loc.Get("revive.reason_pair");
                     fixText.text = Loc.Get("revive.fix_pair");

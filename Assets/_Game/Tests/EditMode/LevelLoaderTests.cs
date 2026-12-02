@@ -268,7 +268,8 @@ namespace SuitMerge.Tests
             Assert.IsTrue(Load(Level(board: "[['.','ST2'],['.','.']]")).Ok, "Bước E1: đá ST1–ST3 hợp lệ");
             AssertError(Load(Level(board: "[['.','ST4'],['.','.']]")), "đá chỉ có HP 1–3");
             Assert.IsTrue(Load(Level(board: "[['.','FD:7S'],['ICE1:7D','8C@S']]")).Ok, "Bước E2–E4: lá úp / băng / ô ấn hợp lệ");
-            AssertError(Load(Level(board: "[['.','BOMB8:7C'],['.','.']]")), "chướng ngại");
+            Assert.IsTrue(Load(Level(board: "[['.','BOMB8:7C@S'],['.','.']]")).Ok, "Bước E5: bom hợp lệ");
+            AssertError(Load(Level(board: "[['.','BOMB0:7C'],['.','.']]")), "bom ghi");
             AssertError(Load(Level(board: "[['2H','#'],['#','3S']]")), "không có ô trống");
             AssertError(Load(Level(board: "[]")), "không có hàng nào");
             AssertError(Load(Level(board: "[['.', 2]]")), "phải là chuỗi");

@@ -119,6 +119,7 @@ namespace SuitMerge.Core.Session
             PushHistory(before, first, secondCell);
 
             var events = new List<GameEvent>(result.Events);
+            TickBombs(events); // bước E5 — spec 3.1 bước 5: bom CD −1 (cả khối đôi chỉ −1)
 
             // Rút (spec 3.1 bước 6) — Piece Next được rút dựa trên bàn SAU khi resolve
             s.CurrentPiece = s.NextPiece;
@@ -206,13 +207,29 @@ namespace SuitMerge.Core.Session
             events.Add(new LevelWonEvent(s.Score));
         }
 
+        /// <summary>Bước E5: mọi bom còn trên bàn CD −1 (không âm). Bom vừa gỡ trong lượt đã rời bàn nên không tính.</summary>
+        private void TickBombs(List<GameEvent> events)
+        {
+            var bombs = new List<(CellPos, int)>();
+            foreach (CellPos p in _state.Board.AllPositions())
+            {
+                Card c = _state.Board.GetCard(p);
+                if (c?.BombCountdown == null) continue;
+                c.BombCountdown = Math.Max(0, c.BombCountdown.Value - 1);
+                bombs.Add((p, c.BombCountdown.Value));
+            }
+            if (bombs.Count > 0) events.Add(new BombTickEvent(bombs));
+        }
+
         private void CheckLose(List<GameEvent> events)
         {
             GameState s = _state;
             if (s.Status != GameStatus.Playing) return;
 
             LoseReason reason = LoseReason.None;
-            if (!s.Board.HasPlaceableCell()) reason = LoseReason.BoardFull;
+            List<CellPos> exploded = s.Board.ExplodedBombs();
+            if (exploded.Count > 0) reason = LoseReason.BombExploded; // bước E5 (luật 29/11) — lý do chính khi thua kép
+            else if (!s.Board.HasPlaceableCell()) reason = LoseReason.BoardFull;
             else if (s.CurrentPiece == null) reason = LoseReason.OutOfCards;
             // Spec 7 điều kiện 3. Quyết định 30/11 (D1): lúc thua chỉ có popup Hồi sinh, không cứu bằng booster.
             else if (s.CurrentPiece.IsPair && !s.Board.HasPairSlot()) reason = LoseReason.NoSpaceForPair;
@@ -220,6 +237,7 @@ namespace SuitMerge.Core.Session
 
             s.Status = GameStatus.Lost;
             s.LoseReason = reason;
+            if (reason == LoseReason.BombExploded) events?.Add(new BombExplodedEvent(exploded));
             events?.Add(new GameOverEvent(reason, s.Score));
         }
     }

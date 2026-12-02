@@ -27,6 +27,7 @@ namespace SuitMerge.EditorTools
         private const string CompleteName = "LevelCompletePopup (Velvet)";
         private const string FailName = "LevelFailPopup (Velvet)";
         private const string NoSpaceName = "LevelNoSpacePopup (Velvet)";
+        private const string BombName = "LevelBombPopup (Velvet)";
         private const string GameOverName = "GameOverPopup (Velvet)";
         private const string NewBestName = "NewBestPopup (Velvet)";
 
@@ -71,17 +72,19 @@ namespace SuitMerge.EditorTools
                 LevelCompletePopup complete = BuildComplete(canvasRt);
                 LevelFailPopup fail = BuildFailCards(canvasRt, theme);
                 LevelFailPopup noSpace = BuildFailSpace(canvasRt, theme);
+                LevelFailPopup bomb = BuildFailBomb(canvasRt, theme);
                 GameOverPopup gameOver = BuildEndless(canvasRt, newBest: false);
                 GameOverPopup newBest = BuildEndless(canvasRt, newBest: true);
 
                 SetRef(bootstrap, "levelCompletePopup", complete);
                 SetRef(bootstrap, "levelFailPopup", fail);
                 SetRef(bootstrap, "levelNoSpacePopup", noSpace);
+                SetRef(bootstrap, "levelBombPopup", bomb);
                 SetRef(bootstrap, "gameOverPopup", gameOver);
                 SetRef(bootstrap, "newBestPopup", newBest);
                 _log.AppendLine("  · Nối GameBootstrap: thắng → 30 · hết lá → 21 · bàn đầy / khối đôi hết chỗ → 25 · Endless → 22 / 23 (phá kỷ lục)");
 
-                foreach (var p in new Component[] { complete, fail, noSpace, gameOver, newBest }) p.gameObject.SetActive(false);
+                foreach (var p in new Component[] { complete, fail, noSpace, bomb, gameOver, newBest }) p.gameObject.SetActive(false);
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
@@ -214,6 +217,32 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "giveUpButton", home);
             SetRef(popup, "subtitleText", sub);
             _log.AppendLine("  + " + NoSpaceName + " (Figma 25: Level thua vì bàn đầy / khối đôi hết chỗ)");
+            return popup;
+        }
+
+        /// <summary>Bước E5 — Figma 76 BOM NỔ: như 25 HẾT CHỖ (khung xám 489, đỉnh 373), hình bom vỡ, "Bom đã đếm về 0."</summary>
+        private static LevelFailPopup BuildFailBomb(RectTransform canvas, UiTheme theme)
+        {
+            const float h = 489f;
+            var root = Root(canvas, BombName);
+            var panel = Panel(root, h, 373f + h / 2f, Mood.Lose, "fail.title_bomb", "BOM NỔ");
+            Hero(panel, "Velvet/Hero/HeroBombLose");
+
+            Inset(panel, 31, 104, 368, 146);
+            var sub = NewText("Phụ đề", panel, "Màn 41 · Chưa hoàn thành", 31, 126, 368, 31, 21, TextBody);
+            Localize(NewText("Nội dung", panel, "Bom đã đếm về 0.", 31, 157, 368, 31, 21, TextBody), "fail.body_bomb");
+            Divider(panel, 268);
+            var retry = Btn(panel, ButtonKind.Primary, 53, 305, 324, 64, "btn.restart", "CHƠI LẠI");
+            var home = Btn(panel, ButtonKind.Secondary, 53, 381, 324, 56, "btn.home_v", "VỀ HOME");
+
+            var popup = root.gameObject.AddComponent<LevelFailPopup>();
+            SetRef(popup, "theme", theme);
+            SetRef(popup, "titleText", null);
+            SetRef(popup, "goalsRoot", null);
+            SetRef(popup, "retryButton", retry);
+            SetRef(popup, "giveUpButton", home);
+            SetRef(popup, "subtitleText", sub);
+            _log.AppendLine("  + " + BombName + " (Figma 76: Level thua vì bom đếm về 0)");
             return popup;
         }
 

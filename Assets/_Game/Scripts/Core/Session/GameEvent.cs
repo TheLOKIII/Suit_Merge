@@ -317,6 +317,61 @@ namespace SuitMerge.Core.Session
         public override string ToString() => $"StoneHit @ {Cell} {HpBefore}→{HpAfter}{(BySpade ? " (♠)" : "")}";
     }
 
+    /// <summary>Bước E5: cách một quả Bom được gỡ.</summary>
+    public enum BombDefuseCause
+    {
+        /// <summary>Bom nằm trong nhóm merge.</summary>
+        Merge,
+        /// <summary>Bị ♠ dọn 3×3.</summary>
+        Spade,
+        /// <summary>Hồi sinh "Bom nổ" (bạn chốt 02/12: gỡ mọi bom, vẫn tính mục tiêu).</summary>
+        Revive
+    }
+
+    /// <summary>Bước E5 — Bom được gỡ (spec 8.4). Mục tiêu "Gỡ Bom" +1.</summary>
+    public sealed class BombDefusedEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        /// <summary>CD lúc được gỡ.</summary>
+        public int Countdown { get; }
+        public BombDefuseCause Cause { get; }
+
+        public BombDefusedEvent(CellPos cell, int countdown, BombDefuseCause cause)
+        {
+            Cell = cell;
+            Countdown = countdown;
+            Cause = cause;
+        }
+
+        public override string ToString() => $"BombDefused @ {Cell} (CD {Countdown}, {Cause})";
+    }
+
+    /// <summary>Bước E5 — cuối lượt đặt lá: mọi bom còn trên bàn CD −1 (spec 3.1 bước 5). CD mới của từng quả.</summary>
+    public sealed class BombTickEvent : GameEvent
+    {
+        public IReadOnlyList<(CellPos Cell, int Countdown)> Bombs { get; }
+
+        public BombTickEvent(IReadOnlyList<(CellPos, int)> bombs)
+        {
+            Bombs = bombs;
+        }
+
+        public override string ToString() => "BombTick " + string.Join(" ", System.Linq.Enumerable.Select(Bombs, b => $"{b.Cell}={b.Countdown}"));
+    }
+
+    /// <summary>Bước E5 — bom về 0 → THUA (luật 29/11). Phát ngay trước <see cref="GameOverEvent"/>.</summary>
+    public sealed class BombExplodedEvent : GameEvent
+    {
+        public IReadOnlyList<CellPos> Cells { get; }
+
+        public BombExplodedEvent(IReadOnlyList<CellPos> cells)
+        {
+            Cells = cells;
+        }
+
+        public override string ToString() => "BombExploded " + string.Join(" ", Cells);
+    }
+
     /// <summary>
     /// Bước E4 — Ô ấn bị tiêu hao (spec 4.8, event <c>SigilConsumed</c>): merge LẪN CHẤT có neo nằm trên ấn
     /// <see cref="Suit"/> → merge nhận hiệu ứng chất của ấn, ấn mất. Phát ngay sau <see cref="MergeStartedEvent"/>.
@@ -441,10 +496,20 @@ namespace SuitMerge.Core.Session
         /// <summary>Piece trên tay + UP NEXT sau khi hồi sinh.</summary>
         public Piece CurrentPiece { get; }
         public Piece NextPiece { get; }
+        /// <summary>Bước E5: ô bom được gỡ (bom thành lá thường).</summary>
+        public IReadOnlyList<CellPos> DefusedBombs { get; }
+        /// <summary>Bước E5: mục tiêu đổi do gỡ bom (Gỡ Bom vẫn tính).</summary>
+        public IReadOnlyList<GoalProgressEvent> GoalChanges { get; }
+        /// <summary>Bước E5: gỡ bom xong đủ mục tiêu → thắng ngay.</summary>
+        public bool Won { get; }
 
         public ReviveEvent(LoseReason reason, IReadOnlyList<CellPos> removedCells, IReadOnlyList<Card> removedCards,
-            int addedCards, Card droppedCard, Piece currentPiece, Piece nextPiece)
+            int addedCards, Card droppedCard, Piece currentPiece, Piece nextPiece,
+            IReadOnlyList<CellPos> defusedBombs = null, IReadOnlyList<GoalProgressEvent> goalChanges = null, bool won = false)
         {
+            DefusedBombs = defusedBombs ?? System.Array.Empty<CellPos>();
+            GoalChanges = goalChanges ?? System.Array.Empty<GoalProgressEvent>();
+            Won = won;
             Reason = reason;
             RemovedCells = removedCells;
             RemovedCards = removedCards;

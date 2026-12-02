@@ -59,6 +59,23 @@ namespace SuitMerge.View.Cards
         /// <summary>Bước E3: ảnh lớp băng theo số lớp (1 / 2); null nếu không băng hoặc thiếu ảnh.</summary>
         public Sprite GetIce(int layers) => layers <= 0 ? null : layers == 1 ? ice1 : (ice2 != null ? ice2 : ice1);
 
+        [Header("Bom (bước E5)")]
+        [Tooltip("Huy hiệu bom thường (CD > 3).")]
+        public Sprite bombNormal;
+        [Tooltip("Huy hiệu bom nguy hiểm (CD ≤ 3).")]
+        public Sprite bombDanger;
+        [Tooltip("Khung ảnh bom trong lá (chuẩn hoá 0–1, gốc dưới-trái): x min, y min, x max, y max.")]
+        public Vector4 bombRect = new Vector4(0.575f, 0.53f, 0.9875f, 0.9875f);
+        [Tooltip("Ô chữ số CD trong lá (chuẩn hoá, gốc dưới-trái).")]
+        public Vector4 bombTextBox = new Vector4(0.64f, 0.56f, 0.94f, 0.86f);
+        public Color bombTextColor = new Color32(0xFF, 0xF7, 0xE8, 0xFF);
+
+        /// <summary>Bước E5: CD ≤ 3 là nguy hiểm (spec 8.4).</summary>
+        public const int BombDangerAt = 3;
+
+        public Sprite GetBomb(int countdown) =>
+            countdown <= BombDangerAt && bombDanger != null ? bombDanger : (bombNormal != null ? bombNormal : bombDanger);
+
         [Header("Bố cục Velvet (bước B1)")]
         [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayoutV4). Tắt = bố cục cũ.")]
         public bool v4Layout;

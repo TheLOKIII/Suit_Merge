@@ -99,7 +99,7 @@ namespace SuitMerge.Core.Model
         /// Dựng bàn từ token (spec 12.1): "." ô trống, "#" ô không tồn tại, "2H"/"10S"/"QD" lá đặt sẵn.
         /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Bước E2: "FD:7S" = Lá úp 7♠. Bước E3: "ICE1:7D" / "ICE2:9S" = lá băng 1 / 2 lớp.
         /// Bước E4: hậu tố "@S" = ô ấn ♠ ("@S" ô trống có ấn, "8C@S" lá 8♣ trên ấn ♠, ghép được với FD: / ICE).
-        /// Token Bom (BOMB) có ở bước E5.
+        /// Bước E5: "BOMB8:7C" = lá 7♣ mang bom CD 8.
         /// </summary>
         public static Board FromTokens(string[][] rows)
         {
@@ -125,6 +125,7 @@ namespace SuitMerge.Core.Model
                     if (TryParseStone(token, out int hp)) { cell.StoneHp = cell.StoneInitialHp = hp; continue; }
                     if (TryParseFaceDown(token, out Card fd)) { cell.Card = fd; continue; }
                     if (TryParseIce(token, out Card ice)) { cell.Card = ice; continue; }
+                    if (TryParseBomb(token, out Card bomb)) { cell.Card = bomb; continue; }
                     throw new FormatException($"Token chưa hỗ trợ tại ({r},{c}): '{token}'");
                 }
             }
@@ -184,9 +185,34 @@ namespace SuitMerge.Core.Model
             return true;
         }
 
+        /// <summary>CD bom tối đa trong file level (spec 8.4: 6–10; nới tới 15 để làm level).</summary>
+        public const int MaxBombCountdown = 15;
+
+        /// <summary>Bước E5: "BOMB8:7C" → lá 7♣ mang bom CD 8 (1–15).</summary>
+        public static bool TryParseBomb(string token, out Card card)
+        {
+            card = null;
+            if (token == null || !token.StartsWith("BOMB", StringComparison.Ordinal)) return false;
+            int colon = token.IndexOf(':');
+            if (colon <= 4 || !int.TryParse(token.Substring(4, colon - 4), out int cd) || cd < 1 || cd > MaxBombCountdown) return false;
+            if (!Card.TryParse(token.Substring(colon + 1), out card)) return false;
+            card.BombCountdown = cd;
+            return true;
+        }
+
+        /// <summary>Bước E5: các ô có bom đã về 0 (nổ).</summary>
+        public List<CellPos> ExplodedBombs()
+        {
+            var list = new List<CellPos>();
+            foreach (CellPos p in AllPositions())
+                if (GetCard(p) is Card c && c.BombCountdown.HasValue && c.BombCountdown.Value <= 0) list.Add(p);
+            return list;
+        }
+
         /// <summary>Token của lá (kèm tiền tố vật cản) — dùng cho <see cref="ToText"/>.</summary>
         private static string CardToken(Card card) =>
-            card.FaceDown ? FaceDownPrefix + card : card.IceLayers > 0 ? "ICE" + card.IceLayers + ":" + card : card.ToString();
+            card.FaceDown ? FaceDownPrefix + card : card.IceLayers > 0 ? "ICE" + card.IceLayers + ":" + card
+            : card.BombCountdown.HasValue ? "BOMB" + card.BombCountdown.Value + ":" + card : card.ToString();
 
         /// <summary>Dựng bàn từ chuỗi nhiều dòng, token cách nhau bởi khoảng trắng. Dòng trống bị bỏ qua.</summary>
         public static Board FromText(string text)
