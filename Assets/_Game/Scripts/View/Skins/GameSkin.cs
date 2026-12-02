@@ -41,6 +41,12 @@ namespace SuitMerge.View.Skins
         public SfxTheme audio;
         [Tooltip("Bước E1: ảnh Đá theo HP — phần tử 0 = HP1, 1 = HP2, 2 = HP3.")]
         public Sprite[] stones = Array.Empty<Sprite>();
+        [Tooltip("Bước E4: sàn ô ấn theo theme — H, D, C, S.")]
+        public Sprite[] sigils = Array.Empty<Sprite>();
+        [Tooltip("Bước E4: icon chất trắng (tô màu bằng code) — H, D, C, S. Dùng chung 3 theme.")]
+        public Sprite[] sigilGlyphs = Array.Empty<Sprite>();
+        [Tooltip("Bước E4: đĩa tròn trắng (huy hiệu ấn trên lá) + quầng sáng mềm (ấn dưới sàn).")]
+        public Sprite sigilDisc, sigilGlow;
 
         [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
         public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);

@@ -207,6 +207,8 @@ namespace SuitMerge.View.Animation
         private readonly List<(CellPos cell, Card card)> _turnFlips = new List<(CellPos, Card)>();
         /// <summary>Bước E3: lá tan băng trong lượt (nguồn mảnh băng bay về mục tiêu Phá Băng).</summary>
         private readonly List<CellPos> _turnThaws = new List<CellPos>();
+        /// <summary>Bước E4: ô ấn bị tiêu hao trong lượt (icon ấn bay về mục tiêu Kích hoạt Ô Ấn).</summary>
+        private readonly List<(CellPos cell, Suit suit)> _turnSigils = new List<(CellPos, Suit)>();
 
         // Animation phần 4 — màn vào level: mọi thứ tính theo 1 mốc thời gian t → bỏ qua = nhảy thẳng tới cuối
         private bool _introRunning, _skipIntro;
@@ -292,6 +294,7 @@ namespace SuitMerge.View.Animation
             _turnStones.Clear();
             _turnFlips.Clear();
             _turnThaws.Clear();
+            _turnSigils.Clear();
             _turnDiamond = false;
             bool won = false;
 
@@ -362,6 +365,22 @@ namespace SuitMerge.View.Animation
                         if (i + 1 < events.Count && events[i + 1] is CardFlippedEvent) StartCoroutine(PlayFlip(flipped));
                         else yield return PlayFlip(flipped);
                         break;
+
+                    case SigilConsumedEvent sigil: // bước E4: ấn sáng bừng rồi tắt, hiệu ứng chất của ấn chạy ngay sau
+                    {
+                        _turnSigils.Add((sigil.Cell, sigil.Suit));
+                        CellView sc = boardView.GetCell(sigil.Cell);
+                        AudioService.Play(SfxId.Unlock, volume: 0.6f, vary: false);
+                        if (sc != null)
+                        {
+                            StartCoroutine(sc.PlaySigilConsume(Scaled(0.45f)));
+                            if (fxTheme != null && fxTheme.ring != null)
+                                StartCoroutine(Fx.Ring(fxTheme.ring, sc.CenterWorld, CellView.SigilColor(sigil.Suit),
+                                    boardView.CellSize * 0.5f, boardView.CellSize * 1.8f, Scaled(0.4f)));
+                        }
+                        yield return Tween.Delay(Scaled(0.2f));
+                        break;
+                    }
 
                     case IceCrackedEvent crack: // bước E3: băng nứt 1 lớp (còn băng)
                         StartCoroutine(PlayIceCrack(crack));
@@ -1528,6 +1547,11 @@ namespace SuitMerge.View.Animation
                     break;
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.Stone: // bước E1: mảnh đá bay về ô mục tiêu
                     for (int i = _turnStones.Count - 1; i >= 0; i--) cells.Add((_turnStones[i], null, CellView.StoneSprite(1), Color.white));
+                    break;
+                case GoalType.SigilTrigger: // bước E4: icon ấn (màu chất) bay về
+                    for (int i = _turnSigils.Count - 1; i >= 0; i--)
+                        if (goal.Suit == Suit.None || goal.Suit == _turnSigils[i].suit)
+                            cells.Add((_turnSigils[i].cell, null, CellView.SigilGlyph(_turnSigils[i].suit), CellView.SigilColor(_turnSigils[i].suit)));
                     break;
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.Ice: // bước E3: mảnh băng bay về
                 {

@@ -40,14 +40,18 @@ namespace SuitMerge.Core.Session
         /// <summary>♣: ô sẽ sinh lá (viền xanh). null nếu bước đầu không phải ♣ hoặc bàn đầy.</summary>
         public CellPos? ClubSpawnCell { get; }
 
+        /// <summary>Bước E4: ô ấn sẽ kích hoạt ở bước merge đầu (sáng lên khi kéo); null nếu không.</summary>
+        public CellPos? SigilCell { get; }
+
         public PlacementPreview(bool valid, IReadOnlyList<CellPos> firstGroupCells, int mergeSteps, int scoreGain, int acesCreated)
             : this(valid, firstGroupCells, mergeSteps, scoreGain, acesCreated, Suit.None, null, null)
         {
         }
 
         public PlacementPreview(bool valid, IReadOnlyList<CellPos> firstGroupCells, int mergeSteps, int scoreGain, int acesCreated,
-            Suit firstEffectSuit, IReadOnlyList<CellPos> spadeArea, CellPos? clubSpawnCell)
+            Suit firstEffectSuit, IReadOnlyList<CellPos> spadeArea, CellPos? clubSpawnCell, CellPos? sigilCell = null)
         {
+            SigilCell = sigilCell;
             Valid = valid;
             FirstGroupCells = firstGroupCells;
             MergeSteps = mergeSteps;

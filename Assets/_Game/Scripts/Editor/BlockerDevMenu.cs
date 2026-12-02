@@ -25,7 +25,11 @@ namespace SuitMerge.EditorTools
         [MenuItem(Root + "Mở L26 · Phá Băng", priority = 3)]
         private static void L26() => Open(26);
 
+        [MenuItem(Root + "Mở L31 · Kích hoạt Ô Ấn", priority = 4)]
+        private static void L31() => Open(31);
+
         [MenuItem(Root + "Mở L16 · Phá Đá", true)]
+        [MenuItem(Root + "Mở L31 · Kích hoạt Ô Ấn", true)]
         [MenuItem(Root + "Mở L26 · Phá Băng", true)]
         [MenuItem(Root + "Mở L21 · Lật Lá úp", true)]
         private static bool CanOpen() => EditorApplication.isPlaying;

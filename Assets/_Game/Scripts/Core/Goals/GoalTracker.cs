@@ -44,10 +44,14 @@ namespace SuitMerge.Core.Goals
                     case GoalType.SuitTrigger:
                         g.Current += turn.SuitActivations(g.Goal.Suit);
                         break;
+                    case GoalType.SigilTrigger: // bước E4: số ấn bị tiêu hao (spec 6)
+                        foreach (GameEvent e in turnEvents)
+                            if (e is SigilConsumedEvent s && (g.Goal.Suit == Suit.None || s.Suit == g.Goal.Suit)) g.Current++;
+                        break;
                     case GoalType.ClearBlocker:
                         g.Current += CountCleared(g.Goal.Blocker, turnEvents); // E1 Phá Đá, E2 Lật Lá úp, E3 Phá Băng
                         break;
-                    // SIGIL_TRIGGER, Bom: các bước E4–E5
+                    // Bom: bước E5
                 }
                 if (g.Current != before)
                     changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));

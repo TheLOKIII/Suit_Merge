@@ -720,7 +720,9 @@ namespace SuitMerge.App
             boardView.SetPreview(preview?.FirstGroupCells);
             // Bước 1.4 — hiệu ứng chất của bước merge đầu: icon chất sáng lên, ♠ tô đỏ 3×3, ♣ tô xanh ô sinh lá
             boardView.SetZones(DangerCells(preview), preview?.ClubSpawnCell);
-            handView.SetSuitHighlight(preview != null && preview.FirstEffectSuit != Suit.None);
+            // Bước E4: hiệu ứng đến từ ô ấn → ô ấn sáng (icon chất trên tay không sáng vì không phải chất của lá)
+            boardView.SetSigilPreview(preview?.SigilCell);
+            handView.SetSuitHighlight(preview != null && preview.FirstEffectSuit != Suit.None && !preview.SigilCell.HasValue);
         }
 
         /// <summary>
@@ -1219,6 +1221,7 @@ namespace SuitMerge.App
             boardView.SetInvalid(null);
             boardView.SetPreview(null);
             boardView.SetZones(null, null);
+            boardView.SetSigilPreview(null);
             handView.SetSuitHighlight(false);
         }
 

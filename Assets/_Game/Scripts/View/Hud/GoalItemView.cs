@@ -290,6 +290,18 @@ namespace SuitMerge.View.Hud
                 case GoalType.SuitTrigger:
                     Center(NewImage("Suit", root, theme.SuitCircle(goal.Suit)).rectTransform, size);
                     break;
+                case GoalType.SigilTrigger when goal.Suit == Suit.None && theme.SigilIcon(Suit.Heart) != null: // bước E4
+                {
+                    Suit[] four = { Suit.Heart, Suit.Diamond, Suit.Club, Suit.Spade };
+                    float q = size * 0.5f;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        RectTransform rt = NewImage("Sigil" + i, root, theme.SigilIcon(four[i])).rectTransform;
+                        Center(rt, q * 0.94f);
+                        rt.anchoredPosition += new Vector2((i % 2 == 0 ? -1f : 1f) * q * 0.5f, (i < 2 ? 1f : -1f) * q * 0.5f);
+                    }
+                    break;
+                }
                 case GoalType.SigilTrigger when theme.SigilIcon(goal.Suit) != null:
                     Center(NewImage("Sigil", root, theme.SigilIcon(goal.Suit)).rectTransform, size);
                     break;

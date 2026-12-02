@@ -138,6 +138,21 @@ namespace SuitMerge.EditorTools
                     EditorUtility.SetDirty(cards);
                 }
                 else _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh lưng Lá úp (Theme.asset backWarm / backCool)");
+                // Bước E4: Ô ấn — sàn theo theme (Theme.asset sigils H, D, C, S); ♦ Velvet dùng ảnh cùng kiểu 3 ấn kia
+                skin.sigils = art != null && art.sigils != null && art.sigils.Length >= 4 ? (Sprite[])art.sigils.Clone() : System.Array.Empty<Sprite>();
+                if (t == 0 && skin.sigils.Length >= 4)
+                {
+                    var velvetD = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetSigilD.png");
+                    if (velvetD != null) skin.sigils[1] = velvetD;
+                }
+                if (skin.sigils.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Ô ấn (Theme.asset sigils)");
+                const string sigilDir = "Assets/_Game/ArtV4/Images/Common/Sigil/";
+                skin.sigilGlyphs = new[] { "H", "D", "C", "S" }
+                    .Select(s => AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilGlyph" + s + ".png")).ToArray();
+                skin.sigilDisc = AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilDisc.png");
+                skin.sigilGlow = AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilGlow.png");
+                if (skin.sigilGlyphs.Any(g => g == null) || skin.sigilDisc == null || skin.sigilGlow == null)
+                    _log.AppendLine("  ! thiếu ảnh Common/Sigil (icon chất / đĩa / quầng sáng ô ấn)");
                 // Bước E3: lớp Băng (Theme.asset lưu 2 lớp, 1 lớp)
                 if (art != null && art.ice != null && art.ice.Length >= 2)
                 {

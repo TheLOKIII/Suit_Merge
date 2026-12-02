@@ -54,6 +54,52 @@ namespace SuitMerge.View.Board
         private Image _stone;
         [SerializeField] private CardView cardView;
 
+        // ---------- Bước E4: Ô ấn ----------
+        /// <summary>Sàn ô ấn theo theme: H, D, C, S.</summary>
+        public static Sprite[] SkinSigils { get; set; } = System.Array.Empty<Sprite>();
+        /// <summary>Icon chất trắng (tô màu theo chất): H, D, C, S.</summary>
+        public static Sprite[] SigilGlyphs { get; set; } = System.Array.Empty<Sprite>();
+        public static Sprite SigilDisc { get; set; }
+        public static Sprite SigilGlow { get; set; }
+
+        /// <summary>Màu sáng của ấn theo chất (mô phỏng 02/12: đọc rõ trên nền ô cả 3 theme).</summary>
+        public static Color SigilColor(Suit suit)
+        {
+            switch (suit)
+            {
+                case Suit.Heart: return new Color32(0xFF, 0x8F, 0xA0, 0xFF);
+                case Suit.Diamond: return new Color32(0xFF, 0xC2, 0x66, 0xFF);
+                case Suit.Club: return new Color32(0x8F, 0xE8, 0xA8, 0xFF);
+                case Suit.Spade: return new Color32(0xB4, 0xBE, 0xFF, 0xFF);
+                default: return Color.white;
+            }
+        }
+
+        private static int SigilIndex(Suit suit) =>
+            suit == Suit.Heart ? 0 : suit == Suit.Diamond ? 1 : suit == Suit.Club ? 2 : suit == Suit.Spade ? 3 : -1;
+
+        private static Sprite Pick(Sprite[] list, Suit suit)
+        {
+            int i = SigilIndex(suit);
+            return list != null && i >= 0 && i < list.Length ? list[i] : null;
+        }
+
+        /// <summary>Icon chất trắng của ấn (nguồn bay về mục tiêu).</summary>
+        public static Sprite SigilGlyph(Suit suit) => Pick(SigilGlyphs, suit);
+
+        private const float SigilGlyphSize = 0.46f;
+        private const float SigilGlowSize = 0.9f;
+        private const float SigilGlowAlpha = 0.55f;
+        private const float BadgeSize = 0.32f;
+        private Suit _sigil = Suit.None;
+        private Image _sigilFloor, _sigilGlowImg, _sigilGlyph;
+        private SigilBreath _sigilBreath;
+        private RectTransform _badge;
+        private Image _badgeRing, _badgeInner, _badgeGlyph;
+
+        /// <summary>Chất ô ấn đang vẽ (Suit.None = không có ấn).</summary>
+        public Suit Sigil => _sigil;
+
         // Bước 1.4 — lớp phủ vùng hiệu ứng chất (nằm TRÊN lá để thấy được cả khi ô có lá)
         private static readonly Color DangerColor = new Color32(0xD8, 0x48, 0x3F, 0xFF); // token đỏ (nút Trash)
         private static readonly Color SpawnColor = new Color32(0x4F, 0xA3, 0xF7, 0xFF);  // xanh dương
@@ -98,8 +144,149 @@ namespace SuitMerge.View.Board
             background.sprite = locked ? (SkinLocked != null ? SkinLocked : lockedSprite) : (SkinEmpty != null ? SkinEmpty : emptySprite);
             // 27/11 (Trọng): ô không đặt được thì không vẽ gì — bàn chỉ hiện ô chơi được.
             background.enabled = !locked;
+            ShowSigil(locked ? Suit.None : cell.Sigil);
             ShowCard(locked ? null : cell.Card);
             ShowStone(locked ? 0 : cell.StoneHp);
+        }
+
+        /// <summary>
+        /// Bước E4: vẽ ô ấn <paramref name="suit"/> (None = bỏ): sàn ấn của theme + quầng sáng màu chất "thở" chậm +
+        /// icon chất sáng màu ở giữa. Lá nằm trên thì có huy hiệu tròn ở góc dưới-trái lá.
+        /// </summary>
+        public void ShowSigil(Suit suit)
+        {
+            _sigil = suit;
+            Sprite floor = Pick(SkinSigils, suit);
+            bool on = suit != Suit.None && (floor != null || SigilGlyph(suit) != null);
+            if (!on)
+            {
+                if (_sigilFloor != null)
+                {
+                    _sigilFloor.gameObject.SetActive(false);
+                    _sigilGlowImg.gameObject.SetActive(false);
+                    _sigilGlyph.gameObject.SetActive(false);
+                }
+                UpdateSigilBadge();
+                return;
+            }
+            if (_sigilFloor == null)
+            {
+                int at = background.transform.GetSiblingIndex() + 1;
+                _sigilFloor = CreateOverlay("SigilFloor", null, Color.white, 1f);
+                _sigilFloor.preserveAspect = true;
+                _sigilFloor.transform.SetSiblingIndex(at);
+                _sigilGlowImg = CreateOverlay("SigilGlow", null, Color.white, SigilGlowSize);
+                _sigilGlowImg.transform.SetSiblingIndex(at + 1);
+                _sigilGlyph = CreateOverlay("SigilGlyph", null, Color.white, SigilGlyphSize);
+                _sigilGlyph.preserveAspect = true;
+                _sigilGlyph.transform.SetSiblingIndex(at + 2);
+                _sigilBreath = _sigilGlowImg.gameObject.AddComponent<SigilBreath>();
+            }
+            Color col = SigilColor(suit);
+            _sigilFloor.sprite = floor;
+            _sigilFloor.enabled = floor != null;
+            _sigilFloor.color = Color.white;
+            _sigilGlowImg.sprite = SigilGlow;
+            _sigilGlowImg.enabled = SigilGlow != null;
+            _sigilBreath.Setup(_sigilGlowImg, _sigilGlyph, col, SigilGlowAlpha, Pos.Row * 0.7f + Pos.Col * 1.3f);
+            _sigilGlyph.sprite = SigilGlyph(suit);
+            _sigilGlyph.enabled = _sigilGlyph.sprite != null;
+            _sigilGlyph.color = col;
+            _sigilGlyph.rectTransform.localScale = Vector3.one;
+            _sigilFloor.gameObject.SetActive(true);
+            _sigilGlowImg.gameObject.SetActive(true);
+            _sigilGlyph.gameObject.SetActive(true);
+            UpdateSigilBadge();
+        }
+
+        /// <summary>Kéo lá: ô ấn này sẽ kích hoạt → quầng sáng mạnh + icon nhấp nháy.</summary>
+        public void SetSigilPreview(bool on)
+        {
+            if (_sigilBreath != null) _sigilBreath.Boost = on;
+        }
+
+        /// <summary>
+        /// Ấn kích hoạt: icon phồng 1.6 + quầng sáng bừng → mờ dần (sàn ấn cũng mờ) → ô thường. Trả về khi tắt hẳn.
+        /// </summary>
+        public System.Collections.IEnumerator PlaySigilConsume(float duration)
+        {
+            if (_sigilFloor == null || !_sigilFloor.gameObject.activeSelf) { ShowSigil(Suit.None); yield break; }
+            Suit suit = _sigil;
+            _sigil = Suit.None;
+            UpdateSigilBadge();
+            if (_sigilBreath != null) _sigilBreath.enabled = false;
+            Color col = SigilColor(suit);
+            RectTransform glyph = _sigilGlyph.rectTransform, glow = _sigilGlowImg.rectTransform;
+            _sigilGlyph.transform.SetAsLastSibling(); // icon nổi trên lá trong lúc sáng
+            _sigilGlowImg.transform.SetSiblingIndex(_sigilGlyph.transform.GetSiblingIndex());
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.deltaTime;
+                float k = Mathf.Clamp01(t / duration);
+                float pop = k < 0.35f ? Mathf.Lerp(1f, 1.6f, k / 0.35f) : Mathf.Lerp(1.6f, 1.9f, (k - 0.35f) / 0.65f);
+                float a = k < 0.35f ? 1f : 1f - (k - 0.35f) / 0.65f;
+                glyph.localScale = Vector3.one * pop;
+                glow.localScale = Vector3.one * Mathf.Lerp(1f, 1.8f, k);
+                _sigilGlyph.color = new Color(col.r, col.g, col.b, a);
+                _sigilGlowImg.color = new Color(col.r, col.g, col.b, (k < 0.35f ? Mathf.Lerp(SigilGlowAlpha, 1f, k / 0.35f) : a));
+                _sigilFloor.color = new Color(1f, 1f, 1f, 1f - k);
+                yield return null;
+            }
+            glyph.localScale = glow.localScale = Vector3.one;
+            int at = background.transform.GetSiblingIndex() + 1;
+            _sigilGlowImg.transform.SetSiblingIndex(at + 1);
+            _sigilGlyph.transform.SetSiblingIndex(at + 2);
+            if (_sigilBreath != null) _sigilBreath.enabled = true;
+            ShowSigil(Suit.None);
+        }
+
+        /// <summary>Huy hiệu tròn góc dưới-trái lá khi lá nằm trên ô ấn (bạn chốt 02/12).</summary>
+        private void UpdateSigilBadge()
+        {
+            bool show = _sigil != Suit.None && cardView != null && cardView.gameObject.activeSelf && cardView.Card != null
+                && SigilDisc != null;
+            if (!show)
+            {
+                if (_badge != null) _badge.gameObject.SetActive(false);
+                return;
+            }
+            if (_badge == null)
+            {
+                var go = new GameObject("SigilBadge", typeof(RectTransform)) { layer = gameObject.layer };
+                _badge = (RectTransform)go.transform;
+                _badge.SetParent(cardView.transform, false);
+                _badge.anchorMin = new Vector2(-0.02f, -0.02f);
+                _badge.anchorMax = new Vector2(-0.02f + BadgeSize, -0.02f + BadgeSize);
+                _badge.offsetMin = _badge.offsetMax = Vector2.zero;
+                _badgeRing = BadgePart("Ring", 0f);
+                _badgeInner = BadgePart("Inner", 0.09f);
+                _badgeGlyph = BadgePart("Glyph", 0.21f);
+                _badgeGlyph.preserveAspect = true;
+            }
+            Color col = SigilColor(_sigil);
+            _badgeRing.sprite = SigilDisc;
+            _badgeRing.color = col;
+            _badgeInner.sprite = SigilDisc;
+            _badgeInner.color = new Color32(0x1C, 0x14, 0x28, 0xEB);
+            _badgeGlyph.sprite = SigilGlyph(_sigil);
+            _badgeGlyph.enabled = _badgeGlyph.sprite != null;
+            _badgeGlyph.color = col;
+            _badge.SetAsLastSibling();
+            _badge.gameObject.SetActive(true);
+        }
+
+        private Image BadgePart(string partName, float inset)
+        {
+            var go = new GameObject(partName, typeof(RectTransform)) { layer = gameObject.layer };
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(_badge, false);
+            rt.anchorMin = new Vector2(inset, inset);
+            rt.anchorMax = new Vector2(1f - inset, 1f - inset);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var img = go.AddComponent<Image>();
+            img.raycastTarget = false;
+            return img;
         }
 
         /// <summary>Bước E1: hiện đá HP <paramref name="hp"/> (0 = ẩn) — nằm trên nền ô, dưới lá.</summary>
@@ -131,6 +318,7 @@ namespace SuitMerge.View.Board
         {
             cardView.SetCard(card);
             cardView.transform.localScale = Vector3.one;
+            UpdateSigilBadge(); // bước E4
         }
 
         /// <summary>Bật/tắt lớp sáng mờ (ô trống mà lá đang kéo nằm phía trên).</summary>

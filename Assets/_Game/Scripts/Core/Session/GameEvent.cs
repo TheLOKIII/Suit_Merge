@@ -318,6 +318,25 @@ namespace SuitMerge.Core.Session
     }
 
     /// <summary>
+    /// Bước E4 — Ô ấn bị tiêu hao (spec 4.8, event <c>SigilConsumed</c>): merge LẪN CHẤT có neo nằm trên ấn
+    /// <see cref="Suit"/> → merge nhận hiệu ứng chất của ấn, ấn mất. Phát ngay sau <see cref="MergeStartedEvent"/>.
+    /// Mục tiêu "Kích hoạt Ô Ấn" +1.
+    /// </summary>
+    public sealed class SigilConsumedEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        public Suit Suit { get; }
+
+        public SigilConsumedEvent(CellPos cell, Suit suit)
+        {
+            Cell = cell;
+            Suit = suit;
+        }
+
+        public override string ToString() => $"SigilConsumed @ {Cell} ({Suit})";
+    }
+
+    /// <summary>
     /// Bước E3 — Băng nứt nhưng CHƯA tan (spec 8.3): lớp <see cref="LayersBefore"/> → <see cref="LayersAfter"/> (≥ 1).
     /// </summary>
     public sealed class IceCrackedEvent : GameEvent
