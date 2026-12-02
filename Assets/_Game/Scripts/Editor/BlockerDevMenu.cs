@@ -48,6 +48,7 @@ namespace SuitMerge.EditorTools
         private static void Open(int id)
         {
             string path = $"{Folder}level_{id:000}.json";
+            if (!File.Exists(path)) path = $"Assets/_Game/Data/Levels/level_{id:000}.json"; // bước F: level đã vào danh sách chính (L16 từ F1)
             if (!File.Exists(path))
             {
                 EditorUtility.DisplayDialog("Vật cản (thử)", "Không thấy " + path, "OK");

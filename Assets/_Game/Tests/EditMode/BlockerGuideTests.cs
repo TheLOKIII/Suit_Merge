@@ -51,7 +51,8 @@ namespace SuitMerge.Tests
         [TestCase(41, BlockerKind.Bomb)]
         public void IntroLevel_ShowsItsOwnGuide(int id, BlockerKind kind)
         {
-            string path = ProjectFile($"Assets/_Game/Data/Levels/VatCan/level_{id:000}.json");
+            string path = ProjectFile($"Assets/_Game/Data/Levels/VatCan/level_{id:000}.json")
+                          ?? ProjectFile($"Assets/_Game/Data/Levels/level_{id:000}.json"); // bước F: đã vào danh sách chính
             if (path == null) Assert.Inconclusive("Không tìm thấy level giới thiệu (chạy từ thư mục project Unity).");
             LevelLoadResult r = LevelLoader.Load(File.ReadAllText(path), Path.GetFileNameWithoutExtension(path));
             Assert.IsTrue(r.Ok, string.Join("\n", r.Errors));

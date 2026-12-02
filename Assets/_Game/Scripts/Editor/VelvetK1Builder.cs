@@ -601,6 +601,8 @@ namespace SuitMerge.EditorTools
             AssetDatabase.FindAssets("level_ t:TextAsset", new[] { LevelsDir })
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Where(p => p.EndsWith(".json"))
+                // bước F1: chỉ file nằm thẳng trong Data/Levels — FindAssets tìm cả thư mục con (VatCan = level giới thiệu chưa vào tiến trình)
+                .Where(p => System.IO.Path.GetDirectoryName(p).Replace('\\', '/') == LevelsDir)
                 .OrderBy(p => p, StringComparer.Ordinal)
                 .Select(p => (Object)AssetDatabase.LoadAssetAtPath<TextAsset>(p))
                 .ToList();
