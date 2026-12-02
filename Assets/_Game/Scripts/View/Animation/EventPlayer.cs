@@ -223,6 +223,15 @@ namespace SuitMerge.View.Animation
 
         public bool IsPlaying { get; private set; }
 
+        /// <summary>Bước G3: hiệu ứng theo theme đang dùng (bàn + tay đổi theo). Gọi lúc vào màn chơi.</summary>
+        public void SetFxTheme(FxTheme theme)
+        {
+            if (theme == null) return;
+            fxTheme = theme;
+            if (boardView != null) boardView.SetFxTheme(theme);
+            if (handView != null) handView.SetFxTheme(theme);
+        }
+
         private void Awake()
         {
             // Bước 4.5: overlay Figma cho các ô bàn lấy từ FxTheme (dùng chung scene Game / Sandbox)

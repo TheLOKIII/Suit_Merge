@@ -45,6 +45,12 @@ namespace SuitMerge.View.Boosters
         /// <summary>Chữ "L12" dưới ô khoá.</summary>
         public TextMeshProUGUI LevelLabel => levelText;
 
+        /// <summary>Bước G2: icon booster theo theme (null = giữ ảnh đang dùng).</summary>
+        public void SetIcon(Sprite sprite)
+        {
+            if (icon != null && sprite != null) icon.sprite = sprite;
+        }
+
         public void SetSprites(Sprite normal, Sprite pressed, Sprite selected, Sprite disabled, Sprite badgeCount, Sprite badgeLock)
         {
             if (normal != null) normalSprite = normal;

@@ -58,6 +58,14 @@ namespace SuitMerge.View.Hand
         [SerializeField] private Vector2 stationPairV = new Vector2(220f, 190f);
 
         private float VerticalShift => verticalShift;
+        /// <summary>Bước G3: mũi tên xoay theo theme.</summary>
+        public void SetRotateArrow(Sprite sprite)
+        {
+            if (sprite == null) return;
+            rotateArrowOverride = sprite;
+            if (_built && IsPair) Layout(animateFrom: null);
+        }
+
         private Sprite RotateArrowSprite => rotateArrowOverride != null ? rotateArrowOverride : _theme != null ? _theme.rotateArrow : null;
         private Coroutine _stationRoutine;
 

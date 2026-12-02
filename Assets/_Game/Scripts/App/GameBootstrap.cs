@@ -287,6 +287,7 @@ namespace SuitMerge.App
             GameSkin skin = ThemeRegistry.Get(SceneFlow.TrialTheme ?? SaveData.EquippedTheme);
             if (skinApplier != null) skinApplier.Apply(skin);
             if (boosters != null) boosters.ApplySkin(skin); // bước D2: ô booster đổi ảnh theo trạng thái → tự giữ bộ ảnh theme
+            if (targetOverlay != null && skin != null) targetOverlay.SetIcons(skin.boosterIcons); // bước G2: icon băng chọn mục tiêu
             if (IsTrial) Debug.Log($"[Suit Merge] Chơi thử theme {SceneFlow.TrialTheme}: 1 ván Vô tận, không tính kỷ lục");
             AudioService.PlayMusic(); // Animation phần 5: nhạc nền (Cài đặt NHẠC: TẮT → im)
             // Bước K1: vào theo yêu cầu từ Home. Bấm Play thẳng ở scene Game → level đang chơi theo tiến độ.

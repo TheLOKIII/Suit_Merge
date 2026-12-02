@@ -2,6 +2,7 @@ using System;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Board;
 using SuitMerge.View.Cards;
+using SuitMerge.View.Hand;
 using SuitMerge.View.Hud;
 using TMPro;
 using UnityEngine;
@@ -31,6 +32,10 @@ namespace SuitMerge.View.Skins
         [Tooltip("Số BỘ BÀI, nhãn L4…L23 dưới booster.")]
         [SerializeField] private TextMeshProUGUI[] backgroundTexts = Array.Empty<TextMeshProUGUI>();
         [SerializeField] private LevelHudView levelHud;
+        [Tooltip("Bước G3: hiệu ứng theo theme (trống → tự tìm trong scene).")]
+        [SerializeField] private EventPlayer eventPlayer;
+        [Tooltip("Bước G3: mũi tên xoay khối đôi (trống → tự tìm trong scene).")]
+        [SerializeField] private HandView handView;
 
         private Material[] _shadowMats;
 
@@ -79,6 +84,14 @@ namespace SuitMerge.View.Skins
                 t.fontSharedMaterial = skin.backgroundTextShadow || t.font == null ? _shadowMats[i] : t.font.material;
             }
             if (levelHud != null) levelHud.SetDeckBaseColor(skin.backgroundTextColor);
+
+            // Bước G2: icon mục tiêu trên HUD theo theme (gọi trước khi vào màn → HUD dựng mục tiêu bằng bộ này)
+            if (levelHud != null && skin.ui != null) levelHud.SetTheme(skin.ui);
+            // Bước G3: hiệu ứng (vòng, lấp lánh, nhãn chất, mảnh đá / băng…) + mũi tên xoay
+            if (eventPlayer == null) eventPlayer = FindAnyObjectByType<EventPlayer>(FindObjectsInactive.Include);
+            if (eventPlayer != null && skin.fx != null) eventPlayer.SetFxTheme(skin.fx);
+            if (handView == null) handView = FindAnyObjectByType<HandView>(FindObjectsInactive.Include);
+            if (handView != null && skin.rotateArrow != null) handView.SetRotateArrow(skin.rotateArrow);
         }
 
         private void OnDestroy()
