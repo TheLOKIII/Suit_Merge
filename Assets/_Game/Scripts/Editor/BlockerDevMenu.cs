@@ -28,7 +28,11 @@ namespace SuitMerge.EditorTools
         [MenuItem(Root + "Mở L31 · Kích hoạt Ô Ấn", priority = 4)]
         private static void L31() => Open(31);
 
+        [MenuItem(Root + "Mở L41 · Gỡ Bom", priority = 5)]
+        private static void L41() => Open(41);
+
         [MenuItem(Root + "Mở L16 · Phá Đá", true)]
+        [MenuItem(Root + "Mở L41 · Gỡ Bom", true)]
         [MenuItem(Root + "Mở L31 · Kích hoạt Ô Ấn", true)]
         [MenuItem(Root + "Mở L26 · Phá Băng", true)]
         [MenuItem(Root + "Mở L21 · Lật Lá úp", true)]

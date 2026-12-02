@@ -61,6 +61,7 @@ namespace SuitMerge.View.Cards
                 face.preserveAspect = jokerArt;
             }
             ShowIce(card.FaceDown ? 0 : card.IceLayers); // bước E3
+            ShowBomb(card.FaceDown ? null : card.BombCountdown); // bước E5
             if (card.FaceDown)
             {
                 Sprite back = Theme != null ? Theme.GetBack(card.Suit) : null;
@@ -109,6 +110,77 @@ namespace SuitMerge.View.Cards
                 child.gameObject.SetActive(false);
                 _hiddenByBack.Add(child.gameObject);
             }
+        }
+
+        // ---------- Bước E5: Bom — huy hiệu góc trên-phải + số CD (chữ), đỏ + đập nhịp khi CD ≤ 3 ----------
+        private Image _bomb;
+        private TextMeshProUGUI _bombText;
+        private BombPulse _bombPulse;
+        private int? _bombCd;
+
+        /// <summary>Huy hiệu bom đang hiện (cho hiệu ứng); null nếu không phải bom.</summary>
+        public RectTransform BombRect => _bomb != null && _bomb.gameObject.activeSelf ? _bomb.rectTransform : null;
+
+        /// <summary>Hiện bom CD <paramref name="countdown"/> (null = bỏ bom).</summary>
+        public void ShowBomb(int? countdown)
+        {
+            _bombCd = countdown;
+            Sprite sprite = countdown.HasValue && Theme != null ? Theme.GetBomb(countdown.Value) : null;
+            if (!countdown.HasValue)
+            {
+                if (_bomb != null) _bomb.gameObject.SetActive(false);
+                return;
+            }
+            if (_bomb == null)
+            {
+                _bomb = NewChild("Bomb");
+                _bomb.preserveAspect = true;
+                var go = new GameObject("BombCD", typeof(RectTransform)) { layer = gameObject.layer };
+                go.transform.SetParent(_bomb.transform, false);
+                _bombText = go.AddComponent<TextMeshProUGUI>();
+                _bombText.raycastTarget = false;
+                _bombText.alignment = TextAlignmentOptions.Center;
+                _bombText.textWrappingMode = TextWrappingModes.NoWrap;
+                _bombText.overflowMode = TextOverflowModes.Overflow;
+                _bombPulse = _bomb.gameObject.AddComponent<BombPulse>();
+            }
+            Vector4 r = Theme != null ? Theme.bombRect : new Vector4(0.575f, 0.53f, 0.9875f, 0.9875f);
+            SetAnchors(_bomb.rectTransform, r.x, r.y, r.z, r.w);
+            _bomb.sprite = sprite;
+            _bomb.enabled = sprite != null;
+            _bomb.color = Color.white;
+            LayoutBombText();
+            _bombText.text = countdown.Value.ToString();
+            if (Theme != null)
+            {
+                _bombText.color = Theme.bombTextColor;
+                if (Theme.font != null) _bombText.font = Theme.font;
+                else if (rankText != null) _bombText.font = rankText.font;
+            }
+            _bombText.fontStyle = FontStyles.Bold;
+            _bomb.transform.SetAsLastSibling();
+            _bomb.gameObject.SetActive(true);
+            _bombPulse.Rate = countdown.Value <= 1 ? 2.6f : countdown.Value <= CardTheme.BombDangerAt ? 1.6f : 0f;
+        }
+
+        /// <summary>Ô chữ số đặt theo <see cref="CardTheme.bombTextBox"/> (toạ độ lá) → đổi sang toạ độ trong khung ảnh bom.</summary>
+        private void LayoutBombText()
+        {
+            if (_bomb == null || _bombText == null) return;
+            Vector4 r = Theme != null ? Theme.bombRect : new Vector4(0.575f, 0.53f, 0.9875f, 0.9875f);
+            Vector4 t = Theme != null ? Theme.bombTextBox : new Vector4(0.64f, 0.56f, 0.94f, 0.86f);
+            float w = Mathf.Max(0.0001f, r.z - r.x), h = Mathf.Max(0.0001f, r.w - r.y);
+            SetAnchors(_bombText.rectTransform, (t.x - r.x) / w, (t.y - r.y) / h, (t.z - r.x) / w, (t.w - r.y) / h);
+            float size = ((RectTransform)transform).rect.height;
+            if (size > 0f) _bombText.fontSize = size * 0.22f;
+        }
+
+        /// <summary>Kéo lá: bom này sẽ được gỡ (nằm trong nhóm sắp merge) → huy hiệu sáng xanh ngọc.</summary>
+        public void SetBombDefusePreview(bool on)
+        {
+            if (_bomb == null) return;
+            _bomb.color = on ? new Color(0.62f, 1f, 0.9f, 1f) : Color.white;
+            if (_bombPulse != null) _bombPulse.Defuse = on;
         }
 
         // ---------- Bước E3: Băng — sương xanh phủ mặt lá (dưới chất / hạng) + ảnh băng của theme ở trên cùng ----------
@@ -288,6 +360,7 @@ namespace SuitMerge.View.Cards
 
             if (face != null) SetAnchors(face.rectTransform, 0f, 0f, 1f, 1f);
 
+            LayoutBombText(); // bước E5
             if (V4)
             {
                 CardLayoutV4.Layout((RectTransform)transform, suitIcon, rankText);

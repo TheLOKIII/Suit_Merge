@@ -15,6 +15,7 @@ namespace SuitMerge.Core.Rules
     /// ♠ xoá cả lá băng.
     /// Bước E4: Ô ấn (spec 4.8, 3.3 bước 2): nhóm đồng chất (chất đã mở) → hiệu ứng nhóm, ấn giữ; ngược lại neo trên ấn →
     /// hiệu ứng chất của ấn, ấn tiêu hao. Merge ra Át: bỏ qua hiệu ứng, ấn giữ (bạn chốt 02/12).
+    /// Bước E5: bom trong nhóm merge / bị ♠ dọn → gỡ (BombDefusedEvent). Đếm ngược do GameSession làm cuối lượt.
     /// </summary>
     public sealed class MergeResolver
     {
@@ -113,6 +114,9 @@ namespace SuitMerge.Core.Rules
                     board[anchor].Sigil = Suit.None;
                     events.Add(new SigilConsumedEvent(anchor, sigil));
                 }
+                foreach (CellPos p in group) // bước E5: bom vào nhóm merge = gỡ
+                    if (board.GetCard(p)?.BombCountdown is int cd)
+                        events.Add(new BombDefusedEvent(p, cd, BombDefuseCause.Merge));
 
                 foreach (CellPos p in group)
                     board[p].Card = null;
@@ -218,6 +222,9 @@ namespace SuitMerge.Core.Rules
                         excluded?.Remove(p);
                     }
                     events.Add(new SpadeClearEvent(anchor, area, clearedCells, clearedCards, bonus));
+                    for (int i = 0; i < clearedCards.Count; i++) // bước E5: ♠ dọn bom = gỡ
+                        if (clearedCards[i].BombCountdown is int cd)
+                            events.Add(new BombDefusedEvent(clearedCells[i], cd, BombDefuseCause.Spade));
                     return bonus;
                 }
 

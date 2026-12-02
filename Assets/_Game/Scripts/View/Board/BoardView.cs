@@ -263,7 +263,11 @@ namespace SuitMerge.View.Board
         /// <summary>Làm phát sáng các lá sẽ merge (xem trước khi kéo). null / rỗng = tắt hết.</summary>
         public void SetPreview(IEnumerable<CellPos> cells)
         {
-            foreach (CellView c in _glowing) c.SetGlow(false);
+            foreach (CellView c in _glowing)
+            {
+                c.SetGlow(false);
+                c.CardView.SetBombDefusePreview(false); // bước E5
+            }
             _glowing.Clear();
             if (cells == null) return;
             foreach (CellPos p in cells)
@@ -271,6 +275,7 @@ namespace SuitMerge.View.Board
                 CellView c = GetCell(p);
                 if (c == null) continue;
                 c.SetGlow(true);
+                if (c.CardView.Card?.BombCountdown != null) c.CardView.SetBombDefusePreview(true); // bước E5: sẽ gỡ bom
                 _glowing.Add(c);
             }
         }

@@ -153,6 +153,24 @@ namespace SuitMerge.EditorTools
                 skin.sigilGlow = AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilGlow.png");
                 if (skin.sigilGlyphs.Any(g => g == null) || skin.sigilDisc == null || skin.sigilGlow == null)
                     _log.AppendLine("  ! thiếu ảnh Common/Sigil (icon chất / đĩa / quầng sáng ô ấn)");
+                // Bước E5: huy hiệu bom — Velvet: bom tròn Claude cắt từ ảnh mẫu (số vẽ bằng chữ);
+                // Thủy Mặc / Neon: khung bom cả lá + ô số góc trên-phải (Theme.asset safeBombOverlay / bomb)
+                if (t == 0)
+                {
+                    cards.bombNormal = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetBombBadgeSafe.png");
+                    cards.bombDanger = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetBombBadgeDanger.png");
+                    cards.bombRect = new Vector4(0.575f, 0.53f, 0.9875f, 0.9875f);
+                    cards.bombTextBox = new Vector4(0.64f, 0.56f, 0.94f, 0.86f);
+                }
+                else if (art != null)
+                {
+                    cards.bombNormal = art.safeBombOverlay;
+                    cards.bombDanger = art.bomb;
+                    cards.bombRect = new Vector4(0f, -0.05f, 1f, 1f);
+                    cards.bombTextBox = new Vector4(0.56f, 0.69f, 0.93f, 0.96f);
+                }
+                if (cards.bombNormal == null || cards.bombDanger == null) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh huy hiệu Bom");
+                EditorUtility.SetDirty(cards);
                 // Bước E3: lớp Băng (Theme.asset lưu 2 lớp, 1 lớp)
                 if (art != null && art.ice != null && art.ice.Length >= 2)
                 {

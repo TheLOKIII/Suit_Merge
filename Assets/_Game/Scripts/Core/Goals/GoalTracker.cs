@@ -51,7 +51,6 @@ namespace SuitMerge.Core.Goals
                     case GoalType.ClearBlocker:
                         g.Current += CountCleared(g.Goal.Blocker, turnEvents); // E1 Phá Đá, E2 Lật Lá úp, E3 Phá Băng
                         break;
-                    // Bom: bước E5
                 }
                 if (g.Current != before)
                     changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));
@@ -76,6 +75,7 @@ namespace SuitMerge.Core.Goals
                         foreach (Card c in spade.ClearedCards)
                             if (c.FaceDown) count++;
                 }
+                else if (blocker == BlockerType.Bomb && e is BombDefusedEvent) count++; // E5: merge / ♠ / hồi sinh
                 else if (blocker == BlockerType.Ice) // E3 (spec 6): tan hẳn hoặc bị ♠ xoá khi còn băng
                 {
                     if (e is IceThawedEvent) count++;

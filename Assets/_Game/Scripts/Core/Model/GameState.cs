@@ -28,7 +28,9 @@ namespace SuitMerge.Core.Model
         /// Piece hiện tại là khối đôi mà bàn không còn cặp ô trống kề nhau (spec 7 điều kiện 3, <c>NO_SPACE_FOR_PAIR</c>).
         /// Popup cứu bằng Swap / Hammer: M5.
         /// </summary>
-        NoSpaceForPair
+        NoSpaceForPair,
+        /// <summary>Bước E5 — luật 29/11: một quả Bom đếm về 0 (Figma 75 Hồi sinh · 76 Thua · Bom nổ).</summary>
+        BombExploded
     }
 
     /// <summary>

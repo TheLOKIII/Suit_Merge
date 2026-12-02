@@ -66,6 +66,8 @@ namespace SuitMerge.App
         [Header("Màn kết quả Velvet (bước B3) — bỏ trống = dùng popup ở trên")]
         [Tooltip("Figma 25 HẾT CHỖ: Level thua vì bàn đầy / khối đôi hết chỗ. Bỏ trống = popup thua chung (levelFailPopup).")]
         [SerializeField] private LevelFailPopup levelNoSpacePopup;
+        [Tooltip("Bước E5 — Figma 76 BOM NỔ: Level thua vì bom đếm về 0. Bỏ trống = popup HẾT CHỖ.")]
+        [SerializeField] private LevelFailPopup levelBombPopup;
         [Tooltip("Figma 23 KỶ LỤC MỚI!: Endless kết thúc với điểm vượt kỷ lục. Bỏ trống = gameOverPopup.")]
         [SerializeField] private GameOverPopup newBestPopup;
 
@@ -164,6 +166,11 @@ namespace SuitMerge.App
                 levelFailPopup.RetryClicked += RetryLevel;
                 levelFailPopup.GiveUpClicked += OnHome;
             }
+            if (levelBombPopup != null)
+            {
+                levelBombPopup.RetryClicked += RetryLevel;
+                levelBombPopup.GiveUpClicked += OnHome;
+            }
             if (levelNoSpacePopup != null)
             {
                 levelNoSpacePopup.RetryClicked += RetryLevel;
@@ -224,6 +231,11 @@ namespace SuitMerge.App
             {
                 levelFailPopup.RetryClicked -= RetryLevel;
                 levelFailPopup.GiveUpClicked -= OnHome;
+            }
+            if (levelBombPopup != null)
+            {
+                levelBombPopup.RetryClicked -= RetryLevel;
+                levelBombPopup.GiveUpClicked -= OnHome;
             }
             if (levelNoSpacePopup != null)
             {
@@ -1119,6 +1131,12 @@ namespace SuitMerge.App
             if (eventPlayer != null) yield return eventPlayer.PlayRevive(revive, before);
             _turnRoutine = null;
             RefreshAll();
+            if (revive.Won && eventPlayer != null) // bước E5: gỡ bom khi hồi sinh làm xong mục tiêu Gỡ Bom → thắng
+            {
+                yield return eventPlayer.PlayWin();
+                AfterTurnEnded();
+                yield break;
+            }
             if (_session.Status != GameStatus.Playing) // phòng hờ: vẫn kẹt → thua (đã dùng lượt hồi sinh)
             {
                 AfterTurnEnded();
@@ -1241,7 +1259,8 @@ namespace SuitMerge.App
         private void ShowLevelFail()
         {
             LoseReason reason = _session.LoseReason;
-            LevelFailPopup popup = reason != LoseReason.OutOfCards && levelNoSpacePopup != null ? levelNoSpacePopup : levelFailPopup;
+            LevelFailPopup popup = reason == LoseReason.BombExploded && levelBombPopup != null ? levelBombPopup // bước E5 (Figma 76)
+                : reason != LoseReason.OutOfCards && levelNoSpacePopup != null ? levelNoSpacePopup : levelFailPopup;
             popup.Show(reason, _session.Goals, CurrentLevel?.Id ?? 0);
         }
 
@@ -1257,6 +1276,7 @@ namespace SuitMerge.App
             if (pairNoSpacePopup != null) pairNoSpacePopup.HideImmediate();
             if (leavePopup != null) leavePopup.HideImmediate();
             if (levelNoSpacePopup != null) levelNoSpacePopup.HideImmediate();
+            if (levelBombPopup != null) levelBombPopup.HideImmediate();
             if (newBestPopup != null) newBestPopup.HideImmediate();
             if (revivePopup != null) revivePopup.HideImmediate();
             if (boosters != null) boosters.HideAll();

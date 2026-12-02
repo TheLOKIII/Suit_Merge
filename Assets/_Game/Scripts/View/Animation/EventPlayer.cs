@@ -209,6 +209,8 @@ namespace SuitMerge.View.Animation
         private readonly List<CellPos> _turnThaws = new List<CellPos>();
         /// <summary>Bước E4: ô ấn bị tiêu hao trong lượt (icon ấn bay về mục tiêu Kích hoạt Ô Ấn).</summary>
         private readonly List<(CellPos cell, Suit suit)> _turnSigils = new List<(CellPos, Suit)>();
+        /// <summary>Bước E5: ô bom được gỡ trong lượt (icon bom bay về mục tiêu Gỡ Bom).</summary>
+        private readonly List<CellPos> _turnBombs = new List<CellPos>();
 
         // Animation phần 4 — màn vào level: mọi thứ tính theo 1 mốc thời gian t → bỏ qua = nhảy thẳng tới cuối
         private bool _introRunning, _skipIntro;
@@ -295,6 +297,7 @@ namespace SuitMerge.View.Animation
             _turnFlips.Clear();
             _turnThaws.Clear();
             _turnSigils.Clear();
+            _turnBombs.Clear();
             _turnDiamond = false;
             bool won = false;
 
@@ -364,6 +367,19 @@ namespace SuitMerge.View.Animation
                         _turnFlips.Add((flipped.Cell, flipped.Card));
                         if (i + 1 < events.Count && events[i + 1] is CardFlippedEvent) StartCoroutine(PlayFlip(flipped));
                         else yield return PlayFlip(flipped);
+                        break;
+
+                    case BombDefusedEvent defused: // bước E5: gỡ bom (merge / ♠)
+                        _turnBombs.Add(defused.Cell);
+                        PlayBombDefused(defused.Cell);
+                        break;
+
+                    case BombTickEvent tick: // bước E5: cuối lượt mọi bom −1
+                        yield return PlayBombTick(tick);
+                        break;
+
+                    case BombExplodedEvent boom: // bước E5: bom về 0 → thua (popup do GameBootstrap mở)
+                        yield return PlayBombExploded(boom);
                         break;
 
                     case SigilConsumedEvent sigil: // bước E4: ấn sáng bừng rồi tắt, hiệu ứng chất của ấn chạy ngay sau
@@ -700,6 +716,36 @@ namespace SuitMerge.View.Animation
             AudioService.Play(SfxId.Unlock, vary: false);
             Haptics.Pulse();
 
+            if (revive.DefusedBombs.Count > 0) // bước E5: bom tắt, thành lá thường
+            {
+                _turnBombs.Clear();
+                foreach (CellPos p in revive.DefusedBombs)
+                {
+                    CellView cell = boardView.GetCell(p);
+                    if (cell == null || cell.CardView == null) continue;
+                    _turnBombs.Add(p);
+                    RectTransform rt = cell.CardView.BombRect;
+                    PlayBombDefused(p);
+                    if (rt != null)
+                    {
+                        CardView view = cell.CardView;
+                        StartCoroutine(Tween.Run(Scaled(0.3f), k =>
+                        {
+                            if (rt != null) rt.localScale = Vector3.one * Mathf.Lerp(1f, 1.6f, k);
+                        }, null));
+                        StartCoroutine(HideBombAfter(view, Scaled(0.3f)));
+                    }
+                }
+                yield return Tween.Delay(Scaled(0.4f));
+                foreach (GoalProgressEvent g in revive.GoalChanges)
+                    if (levelHud != null) StartCoroutine(PlayGoal(g, revive.DefusedBombs[0]));
+                if (revive.Won)
+                {
+                    while (_goalFlights > 0) yield return null;
+                    yield return Tween.Delay(Scaled(0.3f));
+                }
+            }
+
             if (revive.RemovedCells.Count > 0)
             {
                 PlaySuitSfx(SfxId.Spade, null, startAt: SpadeSfxLead); // hồi sinh: lá bay đi ngay → bỏ đoạn gom lực
@@ -741,6 +787,12 @@ namespace SuitMerge.View.Animation
                 yield return PlayDrawn(new CardsDrawnEvent(revive.CurrentPiece, revive.NextPiece));
                 if (levelHud != null) levelHud.TakeFromDeck(revive.NextPiece?.Count ?? 0);
             }
+        }
+
+        private static IEnumerator HideBombAfter(CardView view, float delay)
+        {
+            yield return Tween.Delay(delay);
+            if (view != null) view.ShowBomb(null);
         }
 
         // ------------------------------------------------------------------ Booster (bước D3)
@@ -971,6 +1023,90 @@ namespace SuitMerge.View.Animation
                 t.localScale = new Vector3(sx, Mathf.Lerp(1.08f, 1f, k), 1f);
             }, Ease.OutQuad);
             if (t != null) t.localScale = Vector3.one;
+        }
+
+        // ------------------------------------------------------------------ Bước E5: Bom
+
+        private static readonly Color DefuseColor = new Color32(0x4F, 0xE0, 0xC8, 0xFF);
+        private static readonly Color BombRed = new Color32(0xFF, 0x5A, 0x4A, 0xFF);
+
+        /// <summary>Gỡ bom: vòng sáng xanh ngọc + chữ "GỠ!" nổi lên (không chặn lượt). Âm tạm (E7).</summary>
+        private void PlayBombDefused(CellPos p)
+        {
+            CellView cell = boardView.GetCell(p);
+            if (cell == null) return;
+            AudioService.Play(SfxId.ToggleOn, volume: 0.7f, vary: false);
+            float size = boardView.CellSize;
+            if (fxTheme != null && fxTheme.ring != null)
+                StartCoroutine(Fx.Ring(fxTheme.ring, cell.CenterWorld, DefuseColor, size * 0.5f, size * 1.7f, Scaled(0.4f)));
+            if (fxTheme != null && fxTheme.spark != null)
+                Fx.Burst(fxTheme.spark, cell.CenterWorld, DefuseColor, Spray(8, 10f, 20f, 120f, 260f, 160f, 0.45f));
+            StartCoroutine(FloatText(Loc.Get("bomb.defused"), cell.CenterWorld, scoreTextSize * 0.7f, DefuseColor,
+                Scaled(scoreTextDuration), 1.2f, 0.3f));
+        }
+
+        /// <summary>Mọi bom −1: số mới nảy lên (1,35 → 1), chuyển đỏ khi ≤ 3. Âm tích tắc tạm (E7).</summary>
+        private IEnumerator PlayBombTick(BombTickEvent tick)
+        {
+            bool danger = false;
+            foreach ((CellPos p, int cd) in tick.Bombs)
+            {
+                CellView cell = boardView.GetCell(p);
+                if (cell == null || cell.CardView == null) continue;
+                cell.CardView.ShowBomb(cd);
+                danger |= cd <= CardTheme.BombDangerAt;
+                RectTransform rt = cell.CardView.BombRect;
+                if (rt != null) StartCoroutine(Pop(rt, 1.35f, Scaled(0.25f)));
+            }
+            AudioService.Play(SfxId.Button, pitch: danger ? 1.35f : 1.1f, volume: danger ? 0.9f : 0.6f, vary: false);
+            yield return Tween.Delay(Scaled(0.15f));
+        }
+
+        private static IEnumerator Pop(RectTransform rt, float peak, float duration)
+        {
+            yield return Tween.Run(duration, k =>
+            {
+                if (rt == null) return;
+                rt.localScale = Vector3.one * (k < 0.3f ? Mathf.Lerp(1f, peak, k / 0.3f) : Mathf.Lerp(peak, 1f, (k - 0.3f) / 0.7f));
+            });
+            if (rt != null) rt.localScale = Vector3.one;
+        }
+
+        /// <summary>Bom nổ: lá phồng + đỏ dần → loé trắng, vòng lửa, tia lửa, rung màn mạnh (thua — popup mở sau).</summary>
+        private IEnumerator PlayBombExploded(BombExplodedEvent boom)
+        {
+            var views = new List<CellView>();
+            foreach (CellPos p in boom.Cells)
+            {
+                CellView c = boardView.GetCell(p);
+                if (c != null && c.CardView != null) views.Add(c);
+            }
+            yield return Tween.Run(Scaled(0.45f), k =>
+            {
+                foreach (CellView c in views)
+                {
+                    if (c == null) continue;
+                    float wob = Mathf.Sin(k * 60f) * 0.03f * k;
+                    c.CardView.transform.localScale = new Vector3(1f + 0.22f * k + wob, 1f + 0.22f * k - wob, 1f);
+                }
+            }, Ease.InCubic);
+            AudioService.Play(SfxId.StoneBreak, pitch: 0.7f, vary: false);
+            Haptics.Pulse();
+            foreach (CellView c in views)
+            {
+                if (c == null) continue;
+                c.CardView.transform.localScale = Vector3.one;
+                float size = boardView.CellSize;
+                if (fxTheme != null && fxTheme.ring != null)
+                    StartCoroutine(Fx.Ring(fxTheme.ring, c.CenterWorld, BombRed, size * 0.6f, size * 3f, Scaled(0.5f)));
+                if (fxTheme != null && fxTheme.spark != null)
+                    Fx.Burst(fxTheme.spark, c.CenterWorld, BombRed, Spray(18, 14f, 30f, 260f, 620f, 300f, 0.7f));
+                if (fxTheme != null && fxTheme.debrisPuff != null)
+                    Fx.Burst(fxTheme.debrisPuff, c.CenterWorld, new Color(0.55f, 0.5f, 0.6f, 0.9f), Spray(6, 26f, 48f, 60f, 160f, -40f, 0.9f));
+            }
+            BoardFlash(Color.white);
+            if (screenShake) Shaker.Shake(shakeStrong, Scaled(shakeDuration * 1.4f));
+            yield return Tween.Delay(Scaled(0.35f));
         }
 
         // ------------------------------------------------------------------ Bước E3: Băng
@@ -1548,6 +1684,12 @@ namespace SuitMerge.View.Animation
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.Stone: // bước E1: mảnh đá bay về ô mục tiêu
                     for (int i = _turnStones.Count - 1; i >= 0; i--) cells.Add((_turnStones[i], null, CellView.StoneSprite(1), Color.white));
                     break;
+                case GoalType.ClearBlocker when goal.Blocker == BlockerType.Bomb: // bước E5: huy hiệu bom bay về
+                {
+                    Sprite bomb = CardTheme.Active != null ? CardTheme.Active.bombNormal : null;
+                    for (int i = _turnBombs.Count - 1; i >= 0; i--) cells.Add((_turnBombs[i], null, bomb != null ? bomb : spark, Color.white));
+                    break;
+                }
                 case GoalType.SigilTrigger: // bước E4: icon ấn (màu chất) bay về
                     for (int i = _turnSigils.Count - 1; i >= 0; i--)
                         if (goal.Suit == Suit.None || goal.Suit == _turnSigils[i].suit)

@@ -37,6 +37,15 @@ namespace SuitMerge.Core.Session
             if (s.Status != GameStatus.Lost || s.LoseReason == LoseReason.None || s.RevivesUsed >= MaxRevives) return null;
 
             Board board = s.Board.Clone();
+            // Bước E5 (bạn chốt 02/12): Bom nổ → gỡ MỌI bom trên bàn, bom thành lá thường
+            var defused = new List<CellPos>();
+            if (s.LoseReason == LoseReason.BombExploded)
+                foreach (CellPos p in board.AllPositions())
+                    if (board.GetCard(p)?.BombCountdown != null)
+                    {
+                        defused.Add(p);
+                        board.GetCard(p).BombCountdown = null;
+                    }
             var removedCells = new List<CellPos>();
             var removedCards = new List<Card>();
             if (!board.HasPlaceableCell())
@@ -56,10 +65,12 @@ namespace SuitMerge.Core.Session
             }
 
             Card dropped = current != null && current.IsPair && !board.HasPairSlot() ? current.Second.Clone() : null;
-            if (removedCells.Count == 0 && added == 0 && dropped == null) return null;
+            if (removedCells.Count == 0 && added == 0 && dropped == null && defused.Count == 0) return null;
             if (!board.HasPlaceableCell()) return null; // bàn không có lá nào để bỏ (chỉ có ô khoá) → không cứu được
 
-            return new RevivePlan(s.LoseReason, removedCells, removedCards, added, current?.Clone(), dropped);
+            var bombCards = new List<Card>();
+            foreach (CellPos p in defused) bombCards.Add(s.Board.GetCard(p).Clone());
+            return new RevivePlan(s.LoseReason, removedCells, removedCards, added, current?.Clone(), dropped, defused, bombCards);
         }
 
         /// <summary>
@@ -71,6 +82,13 @@ namespace SuitMerge.Core.Session
             if (plan == null) return null;
 
             GameState s = S;
+            var bombEvents = new List<GameEvent>();
+            foreach (CellPos p in plan.DefusedCells) // bước E5
+            {
+                Card bomb = s.Board.GetCard(p);
+                bombEvents.Add(new BombDefusedEvent(p, bomb.BombCountdown ?? 0, BombDefuseCause.Revive));
+                bomb.BombCountdown = null;
+            }
             foreach (CellPos p in plan.RemovedCells) s.Board[p].Card = null;
 
             if (plan.AddedCards > 0)
@@ -86,10 +104,18 @@ namespace SuitMerge.Core.Session
             ClearHistory(); // quyết định D1 (30/11): Hoàn tác không lùi qua mốc hồi sinh
             s.Status = GameStatus.Playing;
             s.LoseReason = LoseReason.None;
-            CheckLose(null);
+            // Bước E5: bom gỡ khi hồi sinh vẫn tính "Gỡ Bom" (bạn chốt 02/12) → đủ mục tiêu thì thắng ngay
+            List<GoalProgressEvent> goalChanges = SuitMerge.Core.Goals.GoalTracker.ApplyBooster(s.Goals, bombEvents);
+            bool won = false;
+            if (goalChanges.Count > 0 && s.Goals.Count > 0 && s.Goals.TrueForAll(g => g.IsDone))
+            {
+                s.Status = GameStatus.Won;
+                won = true;
+            }
+            else CheckLose(null);
 
             return new ReviveEvent(plan.Reason, plan.RemovedCells, plan.RemovedCards, plan.AddedCards, plan.DroppedCard,
-                s.CurrentPiece?.Clone(), s.NextPiece?.Clone());
+                s.CurrentPiece?.Clone(), s.NextPiece?.Clone(), plan.DefusedCells, goalChanges, won);
         }
 
         /// <summary>
@@ -134,10 +160,16 @@ namespace SuitMerge.Core.Session
         public bool SplitPair => DroppedCard != null;
         /// <summary>Lá ① còn lại trên tay khi tách khối đôi.</summary>
         public Card KeptCard => SplitPair ? PieceBefore.First : null;
+        /// <summary>Bước E5: ô bom sẽ được gỡ + lá bom (bản sao, còn CD) — popup 75 vẽ lá bom TRƯỚC → lá thường SAU.</summary>
+        public IReadOnlyList<CellPos> DefusedCells { get; }
+        public IReadOnlyList<Card> DefusedCards { get; }
 
         public RevivePlan(LoseReason reason, IReadOnlyList<CellPos> removedCells, IReadOnlyList<Card> removedCards,
-            int addedCards, Piece pieceBefore, Card droppedCard)
+            int addedCards, Piece pieceBefore, Card droppedCard,
+            IReadOnlyList<CellPos> defusedCells = null, IReadOnlyList<Card> defusedCards = null)
         {
+            DefusedCells = defusedCells ?? Array.Empty<CellPos>();
+            DefusedCards = defusedCards ?? Array.Empty<Card>();
             Reason = reason;
             RemovedCells = removedCells;
             RemovedCards = removedCards;
