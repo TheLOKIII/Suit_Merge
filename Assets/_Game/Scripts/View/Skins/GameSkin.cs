@@ -58,6 +58,8 @@ namespace SuitMerge.View.Skins
         public FxTheme fx;
         [Tooltip("Mũi tên xoay khối đôi trên tay.")]
         public Sprite rotateArrow;
+        [Tooltip("Bước H: bảng đổi ảnh toàn app (Home, Shop, popup, Loading, nút). Velvet để trống.")]
+        public AppSkin app;
 
         [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
         public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);

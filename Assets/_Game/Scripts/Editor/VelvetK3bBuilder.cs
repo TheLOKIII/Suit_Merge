@@ -134,6 +134,8 @@ namespace SuitMerge.EditorTools
                 skin.fx = GameFx(t, art);
                 skin.rotateArrow = AssetDatabase.LoadAssetAtPath<Sprite>(Img + (t == 0 ? "Velvet/FX/" : Themes[t] + "/") + "FXRotateArc.png");
                 if (skin.rotateArrow == null) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh mũi tên xoay FXRotateArc");
+                // Bước H (02/12): ảnh toàn app (Home, Shop, popup, Loading, nút) theo theme — Velvet là bản gốc
+                skin.app = t == 0 ? null : AppSkinFor(t, skin.ui, skin.boosterIcons);
                 skin.stones = art != null && art.stones != null && art.stones.Length >= 3
                     ? new[] { art.stones[2], art.stones[1], art.stones[0] }
                     : System.Array.Empty<Sprite>();
@@ -352,6 +354,69 @@ namespace SuitMerge.EditorTools
             EditorUtility.SetDirty(fx);
             _log.AppendLine("  + " + DataDir + Themes[t] + "/GameFx.asset (chép FxTheme chung, " + n + " ô ảnh theo theme · mảnh vỡ: " + debrisFrom + " · viền ô giữ chung)");
             return fx;
+        }
+
+        // ------------------------------------------------------------------ Bước H (02/12): ảnh toàn app theo theme
+
+        /// <summary>Nhóm ảnh Velvet đổi theo theme ngoài màn chơi (màn chơi do GameSkin lo).</summary>
+        private static readonly string[] AppGroups =
+            { "Avatar", "Brand", "Button", "Currency", "Hero", "Home", "Loading", "Nav", "Popup", "Result", "Shop", "Tutorial", "UI" };
+
+        /// <summary>
+        /// AppSkin.asset của theme <paramref name="t"/>: mỗi ảnh Velvet/&lt;Nhóm&gt;/&lt;Tên&gt;.png ghép với &lt;Theme&gt;/&lt;Nhóm&gt;/&lt;Tên&gt;.png
+        /// (bước H xuất từ Figma, cùng kích thước + 9-slice); thêm icon booster và icon mục tiêu của theme. Thiếu ảnh → giữ Velvet.
+        /// </summary>
+        private static AppSkin AppSkinFor(int t, UiTheme ui, Sprite[] boosters)
+        {
+            string path = DataDir + Themes[t] + "/AppSkin.asset";
+            var app = AssetDatabase.LoadAssetAtPath<AppSkin>(path);
+            if (app == null)
+            {
+                app = ScriptableObject.CreateInstance<AppSkin>();
+                AssetDatabase.CreateAsset(app, path);
+            }
+            var from = new List<Sprite>();
+            var to = new List<Sprite>();
+            var missing = new List<string>();
+            foreach (string g in AppGroups)
+            {
+                string dir = Img + "Velvet/" + g;
+                if (!Directory.Exists(dir)) continue;
+                foreach (string file in Directory.GetFiles(dir, "*.png").OrderBy(f => f, StringComparer.Ordinal))
+                {
+                    string name = Path.GetFileName(file);
+                    var v = AssetDatabase.LoadAssetAtPath<Sprite>(dir + "/" + name);
+                    var th = AssetDatabase.LoadAssetAtPath<Sprite>(Img + Themes[t] + "/" + g + "/" + name);
+                    if (v == null) continue;
+                    if (th == null) { missing.Add(g + "/" + name); continue; }
+                    from.Add(v);
+                    to.Add(th);
+                }
+            }
+            int extra = 0;
+            for (int i = 0; i < BoosterNames.Length && boosters != null && i < boosters.Length; i++)
+            {
+                var v = AssetDatabase.LoadAssetAtPath<Sprite>(Img + "Velvet/Booster/BoosterIcon_" + BoosterNames[i] + ".png");
+                if (v == null || boosters[i] == null) continue;
+                from.Add(v); to.Add(boosters[i]); extra++;
+            }
+            var velvetUi = Load<UiTheme>(DataDir + "Velvet/UI.asset");
+            if (velvetUi != null && ui != null && ui != velvetUi)
+            {
+                foreach (var f in typeof(UiTheme).GetFields().Where(f => f.FieldType == typeof(Sprite) && f.Name.StartsWith("goal", StringComparison.Ordinal)))
+                {
+                    var v = f.GetValue(velvetUi) as Sprite;
+                    var th = f.GetValue(ui) as Sprite;
+                    if (v == null || th == null || v == th || from.Contains(v)) continue;
+                    from.Add(v); to.Add(th); extra++;
+                }
+            }
+            app.velvet = from.ToArray();
+            app.themed = to.ToArray();
+            EditorUtility.SetDirty(app);
+            _log.AppendLine("  + " + path + " (" + (from.Count - extra) + " ảnh toàn app + " + extra + " icon booster / mục tiêu · " +
+                            "giữ Velvet: " + (missing.Count == 0 ? "không" : string.Join(", ", missing)) + ")");
+            return app;
         }
 
         /// <summary>Bộ lá v4 của Ink / Neon: chép từ bộ lá Velvet (font số, màu số, bố cục v4) rồi thay mặt lá + chất + bóng.</summary>

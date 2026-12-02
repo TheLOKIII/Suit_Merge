@@ -1,5 +1,6 @@
 using System.Collections;
 using SuitMerge.View.Home;
+using SuitMerge.View.Skins;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +19,7 @@ namespace SuitMerge.App
         private IEnumerator Start()
         {
             Application.targetFrameRate = 60;
+            AppSkinSwap.Apply(ThemeRegistry.Get(SaveData.EquippedTheme)); // bước H: Loading theo theme đang dùng
             yield return null; // vẽ khung đầu (logo, thanh 0%) trước khi nạp
 
             AsyncOperation op = SceneManager.LoadSceneAsync(SceneFlow.HomeScene);

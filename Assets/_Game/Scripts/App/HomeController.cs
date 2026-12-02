@@ -43,6 +43,7 @@ namespace SuitMerge.App
             GameSkin skin = ThemeRegistry.Get(SaveData.EquippedTheme);
             if (skin != null && skin.audio != null) AudioService.Theme = skin.audio;
             else if (sfxTheme != null) AudioService.Theme = sfxTheme;
+            AppSkinSwap.Apply(skin); // bước H: Home, Shop, Bộ sưu tập, popup theo theme đang dùng
         }
 
         private void OnEnable()
