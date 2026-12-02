@@ -45,9 +45,9 @@ namespace SuitMerge.Core.Goals
                         g.Current += turn.SuitActivations(g.Goal.Suit);
                         break;
                     case GoalType.ClearBlocker:
-                        g.Current += CountCleared(g.Goal.Blocker, turnEvents); // bước E1: Phá Đá
+                        g.Current += CountCleared(g.Goal.Blocker, turnEvents); // E1 Phá Đá, E2 Lật Lá úp
                         break;
-                    // SIGIL_TRIGGER, Lá úp / Băng / Bom: các bước E2–E5
+                    // SIGIL_TRIGGER, Băng / Bom: các bước E3–E5
                 }
                 if (g.Current != before)
                     changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));
@@ -55,12 +55,24 @@ namespace SuitMerge.Core.Goals
             return changes;
         }
 
-        /// <summary>Bước E1: số vật cản loại <paramref name="blocker"/> bị phá trong các event (Đá: StoneBrokenEvent).</summary>
+        /// <summary>
+        /// Số vật cản loại <paramref name="blocker"/> bị phá trong các event. E1 Đá: StoneBrokenEvent.
+        /// E2 Lá úp (spec 6): được lật (merge kề cạnh / Búa) hoặc bị ♠ xoá khi đang úp.
+        /// </summary>
         public static int CountCleared(BlockerType blocker, IReadOnlyList<GameEvent> events)
         {
             int count = 0;
             foreach (GameEvent e in events)
+            {
                 if (blocker == BlockerType.Stone && e is StoneBrokenEvent) count++;
+                else if (blocker == BlockerType.FaceDown)
+                {
+                    if (e is CardFlippedEvent) count++;
+                    else if (e is SpadeClearEvent spade)
+                        foreach (Card c in spade.ClearedCards)
+                            if (c.FaceDown) count++;
+                }
+            }
             return count;
         }
 

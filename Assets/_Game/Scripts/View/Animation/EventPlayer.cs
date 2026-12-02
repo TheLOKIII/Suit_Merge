@@ -203,6 +203,8 @@ namespace SuitMerge.View.Animation
         private int _goalFlights;
         /// <summary>Bước E1: ô đá vỡ trong lượt (nguồn bay về mục tiêu Phá Đá).</summary>
         private readonly List<CellPos> _turnStones = new List<CellPos>();
+        /// <summary>Bước E2: lá úp được lật trong lượt (nguồn bay về mục tiêu Lật Lá úp).</summary>
+        private readonly List<(CellPos cell, Card card)> _turnFlips = new List<(CellPos, Card)>();
 
         // Animation phần 4 — màn vào level: mọi thứ tính theo 1 mốc thời gian t → bỏ qua = nhảy thẳng tới cuối
         private bool _introRunning, _skipIntro;
@@ -286,6 +288,7 @@ namespace SuitMerge.View.Animation
             _turnSuits.Clear();
             _turnAces.Clear();
             _turnStones.Clear();
+            _turnFlips.Clear();
             _turnDiamond = false;
             bool won = false;
 
@@ -349,6 +352,12 @@ namespace SuitMerge.View.Animation
                     case AceCreatedEvent ace:
                         _turnAces.Add(ace.Cell);
                         yield return PlayAce(ace);
+                        break;
+
+                    case CardFlippedEvent flipped: // bước E2: lá úp lật (lá kề cùng lúc lật song song)
+                        _turnFlips.Add((flipped.Cell, flipped.Card));
+                        if (i + 1 < events.Count && events[i + 1] is CardFlippedEvent) StartCoroutine(PlayFlip(flipped));
+                        else yield return PlayFlip(flipped);
                         break;
 
                     case StoneHitEvent stoneHit: // bước E1
@@ -894,6 +903,42 @@ namespace SuitMerge.View.Animation
             IsPlaying = false;
         }
 
+        // ------------------------------------------------------------------ Bước E2: Lá úp
+
+        /// <summary>
+        /// Lật lá kiểu 3D: lá nhấc nhẹ + co ngang về 0 (thấy lưng) → đổi sang mặt thật → giãn ra, nảy 1.08 → về 1.
+        /// Lấp lánh nhỏ lúc lộ mặt. Âm tạm (bước E7 làm âm lật riêng).
+        /// </summary>
+        private IEnumerator PlayFlip(CardFlippedEvent e)
+        {
+            CellView cell = boardView.GetCell(e.Cell);
+            if (cell == null) yield break;
+            CardView view = cell.CardView;
+            if (view == null || !view.gameObject.activeInHierarchy)
+            {
+                cell.ShowCard(e.Card);
+                yield break;
+            }
+            AudioService.Play(SfxId.Draw);
+            Transform t = view.transform;
+            float half = Scaled(0.11f);
+            yield return Tween.Run(half, k =>
+            {
+                if (t == null) return;
+                t.localScale = new Vector3(Mathf.Lerp(1f, 0f, k), Mathf.Lerp(1f, 1.08f, k), 1f);
+            }, Ease.InCubic);
+            cell.ShowCard(e.Card);
+            if (fxTheme != null && fxTheme.spark != null)
+                Fx.Burst(fxTheme.spark, cell.CenterWorld, GoldColor, Spray(6, 10f, 18f, 90f, 200f, 160f, 0.4f));
+            yield return Tween.Run(half * 1.3f, k =>
+            {
+                if (t == null) return;
+                float sx = k < 0.7f ? Mathf.Lerp(0f, 1.08f, k / 0.7f) : Mathf.Lerp(1.08f, 1f, (k - 0.7f) / 0.3f);
+                t.localScale = new Vector3(sx, Mathf.Lerp(1.08f, 1f, k), 1f);
+            }, Ease.OutQuad);
+            if (t != null) t.localScale = Vector3.one;
+        }
+
         // ------------------------------------------------------------------ Bước E1: Đá
 
         private static readonly Color StoneTextColor = new Color32(0xE6, 0xDD, 0xF2, 0xFF);
@@ -1409,6 +1454,9 @@ namespace SuitMerge.View.Animation
                     break;
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.Stone: // bước E1: mảnh đá bay về ô mục tiêu
                     for (int i = _turnStones.Count - 1; i >= 0; i--) cells.Add((_turnStones[i], null, CellView.StoneSprite(1), Color.white));
+                    break;
+                case GoalType.ClearBlocker when goal.Blocker == BlockerType.FaceDown: // bước E2: lá vừa lật (bản nhỏ) bay về
+                    for (int i = _turnFlips.Count - 1; i >= 0; i--) cells.Add((_turnFlips[i].cell, _turnFlips[i].card, null, Color.white));
                     break;
             }
             if (cells.Count == 0) return;

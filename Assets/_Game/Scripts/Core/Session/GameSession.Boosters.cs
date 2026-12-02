@@ -44,7 +44,7 @@ namespace SuitMerge.Core.Session
     /// <item><b>Hoàn tác</b>: mỗi lần đặt lá thành công ghi 1 ảnh chụp ván (sau các booster đã dùng trong lượt đó) vào
     /// ngăn xếp; mỗi lần dùng lùi 1 lượt, lùi liên tiếp được. Hồi sinh / bắt đầu ván xóa lịch sử.</item>
     /// <item><b>Đổi lá</b>: Piece trên tay ↔ UP NEXT.</item>
-    /// <item><b>Búa</b>: xóa 1 lá trên bàn.</item>
+    /// <item><b>Búa</b>: xóa 1 lá trên bàn; phá Đá (E1); lật Lá úp (E2, lật xong có thể merge).</item>
     /// <item><b>Joker</b>: lá đơn trên tay → Joker.</item>
     /// </list>
     /// </summary>
@@ -135,6 +135,16 @@ namespace SuitMerge.Core.Session
                     won = true;
                 }
                 return new HammerEvent(cell, null, hp, changes, won);
+            }
+            if (target.Card.FaceDown)
+            {
+                // Bước E2: Búa lật Lá úp ngay (spec 8.2) — lá ở lại; lật xong có nhóm ≥ 3 thì merge, điểm merge như thường
+                // (không phải lượt: không tăng lượt, không rút lá). Mục tiêu "Lật Lá úp" +1 (bạn chốt 01/12).
+                target.Card.FaceDown = false;
+                var events = new List<GameEvent> { new CardFlippedEvent(cell, target.Card.Clone(), true) };
+                TurnResult turn = _turnResolver.ResolveFrom(S, cell, events);
+                UpdateGoals(turn, events);
+                return new HammerEvent(cell, null, won: S.Status == GameStatus.Won, flipped: true, followUp: events);
             }
             Card card = target.Card;
             target.Card = null;
