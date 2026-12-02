@@ -151,6 +151,19 @@ namespace SuitMerge.App
             }
         }
 
+        // ------------------------------------------------------------------ Bước Cheat (02/12, Docs 88)
+
+        /// <summary>Đã nhập đúng mật mã cheat trên máy này → Home hiện nút ActiveCheat (tới khi "Khoá cheat máy này").</summary>
+        public static bool CheatUnlocked
+        {
+            get => PlayerPrefs.GetInt("suitmerge.cheat.unlocked", 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt("suitmerge.cheat.unlocked", value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
         // ------------------------------------------------------------------ Bước E6: giới thiệu vật cản (Figma 41–45)
 
         private static string BlockerGuideKey(Core.Level.BlockerKind kind) => "blocker.guide_seen." + kind.ToString().ToLowerInvariant();

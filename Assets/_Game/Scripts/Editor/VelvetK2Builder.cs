@@ -35,7 +35,7 @@ namespace SuitMerge.EditorTools
         /// <summary>Thanh trên của Home (con trực tiếp của DesignFrame, tên do K1 đặt).</summary>
         private static readonly string[] HomeHeaderItems =
         {
-            "Thẻ người chơi", "Avatar", "Khung avatar", "Tên", "Khách", "Ví", "Coin", "Số coin", "Nút +", "Nút cài đặt", "Nút CHỌN LEVEL (THỬ)"
+            "Thẻ người chơi", "Avatar", "Khung avatar", "Tên", "Khách", "Ví", "Coin", "Số coin", "Nút +", "Nút cài đặt", VelvetCheatBuilder.ButtonName
         };
 
         private static readonly string[] BoosterNames = { "Undo", "Swap", "Hammer", "Joker" };

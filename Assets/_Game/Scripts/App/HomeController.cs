@@ -1,11 +1,14 @@
 using SuitMerge.Core.Level;
+using System.Collections.Generic;
 using SuitMerge.Core.Progress;
+using SuitMerge.Core.Rules;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Home;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
 using SuitMerge.View.Skins;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SuitMerge.App
 {
@@ -32,6 +35,12 @@ namespace SuitMerge.App
         [SerializeField] private ShopController shop;
         [Tooltip("Bước K3: tab Bộ sưu tập.")]
         [SerializeField] private CollectionController collection;
+
+        [Header("Bước Cheat (02/12, Docs 88)")]
+        [Tooltip("Nút nhỏ ActiveCheat dưới thẻ người chơi — chỉ hiện khi đã nhập đúng mật mã trên máy này.")]
+        [SerializeField] private Button cheatButton;
+        [SerializeField] private CheatCodePopup cheatCodePopup;
+        [SerializeField] private CheatPopup cheatPopup;
 
         private LevelFlow _levels;
 
@@ -63,6 +72,18 @@ namespace SuitMerge.App
                 collection.CoinsClicked += OnCoins;
                 collection.ShopRequested += OnShopThemes;
             }
+            if (settingsPopup != null) settingsPopup.CheatGestureDone += OnCheatGesture;
+            if (cheatCodePopup != null) cheatCodePopup.Submitted += OnCheatCode;
+            if (cheatButton != null) cheatButton.onClick.AddListener(OnCheatOpen);
+            if (cheatPopup != null)
+            {
+                cheatPopup.SetLevelClicked += OnCheatSetLevel;
+                cheatPopup.PlayLevelClicked += OnCheatPlayLevel;
+                cheatPopup.CoinsClicked += OnCheatCoins;
+                cheatPopup.BoosterChanged += OnCheatBooster;
+                cheatPopup.ResetFlagsClicked += OnCheatResetFlags;
+                cheatPopup.LockClicked += OnCheatLock;
+            }
         }
 
         private void OnDisable()
@@ -82,6 +103,18 @@ namespace SuitMerge.App
                 collection.CoinsClicked -= OnCoins;
                 collection.ShopRequested -= OnShopThemes;
             }
+            if (settingsPopup != null) settingsPopup.CheatGestureDone -= OnCheatGesture;
+            if (cheatCodePopup != null) cheatCodePopup.Submitted -= OnCheatCode;
+            if (cheatButton != null) cheatButton.onClick.RemoveListener(OnCheatOpen);
+            if (cheatPopup != null)
+            {
+                cheatPopup.SetLevelClicked -= OnCheatSetLevel;
+                cheatPopup.PlayLevelClicked -= OnCheatPlayLevel;
+                cheatPopup.CoinsClicked -= OnCheatCoins;
+                cheatPopup.BoosterChanged -= OnCheatBooster;
+                cheatPopup.ResetFlagsClicked -= OnCheatResetFlags;
+                cheatPopup.LockClicked -= OnCheatLock;
+            }
         }
 
         private void Start()
@@ -91,6 +124,9 @@ namespace SuitMerge.App
             if (preLevelPopup != null) preLevelPopup.HideImmediate();
             if (profilePopup != null) profilePopup.HideImmediate();
             if (settingsPopup != null) settingsPopup.HideImmediate();
+            if (cheatCodePopup != null) cheatCodePopup.HideImmediate();
+            if (cheatPopup != null) cheatPopup.HideImmediate();
+            RefreshCheat();
             Refresh();
             if (shop != null)
             {
@@ -187,6 +223,93 @@ namespace SuitMerge.App
         private void OnTabShown(int tab)
         {
             if (tab == NavBar.Shop && shop != null) shop.OnShopShown();
+        }
+
+        // ------------------------------------------------------------------ Bước Cheat (02/12, Docs 88)
+
+        private void RefreshCheat()
+        {
+            if (cheatButton != null) cheatButton.gameObject.SetActive(SaveData.CheatUnlocked);
+        }
+
+        /// <summary>Cài đặt: đúng thao tác ẩn → (đóng Cài đặt) hỏi mật mã. Đã bật cheat rồi thì báo lại bằng cách mở luôn bảng cheat.</summary>
+        private void OnCheatGesture()
+        {
+            if (settingsPopup != null) settingsPopup.Hide();
+            if (SaveData.CheatUnlocked) { OnCheatOpen(); return; }
+            if (cheatCodePopup != null) cheatCodePopup.Show();
+        }
+
+        private void OnCheatCode(string code)
+        {
+            if (!CheatCode.Check(code))
+            {
+                cheatCodePopup.ShowWrong();
+                return;
+            }
+            SaveData.CheatUnlocked = true;
+            cheatCodePopup.Hide();
+            RefreshCheat();
+            Debug.Log("[Suit Merge] Cheat: đã bật trên máy này");
+        }
+
+        private void OnCheatOpen()
+        {
+            if (cheatPopup == null) return;
+            var quick = new List<(string, int)>();
+            foreach (CheatShortcuts.Entry e in CheatShortcuts.All())
+                if (_levels.ById(e.Level) != null) quick.Add((Loc.Get(e.Key), e.Level));
+            cheatPopup.SetQuickLevels(quick);
+            cheatPopup.Show(CurrentLevelId, SaveData.BoosterCounts());
+        }
+
+        private int ClampLevel(int level)
+        {
+            IReadOnlyList<int> ids = _levels.Ids;
+            if (ids.Count == 0) return level;
+            return Mathf.Clamp(level, ids[0], ids[ids.Count - 1]);
+        }
+
+        private void OnCheatSetLevel(int level)
+        {
+            level = ClampLevel(level);
+            CheatService.SetProgressTo(level, _levels.Ids);
+            Refresh();
+            if (shop != null) shop.SetCurrentLevel(CurrentLevelId);
+            cheatPopup.SetStatus(Loc.Format("cheat.level.done", level));
+        }
+
+        private void OnCheatPlayLevel(int level)
+        {
+            level = ClampLevel(level);
+            CheatService.SetProgressTo(level, _levels.Ids);
+            cheatPopup.HideImmediate();
+            SceneFlow.PlayLevel(level);
+        }
+
+        private void OnCheatCoins()
+        {
+            CheatService.AddCoins();
+            cheatPopup.SetStatus(Loc.Format("cheat.coins.done", Loc.Number(CheatService.CoinsPerTap)));
+        }
+
+        private void OnCheatBooster(BoosterType type, int delta)
+        {
+            CheatService.AddBooster(type, delta);
+            cheatPopup.SetBoosters(SaveData.BoosterCounts());
+        }
+
+        private void OnCheatResetFlags()
+        {
+            CheatService.ResetSeenFlags(_levels.Ids);
+            cheatPopup.SetStatus(Loc.Get("cheat.flags.done"));
+        }
+
+        private void OnCheatLock()
+        {
+            SaveData.CheatUnlocked = false;
+            cheatPopup.Hide();
+            RefreshCheat();
         }
 
         /// <summary>Bước K2: coin đổi (mua, nhận quà) → ví Home đếm dần tới số mới.</summary>
