@@ -183,7 +183,7 @@ namespace SuitMerge.Core.Simulation
                 foreach (CellPos n in p.Neighbors4())
                 {
                     Card c = session.Board.GetCard(n);
-                    if (c != null && !c.FaceDown && c.Rank == current) neighbors++; // bước E2: không nhìn trộm lá úp
+                    if (c != null && c.CanJoinGroup && c.Rank == current) neighbors++; // E2 / E3: bỏ qua lá úp, lá băng
                 }
                 if (score > bestScore || (score == bestScore && neighbors > bestNeighbors))
                 {

@@ -50,6 +50,15 @@ namespace SuitMerge.View.Cards
         /// <summary>Bước E2: lưng lá úp theo màu chất (spec 8.2: đỏ = ♥ ♦, đen = ♣ ♠).</summary>
         public Sprite GetBack(Suit suit) => suit == Suit.Heart || suit == Suit.Diamond ? backWarm : backCool;
 
+        [Header("Băng (bước E3)")]
+        [Tooltip("Lớp băng 1 lớp phủ trên lá — ảnh Theme.asset ice[1].")]
+        public Sprite ice1;
+        [Tooltip("Lớp băng 2 lớp — ảnh Theme.asset ice[0].")]
+        public Sprite ice2;
+
+        /// <summary>Bước E3: ảnh lớp băng theo số lớp (1 / 2); null nếu không băng hoặc thiếu ảnh.</summary>
+        public Sprite GetIce(int layers) => layers <= 0 ? null : layers == 1 ? ice1 : (ice2 != null ? ice2 : ice1);
+
         [Header("Bố cục Velvet (bước B1)")]
         [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayoutV4). Tắt = bố cục cũ.")]
         public bool v4Layout;

@@ -205,6 +205,8 @@ namespace SuitMerge.View.Animation
         private readonly List<CellPos> _turnStones = new List<CellPos>();
         /// <summary>Bước E2: lá úp được lật trong lượt (nguồn bay về mục tiêu Lật Lá úp).</summary>
         private readonly List<(CellPos cell, Card card)> _turnFlips = new List<(CellPos, Card)>();
+        /// <summary>Bước E3: lá tan băng trong lượt (nguồn mảnh băng bay về mục tiêu Phá Băng).</summary>
+        private readonly List<CellPos> _turnThaws = new List<CellPos>();
 
         // Animation phần 4 — màn vào level: mọi thứ tính theo 1 mốc thời gian t → bỏ qua = nhảy thẳng tới cuối
         private bool _introRunning, _skipIntro;
@@ -289,6 +291,7 @@ namespace SuitMerge.View.Animation
             _turnAces.Clear();
             _turnStones.Clear();
             _turnFlips.Clear();
+            _turnThaws.Clear();
             _turnDiamond = false;
             bool won = false;
 
@@ -358,6 +361,18 @@ namespace SuitMerge.View.Animation
                         _turnFlips.Add((flipped.Cell, flipped.Card));
                         if (i + 1 < events.Count && events[i + 1] is CardFlippedEvent) StartCoroutine(PlayFlip(flipped));
                         else yield return PlayFlip(flipped);
+                        break;
+
+                    case IceCrackedEvent crack: // bước E3: băng nứt 1 lớp (còn băng)
+                        StartCoroutine(PlayIceCrack(crack));
+                        yield return Tween.Delay(Scaled(0.06f));
+                        break;
+
+                    case IceThawedEvent thaw: // bước E3: tan hẳn → có thể merge nối tiếp ngay sau
+                        _turnThaws.Add(thaw.Cell);
+                        if (i + 1 < events.Count && (events[i + 1] is IceThawedEvent || events[i + 1] is IceCrackedEvent))
+                            StartCoroutine(PlayIceThaw(thaw));
+                        else yield return PlayIceThaw(thaw);
                         break;
 
                     case StoneHitEvent stoneHit: // bước E1
@@ -939,6 +954,65 @@ namespace SuitMerge.View.Animation
             if (t != null) t.localScale = Vector3.one;
         }
 
+        // ------------------------------------------------------------------ Bước E3: Băng
+
+        private static readonly Color IceFlashColor = new Color32(0xC8, 0xEE, 0xFF, 0xFF);
+
+        /// <summary>Băng nứt (còn băng): lá rung ngang, đổi sang ảnh băng ít lớp hơn, vài mảnh băng rơi. Âm tạm (E7).</summary>
+        private IEnumerator PlayIceCrack(IceCrackedEvent e)
+        {
+            CellView cell = boardView.GetCell(e.Cell);
+            if (cell == null || cell.CardView == null) yield break;
+            AudioService.Play(SfxId.StoneHit, pitch: 1.25f, volume: 0.8f);
+            cell.CardView.ShowIce(e.LayersAfter);
+            IceDebris(cell, 3, 0.7f);
+            Transform t = cell.CardView.transform;
+            float amp = boardView.CellSize * 0.05f;
+            Vector3 home = t.localPosition;
+            yield return Tween.Run(Scaled(0.2f), k =>
+            {
+                if (t == null) return;
+                t.localPosition = home + new Vector3(Mathf.Sin(k * 40f) * amp * (1f - k), 0f, 0f);
+            });
+            if (t != null) t.localPosition = home;
+        }
+
+        /// <summary>Băng tan hẳn: băng vỡ toé mảnh + loé sáng trắng xanh, lá phồng nhẹ rồi về 1. Âm tạm (E7).</summary>
+        private IEnumerator PlayIceThaw(IceThawedEvent e)
+        {
+            CellView cell = boardView.GetCell(e.Cell);
+            if (cell == null || cell.CardView == null) { cell?.ShowCard(e.Card); yield break; }
+            AudioService.Play(SfxId.StoneBreak, pitch: 1.3f, volume: 0.85f);
+            cell.ShowCard(e.Card); // bỏ sương + ảnh băng
+            IceDebris(cell, e.LayersBefore >= 2 ? 10 : 7, 1f);
+            if (fxTheme != null && fxTheme.ring != null)
+                StartCoroutine(Fx.Ring(fxTheme.ring, cell.CenterWorld, IceFlashColor, boardView.CellSize * 0.6f, boardView.CellSize * 1.6f, Scaled(0.3f)));
+            Transform t = cell.CardView.transform;
+            yield return Tween.Run(Scaled(0.22f), k =>
+            {
+                if (t == null) return;
+                float s = k < 0.4f ? Mathf.Lerp(1f, 1.1f, k / 0.4f) : Mathf.Lerp(1.1f, 1f, (k - 0.4f) / 0.6f);
+                t.localScale = Vector3.one * s;
+            });
+            if (t != null) t.localScale = Vector3.one;
+        }
+
+        /// <summary>Mảnh băng (FxTheme.debrisIce) toé ra từ ô.</summary>
+        private void IceDebris(CellView cell, int count, float power)
+        {
+            if (fxTheme == null || fxTheme.debrisIce == null || fxTheme.debrisIce.Length == 0) return;
+            float size = boardView.CellSize;
+            int kinds = fxTheme.debrisIce.Length;
+            for (int i = 0; i < kinds; i++)
+            {
+                Sprite s = fxTheme.debrisIce[i];
+                if (s == null) continue;
+                int n = Mathf.Max(1, count / kinds + (i < count % kinds ? 1 : 0));
+                Fx.Burst(s, cell.CenterWorld, Color.white,
+                    Spray(n, size * 0.1f, size * 0.2f, 120f * power, 300f * power, 520f, 0.5f, 90f, 160f, 540f));
+            }
+        }
+
         // ------------------------------------------------------------------ Bước E1: Đá
 
         private static readonly Color StoneTextColor = new Color32(0xE6, 0xDD, 0xF2, 0xFF);
@@ -1455,6 +1529,12 @@ namespace SuitMerge.View.Animation
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.Stone: // bước E1: mảnh đá bay về ô mục tiêu
                     for (int i = _turnStones.Count - 1; i >= 0; i--) cells.Add((_turnStones[i], null, CellView.StoneSprite(1), Color.white));
                     break;
+                case GoalType.ClearBlocker when goal.Blocker == BlockerType.Ice: // bước E3: mảnh băng bay về
+                {
+                    Sprite shard = fxTheme != null && fxTheme.debrisIce != null && fxTheme.debrisIce.Length > 0 ? fxTheme.debrisIce[0] : spark;
+                    for (int i = _turnThaws.Count - 1; i >= 0; i--) cells.Add((_turnThaws[i], null, shard, Color.white));
+                    break;
+                }
                 case GoalType.ClearBlocker when goal.Blocker == BlockerType.FaceDown: // bước E2: lá vừa lật (bản nhỏ) bay về
                     for (int i = _turnFlips.Count - 1; i >= 0; i--) cells.Add((_turnFlips[i].cell, _turnFlips[i].card, null, Color.white));
                     break;

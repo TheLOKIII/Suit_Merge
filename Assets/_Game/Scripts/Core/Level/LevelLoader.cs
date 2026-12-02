@@ -182,7 +182,12 @@ namespace SuitMerge.Core.Level
         private static void CheckBoardToken(string token, int r, int c, Context ctx)
         {
             if (token == "." || token == "#" || Card.TryParse(token, out _) || Board.TryParseStone(token, out _) ||
-                Board.TryParseFaceDown(token, out _)) return;
+                Board.TryParseFaceDown(token, out _) || Board.TryParseIce(token, out _)) return;
+            if (token.StartsWith("ICE", System.StringComparison.Ordinal))
+            {
+                ctx.Error($"board ô ({r},{c}): \"{token}\" — lá băng ghi \"ICE1:\" / \"ICE2:\" + lá thật, vd \"ICE1:7D\", \"ICE2:9S\"");
+                return;
+            }
             if (token.StartsWith(Board.FaceDownPrefix, System.StringComparison.Ordinal))
             {
                 ctx.Error($"board ô ({r},{c}): \"{token}\" — lá úp ghi \"FD:\" + lá thật, vd \"FD:7S\", \"FD:10H\"");
@@ -194,7 +199,7 @@ namespace SuitMerge.Core.Level
                 return;
             }
             if (IsBlockerToken(token))
-                ctx.Error($"board ô ({r},{c}): \"{token}\" là chướng ngại chưa có luật (Băng / Bom / Ô ấn: các bước E3–E5)");
+                ctx.Error($"board ô ({r},{c}): \"{token}\" là chướng ngại chưa có luật (Bom / Ô ấn: các bước E4–E5)");
             else
                 ctx.Error($"board ô ({r},{c}): \"{token}\" không hợp lệ — dùng \".\" (trống), \"#\" (khóa) hoặc lá như \"2H\", \"10S\", \"QD\"");
         }
@@ -259,8 +264,8 @@ namespace SuitMerge.Core.Level
                         ctx.CheckKeys(obj, path, "type", "blocker", "count");
                         goal.Blocker = ReadBlocker(obj, path, ctx);
                         goal.Count = ctx.Int(obj, "count", path, required: true, min: 1) ?? 0;
-                        if (goal.Blocker != BlockerType.Stone && goal.Blocker != BlockerType.FaceDown) // E1 Đá, E2 Lá úp
-                            ctx.Warning($"{path}: mục tiêu phá chướng ngại này chưa chơi được (Băng / Bom: các bước E3, E5)");
+                        if (goal.Blocker == BlockerType.Bomb) // E1 Đá, E2 Lá úp, E3 Băng đã chơi được
+                            ctx.Warning($"{path}: mục tiêu Gỡ Bom chưa chơi được (bước E5)");
                         break;
                     case "COMBO":
                         ctx.Error($"{path}: không cần loại \"COMBO\" — ghi nhiều mục tiêu trong \"goals\" là thành COMBO");
