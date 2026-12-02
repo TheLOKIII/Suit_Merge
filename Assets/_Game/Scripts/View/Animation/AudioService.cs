@@ -72,6 +72,16 @@ namespace SuitMerge.View.Animation
         /// <summary>Bảng âm có file cho <paramref name="id"/> không (để chọn âm dự phòng).</summary>
         public static bool Has(SfxId id) => Theme != null && Theme.Get(id) != null;
 
+        /// <summary>
+        /// Bước E7: phát âm <paramref name="id"/>; bảng âm chưa có file thì phát âm dự phòng <paramref name="fallback"/>
+        /// với cao độ / độ to riêng (âm tạm trước E7).
+        /// </summary>
+        public static void PlayOr(SfxId id, float pitch, float volume, bool vary, SfxId fallback, float fallbackPitch, float fallbackVolume)
+        {
+            if (Has(id)) Play(id, pitch, vary, volume);
+            else Play(fallback, fallbackPitch, vary, fallbackVolume);
+        }
+
         /// <summary>Phát thẳng 1 file (âm 4 chất trong FxTheme). Clip null / đang TẮT âm thanh = im lặng.</summary>
         public static void Play(AudioClip clip, float volume, float pitch = 1f, bool vary = false)
         {

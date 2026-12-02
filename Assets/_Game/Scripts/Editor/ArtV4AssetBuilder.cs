@@ -87,6 +87,9 @@ namespace SuitMerge.EditorTools
                     "stoneHit","stoneBreak","coinGain","purchase","themeEquip","chestOpen","music"}){
                     var clip=Audio(key,f=="heartStep"?"Heart":char.ToUpper(f[0])+f.Substring(1));if(clip==null)throw new Exception("Missing audio "+key+"/"+f);
                     typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
+                // bước E7: âm vật cản — có file thì gán, chưa có thì để trống (game phát âm tạm)
+                foreach(var f in new[]{"cardFlip","iceCrack","iceBreak","bombTick","bombDefuse","bombExplode","sigilTrigger"}){
+                    var clip=Audio(key,char.ToUpper(f[0])+f.Substring(1));if(clip!=null)typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
                 fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
