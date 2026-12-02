@@ -39,6 +39,8 @@ namespace SuitMerge.App
         [Header("Bước Cheat (02/12, Docs 88)")]
         [Tooltip("Nút nhỏ ActiveCheat dưới thẻ người chơi — chỉ hiện khi đã nhập đúng mật mã trên máy này.")]
         [SerializeField] private Button cheatButton;
+        [Tooltip("Khối bọc nút ActiveCheat (ô + chữ) — bật / tắt cả khối. Trống = dùng chính nút.")]
+        [SerializeField] private GameObject cheatButtonRoot;
         [SerializeField] private CheatCodePopup cheatCodePopup;
         [SerializeField] private CheatPopup cheatPopup;
 
@@ -229,7 +231,10 @@ namespace SuitMerge.App
 
         private void RefreshCheat()
         {
-            if (cheatButton != null) cheatButton.gameObject.SetActive(SaveData.CheatUnlocked);
+            // Bản sửa 02/12: trước chỉ bật ô bấm, khối bọc ngoài vẫn tắt → nhập đúng mật mã mà nút không hiện
+            GameObject go = cheatButtonRoot != null ? cheatButtonRoot : cheatButton != null ? cheatButton.gameObject : null;
+            if (go != null) go.SetActive(SaveData.CheatUnlocked);
+            if (cheatButton != null) cheatButton.gameObject.SetActive(true);
         }
 
         /// <summary>Cài đặt: đúng thao tác ẩn → (đóng Cài đặt) hỏi mật mã. Đã bật cheat rồi thì báo lại bằng cách mở luôn bảng cheat.</summary>

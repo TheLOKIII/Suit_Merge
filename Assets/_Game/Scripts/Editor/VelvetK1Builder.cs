@@ -248,6 +248,7 @@ namespace SuitMerge.EditorTools
             SetRef(controller, "settingsPopup", settings);
             SetRef(controller, "devLevelPicker", null);
             SetRef(controller, "cheatButton", cheat.button);
+            SetRef(controller, "cheatButtonRoot", cheat.buttonRoot);
             SetRef(controller, "cheatCodePopup", cheat.code);
             SetRef(controller, "cheatPopup", cheat.cheat);
 

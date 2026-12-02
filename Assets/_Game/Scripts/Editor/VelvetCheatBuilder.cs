@@ -28,25 +28,26 @@ namespace SuitMerge.EditorTools
         private static readonly string[] BoosterVi = { "HOÀN TÁC", "ĐỔI LÁ", "BÚA", "JOKER" };
         private static readonly string[] BoosterIcons = { "Undo", "Swap", "Hammer", "Joker" };
 
-        public static (Button button, CheatCodePopup code, CheatPopup cheat) BuildInto(RectTransform frame, RectTransform canvas, StringBuilder log)
+        public static (Button button, GameObject buttonRoot, CheatCodePopup code, CheatPopup cheat) BuildInto(RectTransform frame, RectTransform canvas, StringBuilder log)
         {
             Button button = BuildButton(frame);
+            GameObject buttonRoot = button.transform.parent.gameObject;
             CheatCodePopup code = BuildCodePopup(canvas);
             CheatPopup cheat = BuildCheatPopup(canvas);
             log?.AppendLine("  + Cheat (Docs 88): nút ActiveCheat dưới thẻ người chơi (ẩn tới khi nhập mật mã) · popup MẬT MÃ · popup CHEAT");
-            return (button, code, cheat);
+            return (button, buttonRoot, code, cheat);
         }
 
         // ------------------------------------------------------------------ nút ActiveCheat
 
-        /// <summary>Thẻ người chơi ở (14, 30, 226×68) → nút 58×58 + chữ 12 ngay dưới, mép trái thẳng thẻ.</summary>
+        /// <summary>Thẻ người chơi ở (14, 30, 226×68) → nút NHỎ 42×42 + chữ 10 ngay dưới (bản sửa 02/12: thu nhỏ theo bạn).</summary>
         private static Button BuildButton(RectTransform frame)
         {
-            var root = Place(NewUI(ButtonName, frame), 18, 104, 74, 78);
-            var slot = NewImage("Ô", root, S("Velvet/Shop/ShopItemSlot"), 8, 0, 58, 58);
+            var root = Place(NewUI(ButtonName, frame), 16, 102, 58, 58);
+            var slot = NewImage("Ô", root, S("Velvet/Shop/ShopItemSlot"), 8, 0, 42, 42);
             slot.raycastTarget = true;
-            NewImage("Icon", slot.transform, S("Velvet/Booster/BoosterIcon_Joker"), 9, 9, 40, 40);
-            var label = NewText("Chữ", root, "ActiveCheat", 0, 58, 74, 20, 12, Color.white);
+            NewImage("Icon", slot.transform, S("Velvet/Booster/BoosterIcon_Joker"), 6, 6, 30, 30);
+            var label = NewText("Chữ", root, "ActiveCheat", 0, 42, 58, 16, 10, Color.white);
             TextShadow(label, "Shadow Purple", ShadowPurple);
             Localize(label, "cheat.button");
             var btn = slot.gameObject.AddComponent<Button>();
