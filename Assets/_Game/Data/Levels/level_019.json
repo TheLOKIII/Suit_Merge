@@ -1,0 +1,25 @@
+{
+  "id": 19,
+  "phase": 2,
+  "type": "Buildup",
+  "difficulty": 3,
+  "goals": [
+    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 8 },
+    { "type": "SCORE", "score": 4500 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER"],
+  "board": [
+    ["ST1", ".", ".", ".", "ST1"],
+    [".", ".", ".", ".", "."],
+    ["ST1", "ST1", ".", "ST1", "ST1"],
+    [".", ".", ".", ".", "."],
+    ["ST1", ".", ".", ".", "ST1"]
+  ],
+  "deck": {
+    "size": 38,
+    "random": { "rankRange": ["5", "9"], "rankWeights": null, "suitWeights": { "S": 0.3, "D": 0.3 }, "pairRatio": 0.2, "seed": 19008 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 20, "chest": false }
+}
