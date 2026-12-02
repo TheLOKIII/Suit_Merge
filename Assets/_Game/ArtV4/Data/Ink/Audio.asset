@@ -88,13 +88,13 @@ MonoBehaviour:
   - id: 16
     gainDb: 0.2
   - id: 17
-    gainDb: 0
+    gainDb: -0
   - id: 18
     gainDb: 0.1
   - id: 19
-    gainDb: 0.1
+    gainDb: 0.2
   - id: 20
-    gainDb: 0.4
+    gainDb: -0
   - id: 21
     gainDb: 0.1
   - id: 22
