@@ -106,7 +106,7 @@ namespace SuitMerge.EditorTools
             var music = Toggle(Row(panel, 1, "Common/Icon/CommonIconMusic", "settings.music_bg", "Nhạc nền"));
             var vibrate = Toggle(Row(panel, 2, "Common/Icon/CommonIconVibrate", "settings.vibrate", "Rung"));
             var langRow = Row(panel, 3, "Common/Icon/CommonIconLanguage", "settings.language", "Ngôn ngữ");
-            var langBtn = Btn(langRow, ButtonKind.Secondary, 249, 23, 150, 46, null, "TIẾNG VIỆT ›");
+            var langBtn = Btn(langRow, ButtonKind.Secondary, RowW - 138 - 12, 23, 138, 46, null, "TIẾNG VIỆT ›");
             var langLabel = langBtn.GetComponentInChildren<TextMeshProUGUI>();
             SmallButtonLabel(langLabel, 19f);
 
@@ -185,14 +185,20 @@ namespace SuitMerge.EditorTools
             return btn;
         }
 
-        /// <summary>Hàng Cài đặt 412×92 thứ <paramref name="index"/>: ô lõm · huy hiệu tròn + icon 52 · tên 22.</summary>
+        /// <summary>
+        /// Bản sửa 02/12 (Docs 82): hàng rộng 412 ở x 20 đè lên viền khung (viền dày ~36 + bóng trong ~16 ở khung 452)
+        /// → hàng nằm hẳn trong lòng khung: x 44, rộng 364 (lề 44 mỗi bên).
+        /// </summary>
+        internal const float RowX = 44f, RowW = 364f;
+
+        /// <summary>Hàng Cài đặt 364×92 thứ <paramref name="index"/>: ô lõm · huy hiệu tròn + icon 52 · tên 22.</summary>
         private static RectTransform Row(RectTransform panel, int index, string icon, string key, string vi)
         {
-            var row = Place(NewUI("Hàng " + vi, panel), 20, 81 + RowStep * index, 412, 92);
-            Inset(row, 0, 0, 412, 92);
+            var row = Place(NewUI("Hàng " + vi, panel), RowX, 81 + RowStep * index, RowW, 92);
+            Inset(row, 0, 0, RowW, 92);
             NewImage("Huy hiệu", row, S("Velvet/UI/UIIconBadge"), 10, 8, 76, 76);
             NewImage("Icon", row, S(icon), 22, 20, 52, 52);
-            var label = NewText("Tên", row, vi, 100, 0, 164, 92, 22, RowText);
+            var label = NewText("Tên", row, vi, 100, 0, RowW - 116 - 16 - 106, 92, 22, RowText);
             label.alignment = TextAlignmentOptions.MidlineLeft;
             Localize(label, key);
             return row;
@@ -201,7 +207,7 @@ namespace SuitMerge.EditorTools
         /// <summary>Công tắc gạt 116×56 ở cuối hàng: rãnh Bật / Tắt + núm 52 (x 59 Bật · x 5 Tắt).</summary>
         private static ToggleSwitch Toggle(RectTransform row)
         {
-            var track = NewImage("Công tắc", row, S("Velvet/UI/UIToggleTrack_On"), 279, 18, 116, 56);
+            var track = NewImage("Công tắc", row, S("Velvet/UI/UIToggleTrack_On"), RowW - 116 - 16, 18, 116, 56);
             track.preserveAspect = false;
             track.raycastTarget = true;
             var knob = NewImage("Núm", track.transform, S("Velvet/UI/UIToggleKnob"), 59, 2, 52, 52);
