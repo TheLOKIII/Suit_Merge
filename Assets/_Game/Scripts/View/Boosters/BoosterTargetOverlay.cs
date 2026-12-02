@@ -39,6 +39,15 @@ namespace SuitMerge.View.Boosters
             if (cancelButton != null) cancelButton.onClick.AddListener(() => Cancelled?.Invoke());
         }
 
+        /// <summary>Bước G2: icon booster theo theme (phần tử null giữ icon cũ).</summary>
+        public void SetIcons(Sprite[] themed)
+        {
+            if (themed == null) return;
+            if (icons.Length < themed.Length) Array.Resize(ref icons, themed.Length);
+            for (int i = 0; i < themed.Length; i++)
+                if (themed[i] != null) icons[i] = themed[i];
+        }
+
         /// <param name="choose">true = chọn mục tiêu (tối + bắt chạm + nút huỷ); false = chỉ băng nhắc.</param>
         public void Show(BoosterType type, string message, bool choose)
         {

@@ -64,6 +64,8 @@ namespace SuitMerge.View.Boosters
                     skin.Get(GameSkinSlot.BoosterSelected), skin.Get(GameSkinSlot.BoosterDisabled),
                     skin.Get(GameSkinSlot.BadgeCount), skin.Get(GameSkinSlot.BadgeLock));
             }
+            for (int i = 0; i < tiles.Length; i++) // bước G2: icon booster theo theme (ô i = BoosterType i)
+                if (tiles[i] != null) tiles[i].SetIcon(skin.BoosterIcon(i));
             foreach (BoosterTileView t in tiles)
             {
                 if (t == null) continue;

@@ -1,6 +1,7 @@
 using System;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Cards;
+using SuitMerge.View.Popups;
 using UnityEngine;
 
 namespace SuitMerge.View.Skins
@@ -48,11 +49,24 @@ namespace SuitMerge.View.Skins
         [Tooltip("Bước E4: đĩa tròn trắng (huy hiệu ấn trên lá) + quầng sáng mềm (ấn dưới sàn).")]
         public Sprite sigilDisc, sigilGlow;
 
+        [Header("Bước G (02/12): icon + hiệu ứng màn chơi theo theme")]
+        [Tooltip("Icon 4 booster theo thứ tự BoosterType: Hoàn tác, Đổi, Búa, Joker (ô booster + băng chọn mục tiêu).")]
+        public Sprite[] boosterIcons = Array.Empty<Sprite>();
+        [Tooltip("UI màn chơi: chép Velvet UI.asset (font, nút) rồi thay icon mục tiêu HUD theo theme.")]
+        public UiTheme ui;
+        [Tooltip("Hiệu ứng màn chơi: chép FxTheme chung rồi thay ảnh theo theme (viền ô gợi ý giữ chung — bạn chốt).")]
+        public FxTheme fx;
+        [Tooltip("Mũi tên xoay khối đôi trên tay.")]
+        public Sprite rotateArrow;
+
         [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
         public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);
         public Color backgroundTextColor = Color.white;
         [Tooltip("Giữ bóng chữ tím (nền tối). Tắt = chữ phẳng (nền sáng — Thủy Mặc).")]
         public bool backgroundTextShadow = true;
+
+        /// <summary>Icon booster <paramref name="index"/> (thứ tự BoosterType); không có → null (giữ ảnh đang dùng).</summary>
+        public Sprite BoosterIcon(int index) => boosterIcons != null && index >= 0 && index < boosterIcons.Length ? boosterIcons[index] : null;
 
         public Sprite Get(GameSkinSlot slot)
         {

@@ -122,10 +122,18 @@ namespace SuitMerge.EditorTools
                 }
                 skin.themeId = ThemeIds[t];
                 skin.sprites = GameSkin.FileNames.Select(f => Sp(t, f)).ToArray();
+                // Bước G1: ô không tồn tại (#) luôn trong suốt như Velvet — ảnh CellVoid của Thủy Mặc đục làm mất hình bàn
+                skin.sprites[(int)GameSkinSlot.CellVoid] = Sp(0, GameSkin.FileNames[(int)GameSkinSlot.CellVoid]);
                 skin.cards = cards;
                 skin.audio = Load<SfxTheme>(DataDir + Themes[t] + "/Audio.asset");
                 // Bước E1: ảnh Đá HP1..HP3 (Theme.asset lưu HP3, HP2, HP1)
                 var art = AssetDatabase.LoadAssetAtPath<ArtV4ThemeData>(DataDir + Themes[t] + "/Theme.asset");
+                // Bước G2 / G3: icon booster, icon mục tiêu HUD, hiệu ứng, mũi tên xoay theo theme
+                skin.boosterIcons = BoosterIcons(t, art);
+                skin.ui = GameUi(t, art);
+                skin.fx = GameFx(t, art);
+                skin.rotateArrow = AssetDatabase.LoadAssetAtPath<Sprite>(Img + (t == 0 ? "Velvet/FX/" : Themes[t] + "/") + "FXRotateArc.png");
+                if (skin.rotateArrow == null) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh mũi tên xoay FXRotateArc");
                 skin.stones = art != null && art.stones != null && art.stones.Length >= 3
                     ? new[] { art.stones[2], art.stones[1], art.stones[0] }
                     : System.Array.Empty<Sprite>();
@@ -201,6 +209,151 @@ namespace SuitMerge.EditorTools
             return skins;
         }
 
+        // ------------------------------------------------------------------ Bước G (02/12): icon + hiệu ứng theo theme
+
+        private const string CommonFxPath = "Assets/_Game/Data/Theme/FxTheme.asset";
+        private static readonly string[] BoosterNames = { "Undo", "Swap", "Hammer", "Joker" }; // thứ tự BoosterType
+
+        /// <summary>Icon 4 booster: Velvet từ Velvet/Booster; Thủy Mặc / Neon từ Theme.asset boosters (Undo, Swap, Hammer, Joker).</summary>
+        private static Sprite[] BoosterIcons(int t, ArtV4ThemeData art)
+        {
+            Sprite[] icons = t == 0
+                ? BoosterNames.Select(n => AssetDatabase.LoadAssetAtPath<Sprite>(Img + "Velvet/Booster/BoosterIcon_" + n + ".png")).ToArray()
+                : art != null && art.boosters != null && art.boosters.Length >= 4 ? art.boosters.Take(4).ToArray() : new Sprite[4];
+            if (icons.Any(i => i == null)) _log.AppendLine("  ! " + Themes[t] + ": thiếu icon booster — ô thiếu giữ icon Velvet");
+            return icons;
+        }
+
+        /// <summary>Chép nguyên <paramref name="source"/> vào <paramref name="path"/> (tạo mới nếu chưa có) — sau đó chỉ thay phần riêng theme.</summary>
+        private static T CopyOf<T>(T source, string path) where T : ScriptableObject
+        {
+            var dst = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (dst == null)
+            {
+                dst = ScriptableObject.CreateInstance<T>();
+                AssetDatabase.CreateAsset(dst, path);
+            }
+            EditorUtility.CopySerialized(source, dst);
+            dst.name = Path.GetFileNameWithoutExtension(path);
+            EditorUtility.SetDirty(dst);
+            return dst;
+        }
+
+        /// <summary>UI màn chơi: Velvet dùng UI.asset của nó; Thủy Mặc / Neon = GameUI.asset chép Velvet (font, nút) + icon mục tiêu của theme.</summary>
+        private static UiTheme GameUi(int t, ArtV4ThemeData art)
+        {
+            var velvet = Load<UiTheme>(DataDir + "Velvet/UI.asset");
+            if (t == 0) return velvet;
+            UiTheme ui = CopyOf(velvet, DataDir + Themes[t] + "/GameUI.asset");
+            UiTheme src = art != null ? art.ui : null;
+            int n = 0;
+            void Take(ref Sprite dst, Sprite s)
+            {
+                if (s == null) return;
+                dst = s;
+                n++;
+            }
+            if (src != null)
+            {
+                Take(ref ui.goalScore, src.goalScore);
+                Take(ref ui.goalCheck, src.goalCheck);
+                Take(ref ui.goalHeart, src.goalHeart);
+                Take(ref ui.goalDiamond, src.goalDiamond);
+                Take(ref ui.goalClub, src.goalClub);
+                Take(ref ui.goalSpade, src.goalSpade);
+                Take(ref ui.goalSigilHeart, src.goalSigilHeart);
+                Take(ref ui.goalSigilDiamond, src.goalSigilDiamond);
+                Take(ref ui.goalSigilClub, src.goalSigilClub);
+                Take(ref ui.goalSigilSpade, src.goalSigilSpade);
+                Take(ref ui.goalStone, src.goalStone);
+                Take(ref ui.goalIce, src.goalIce);
+                Take(ref ui.goalFaceDown, src.goalFaceDown);
+                Take(ref ui.goalBomb, src.goalBomb);
+            }
+            EditorUtility.SetDirty(ui);
+            _log.AppendLine("  + " + DataDir + Themes[t] + "/GameUI.asset (chép Velvet UI + " + n + "/14 icon mục tiêu " + Themes[t] + ")");
+            if (n < 14) _log.AppendLine("  ! " + Themes[t] + ": thiếu icon mục tiêu — ô thiếu giữ icon Velvet");
+            return ui;
+        }
+
+        /// <summary>
+        /// Hiệu ứng màn chơi: GameFx.asset = chép FxTheme chung (màu chất, viền ô gợi ý — bạn chốt giữ chung) rồi thay ảnh theo theme.
+        /// Mảnh đá / băng / bụi: Thủy Mặc / Neon dùng ảnh của theme; Velvet dùng Velvet/FX/VelvetDebris* (Codex Đợt 33) nếu có,
+        /// chưa có thì tạm mượn ảnh Thủy Mặc (bạn chốt 02/12).
+        /// </summary>
+        private static FxTheme GameFx(int t, ArtV4ThemeData art)
+        {
+            FxTheme fx = CopyOf(Load<FxTheme>(CommonFxPath), DataDir + Themes[t] + "/GameFx.asset");
+            FxTheme src = t == 0 ? null : art != null ? art.fx : null;
+            int n = 0;
+            void Take(ref Sprite dst, Sprite s)
+            {
+                if (s == null) return;
+                dst = s;
+                n++;
+            }
+            void TakeAll(ref Sprite[] dst, Sprite[] s)
+            {
+                if (s == null || s.Length == 0 || s.Any(x => x == null)) return;
+                dst = (Sprite[])s.Clone();
+                n++;
+            }
+            if (src != null)
+            {
+                Take(ref fx.ring, src.ring);
+                Take(ref fx.glow, src.glow);
+                Take(ref fx.spark, src.spark);
+                Take(ref fx.flash, src.flash);
+                Take(ref fx.rays, src.rays);
+                Take(ref fx.edgeGlow, src.edgeGlow);
+                Take(ref fx.badgeDiamond, src.badgeDiamond);
+                Take(ref fx.badgeHeart, src.badgeHeart);
+                Take(ref fx.badgeClub, src.badgeClub);
+                Take(ref fx.badgeSpade, src.badgeSpade);
+                Take(ref fx.handPairH, src.handPairH);
+                Take(ref fx.handPairV, src.handPairV);
+                Take(ref fx.rotateArrow, src.rotateArrow);
+                Take(ref fx.aceBanner, src.aceBanner);
+                TakeAll(ref fx.confetti, src.confetti);
+            }
+
+            // Mảnh vỡ (trước đây FxTheme chung không có → đá / băng vỡ không toé mảnh ở cả 3 theme)
+            string debrisFrom;
+            FxTheme debris = src;
+            Sprite V(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(Img + "Velvet/FX/Velvet" + name + ".png");
+            if (t == 0)
+            {
+                Sprite[] stone = { V("DebrisStone1"), V("DebrisStone2"), V("DebrisStone3") };
+                Sprite[] ice = { V("DebrisIce1"), V("DebrisIce2"), V("DebrisIce3") };
+                Sprite puff = V("DebrisPuff");
+                if (stone.All(x => x != null) && ice.All(x => x != null) && puff != null)
+                {
+                    TakeAll(ref fx.debrisStone, stone);
+                    TakeAll(ref fx.debrisIce, ice);
+                    Take(ref fx.debrisPuff, puff);
+                    debris = null;
+                    debrisFrom = "Velvet (Codex Đợt 33)";
+                }
+                else
+                {
+                    debris = AssetDatabase.LoadAssetAtPath<FxTheme>(DataDir + "Ink/FX.asset");
+                    debrisFrom = "tạm mượn Thủy Mặc (chưa có Velvet/FX/VelvetDebris*.png)";
+                }
+            }
+            else debrisFrom = Themes[t];
+            if (debris != null)
+            {
+                TakeAll(ref fx.debrisStone, debris.debrisStone);
+                TakeAll(ref fx.debrisIce, debris.debrisIce);
+                Take(ref fx.debrisPuff, debris.debrisPuff);
+            }
+            bool hasDebris = fx.debrisStone != null && fx.debrisStone.Length > 0 && fx.debrisIce != null && fx.debrisIce.Length > 0 && fx.debrisPuff != null;
+            if (!hasDebris) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh mảnh đá / băng / bụi");
+            EditorUtility.SetDirty(fx);
+            _log.AppendLine("  + " + DataDir + Themes[t] + "/GameFx.asset (chép FxTheme chung, " + n + " ô ảnh theo theme · mảnh vỡ: " + debrisFrom + " · viền ô giữ chung)");
+            return fx;
+        }
+
         /// <summary>Bộ lá v4 của Ink / Neon: chép từ bộ lá Velvet (font số, màu số, bố cục v4) rồi thay mặt lá + chất + bóng.</summary>
         private static CardTheme GameCards(int t, CardTheme velvet)
         {
@@ -221,6 +374,10 @@ namespace SuitMerge.EditorTools
             cards.club = Sp(t, "SuitC");
             cards.spade = Sp(t, "SuitS");
             if (File.Exists(SpritePath(t, "CardFace_Joker"))) cards.jokerFace = Sp(t, "CardFace_Joker"); // Đợt 31: mặt Joker riêng theme
+            // Bước G4: font số hạng riêng theme (Thủy Mặc Kaisei Tokumin · Neon Oxanium) — lấy từ Cards.asset của theme
+            var themeCards = AssetDatabase.LoadAssetAtPath<CardTheme>(DataDir + Themes[t] + "/Cards.asset");
+            if (themeCards != null && themeCards.font != null) cards.font = themeCards.font;
+            else _log.AppendLine("  ! " + Themes[t] + ": Cards.asset chưa có font số hạng — giữ font Velvet");
             cards.v4Layout = true;
             EditorUtility.SetDirty(cards);
             _log.AppendLine("  + " + path + " (mặt lá 4 bậc + 4 chất + bóng lá " + Themes[t] + ")");
