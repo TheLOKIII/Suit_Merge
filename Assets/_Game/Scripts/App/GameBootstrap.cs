@@ -57,6 +57,8 @@ namespace SuitMerge.App
         [SerializeField] private LevelHudView levelHud;
         [SerializeField] private HintPointerView hintPointer;
         [SerializeField] private LevelCompletePopup levelCompletePopup;
+        [Tooltip("Bước F4: popup HOÀN THÀNH 50 MÀN! sau màn cuối (1 lần).")]
+        [SerializeField] private FinishPopup finishPopup;
         [SerializeField] private LevelFailPopup levelFailPopup;
         [SerializeField] private UnlockPopup unlockPopup;
         [Tooltip("Bước E6 — Figma 41–45: giới thiệu vật cản lần đầu gặp.")]
@@ -162,7 +164,12 @@ namespace SuitMerge.App
             if (levelCompletePopup != null)
             {
                 levelCompletePopup.ContinueClicked += NextLevel;
-                levelCompletePopup.HomeClicked += OnHome;
+                levelCompletePopup.HomeClicked += OnCompleteHome;
+            }
+            if (finishPopup != null) // bước F4
+            {
+                finishPopup.EndlessClicked += OnFinishEndless;
+                finishPopup.HomeClicked += OnHome;
             }
             if (levelFailPopup != null)
             {
@@ -229,7 +236,12 @@ namespace SuitMerge.App
             if (levelCompletePopup != null)
             {
                 levelCompletePopup.ContinueClicked -= NextLevel;
-                levelCompletePopup.HomeClicked -= OnHome;
+                levelCompletePopup.HomeClicked -= OnCompleteHome;
+            }
+            if (finishPopup != null)
+            {
+                finishPopup.EndlessClicked -= OnFinishEndless;
+                finishPopup.HomeClicked -= OnHome;
             }
             if (levelFailPopup != null)
             {
@@ -471,8 +483,49 @@ namespace SuitMerge.App
         /// <summary>Bước K1: MÀN TIẾP vào thẳng level kế (hết level → về Home).</summary>
         private void NextLevel()
         {
+            if (TryShowFinish()) return; // bước F4: qua màn cuối lần đầu → popup hoàn thành
             if (IsLevel && _levels.HasNext(_levelIndex)) Transition(() => StartLevel(_levelIndex + 1, retry: false));
             else GoHome();
+        }
+
+        // ------------------------------------------------------------------ Bước F4: hoàn thành màn cuối
+
+        private bool _pendingFinish;
+
+        /// <summary>VỀ HOME ở popup thắng: qua màn cuối lần đầu thì hiện popup hoàn thành trước.</summary>
+        private void OnCompleteHome()
+        {
+            if (TryShowFinish()) return;
+            GoHome();
+        }
+
+        private bool TryShowFinish()
+        {
+            if (!_pendingFinish || finishPopup == null) return false;
+            _pendingFinish = false;
+            SaveData.FinishSeen = true;
+            levelCompletePopup.HideImmediate();
+            finishPopup.Show(CurrentLevel?.Id ?? _levels.Count);
+            return true;
+        }
+
+        private void OnFinishEndless()
+        {
+            StopTurn();
+            handView.Interactable = false;
+            ClearDragFeedback();
+            SceneFlow.PlayEndless();
+        }
+
+        /// <summary>Menu thử (Editor): hiện ngay popup hoàn thành.</summary>
+        public void DevShowFinish()
+        {
+            if (finishPopup == null)
+            {
+                Debug.LogWarning("[Suit Merge] Chưa dựng popup hoàn thành — chạy Velvet › F4 hoặc Dựng lại tất cả.");
+                return;
+            }
+            finishPopup.Show(_levels != null ? _levels.Count : 50);
         }
 
         private void SetLevelMode(bool level)
@@ -880,6 +933,7 @@ namespace SuitMerge.App
                 }
                 hudView.SetCoins(SaveData.Coins);
                 Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}, +{coins} coin (tổng {SaveData.Coins})");
+                _pendingFinish = !IsDevLevel && !_levels.HasNext(_levelIndex) && !SaveData.FinishSeen; // bước F4
                 levelCompletePopup.Show(level.Id, _session.Score, coins);
             }
             else
@@ -1292,6 +1346,7 @@ namespace SuitMerge.App
         {
             gameOverPopup.HideImmediate();
             if (pausePopup != null) pausePopup.HideImmediate();
+            if (finishPopup != null) finishPopup.HideImmediate();
             if (levelCompletePopup != null) levelCompletePopup.HideImmediate();
             if (levelFailPopup != null) levelFailPopup.HideImmediate();
             if (unlockPopup != null) unlockPopup.HideImmediate();

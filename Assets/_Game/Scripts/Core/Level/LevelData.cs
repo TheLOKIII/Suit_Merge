@@ -179,6 +179,8 @@ namespace SuitMerge.Core.Level
     {
         public int Coins { get; set; }
         public bool Chest { get; set; }
+        /// <summary>Bước F4: rương LỚN (L50, file ghi "chest": "big"): +300 thay vì +100.</summary>
+        public bool BigChest { get; set; }
     }
 
     /// <summary>

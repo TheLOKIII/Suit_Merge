@@ -374,7 +374,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual(140, l.Reward.Coins);
             Assert.IsTrue(l.Reward.Chest);
             AssertError(Load(Level(extra: ",'unlockedBoosters':['BOMB']")), "\"BOMB\" không hợp lệ");
-            AssertError(Load(Level(extra: ",'reward':{'chest':'yes'}")), "true hoặc false");
+            AssertError(Load(Level(extra: ",'reward':{'chest':'yes'}")), "true, false hoặc \"big\"");
         }
     }
 }

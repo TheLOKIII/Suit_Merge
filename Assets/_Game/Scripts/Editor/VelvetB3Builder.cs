@@ -326,7 +326,7 @@ namespace SuitMerge.EditorTools
         /// Hình minh hoạ + tia sáng 380 (tâm xoay ở giữa) + confetti 500×300 — đều nằm SAU khung, thứ tự Figma:
         /// tia sáng → confetti → hình minh hoạ. <paramref name="raysY"/> / <paramref name="confettiY"/> tính từ đỉnh khung.
         /// </summary>
-        private static (RectTransform rays, RectTransform confetti, RectTransform hero) HeroWithFx(RectTransform panel, string hero, Rect heroRect, float raysY, float confettiY)
+        internal static (RectTransform rays, RectTransform confetti, RectTransform hero) HeroWithFx(RectTransform panel, string hero, Rect heroRect, float raysY, float confettiY)
         {
             var heroImg = NewImage("Hình minh hoạ", panel, S(hero), heroRect.x, heroRect.y, heroRect.width, heroRect.height);
             CenterPivot(heroImg.rectTransform); // phập phồng quanh tâm

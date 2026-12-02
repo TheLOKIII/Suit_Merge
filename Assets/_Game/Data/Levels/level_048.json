@@ -1,0 +1,25 @@
+{
+  "id": 48,
+  "phase": 5,
+  "type": "Relief",
+  "difficulty": 3,
+  "goals": [
+    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 10 },
+    { "type": "CREATE_RANK", "rank": "Q", "count": 2 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    ["ICE1:8C", "ICE1:9H", "ICE1:7D", "ICE1:9C", "ICE1:8D"],
+    [".", ".", ".", ".", "."],
+    ["JC", "ICE1:9D", ".", "ICE1:9S", "JD"],
+    [".", ".", ".", ".", "."],
+    ["ICE1:8H", "ICE1:9S", "ICE1:7H", "ICE1:9D", "ICE1:8S"]
+  ],
+  "deck": {
+    "size": 44,
+    "random": { "rankRange": ["7", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 48010 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 20, "chest": false }
+}

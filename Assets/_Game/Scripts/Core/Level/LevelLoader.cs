@@ -639,7 +639,8 @@ namespace SuitMerge.Core.Level
             if (obj.TryGetValue("chest", out object chest) && chest != null)
             {
                 if (chest is bool b) reward.Chest = b;
-                else ctx.Error($"reward.chest: {Show(chest)} phải là true hoặc false");
+                else if (chest is string big && big == "big") reward.Chest = reward.BigChest = true; // bước F4: rương lớn (L50)
+                else ctx.Error($"reward.chest: {Show(chest)} phải là true, false hoặc \"big\" (rương lớn)");
             }
             return reward;
         }
