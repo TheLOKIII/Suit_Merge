@@ -33,15 +33,15 @@ namespace SuitMerge.Tests
         private static readonly Dictionary<int, (int deck, uint seed, int goals, string type, int coins, bool chest)> Table =
             new Dictionary<int, (int, uint, int, string, int, bool)>
             {
-                { 21, (28, 21001, 1, "Onboarding", 20, false) },
+                { 21, (34, 21002, 1, "Onboarding", 20, false) },
                 { 22, (30, 22015, 1, "Relief", 20, false) },
                 { 23, (38, 23003, 1, "Relief", 20, false) },
-                { 24, (34, 24006, 2, "Buildup", 20, false) },
-                { 25, (40, 25012, 2, "Peak", 40, false) },
-                { 26, (26, 26001, 1, "Onboarding", 20, false) },
+                { 24, (40, 24006, 2, "Buildup", 20, false) },
+                { 25, (40, 25013, 2, "Peak", 40, false) },
+                { 26, (26, 26003, 1, "Onboarding", 20, false) },
                 { 27, (32, 27005, 1, "Relief", 20, false) },
                 { 28, (40, 28008, 1, "Relief", 20, false) },
-                { 29, (36, 29008, 2, "Buildup", 20, false) },
+                { 29, (39, 29008, 2, "Buildup", 20, false) },
                 { 30, (38, 30010, 1, "Peak", 60, true) },
             };
 

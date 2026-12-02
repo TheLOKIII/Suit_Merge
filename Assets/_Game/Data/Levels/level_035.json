@@ -5,7 +5,7 @@
   "difficulty": 4,
   "goals": [
     { "type": "ACE", "count": 1 },
-    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 8 }
+    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 7 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
@@ -17,8 +17,8 @@
     ["ST1", ".", "#", ".", "ST1"]
   ],
   "deck": {
-    "size": 40,
-    "random": { "rankRange": ["8", "K"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 35007 }
+    "size": 43,
+    "random": { "rankRange": ["9", "K"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 35008 }
   },
   "tutorial": [],
   "reward": { "coins": 40, "chest": false }

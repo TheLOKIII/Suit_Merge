@@ -8,7 +8,7 @@ using SuitMerge.Core.Session;
 namespace SuitMerge.Tests
 {
     /// <summary>
-    /// Bước E3 — Băng (spec 8.3): token "ICE1:7D" / "ICE2:9S", thấy rank nhưng không vào nhóm; merge kề cạnh −1 lớp
+    /// Bước E3 — Băng (spec 8.3): token "ICE1:7D" / "ICE2:9S", thấy rank nhưng không vào nhóm; merge kề cạnh (bước E8: kề Ô RA LÁ MỚI) −1 lớp
     /// (1 lần / lá / merge); hết băng → cuối hàng đợi → merge nối tiếp; ♠ xoá cả lá; Búa phá hết băng giữ lá;
     /// mục tiêu "Phá Băng" chỉ tính khi tan hẳn hoặc bị ♠ xoá.
     /// </summary>
@@ -56,14 +56,16 @@ namespace SuitMerge.Tests
         [Test]
         public void AdjacentMerge_ThawsOneLayer_AndCracksTwoLayer()
         {
+            // Bước E8: lá mới ra ở (1,1) → ICE1 (0,1) và ICE2 (2,1) kề ô đó
             GameState s = State(@"
-                ICE1:7S  .   ICE2:9C
-                2H       2C  .");
-            TurnResult r = Place(s, "2D", 1, 2);
+                .   ICE1:7S  .
+                2H  .        2C
+                .   ICE2:9C  .");
+            TurnResult r = Place(s, "2D", 1, 1);
             Assert.AreEqual(1, r.MergeCount);
-            Assert.AreEqual(0, At(s, 0, 0).IceLayers);
-            Assert.AreEqual(1, At(s, 0, 2).IceLayers);
-            Assert.AreEqual(new CellPos(0, 0), r.Events.OfType<IceThawedEvent>().Single().Cell);
+            Assert.AreEqual(0, At(s, 0, 1).IceLayers);
+            Assert.AreEqual(1, At(s, 2, 1).IceLayers);
+            Assert.AreEqual(new CellPos(0, 1), r.Events.OfType<IceThawedEvent>().Single().Cell);
             IceCrackedEvent crack = r.Events.OfType<IceCrackedEvent>().Single();
             Assert.AreEqual(2, crack.LayersBefore);
             Assert.AreEqual(1, crack.LayersAfter);
@@ -145,8 +147,8 @@ namespace SuitMerge.Tests
         [Test]
         public void Goal_CountsOnlyFullyThawed()
         {
-            GameSession s = LevelWithIce("ICE1:7S . ICE2:9C\n2H 2C .\n. . .", 3, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
+            GameSession s = LevelWithIce(". ICE1:7S .\n2H . 2C\n. ICE2:9C .", 3, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
             Assert.AreEqual(1, s.Goals[0].Current, "ICE2 mới nứt 1 lớp → chưa tính");
         }
 
@@ -187,11 +189,11 @@ namespace SuitMerge.Tests
         [Test]
         public void Undo_RestoresIce()
         {
-            GameSession s = LevelWithIce("ICE1:7S . .\n2H 2C .\n. . .", 3, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
-            Assert.AreEqual(0, s.Board.GetCard(new CellPos(0, 0)).IceLayers);
+            GameSession s = LevelWithIce(". ICE1:7S .\n2H . 2C\n. . .", 3, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
+            Assert.AreEqual(0, s.Board.GetCard(new CellPos(0, 1)).IceLayers);
             Assert.IsNotNull(s.UseUndo());
-            Assert.AreEqual(1, s.Board.GetCard(new CellPos(0, 0)).IceLayers);
+            Assert.AreEqual(1, s.Board.GetCard(new CellPos(0, 1)).IceLayers);
             Assert.AreEqual(0, s.Goals[0].Current);
         }
 

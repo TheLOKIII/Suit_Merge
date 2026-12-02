@@ -4,7 +4,7 @@
   "type": "Relief",
   "difficulty": 3,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 10 },
+    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 8 },
     { "type": "CREATE_RANK", "rank": "Q", "count": 2 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
@@ -17,8 +17,8 @@
     ["ICE1:8H", "ICE1:9S", "ICE1:7H", "ICE1:9D", "ICE1:8S"]
   ],
   "deck": {
-    "size": 44,
-    "random": { "rankRange": ["7", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 48010 }
+    "size": 47,
+    "random": { "rankRange": ["8", "J"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 48011 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

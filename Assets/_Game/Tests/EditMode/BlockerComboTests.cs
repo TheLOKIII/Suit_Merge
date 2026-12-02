@@ -50,8 +50,9 @@ namespace SuitMerge.Tests
         [Test]
         public void FaceDownOnSigil_FlipsByAdjacentMerge_SigilStays()
         {
-            GameState s = State("FD:7H@S 5C .\n5D . .\n. . .");
-            TurnResult r = Place(s, "5H", 1, 1);
+            // Bước E8: lá mới ra ở (1,0) kề lá úp (0,0)
+            GameState s = State("FD:7H@S 5C .\n. 5D .\n. . .");
+            TurnResult r = Place(s, "5H", 1, 0);
             Assert.AreEqual(1, r.Events.OfType<CardFlippedEvent>().Count());
             Card c = s.Board.GetCard(new CellPos(0, 0));
             Assert.IsFalse(c.FaceDown);
@@ -62,8 +63,8 @@ namespace SuitMerge.Tests
         [Test]
         public void IceOnSigil_ThawsByAdjacentMerge_SigilStays()
         {
-            GameState s = State("ICE1:7H@D 5C .\n5D . .\n. . .");
-            TurnResult r = Place(s, "5H", 1, 1);
+            GameState s = State("ICE1:7H@D 5C .\n. 5D .\n. . .");
+            TurnResult r = Place(s, "5H", 1, 0);
             Assert.AreEqual(1, r.Events.OfType<IceThawedEvent>().Count());
             Assert.AreEqual(0, s.Board.GetCard(new CellPos(0, 0)).IceLayers);
             Assert.AreEqual(Suit.Diamond, s.Board[0, 0].Sigil);
@@ -73,9 +74,9 @@ namespace SuitMerge.Tests
         [Test]
         public void FaceDownAndIce_FlipAndThawInRowMajorOrder_SameMerge()
         {
-            // nhóm 5 ở hàng giữa chạm cả lá úp (0,0) lẫn lá băng (2,1) → cùng 1 merge, thứ tự hàng-cột
-            GameState s = State("FD:9H . .\n5C 5D .\n. ICE1:9S .");
-            TurnResult r = Place(s, "5H", 1, 2);
+            // ô ra lá mới (1,1) kề cả lá úp (0,1) lẫn lá băng (2,1) → cùng 1 merge, thứ tự hàng-cột
+            GameState s = State(". FD:9H .\n5C . 5D\n. ICE1:9S .");
+            TurnResult r = Place(s, "5H", 1, 1);
             var order = r.Events.Where(e => e is CardFlippedEvent || e is IceThawedEvent).ToList();
             Assert.AreEqual(2, order.Count);
             Assert.IsInstanceOf<CardFlippedEvent>(order[0]);
@@ -97,12 +98,12 @@ namespace SuitMerge.Tests
         [Test]
         public void SpadeBlastNextToStone_IceAndBomb_HandlesEachOnce()
         {
-            // ♠ neo tại (1,2): 3×3 phủ cột 1–2 → xoá lá băng (0,1) + bom (0,2); đá (0,0) ngoài vùng nổ chỉ −1 do kề nhóm
+            // ♠ neo tại (1,2): 3×3 phủ cột 1–2 → xoá lá băng (0,1) + bom (0,2); đá (0,0) ngoài vùng nổ và (bước E8) không kề ô ra lá → giữ nguyên
             GameState s = State("ST3 ICE2:9H BOMB6:8C\n4S 4S .\n. . .", Suit.Spade);
             TurnResult r = Place(s, "4S", 1, 2);
             Assert.AreEqual(1, r.Events.OfType<BombDefusedEvent>().Count(e => e.Cause == BombDefuseCause.Spade));
             Assert.IsNull(s.Board.GetCard(new CellPos(0, 1)), "♠ xoá cả lá băng");
-            Assert.AreEqual(2, s.Board[0, 0].StoneHp, "đá ngoài 3×3: chỉ −1 do kề nhóm");
+            Assert.AreEqual(3, s.Board[0, 0].StoneHp, "đá ngoài 3×3, không kề ô ra lá mới (E8) → không trúng");
         }
 
         // ------------------------------------------------------------------ Búa trên từng loại

@@ -17,7 +17,7 @@
   ],
   "deck": {
     "size": 44,
-    "random": { "rankRange": ["6", "10"], "rankWeights": null, "suitWeights": { "D": 0.35 }, "pairRatio": 0.2, "seed": 38002 }
+    "random": { "rankRange": ["7", "10"], "rankWeights": null, "suitWeights": { "D": 0.35 }, "pairRatio": 0.2, "seed": 38002 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

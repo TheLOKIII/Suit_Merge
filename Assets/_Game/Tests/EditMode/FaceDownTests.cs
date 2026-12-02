@@ -56,15 +56,16 @@ namespace SuitMerge.Tests
         [Test]
         public void AdjacentMerge_FlipsFaceDown()
         {
+            // Bước E8: lá mới ra ở (1,1) kề lá úp (0,1)
             GameState s = State(@"
-                FD:7S .   .
-                2H    2C  .");
-            TurnResult r = Place(s, "2D", 1, 2);
+                .   FD:7S  .
+                2H  .      2C");
+            TurnResult r = Place(s, "2D", 1, 1);
             Assert.AreEqual(1, r.MergeCount);
-            Assert.IsFalse(At(s, 0, 0).FaceDown);
-            Assert.AreEqual("7S", At(s, 0, 0).ToString());
+            Assert.IsFalse(At(s, 0, 1).FaceDown);
+            Assert.AreEqual("7S", At(s, 0, 1).ToString());
             CardFlippedEvent e = r.Events.OfType<CardFlippedEvent>().Single();
-            Assert.AreEqual(new CellPos(0, 0), e.Cell);
+            Assert.AreEqual(new CellPos(0, 1), e.Cell);
             Assert.IsFalse(e.ByHammer);
         }
 
@@ -138,9 +139,9 @@ namespace SuitMerge.Tests
         [Test]
         public void Goal_CountsFlipsAndSpadeClears()
         {
-            GameSession s = LevelWithFaceDown("FD:7S . .\n2H 2C .\nFD:9C . .", 3, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
-            Assert.AreEqual(2, s.Goals[0].Current, "2 lá úp kề nhóm được lật");
+            GameSession s = LevelWithFaceDown(". FD:7S .\n2H . 2C\n. FD:9C .", 3, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
+            Assert.AreEqual(2, s.Goals[0].Current, "2 lá úp kề ô ra lá mới được lật");
             Assert.AreEqual(GameStatus.Playing, s.Status);
         }
 
@@ -181,11 +182,11 @@ namespace SuitMerge.Tests
         [Test]
         public void Undo_RestoresFaceDown()
         {
-            GameSession s = LevelWithFaceDown("FD:7S . .\n2H 2C .\n. . .", 3, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
-            Assert.IsFalse(s.Board.GetCard(new CellPos(0, 0)).FaceDown);
+            GameSession s = LevelWithFaceDown(". FD:7S .\n2H . 2C\n. . .", 3, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
+            Assert.IsFalse(s.Board.GetCard(new CellPos(0, 1)).FaceDown);
             Assert.IsNotNull(s.UseUndo());
-            Assert.IsTrue(s.Board.GetCard(new CellPos(0, 0)).FaceDown);
+            Assert.IsTrue(s.Board.GetCard(new CellPos(0, 1)).FaceDown);
             Assert.AreEqual(0, s.Goals[0].Current);
         }
 

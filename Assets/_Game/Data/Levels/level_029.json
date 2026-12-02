@@ -4,7 +4,7 @@
   "type": "Buildup",
   "difficulty": 3,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 8 },
+    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 7 },
     { "type": "CREATE_RANK", "rank": "K", "count": 1 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
@@ -17,7 +17,7 @@
     [".", "ICE1:8D", ".", "ICE1:8S", "."]
   ],
   "deck": {
-    "size": 36,
+    "size": 39,
     "random": { "rankRange": ["8", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 29008 }
   },
   "tutorial": [],
