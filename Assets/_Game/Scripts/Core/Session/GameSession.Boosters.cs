@@ -44,7 +44,7 @@ namespace SuitMerge.Core.Session
     /// <item><b>Hoàn tác</b>: mỗi lần đặt lá thành công ghi 1 ảnh chụp ván (sau các booster đã dùng trong lượt đó) vào
     /// ngăn xếp; mỗi lần dùng lùi 1 lượt, lùi liên tiếp được. Hồi sinh / bắt đầu ván xóa lịch sử.</item>
     /// <item><b>Đổi lá</b>: Piece trên tay ↔ UP NEXT.</item>
-    /// <item><b>Búa</b>: xóa 1 lá trên bàn; phá Đá (E1); lật Lá úp (E2, lật xong có thể merge).</item>
+    /// <item><b>Búa</b>: xóa 1 lá trên bàn; phá Đá (E1); lật Lá úp (E2), phá hết Băng (E3) — lật / tan xong có thể merge.</item>
     /// <item><b>Joker</b>: lá đơn trên tay → Joker.</item>
     /// </list>
     /// </summary>
@@ -135,6 +135,17 @@ namespace SuitMerge.Core.Session
                     won = true;
                 }
                 return new HammerEvent(cell, null, hp, changes, won);
+            }
+            if (target.Card.IceLayers > 0 && !target.Card.FaceDown)
+            {
+                // Bước E3: Búa phá HẾT băng, giữ lá (spec 8.3) — tan xong có nhóm ≥ 3 thì merge, điểm như thường; 0 điểm cho
+                // cú phá, mục tiêu "Phá Băng" +1, không tốn lượt (bạn chốt 01/12, giống Lá úp)
+                int layers = target.Card.IceLayers;
+                target.Card.IceLayers = 0;
+                var events = new List<GameEvent> { new IceThawedEvent(cell, target.Card.Clone(), layers, true) };
+                TurnResult turn = _turnResolver.ResolveFrom(S, cell, events);
+                UpdateGoals(turn, events);
+                return new HammerEvent(cell, null, won: S.Status == GameStatus.Won, followUp: events, thawed: true);
             }
             if (target.Card.FaceDown)
             {

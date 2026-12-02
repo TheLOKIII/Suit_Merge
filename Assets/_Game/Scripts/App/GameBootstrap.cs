@@ -930,7 +930,7 @@ namespace SuitMerge.App
             else if (used is HammerEvent hammer)
             {
                 yield return eventPlayer.PlayHammer(hammer);
-                // Bước E2: Búa lật Lá úp → lật + merge nối tiếp (nếu có) + mục tiêu, phát như 1 lượt
+                // Bước E2 / E3: Búa lật Lá úp / phá Băng → lật / tan + merge nối tiếp (nếu có) + mục tiêu, phát như 1 lượt
                 if (hammer.FollowUp.Count > 0) yield return eventPlayer.Play(hammer.FollowUp, SaveData.EndlessBest);
             }
             _turnRoutine = null;

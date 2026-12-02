@@ -318,6 +318,47 @@ namespace SuitMerge.Core.Session
     }
 
     /// <summary>
+    /// Bước E3 — Băng nứt nhưng CHƯA tan (spec 8.3): lớp <see cref="LayersBefore"/> → <see cref="LayersAfter"/> (≥ 1).
+    /// </summary>
+    public sealed class IceCrackedEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        public int LayersBefore { get; }
+        public int LayersAfter { get; }
+
+        public IceCrackedEvent(CellPos cell, int layersBefore, int layersAfter)
+        {
+            Cell = cell;
+            LayersBefore = layersBefore;
+            LayersAfter = layersAfter;
+        }
+
+        public override string ToString() => $"IceCracked @ {Cell} {LayersBefore}→{LayersAfter}";
+    }
+
+    /// <summary>
+    /// Bước E3 — Băng tan hẳn (spec 8.3): lá thành lá thường (<see cref="Card"/> = lá sau khi tan), vào cuối hàng đợi.
+    /// Do merge kề cạnh hoặc Búa (<see cref="ByHammer"/>: phá hết mọi lớp). Mục tiêu "Phá Băng" +1.
+    /// </summary>
+    public sealed class IceThawedEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        public Card Card { get; }
+        public int LayersBefore { get; }
+        public bool ByHammer { get; }
+
+        public IceThawedEvent(CellPos cell, Card card, int layersBefore, bool byHammer)
+        {
+            Cell = cell;
+            Card = card;
+            LayersBefore = layersBefore;
+            ByHammer = byHammer;
+        }
+
+        public override string ToString() => $"IceThawed @ {Cell} ({LayersBefore} lớp) → {Card}{(ByHammer ? " (Búa)" : "")}";
+    }
+
+    /// <summary>
     /// Bước E2 — Lá úp được lật (spec 8.2, event <c>CardFlipped</c>): do merge kề cạnh hoặc Búa (<see cref="ByHammer"/>).
     /// <see cref="Card"/> = lá sau khi lật (đã ngửa). Mục tiêu "Lật Lá úp" +1.
     /// </summary>
@@ -471,6 +512,8 @@ namespace SuitMerge.Core.Session
         public bool Won { get; }
         /// <summary>Bước E2: Búa lật Lá úp (lá giữ nguyên trên bàn).</summary>
         public bool Flipped { get; }
+        /// <summary>Bước E3: Búa phá hết băng (lá giữ nguyên trên bàn).</summary>
+        public bool Thawed { get; }
         /// <summary>
         /// Bước E2: chuỗi event sau cú đập khi lật Lá úp — <see cref="CardFlippedEvent"/>, merge nối tiếp (nếu lá vừa lật
         /// tạo nhóm ≥ 3: tính điểm như thường), tiến độ mục tiêu, <see cref="LevelWonEvent"/>. View phát như 1 lượt.
@@ -478,7 +521,7 @@ namespace SuitMerge.Core.Session
         public IReadOnlyList<GameEvent> FollowUp { get; }
 
         public HammerEvent(CellPos cell, Card card, int stoneHp = 0, IReadOnlyList<GoalProgressEvent> goalChanges = null, bool won = false,
-            bool flipped = false, IReadOnlyList<GameEvent> followUp = null)
+            bool flipped = false, IReadOnlyList<GameEvent> followUp = null, bool thawed = false)
         {
             Cell = cell;
             Card = card;
@@ -486,11 +529,13 @@ namespace SuitMerge.Core.Session
             GoalChanges = goalChanges ?? System.Array.Empty<GoalProgressEvent>();
             Won = won;
             Flipped = flipped;
+            Thawed = thawed;
             FollowUp = followUp ?? System.Array.Empty<GameEvent>();
         }
 
         public override string ToString() =>
             StoneHp > 0 ? $"Hammer stone(HP {StoneHp}) @ {Cell}{(Won ? " → THẮNG" : "")}"
+            : Thawed ? $"Hammer phá băng @ {Cell} (+{FollowUp.Count} event){(Won ? " → THẮNG" : "")}"
             : Flipped ? $"Hammer lật lá @ {Cell} (+{FollowUp.Count} event){(Won ? " → THẮNG" : "")}"
             : $"Hammer {Card} @ {Cell}";
     }

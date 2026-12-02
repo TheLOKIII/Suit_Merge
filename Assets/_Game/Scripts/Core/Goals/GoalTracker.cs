@@ -45,9 +45,9 @@ namespace SuitMerge.Core.Goals
                         g.Current += turn.SuitActivations(g.Goal.Suit);
                         break;
                     case GoalType.ClearBlocker:
-                        g.Current += CountCleared(g.Goal.Blocker, turnEvents); // E1 Phá Đá, E2 Lật Lá úp
+                        g.Current += CountCleared(g.Goal.Blocker, turnEvents); // E1 Phá Đá, E2 Lật Lá úp, E3 Phá Băng
                         break;
-                    // SIGIL_TRIGGER, Băng / Bom: các bước E3–E5
+                    // SIGIL_TRIGGER, Bom: các bước E4–E5
                 }
                 if (g.Current != before)
                     changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));
@@ -71,6 +71,13 @@ namespace SuitMerge.Core.Goals
                     else if (e is SpadeClearEvent spade)
                         foreach (Card c in spade.ClearedCards)
                             if (c.FaceDown) count++;
+                }
+                else if (blocker == BlockerType.Ice) // E3 (spec 6): tan hẳn hoặc bị ♠ xoá khi còn băng
+                {
+                    if (e is IceThawedEvent) count++;
+                    else if (e is SpadeClearEvent spade)
+                        foreach (Card c in spade.ClearedCards)
+                            if (c.IceLayers > 0) count++;
                 }
             }
             return count;

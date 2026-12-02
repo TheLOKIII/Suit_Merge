@@ -138,6 +138,14 @@ namespace SuitMerge.EditorTools
                     EditorUtility.SetDirty(cards);
                 }
                 else _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh lưng Lá úp (Theme.asset backWarm / backCool)");
+                // Bước E3: lớp Băng (Theme.asset lưu 2 lớp, 1 lớp)
+                if (art != null && art.ice != null && art.ice.Length >= 2)
+                {
+                    cards.ice1 = art.ice[1];
+                    cards.ice2 = art.ice[0];
+                    EditorUtility.SetDirty(cards);
+                }
+                else _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Băng (Theme.asset ice)");
                 skin.nextLabelColor = NextLabel[t];
                 skin.backgroundTextColor = BackgroundText[t];
                 skin.backgroundTextShadow = TextShadowOn[t];

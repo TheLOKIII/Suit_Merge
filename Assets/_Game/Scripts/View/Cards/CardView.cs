@@ -60,6 +60,7 @@ namespace SuitMerge.View.Cards
                 face.sprite = jokerArt ? Theme.jokerFace : Theme.cardFace;
                 face.preserveAspect = jokerArt;
             }
+            ShowIce(card.FaceDown ? 0 : card.IceLayers); // bước E3
             if (card.FaceDown)
             {
                 Sprite back = Theme != null ? Theme.GetBack(card.Suit) : null;
@@ -108,6 +109,65 @@ namespace SuitMerge.View.Cards
                 child.gameObject.SetActive(false);
                 _hiddenByBack.Add(child.gameObject);
             }
+        }
+
+        // ---------- Bước E3: Băng — sương xanh phủ mặt lá (dưới chất / hạng) + ảnh băng của theme ở trên cùng ----------
+        /// <summary>Màu sương (nhân với mặt lá): mô phỏng 02/12 — 1 lớp 0,55, 2 lớp 0,85; hạng / chất vẫn rõ.</summary>
+        private static readonly Color FrostTint = new Color32(150, 205, 255, 255);
+        private const float FrostAlpha1 = 0.55f;
+        private const float FrostAlpha2 = 0.85f;
+        private Image _frost;
+        private Image _ice;
+
+        /// <summary>Ảnh lớp băng đang hiện (cho hiệu ứng nứt); null nếu lá không băng.</summary>
+        public RectTransform IceRect => _ice != null && _ice.gameObject.activeSelf ? _ice.rectTransform : null;
+
+        /// <summary>Hiện băng <paramref name="layers"/> lớp (0 = bỏ băng).</summary>
+        public void ShowIce(int layers)
+        {
+            if (layers <= 0)
+            {
+                if (_frost != null) _frost.gameObject.SetActive(false);
+                if (_ice != null) _ice.gameObject.SetActive(false);
+                return;
+            }
+            if (_frost == null)
+            {
+                _frost = NewChild("Frost");
+                SetAnchors(_frost.rectTransform, 0f, 0f, 1f, 1f);
+                _ice = NewChild("Ice");
+                _ice.preserveAspect = true;
+                SetAnchors(_ice.rectTransform, 0f, -BackBottomBleed, 1f, 1f); // ảnh băng cùng khuôn ảnh lưng
+            }
+            // Sương: cùng hình mặt lá, nằm ngay trên mặt lá (dưới chất / hạng)
+            _frost.sprite = face != null ? face.sprite : null;
+            _frost.type = face != null ? face.type : Image.Type.Simple;
+            _frost.preserveAspect = face != null && face.preserveAspect;
+            Color c = FrostTint;
+            c.a = layers >= 2 ? FrostAlpha2 : FrostAlpha1;
+            _frost.color = c;
+            _frost.enabled = _frost.sprite != null;
+            if (face != null && face.transform.parent == transform)
+                _frost.transform.SetSiblingIndex(face.transform.GetSiblingIndex() + 1);
+            _frost.gameObject.SetActive(true);
+
+            Sprite ice = Theme != null ? Theme.GetIce(layers) : null;
+            _ice.sprite = ice;
+            _ice.enabled = ice != null;
+            _ice.color = Color.white;
+            _ice.rectTransform.localScale = Vector3.one;
+            _ice.rectTransform.anchoredPosition = Vector2.zero;
+            _ice.transform.SetAsLastSibling();
+            _ice.gameObject.SetActive(true);
+        }
+
+        private Image NewChild(string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform)) { layer = gameObject.layer };
+            go.transform.SetParent(transform, false);
+            var img = go.AddComponent<Image>();
+            img.raycastTarget = false;
+            return img;
         }
 
         /// <summary>Bước B1: theme Velvet vẽ lá theo bố cục Figma v4.</summary>

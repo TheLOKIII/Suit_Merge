@@ -97,7 +97,8 @@ namespace SuitMerge.Core.Model
 
         /// <summary>
         /// Dựng bàn từ token (spec 12.1): "." ô trống, "#" ô không tồn tại, "2H"/"10S"/"QD" lá đặt sẵn.
-        /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Bước E2: "FD:7S" = Lá úp 7♠. Token blocker khác (ICE, BOMB, @) có ở các bước E3–E5.
+        /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Bước E2: "FD:7S" = Lá úp 7♠. Bước E3: "ICE1:7D" / "ICE2:9S" = lá băng 1 / 2 lớp.
+        /// Token blocker khác (BOMB, @) có ở các bước E4–E5.
         /// </summary>
         public static Board FromTokens(string[][] rows)
         {
@@ -117,6 +118,7 @@ namespace SuitMerge.Core.Model
                     if (Card.TryParse(token, out Card card)) { cell.Card = card; continue; }
                     if (TryParseStone(token, out int hp)) { cell.StoneHp = cell.StoneInitialHp = hp; continue; }
                     if (TryParseFaceDown(token, out Card fd)) { cell.Card = fd; continue; }
+                    if (TryParseIce(token, out Card ice)) { cell.Card = ice; continue; }
                     throw new FormatException($"Token chưa hỗ trợ tại ({r},{c}): '{token}'");
                 }
             }
@@ -148,6 +150,25 @@ namespace SuitMerge.Core.Model
             return true;
         }
 
+        /// <summary>Số lớp băng tối đa (spec 8.3).</summary>
+        public const int MaxIceLayers = 2;
+
+        /// <summary>Bước E3: "ICE1:7D" / "ICE2:9S" → lá băng 1 / 2 lớp.</summary>
+        public static bool TryParseIce(string token, out Card card)
+        {
+            card = null;
+            if (token == null || token.Length < 6 || !token.StartsWith("ICE", StringComparison.Ordinal) || token[4] != ':') return false;
+            int layers = token[3] - '0';
+            if (layers < 1 || layers > MaxIceLayers) return false;
+            if (!Card.TryParse(token.Substring(5), out card)) return false;
+            card.IceLayers = layers;
+            return true;
+        }
+
+        /// <summary>Token của lá (kèm tiền tố vật cản) — dùng cho <see cref="ToText"/>.</summary>
+        private static string CardToken(Card card) =>
+            card.FaceDown ? FaceDownPrefix + card : card.IceLayers > 0 ? "ICE" + card.IceLayers + ":" + card : card.ToString();
+
         /// <summary>Dựng bàn từ chuỗi nhiều dòng, token cách nhau bởi khoảng trắng. Dòng trống bị bỏ qua.</summary>
         public static Board FromText(string text)
         {
@@ -170,7 +191,7 @@ namespace SuitMerge.Core.Model
                 for (int c = 0; c < Cols; c++)
                 {
                     Cell cell = _cells[r, c];
-                    string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : (cell.Card.FaceDown ? FaceDownPrefix : "") + cell.Card;
+                    string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : CardToken(cell.Card);
                     sb.Append(token.PadRight(4));
                 }
                 sb.Append('\n');

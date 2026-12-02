@@ -11,6 +11,8 @@ namespace SuitMerge.Core.Rules
     /// Bước E1: tác động lên Đá (spec 3.3 bước 7, 8.1) — merge kề cạnh −1 HP, ♠ −2 HP, mỗi viên tối đa 1 lần mỗi merge.
     /// Bước E2: Lá úp kề cạnh nhóm được lật (spec 8.2) → vào CUỐI hàng đợi theo row-major (spec 3.1) → lật xong có nhóm ≥ 3
     /// thì merge (1 bước chain). ♠ xoá lá úp, cộng điểm theo rank ẩn.
+    /// Bước E3: Băng kề cạnh nhóm −1 lớp (1 lần / lá / merge); hết băng → vào cuối hàng đợi như lá vừa lật (spec 8.3).
+    /// ♠ xoá cả lá băng.
     /// </summary>
     public sealed class MergeResolver
     {
@@ -135,7 +137,7 @@ namespace SuitMerge.Core.Rules
                 }
 
                 bonus += HitAdjacentStones(board, group, hitBySpade, events); // spec 3.3 bước 7
-                FlipAdjacentFaceDown(board, group, queue, events);              // bước E2
+                ReleaseAdjacent(board, group, queue, events);                   // bước E2 lật lá úp, E3 nứt / tan băng
 
                 int oldScore = state.Score;
                 state.Score += gained + bonus;
@@ -230,19 +232,33 @@ namespace SuitMerge.Core.Rules
         }
 
         /// <summary>
-        /// Bước E2 — spec 8.2: Lá úp kề 4 hướng với ít nhất 1 ô của nhóm được lật; ô vừa lật vào cuối hàng đợi (row-major).
+        /// Lá kề 4 hướng với ít nhất 1 ô của nhóm (mỗi lá 1 lần / merge), xét theo row-major (spec 3.1):
+        /// E2 Lá úp → lật; E3 Băng → −1 lớp, hết băng thì tan. Ô vừa lật / tan vào cuối hàng đợi.
         /// </summary>
-        private static void FlipAdjacentFaceDown(Board board, List<CellPos> group, LinkedList<CellPos> queue, List<GameEvent> events)
+        private static void ReleaseAdjacent(Board board, List<CellPos> group, LinkedList<CellPos> queue, List<GameEvent> events)
         {
-            var flips = new SortedSet<CellPos>();
+            var cells = new SortedSet<CellPos>();
             foreach (CellPos p in group)
                 foreach (CellPos n in p.Neighbors4())
-                    if (board.InBounds(n) && board.GetCard(n) is Card c && c.FaceDown) flips.Add(n);
-            foreach (CellPos f in flips)
+                    if (board.InBounds(n) && board.GetCard(n) is Card c && (c.FaceDown || c.IceLayers > 0)) cells.Add(n);
+            foreach (CellPos f in cells)
             {
                 Card card = board.GetCard(f);
-                card.FaceDown = false;
-                events.Add(new CardFlippedEvent(f, card.Clone(), false));
+                if (card.FaceDown)
+                {
+                    card.FaceDown = false;
+                    events.Add(new CardFlippedEvent(f, card.Clone(), false));
+                    if (card.IceLayers == 0) queue.AddLast(f);
+                    continue;
+                }
+                int before = card.IceLayers;
+                card.IceLayers = before - 1;
+                if (card.IceLayers > 0)
+                {
+                    events.Add(new IceCrackedEvent(f, before, card.IceLayers));
+                    continue;
+                }
+                events.Add(new IceThawedEvent(f, card.Clone(), before, false));
                 queue.AddLast(f);
             }
         }
