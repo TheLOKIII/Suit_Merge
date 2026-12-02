@@ -12,7 +12,7 @@ namespace SuitMerge.Tests
     /// Bước F2 — L21–L30 theo bảng spec 12.3, seed chọn bằng mô phỏng (Docs/71). Lệch spec ghi rõ ở đây:
     /// L21 deck 26 → 28, L26 28 → 26 (bước E2 / E3); L23 32 → 38 lá + điểm 6.000 → 4.500, L28 34 → 40 lá + 7.000 → 4.500
     /// (bạn chốt: thêm ≤ 6 lá rồi mới hạ điểm); L27 tỉ lệ lá 10 = 35 %; L30 tỉ lệ lá K 5 %, bàn 5 hàng × 6 cột (bạn chốt).
-    /// L24 / L29 hạng 6–10 → 8–Q, L25 ♠ 40 % → 55 % + 40 lá: PHƯƠNG ÁN ĐỀ XUẤT, chờ bạn chọn (Docs/71 mục 3).
+    /// L24 / L29 hạng 6–10 → 8–Q (giữ mục tiêu K), L25 ♠ 40 % → 55 % + 40 lá (giữ ♠ 4 lần): phương án A — bạn giao Claude chọn (02/12, Docs/71 mục 3).
     /// </summary>
     public class LevelF2Tests
     {
@@ -70,9 +70,9 @@ namespace SuitMerge.Tests
             int Count(Board bd, Func<Cell, bool> f) => bd.AllPositions().Count(p => f(bd[p]));
             Assert.AreEqual(5, Count(b(21), c => c.Card != null && c.Card.FaceDown));
             Assert.AreEqual(8, Count(b(24), c => c.Card != null && c.Card.FaceDown), "L24 Lật 8 Lá úp");
-            Assert.AreEqual(Rank.King, Load(24).Goals[0].Rank, "L24 giữ mục tiêu K (phương án đề xuất)");
+            Assert.AreEqual(Rank.King, Load(24).Goals[0].Rank, "L24 giữ mục tiêu K (phương án A)");
             Assert.AreEqual(6, Count(b(25), c => c.HasStone));
-            Assert.AreEqual(4, Load(25).Goals[0].Count, "L25 giữ ♠ 4 lần (phương án đề xuất)");
+            Assert.AreEqual(4, Load(25).Goals[0].Count, "L25 giữ ♠ 4 lần (phương án A)");
             Assert.AreEqual(5, Count(b(26), c => c.Card != null && c.Card.IceLayers > 0));
             Assert.AreEqual(8, Count(b(29), c => c.Card != null && c.Card.IceLayers > 0), "L29 Phá 8 Băng");
             Assert.AreEqual(4500, Load(23).Goals[0].Score);
