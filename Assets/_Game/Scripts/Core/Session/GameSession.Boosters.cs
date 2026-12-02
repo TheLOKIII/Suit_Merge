@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SuitMerge.Core.Deck;
+using SuitMerge.Core.Goals;
 using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 
@@ -120,6 +121,21 @@ namespace SuitMerge.Core.Session
         {
             if (CanUse(BoosterType.Hammer, cell) != BoosterDenyReason.None) return null;
             Cell target = S.Board[cell];
+            if (target.HasStone)
+            {
+                // Bước E1: Búa phá đá ngay (spec 8.1), không cộng điểm, tính mục tiêu "Phá Đá" (bạn chốt 01/12)
+                int hp = target.StoneHp, initial = target.StoneInitialHp > 0 ? target.StoneInitialHp : hp;
+                target.ClearStone();
+                var broken = new List<GameEvent> { new StoneBrokenEvent(cell, initial, hp, 0, false) };
+                List<GoalProgressEvent> changes = GoalTracker.ApplyBooster(S.Goals, broken);
+                bool won = false;
+                if (S.Goals.Count > 0 && S.Goals.TrueForAll(g => g.IsDone))
+                {
+                    S.Status = GameStatus.Won;
+                    won = true;
+                }
+                return new HammerEvent(cell, null, hp, changes, won);
+            }
             Card card = target.Card;
             target.Card = null;
             return new HammerEvent(cell, card);
@@ -140,6 +156,7 @@ namespace SuitMerge.Core.Session
         private static BoosterDenyReason CheckHammerCell(Board board, CellPos cell)
         {
             if (!board.InBounds(cell) || !board[cell].Exists) return BoosterDenyReason.InvalidCell;
+            if (board[cell].HasStone) return BoosterDenyReason.None; // bước E1: Búa phá đá
             Card card = board[cell].Card;
             if (card == null) return BoosterDenyReason.EmptyCell;
             if (card.BombCountdown.HasValue) return BoosterDenyReason.Bomb;

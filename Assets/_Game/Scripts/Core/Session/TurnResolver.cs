@@ -112,7 +112,7 @@ namespace SuitMerge.Core.Session
             if (!board.InBounds(pos)) return PlaceRejectReason.OutOfBoard;
             Cell cell = board[pos];
             if (!cell.Exists) return PlaceRejectReason.CellNotExist;
-            return cell.Card != null ? PlaceRejectReason.CellOccupied : PlaceRejectReason.None;
+            return cell.Card != null || cell.HasStone ? PlaceRejectReason.CellOccupied : PlaceRejectReason.None; // bước E1: đá chiếm ô
         }
 
         /// <summary>

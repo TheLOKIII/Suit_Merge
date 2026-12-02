@@ -8,7 +8,7 @@ namespace SuitMerge.Core.Rules
     /// <summary>
     /// Bước RESOLVE của một lượt (spec 3.1 bước 4 + 3.3).
     /// Có: merge, chain, điểm, Ace, hiệu ứng 4 chất (1.4), Joker (D1: rank nhóm do GroupFinder chọn, chất trung tính).
-    /// Blocker / ô ấn (M6) sẽ cắm vào đây.
+    /// Bước E1: tác động lên Đá (spec 3.3 bước 7, 8.1) — merge kề cạnh −1 HP, ♠ −2 HP, mỗi viên tối đa 1 lần mỗi merge.
     /// </summary>
     public sealed class MergeResolver
     {
@@ -102,6 +102,7 @@ namespace SuitMerge.Core.Rules
 
                 foreach (CellPos p in group)
                     board[p].Card = null;
+                var hitBySpade = new HashSet<CellPos>(); // ♠ đã trúng → merge này không trừ kề cạnh nữa (spec 8)
 
                 int gained;
                 int bonus = 0;
@@ -125,11 +126,13 @@ namespace SuitMerge.Core.Rules
                     gained = ScoreCalculator.MergeScore(newRank, group.Count, suitMultiplier, chainStep, _config);
                     events.Add(new CardCreatedEvent(anchor, newCard.Clone(), gained));
 
-                    bonus = ApplyEffect(effect, board, anchor, groupRank, newRank, overflowRanks, gained, excluded, pending, events);
+                    bonus = ApplyEffect(effect, board, anchor, groupRank, newRank, overflowRanks, gained, excluded, pending, events, hitBySpade);
                     if (effect != Suit.None) result.AddSuitActivation(effect);
 
                     queue.AddFirst(anchor);
                 }
+
+                bonus += HitAdjacentStones(board, group, hitBySpade, events); // spec 3.3 bước 7
 
                 int oldScore = state.Score;
                 state.Score += gained + bonus;
@@ -144,7 +147,8 @@ namespace SuitMerge.Core.Rules
         /// ngoài điểm merge (♥ vượt K, ♣ bàn đầy, ♠ dọn 3×3). ♦ đã nằm trong điểm merge.
         /// </summary>
         private int ApplyEffect(Suit effect, Board board, CellPos anchor, Rank groupRank, Rank newRank,
-            int overflowRanks, int mergeScore, HashSet<CellPos> excluded, HashSet<CellPos> pending, List<GameEvent> events)
+            int overflowRanks, int mergeScore, HashSet<CellPos> excluded, HashSet<CellPos> pending, List<GameEvent> events,
+            HashSet<CellPos> hitBySpade)
         {
             switch (effect)
             {
@@ -184,6 +188,12 @@ namespace SuitMerge.Core.Rules
                     int bonus = 0;
                     foreach (CellPos p in area)
                     {
+                        if (board[p].HasStone)
+                        {
+                            hitBySpade.Add(p);
+                            bonus += DamageStone(board, p, _config.spadeStoneDamage, true, events);
+                            continue;
+                        }
                         Card card = board[p].Card;
                         if (card == null) continue;
                         bonus += SuitEffects.SpadeClearScore(card, _config.spadeClearPerRankValue);
@@ -199,6 +209,40 @@ namespace SuitMerge.Core.Rules
                 default:
                     return 0;
             }
+        }
+
+        /// <summary>
+        /// Spec 8 — "merge kề cạnh": đá kề 4 hướng với ít nhất 1 ô của nhóm (kể cả neo) −1 HP; mỗi viên 1 lần mỗi merge,
+        /// bỏ qua viên ♠ vừa trúng. Thứ tự row-major. Trả điểm đá vỡ.
+        /// </summary>
+        private int HitAdjacentStones(Board board, List<CellPos> group, HashSet<CellPos> hitBySpade, List<GameEvent> events)
+        {
+            var stones = new SortedSet<CellPos>();
+            foreach (CellPos p in group)
+                foreach (CellPos n in p.Neighbors4())
+                    if (board.InBounds(n) && board[n].HasStone && !hitBySpade.Contains(n)) stones.Add(n);
+            int bonus = 0;
+            foreach (CellPos s in stones) bonus += DamageStone(board, s, 1, false, events);
+            return bonus;
+        }
+
+        /// <summary>Trừ <paramref name="damage"/> HP đá ở <paramref name="p"/>; vỡ → ô trống + điểm (spec 8.1). Trả điểm.</summary>
+        private int DamageStone(Board board, CellPos p, int damage, bool bySpade, List<GameEvent> events)
+        {
+            Cell cell = board[p];
+            int before = cell.StoneHp;
+            int after = before - damage;
+            if (after > 0)
+            {
+                cell.StoneHp = after;
+                events.Add(new StoneHitEvent(p, before, after, bySpade));
+                return 0;
+            }
+            int initial = cell.StoneInitialHp > 0 ? cell.StoneInitialHp : before;
+            int score = _config.stoneBreakPerHp * initial;
+            cell.ClearStone();
+            events.Add(new StoneBrokenEvent(p, initial, before, score, bySpade));
+            return score;
         }
     }
 }

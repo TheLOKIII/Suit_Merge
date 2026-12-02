@@ -296,6 +296,52 @@ namespace SuitMerge.Core.Session
     }
 
     /// <summary>
+    /// Bước E1 — Đá bị trúng nhưng CHƯA vỡ (spec 8.1, event <c>BlockerHit</c>): HP <see cref="HpBefore"/> → <see cref="HpAfter"/>.
+    /// <see cref="BySpade"/> = do ♠ (−2), ngược lại do merge kề cạnh (−1).
+    /// </summary>
+    public sealed class StoneHitEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        public int HpBefore { get; }
+        public int HpAfter { get; }
+        public bool BySpade { get; }
+
+        public StoneHitEvent(CellPos cell, int hpBefore, int hpAfter, bool bySpade)
+        {
+            Cell = cell;
+            HpBefore = hpBefore;
+            HpAfter = hpAfter;
+            BySpade = bySpade;
+        }
+
+        public override string ToString() => $"StoneHit @ {Cell} {HpBefore}→{HpAfter}{(BySpade ? " (♠)" : "")}";
+    }
+
+    /// <summary>
+    /// Bước E1 — Đá vỡ (spec 8.1, event <c>BlockerBroken</c>): ô thành trống, +stoneBreakPerHp × HP ban đầu
+    /// (Búa: 0 điểm). Mục tiêu "Phá Đá" +1.
+    /// </summary>
+    public sealed class StoneBrokenEvent : GameEvent
+    {
+        public CellPos Cell { get; }
+        public int InitialHp { get; }
+        public int HpBefore { get; }
+        public int Score { get; }
+        public bool BySpade { get; }
+
+        public StoneBrokenEvent(CellPos cell, int initialHp, int hpBefore, int score, bool bySpade)
+        {
+            Cell = cell;
+            InitialHp = initialHp;
+            HpBefore = hpBefore;
+            Score = score;
+            BySpade = bySpade;
+        }
+
+        public override string ToString() => $"StoneBroken @ {Cell} (HP {InitialHp}) +{Score}{(BySpade ? " (♠)" : "")}";
+    }
+
+    /// <summary>
     /// Bước C1: hồi sinh sau khi xem quảng cáo (1 lần mỗi level / ván Endless). Một lần hồi sinh chữa MỌI chỗ đang kẹt:
     /// bàn đầy → bỏ lá hạng thấp nhất; hết bài → thêm lá đơn vào deck rồi rút; khối đôi hết chỗ → giữ lá ①.
     /// Không cộng điểm, không tính mục tiêu.
@@ -395,15 +441,25 @@ namespace SuitMerge.Core.Session
     {
         public override BoosterType Booster => BoosterType.Hammer;
         public CellPos Cell { get; }
+        /// <summary>Lá bị đập (null nếu đập đá).</summary>
         public Card Card { get; }
+        /// <summary>Bước E1: HP của viên đá bị phá (0 = đập lá).</summary>
+        public int StoneHp { get; }
+        /// <summary>Bước E1: mục tiêu đổi tiến độ (Búa phá đá tính mục tiêu, không cộng điểm — bạn chốt 01/12).</summary>
+        public IReadOnlyList<GoalProgressEvent> GoalChanges { get; }
+        /// <summary>Búa hoàn thành mục tiêu cuối → thắng ngay.</summary>
+        public bool Won { get; }
 
-        public HammerEvent(CellPos cell, Card card)
+        public HammerEvent(CellPos cell, Card card, int stoneHp = 0, IReadOnlyList<GoalProgressEvent> goalChanges = null, bool won = false)
         {
             Cell = cell;
             Card = card;
+            StoneHp = stoneHp;
+            GoalChanges = goalChanges ?? System.Array.Empty<GoalProgressEvent>();
+            Won = won;
         }
 
-        public override string ToString() => $"Hammer {Card} @ {Cell}";
+        public override string ToString() => StoneHp > 0 ? $"Hammer stone(HP {StoneHp}) @ {Cell}{(Won ? " → THẮNG" : "")}" : $"Hammer {Card} @ {Cell}";
     }
 
     /// <summary>Joker: lá đơn trên tay thành Joker (khớp mọi rank, chất trung tính).</summary>
