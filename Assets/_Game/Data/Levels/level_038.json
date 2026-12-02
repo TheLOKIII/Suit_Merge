@@ -1,0 +1,24 @@
+{
+  "id": 38,
+  "phase": 4,
+  "type": "Relief",
+  "difficulty": 3,
+  "goals": [
+    { "type": "SCORE", "score": 6500 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    [".", "FD:8D@D", ".", "FD:8C@D", "."],
+    [".", ".", ".", ".", "."],
+    ["FD:9H", ".", "@D", ".", "FD:9S"],
+    [".", ".", ".", ".", "."],
+    [".", "FD:7D@D", ".", "FD:7S@D", "."]
+  ],
+  "deck": {
+    "size": 44,
+    "random": { "rankRange": ["6", "10"], "rankWeights": null, "suitWeights": { "D": 0.35 }, "pairRatio": 0.2, "seed": 38002 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 20, "chest": false }
+}
