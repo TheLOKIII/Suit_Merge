@@ -1,0 +1,24 @@
+{
+  "id": 47,
+  "phase": 5,
+  "type": "Relief",
+  "difficulty": 3,
+  "goals": [
+    { "type": "ACE", "count": 1 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    [".", ".", ".", ".", "."],
+    [".", "QH", "@H", "QH", "."],
+    [".", ".", ".", ".", "."],
+    [".", ".", "BOMB12:JC", ".", "."],
+    [".", ".", ".", ".", "."]
+  ],
+  "deck": {
+    "size": 42,
+    "random": { "rankRange": ["8", "K"], "rankWeights": null, "suitWeights": { "H": 0.35 }, "pairRatio": 0.2, "seed": 47001 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 20, "chest": false }
+}

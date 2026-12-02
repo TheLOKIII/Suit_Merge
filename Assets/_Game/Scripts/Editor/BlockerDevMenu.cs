@@ -45,6 +45,28 @@ namespace SuitMerge.EditorTools
             Debug.Log("[Suit Merge] (Thử vật cản) đã xoá cờ giới thiệu 5 vật cản — vào lại L16 / L21 / L26 / L31 / L41 để xem popup.");
         }
 
+        [MenuItem("Suit Merge/Hoàn thành (thử)/Hiện popup HOÀN THÀNH 50 MÀN", priority = 1)]
+        private static void DevFinish()
+        {
+            var b = Object.FindAnyObjectByType<SuitMerge.App.GameBootstrap>();
+            if (b == null)
+            {
+                Debug.LogWarning("[Suit Merge] Hãy Play scene Game trước.");
+                return;
+            }
+            b.DevShowFinish();
+        }
+
+        [MenuItem("Suit Merge/Hoàn thành (thử)/Hiện popup HOÀN THÀNH 50 MÀN", true)]
+        private static bool CanDevFinish() => EditorApplication.isPlaying;
+
+        [MenuItem("Suit Merge/Hoàn thành (thử)/Xoá cờ đã xem (thắng L50 sẽ hiện lại)", priority = 2)]
+        private static void ResetFinish()
+        {
+            SaveData.FinishSeen = false;
+            Debug.Log("[Suit Merge] Đã xoá cờ popup hoàn thành.");
+        }
+
         private static void Open(int id)
         {
             string path = $"{Folder}level_{id:000}.json";

@@ -14,9 +14,12 @@ namespace SuitMerge.Core.Progress
         /// <summary>Level chia hết cho 10 có Chest: +100 coin (spec 7).</summary>
         public const int ChestCoins = 100;
 
-        /// <summary>Coin nhận khi thắng level (thưởng + Chest).</summary>
+        /// <summary>Bước F4 (bạn chốt 02/12): rương lớn của màn cuối (L50) +300 coin.</summary>
+        public const int BigChestCoins = 300;
+
+        /// <summary>Coin nhận khi thắng level (thưởng + Chest / rương lớn).</summary>
         public static int RewardCoins(RewardData reward) =>
-            reward == null ? 0 : Math.Max(0, reward.Coins) + (reward.Chest ? ChestCoins : 0);
+            reward == null ? 0 : Math.Max(0, reward.Coins) + (reward.BigChest ? BigChestCoins : reward.Chest ? ChestCoins : 0);
 
         /// <summary>
         /// Level người chơi sẽ chơi khi bấm CHƠI: level đầu tiên có id lớn hơn <paramref name="highestCleared"/>.

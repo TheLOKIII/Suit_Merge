@@ -1,0 +1,25 @@
+{
+  "id": 45,
+  "phase": 5,
+  "type": "Peak",
+  "difficulty": 5,
+  "goals": [
+    { "type": "ACE", "count": 2 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    [".", ".", ".", ".", "."],
+    [".", "BOMB12:QH", ".", "BOMB12:QS", "."],
+    ["ST1", "ST1", ".", "ST1", "ST1"],
+    [".", ".", ".", ".", "."],
+    [".", "QC", ".", "QD", "."],
+    [".", ".", ".", ".", "."]
+  ],
+  "deck": {
+    "size": 46,
+    "random": { "rankRange": ["8", "K"], "rankWeights": { "K": 0.05 }, "suitWeights": null, "pairRatio": 0.2, "seed": 45002 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 60, "chest": false }
+}

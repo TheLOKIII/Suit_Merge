@@ -138,6 +138,19 @@ namespace SuitMerge.App
             PlayerPrefs.Save();
         }
 
+        // ------------------------------------------------------------------ Bước F4: popup hoàn thành màn cuối
+
+        /// <summary>Đã xem popup "HOÀN THÀNH 50 MÀN!" (chỉ hiện lần đầu qua màn cuối).</summary>
+        public static bool FinishSeen
+        {
+            get => PlayerPrefs.GetInt("game.finish_seen", 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt("game.finish_seen", value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
         // ------------------------------------------------------------------ Bước E6: giới thiệu vật cản (Figma 41–45)
 
         private static string BlockerGuideKey(Core.Level.BlockerKind kind) => "blocker.guide_seen." + kind.ToString().ToLowerInvariant();
