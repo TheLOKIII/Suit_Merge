@@ -106,5 +106,18 @@ namespace SuitMerge.Tests
             string src = File.ReadAllText(Path.Combine(Images, "../../Scripts/Editor/VelvetK3bBuilder.cs"));
             foreach (string g in Groups) StringAssert.Contains("\"" + g + "\"", src, "bộ dựng AppSkin thiếu nhóm " + g);
         }
+
+        /// <summary>Bản sửa 02/12 (Docs 82): Thủy Mặc dùng ô bàn / ô HUD phẳng (tô màu từ dáng Velvet), không còn kiểu bong bóng mờ.</summary>
+        [Test]
+        public void Ink_FlatGameSprites_V2_SameSizeAsVelvet()
+        {
+            foreach (string n in new[] { "GameCell_Empty", "GameHudChip", "GameHudPanel" })
+            {
+                string v2 = Images + "Ink/Game/" + n + "V2.png";
+                Assert.IsTrue(File.Exists(v2) && File.Exists(v2 + ".meta"), "thiếu " + v2);
+                Assert.AreEqual(Size(Images + "Velvet/Game/" + n + ".png"), Size(v2), n);
+                Assert.AreEqual(Border(Images + "Velvet/Game/" + n + ".png"), Border(v2), n + ": 9-slice khác Velvet");
+            }
+        }
     }
 }
