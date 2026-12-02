@@ -1,0 +1,25 @@
+{
+  "id": 24,
+  "phase": 3,
+  "type": "Buildup",
+  "difficulty": 3,
+  "goals": [
+    { "type": "CREATE_RANK", "rank": "K", "count": 1 },
+    { "type": "CLEAR_BLOCKER", "blocker": "FACE_DOWN", "count": 8 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    ["FD:9H", ".", "FD:10C", ".", "FD:9S"],
+    [".", ".", ".", ".", "."],
+    ["FD:10D", ".", ".", ".", "FD:10H"],
+    [".", ".", ".", ".", "."],
+    ["FD:9C", ".", "FD:10S", ".", "FD:9D"]
+  ],
+  "deck": {
+    "size": 34,
+    "random": { "rankRange": ["8", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 24006 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 20, "chest": false }
+}

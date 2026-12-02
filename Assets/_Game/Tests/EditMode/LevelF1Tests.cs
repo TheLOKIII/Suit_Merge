@@ -86,16 +86,20 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void MainList_IsContiguous_1To20_IntroLevelsStayInVatCan()
+        public void MainList_IsContiguous_IntroLevelsAfterIt()
         {
             string dir = LevelDir();
             if (dir == null) Assert.Inconclusive("Không tìm thấy Data/Levels.");
             int[] ids = Directory.GetFiles(dir, "level_*.json", SearchOption.TopDirectoryOnly)
                 .Select(p => int.Parse(Path.GetFileNameWithoutExtension(p).Substring(6))).OrderBy(i => i).ToArray();
-            CollectionAssert.AreEqual(Enumerable.Range(1, 20).ToArray(), ids, "tiến trình L1 → L20, không hở");
-            int[] intro = Directory.GetFiles(Path.Combine(dir, "VatCan"), "level_*.json")
-                .Select(p => int.Parse(Path.GetFileNameWithoutExtension(p).Substring(6))).OrderBy(i => i).ToArray();
-            CollectionAssert.AreEqual(new[] { 21, 26, 31, 41 }, intro, "L16 đã vào danh sách chính; còn lại chờ đợt F2–F4");
+            Assert.GreaterOrEqual(ids.Length, 20, "F1: có ít nhất L1 → L20");
+            CollectionAssert.AreEqual(Enumerable.Range(1, ids.Length).ToArray(), ids, "tiến trình L1 → Ln liền mạch, không hở");
+            string vat = Path.Combine(dir, "VatCan");
+            int[] intro = Directory.Exists(vat)
+                ? Directory.GetFiles(vat, "level_*.json").Select(p => int.Parse(Path.GetFileNameWithoutExtension(p).Substring(6))).ToArray()
+                : new int[0];
+            Assert.IsTrue(intro.All(i => i > ids.Length), "level giới thiệu còn trong VatCan phải nằm SAU màn cuối của danh sách chính");
+            Assert.IsFalse(intro.Contains(16), "L16 đã vào danh sách chính (F1)");
         }
     }
 }

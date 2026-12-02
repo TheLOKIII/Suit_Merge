@@ -1,0 +1,25 @@
+{
+  "id": 25,
+  "phase": 3,
+  "type": "Peak",
+  "difficulty": 4,
+  "goals": [
+    { "type": "SUIT_TRIGGER", "suit": "S", "count": 4 },
+    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 6 }
+  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "board": [
+    ["ST1", ".", "FD:7C", ".", "ST1"],
+    [".", "6S", ".", "6S", "."],
+    ["ST1", ".", ".", ".", "ST1"],
+    [".", "7S", ".", "7S", "."],
+    ["ST1", ".", "FD:8D", ".", "ST1"]
+  ],
+  "deck": {
+    "size": 40,
+    "random": { "rankRange": ["5", "9"], "rankWeights": null, "suitWeights": { "S": 0.55 }, "pairRatio": 0.2, "seed": 25012 }
+  },
+  "tutorial": [],
+  "reward": { "coins": 40, "chest": false }
+}
