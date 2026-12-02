@@ -386,7 +386,7 @@ namespace SuitMerge.View.Animation
                     {
                         _turnSigils.Add((sigil.Cell, sigil.Suit));
                         CellView sc = boardView.GetCell(sigil.Cell);
-                        AudioService.Play(SfxId.Unlock, volume: 0.6f, vary: false);
+                        AudioService.PlayOr(SfxId.SigilTrigger, 1f, 1f, false, SfxId.Unlock, 1f, 0.6f); // bước E7
                         if (sc != null)
                         {
                             StartCoroutine(sc.PlaySigilConsume(Scaled(0.45f)));
@@ -1005,7 +1005,7 @@ namespace SuitMerge.View.Animation
                 cell.ShowCard(e.Card);
                 yield break;
             }
-            AudioService.Play(SfxId.Draw);
+            AudioService.PlayOr(SfxId.CardFlip, 1f, 1f, true, SfxId.Draw, 1f, 1f); // bước E7
             Transform t = view.transform;
             float half = Scaled(0.11f);
             yield return Tween.Run(half, k =>
@@ -1035,7 +1035,7 @@ namespace SuitMerge.View.Animation
         {
             CellView cell = boardView.GetCell(p);
             if (cell == null) return;
-            AudioService.Play(SfxId.ToggleOn, volume: 0.7f, vary: false);
+            AudioService.PlayOr(SfxId.BombDefuse, 1f, 1f, false, SfxId.ToggleOn, 1f, 0.7f); // bước E7
             float size = boardView.CellSize;
             if (fxTheme != null && fxTheme.ring != null)
                 StartCoroutine(Fx.Ring(fxTheme.ring, cell.CenterWorld, DefuseColor, size * 0.5f, size * 1.7f, Scaled(0.4f)));
@@ -1058,7 +1058,9 @@ namespace SuitMerge.View.Animation
                 RectTransform rt = cell.CardView.BombRect;
                 if (rt != null) StartCoroutine(Pop(rt, 1.35f, Scaled(0.25f)));
             }
-            AudioService.Play(SfxId.Button, pitch: danger ? 1.35f : 1.1f, volume: danger ? 0.9f : 0.6f, vary: false);
+            // bước E7: tích tắc riêng; CD ≤ 3 cao hơn 12 % + to hơn (gấp)
+            AudioService.PlayOr(SfxId.BombTick, danger ? 1.12f : 1f, danger ? 1f : 0.75f, false,
+                SfxId.Button, danger ? 1.35f : 1.1f, danger ? 0.9f : 0.6f);
             yield return Tween.Delay(Scaled(0.15f));
         }
 
@@ -1090,7 +1092,7 @@ namespace SuitMerge.View.Animation
                     c.CardView.transform.localScale = new Vector3(1f + 0.22f * k + wob, 1f + 0.22f * k - wob, 1f);
                 }
             }, Ease.InCubic);
-            AudioService.Play(SfxId.StoneBreak, pitch: 0.7f, vary: false);
+            AudioService.PlayOr(SfxId.BombExplode, 1f, 1f, false, SfxId.StoneBreak, 0.7f, 1f); // bước E7
             Haptics.Pulse();
             foreach (CellView c in views)
             {
@@ -1118,7 +1120,7 @@ namespace SuitMerge.View.Animation
         {
             CellView cell = boardView.GetCell(e.Cell);
             if (cell == null || cell.CardView == null) yield break;
-            AudioService.Play(SfxId.StoneHit, pitch: 1.25f, volume: 0.8f);
+            AudioService.PlayOr(SfxId.IceCrack, 1f, 1f, true, SfxId.StoneHit, 1.25f, 0.8f); // bước E7
             cell.CardView.ShowIce(e.LayersAfter);
             IceDebris(cell, 3, 0.7f);
             Transform t = cell.CardView.transform;
@@ -1137,7 +1139,7 @@ namespace SuitMerge.View.Animation
         {
             CellView cell = boardView.GetCell(e.Cell);
             if (cell == null || cell.CardView == null) { cell?.ShowCard(e.Card); yield break; }
-            AudioService.Play(SfxId.StoneBreak, pitch: 1.3f, volume: 0.85f);
+            AudioService.PlayOr(SfxId.IceBreak, 1f, 1f, true, SfxId.StoneBreak, 1.3f, 0.85f); // bước E7
             cell.ShowCard(e.Card); // bỏ sương + ảnh băng
             IceDebris(cell, e.LayersBefore >= 2 ? 10 : 7, 1f);
             if (fxTheme != null && fxTheme.ring != null)

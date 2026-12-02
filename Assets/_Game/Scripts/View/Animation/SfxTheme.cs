@@ -21,7 +21,9 @@ namespace SuitMerge.View.Animation
         BoosterUndo, BoosterSwap, BoosterHammerReady, BoosterHammerHit, BoosterJoker, BoosterDenied,
         StoneHit, StoneBreak,
         CoinGain, Purchase, ThemeEquip, ChestOpen,
-        ToggleOn, ToggleOff
+        ToggleOn, ToggleOff,
+        // Bước E7 (02/12): âm riêng cho vật cản — ô trống thì EventPlayer phát âm tạm cũ (thêm CUỐI để giữ số thứ tự đã lưu)
+        CardFlip, IceCrack, IceBreak, BombTick, BombDefuse, BombExplode, SigilTrigger
     }
 
     /// <summary>
@@ -87,6 +89,18 @@ namespace SuitMerge.View.Animation
         [Tooltip("Đá mất 1 máu.")]
         public AudioClip stoneHit;
         public AudioClip stoneBreak;
+        [Tooltip("Bước E7: lá úp được lật.")]
+        public AudioClip cardFlip;
+        [Tooltip("Bước E7: băng mất 1 lớp.")]
+        public AudioClip iceCrack;
+        [Tooltip("Bước E7: băng tan hẳn.")]
+        public AudioClip iceBreak;
+        [Tooltip("Bước E7: bom đếm lùi (game nâng cao độ khi CD ≤ 3).")]
+        public AudioClip bombTick;
+        public AudioClip bombDefuse;
+        public AudioClip bombExplode;
+        [Tooltip("Bước E7: ô ấn kích hoạt.")]
+        public AudioClip sigilTrigger;
 
         [Header("Coin / Shop / Theme (bước G–H)")]
         public AudioClip coinGain;
@@ -217,10 +231,12 @@ namespace SuitMerge.View.Animation
                 case SfxId.Button: case SfxId.ToggleOn: case SfxId.ToggleOff: case SfxId.PopupOpen:
                     return SfxGroup.Ui;
                 case SfxId.Pick: case SfxId.Place: case SfxId.Rotate: case SfxId.Draw: case SfxId.Invalid: case SfxId.BoosterDenied:
+                case SfxId.CardFlip: case SfxId.BombTick: // bước E7
                     return SfxGroup.Action;
                 case SfxId.Win: case SfxId.Lose: case SfxId.Ace: case SfxId.Unlock: case SfxId.GoalDone:
                 case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip:
                 case SfxId.Spade: // bước S9b (02/12): ♠ phá 3×3 là khoảnh khắc lớn
+                case SfxId.BombExplode: // bước E7: bom nổ = thua
                     return SfxGroup.Big;
                 default:
                     return SfxGroup.Main;
@@ -273,6 +289,13 @@ namespace SuitMerge.View.Animation
                 case SfxId.ChestOpen: return chestOpen;
                 case SfxId.ToggleOn: return toggleOn;
                 case SfxId.ToggleOff: return toggleOff;
+                case SfxId.CardFlip: return cardFlip;
+                case SfxId.IceCrack: return iceCrack;
+                case SfxId.IceBreak: return iceBreak;
+                case SfxId.BombTick: return bombTick;
+                case SfxId.BombDefuse: return bombDefuse;
+                case SfxId.BombExplode: return bombExplode;
+                case SfxId.SigilTrigger: return sigilTrigger;
                 default: return null;
             }
         }
@@ -287,6 +310,7 @@ namespace SuitMerge.View.Animation
             {
                 case SfxId.Win: case SfxId.Lose: case SfxId.Ace: return 2;
                 case SfxId.Unlock: case SfxId.GoalDone: case SfxId.ChestOpen: case SfxId.Purchase: case SfxId.ThemeEquip: return 1;
+                case SfxId.BombExplode: return 1; // bước E7: nhạc nhỏ đi vừa lúc bom nổ
                 case SfxId.Spade: return 1; // bước S9b: nhạc nhỏ đi vừa (−5 dB) lúc ♠ nổ cho tiếng nổ có lực
                 default: return 0;
             }

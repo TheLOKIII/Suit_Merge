@@ -16,7 +16,8 @@ namespace SuitMerge.Tests
     /// </summary>
     public class LevelGoalAuditTests
     {
-        private static readonly GoalType[] Playable = { GoalType.CreateRank, GoalType.Score, GoalType.Ace, GoalType.SuitTrigger };
+        private static readonly GoalType[] Playable = { GoalType.CreateRank, GoalType.Score, GoalType.Ace, GoalType.SuitTrigger,
+            GoalType.SigilTrigger, GoalType.ClearBlocker }; // bước E7: mục tiêu vật cản đã chơi được
 
         private static string LevelDir()
         {
@@ -31,7 +32,8 @@ namespace SuitMerge.Tests
         {
             string dir = LevelDir();
             if (dir == null) Assert.Inconclusive("Không tìm thấy Data/Levels (chạy từ thư mục project Unity).");
-            foreach (string path in Directory.GetFiles(dir, "level_*.json").OrderBy(p => p, StringComparer.Ordinal))
+            // bước E7: quét cả level giới thiệu vật cản (Data/Levels/VatCan)
+            foreach (string path in Directory.GetFiles(dir, "level_*.json", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
             {
                 string name = Path.GetFileNameWithoutExtension(path);
                 yield return (name, LevelLoader.Load(File.ReadAllText(path), name));
@@ -57,11 +59,42 @@ namespace SuitMerge.Tests
                         problems.Add($"{name}: mục tiêu kích hoạt {g.Suit} nhưng chất này chưa mở → không bao giờ đạt");
                     if (g.Type == GoalType.CreateRank && g.Rank <= Rank.Two)
                         problems.Add($"{name}: mục tiêu tạo lá {g.Rank} không cần ghép");
+                    int onBoard = BlockersFor(level, g);
+                    if (onBoard >= 0 && g.Count > onBoard)
+                        problems.Add($"{name}: mục tiêu {g.Type} {g.Blocker} cần {g.Count} nhưng bàn chỉ có {onBoard} → không bao giờ đạt");
+                    if (g.Type == GoalType.ClearBlocker && g.Blocker == BlockerType.None)
+                        problems.Add($"{name}: mục tiêu phá vật cản chưa ghi loại");
                 }
                 if (string.IsNullOrWhiteSpace(LevelLoader.Summary(level))) problems.Add($"{name}: dòng tóm tắt mục tiêu rỗng");
             }
             Assert.Greater(count, 0, "Không có file level nào");
             Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        /// <summary>Bước E7: số vật cản / ô ấn trên bàn đầu ván cho mục tiêu vật cản (−1 = mục tiêu khác loại).</summary>
+        private static int BlockersFor(LevelData level, GoalData g)
+        {
+            if (g.Type != GoalType.ClearBlocker && g.Type != GoalType.SigilTrigger) return -1;
+            Board b = level.CreateBoard();
+            int n = 0;
+            foreach (CellPos p in b.AllPositions())
+            {
+                Cell cell = b[p];
+                Card card = cell.Card;
+                if (g.Type == GoalType.SigilTrigger)
+                {
+                    if (cell.Sigil != Suit.None && (g.Suit == Suit.None || g.Suit == cell.Sigil)) n++;
+                    continue;
+                }
+                switch (g.Blocker)
+                {
+                    case BlockerType.Stone: if (cell.HasStone) n++; break;
+                    case BlockerType.FaceDown: if (card != null && card.FaceDown) n++; break;
+                    case BlockerType.Ice: if (card != null && card.IceLayers > 0) n++; break;
+                    case BlockerType.Bomb: if (card != null && card.BombCountdown.HasValue) n++; break;
+                }
+            }
+            return n;
         }
 
         [Test]

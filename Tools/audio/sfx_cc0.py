@@ -39,10 +39,11 @@ SRC = {
 GROUP = {
     "Button": "Ui", "ToggleOn": "Ui", "ToggleOff": "Ui", "PopupOpen": "Ui",
     "Pick": "Action", "Place": "Action", "Rotate": "Action", "Draw": "Action", "Invalid": "Action", "BoosterDenied": "Action",
+    "BombTick": "Action", "CardFlip": "Action", "BombExplode": "Big",   # E7
     "Win": "Big", "Lose": "Big", "Ace": "Big", "Spade": "Big",   # S9b: ♠ phá 3×3 = khoảnh khắc lớn "Unlock": "Big", "GoalDone": "Big", "ChestOpen": "Big", "Purchase": "Big", "ThemeEquip": "Big",
 }
 TARGET = {"Ui": (-24, -6), "Action": (-22, -4), "Main": (-20, -3), "Big": (-18, -1)}
-STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone", "Spade"}
+STEREO = {"Win", "Lose", "Unlock", "ChestOpen", "GoalDone", "Spade", "BombExplode"}
 # Bước S9: âm có đoạn mở đầu cố ý (♠ gom lực 0,16 s trước tiếng BÙM) — không cắt lặng đầu, không đo "âm vào ≤ 1 ms"
 KEEP_LEAD = {"Spade"}
 SPADE_BOOM = 0.16
@@ -133,6 +134,37 @@ RECIPES = {
     # --- vật cản
     "StoneHit": [L("D:bfh1_rock_hit_01.ogg", 0.0, 0.13, flt="lowpass=f=4500"), L("D:bfh1_rock_falling_07.ogg", 0.0, 0.2, db=-3, at=0.03, flt="lowpass=f=4500"), L("D:bfh1_wood_hit_02.ogg", 0.0, 0.15, semi=-5, db=-8)],
     "StoneBreak": [L("D:bfh1_rock_breaking_02.ogg", 0.0, 0.55, flt="lowpass=f=4500"), L("D:bfh1_rock_hit_01.ogg", 0.0, 0.13, db=-3, flt="lowpass=f=4000"), L("D:bfh1_hit_02.ogg", 0.0, 0.4, db=-8)],
+    # --- bước E7 (02/12): âm riêng cho vật cản (trước đây mượn Draw / StoneHit / StoneBreak / Button / ToggleOn)
+    # Lật lá úp: lá trượt "phạch" + chạm bàn gọn + ting nhỏ (lá lộ mặt)
+    "CardFlip": [L("C:card-slide-5.ogg", 0.0, 0.1, semi=2, flt="highpass=f=500,lowpass=f=6500"),
+                 L("C:card-place-2.ogg", 0.0, 0.1, db=-4, at=0.06, flt="lowpass=f=6000"),
+                 L(XYLO + "#4", 0.0, 0.25, db=-15, at=0.08)],
+    # Băng nứt (−1 lớp): tiếng kính rạn mỏng, sắc, ngắn
+    "IceCrack": [L("D:bfh1_glass_hit_01.ogg", 0.0, 0.16, semi=3, flt="highpass=f=900,lowpass=f=7500"),
+                 L("I:glass_003.ogg", 0.0, 0.06, semi=5, db=-8, at=0.01),
+                 L("D:bfh1_hit_05.ogg", 0.0, 0.08, semi=4, db=-14, flt="lowpass=f=4000")],
+    # Băng tan hẳn: vỡ băng + mảnh rơi leng keng + lấp lánh nhẹ
+    "IceBreak": [L("D:bfh1_glass_breaking_02.ogg", 0.0, 0.5, semi=2, flt="highpass=f=400,lowpass=f=7500"),
+                 L("D:bfh1_glass_falling_02.ogg", 0.0, 0.35, semi=3, db=-8, at=0.12, flt="lowpass=f=7000"),
+                 L("B:bell_ding2.wav", 0.0, 0.4, semi=12, db=-17, at=0.06)],
+    # Bom đếm lùi: tích tắc đồng hồ (game nâng cao độ + to hơn khi CD ≤ 3)
+    "BombTick": [L("I:tick_002.ogg", 0.0, 0.07, flt="lowpass=f=6000"),
+                 L("C:chip-lay-3.ogg", 0.0, 0.05, semi=7, db=-12)],
+    # Gỡ bom: "tách" ngắt kíp kim loại + hai nốt nhẹ nhõm đi lên
+    "BombDefuse": [L("R:metalClick.ogg", 0.0, 0.18, semi=2, db=4, flt="lowpass=f=6000"),
+                   L("C:chip-lay-3.ogg", 0.0, 0.06, semi=-2, db=-2),
+                   L(XYLO + "#2", 0.0, 0.22, db=-11, at=0.12), L(XYLO + "#4", 0.0, 0.32, db=-11, at=0.22)],
+    # Bom nổ: BÙM trầm (siêu trầm + cú đánh + cửa đóng hạ quãng) → mảnh vỡ văng (không có đoạn gom lực như ♠)
+    "BombExplode": [L("SYN:sub", 0.0, 0.45, db=3),
+                    L("D:bfh1_hit_07.ogg", 0.0, 0.35, semi=-6, flt="lowpass=f=2500"),
+                    L("R:doorClose_4.ogg", 0.123, 0.3, semi=-7, db=2, flt="lowpass=f=1400"),
+                    L("D:bfh1_rock_breaking_01.ogg", 0.0, 0.6, semi=-3, db=-5, at=0.03, flt="lowpass=f=4000"),
+                    L("D:bfh1_metal_falling_02.ogg", 0.0, 0.4, db=-16, at=0.18, flt="lowpass=f=5000")],
+    # Ô ấn kích hoạt: chuông phép sáng bừng + vút lên + lấp lánh
+    "SigilTrigger": [L("I:maximize_004.ogg", 0.0, 0.25, db=-8, flt="lowpass=f=6500"),
+                     L("B:bell_ding2.wav", 0.0, 0.6, semi=7, db=-2, at=0.04),
+                     L(XYLO + "#4", 0.0, 0.3, db=-9, at=0.06),
+                     L("I:glass_005.ogg", 0.0, 0.05, semi=12, db=-15, at=0.1)],
     # --- kinh tế
     "CoinGain": [L("R:handleCoins.ogg", 0.05, 0.55, flt="lowpass=f=5000"), L(XYLO + "#3", 0.0, 0.3, db=-10, at=0.05)],
     "Purchase": [L("R:handleCoins.ogg", 0.05, 0.6, flt="lowpass=f=6500"), L("C:chips-stack-3.ogg", 0.0, 0.35, db=-8, at=0.08, flt="lowpass=f=6000"),
@@ -351,7 +383,7 @@ def limit(y, ceil_db):
 # Bước S6: âm thao tác lặp mỗi lượt — nhỏ hơn mức nhóm (dB)
 OFFSET = {"Pick": -4.0, "Draw": -4.0}
 # S9b: chừa thêm đỉnh (dB) cho âm có cú đánh rất sắc — bộ nén OGG làm đỉnh vọt ~2 dB sau khi mã hoá
-MARGIN = {"Spade": 2.5}
+MARGIN = {"Spade": 2.5, "BombExplode": 2.5}
 
 
 def base(name): return name.split("_")[0]
