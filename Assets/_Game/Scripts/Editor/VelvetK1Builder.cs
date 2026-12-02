@@ -194,12 +194,16 @@ namespace SuitMerge.EditorTools
             profileBtn.targetGraphic = card;
             profileBtn.transition = Selectable.Transition.None;
             card.gameObject.AddComponent<ButtonPress>();
-            var avatar = NewImage("Avatar", frame, S("Common/Avatar/CommonAvatar2"), 26, 38, 52, 52);
-            NewImage("Khung avatar", frame, S("Velvet/Avatar/AvatarFrame_Default"), 20, 32, 64, 64);
-            var nameText = NewText("Tên", frame, "Người chơi", 92, 36, 140, 28, 19, Color.white);
+            // Bản sửa 02/12 (Docs 87): avatar, khung, tên, "Khách" là CON của thẻ (toạ độ trừ góc thẻ 14, 30) → nhấn chỗ nào
+            // trên thẻ (kể cả ảnh avatar) cả thẻ cùng nhún; trước đây chỉ tấm nền co lại, avatar / chữ đứng yên.
+            // Con không nhận chạm (raycastTarget = false) nên chạm luôn rơi vào nút thẻ.
+            var avatar = NewImage("Avatar", card.transform, S("Common/Avatar/CommonAvatar2"), 12, 8, 52, 52);
+            NewImage("Khung avatar", card.transform, S("Velvet/Avatar/AvatarFrame_Default"), 6, 2, 64, 64);
+            var nameText = NewText("Tên", card.transform, "Người chơi", 78, 6, 140, 28, 19, Color.white);
             nameText.alignment = TextAlignmentOptions.MidlineLeft;
             TextShadow(nameText, "Shadow Purple", ShadowPurple);
-            var guest = NewText("Khách", frame, "Khách", 92, 64, 140, 20, 14, GuestText);
+            var guest = NewText("Khách", card.transform, "Khách", 78, 34, 140, 20, 14, GuestText);
+            CenterPivot(card.rectTransform); // nhún quanh tâm thẻ (con vẫn neo góc trên-trái của thẻ)
             guest.alignment = TextAlignmentOptions.MidlineLeft;
             Localize(guest, "home.guest");
 
