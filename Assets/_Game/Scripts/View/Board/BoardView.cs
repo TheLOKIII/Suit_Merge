@@ -279,6 +279,18 @@ namespace SuitMerge.View.Board
         /// Xem trước hiệu ứng chất khi kéo (bước 1.4): <paramref name="danger"/> = vùng ♠ tô đỏ,
         /// <paramref name="spawn"/> = ô ♣ sẽ sinh lá tô xanh. Gọi với (null, null) để tắt hết.
         /// </summary>
+        private CellView _sigilPreview;
+
+        /// <summary>Bước E4: ô ấn sẽ kích hoạt nếu thả lá (null = tắt).</summary>
+        public void SetSigilPreview(CellPos? cell)
+        {
+            CellView next = cell.HasValue ? GetCell(cell.Value) : null;
+            if (next == _sigilPreview) return;
+            if (_sigilPreview != null) _sigilPreview.SetSigilPreview(false);
+            _sigilPreview = next;
+            if (_sigilPreview != null) _sigilPreview.SetSigilPreview(true);
+        }
+
         public void SetZones(IEnumerable<CellPos> danger, CellPos? spawn)
         {
             foreach (CellView c in _zoned) c.SetZone(CellZone.None);

@@ -181,6 +181,16 @@ namespace SuitMerge.Core.Level
 
         private static void CheckBoardToken(string token, int r, int c, Context ctx)
         {
+            int at = token.IndexOf('@');
+            if (at >= 0) // bước E4: ô ấn
+            {
+                if (!Board.TryParseSigil(token, out string rest, out _) || rest == "#" || rest.Contains("@"))
+                {
+                    ctx.Error($"board ô ({r},{c}): \"{token}\" — ô ấn ghi \"@\" + chất ở cuối, vd \"@S\" (ô trống), \"8C@S\" (lá 8♣ trên ấn ♠)");
+                    return;
+                }
+                token = rest;
+            }
             if (token == "." || token == "#" || Card.TryParse(token, out _) || Board.TryParseStone(token, out _) ||
                 Board.TryParseFaceDown(token, out _) || Board.TryParseIce(token, out _)) return;
             if (token.StartsWith("ICE", System.StringComparison.Ordinal))
@@ -199,7 +209,7 @@ namespace SuitMerge.Core.Level
                 return;
             }
             if (IsBlockerToken(token))
-                ctx.Error($"board ô ({r},{c}): \"{token}\" là chướng ngại chưa có luật (Bom / Ô ấn: các bước E4–E5)");
+                ctx.Error($"board ô ({r},{c}): \"{token}\" là chướng ngại chưa có luật (Bom: bước E5)");
             else
                 ctx.Error($"board ô ({r},{c}): \"{token}\" không hợp lệ — dùng \".\" (trống), \"#\" (khóa) hoặc lá như \"2H\", \"10S\", \"QD\"");
         }
@@ -255,9 +265,9 @@ namespace SuitMerge.Core.Level
                         break;
                     case "SIGIL_TRIGGER":
                         goal.Type = GoalType.SigilTrigger;
-                        ctx.CheckKeys(obj, path, "type", "count");
+                        ctx.CheckKeys(obj, path, "type", "suit", "count");
+                        if (obj.ContainsKey("suit")) goal.Suit = ReadGoalSuit(obj, path, ctx); // bước E4: tuỳ chọn — chỉ đếm ấn chất này
                         goal.Count = ctx.Int(obj, "count", path, required: true, min: 1) ?? 0;
-                        ctx.Warning($"{path}: mục tiêu Ô Ấn chưa chơi được (sẽ có ở M6)");
                         break;
                     case "CLEAR_BLOCKER":
                         goal.Type = GoalType.ClearBlocker;
@@ -738,7 +748,8 @@ namespace SuitMerge.Core.Level
                 case GoalType.Score: return $"Đạt {goal.Score.ToString("N0", CultureInfo.InvariantCulture)} điểm";
                 case GoalType.Ace: return $"Tạo {goal.Count} Ace";
                 case GoalType.SuitTrigger: return $"Kích hoạt {SuitName(goal.Suit)} {goal.Count} lần";
-                case GoalType.SigilTrigger: return $"Kích hoạt {goal.Count} Ô Ấn";
+                case GoalType.SigilTrigger:
+                    return goal.Suit == Suit.None ? $"Kích hoạt {goal.Count} Ô Ấn" : $"Kích hoạt {goal.Count} Ô Ấn {SuitName(goal.Suit)}";
                 case GoalType.ClearBlocker: return $"Phá {goal.Count} {BlockerName(goal.Blocker)}";
                 default: return goal.Type.ToString();
             }

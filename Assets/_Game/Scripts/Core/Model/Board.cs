@@ -98,7 +98,8 @@ namespace SuitMerge.Core.Model
         /// <summary>
         /// Dựng bàn từ token (spec 12.1): "." ô trống, "#" ô không tồn tại, "2H"/"10S"/"QD" lá đặt sẵn.
         /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Bước E2: "FD:7S" = Lá úp 7♠. Bước E3: "ICE1:7D" / "ICE2:9S" = lá băng 1 / 2 lớp.
-        /// Token blocker khác (BOMB, @) có ở các bước E4–E5.
+        /// Bước E4: hậu tố "@S" = ô ấn ♠ ("@S" ô trống có ấn, "8C@S" lá 8♣ trên ấn ♠, ghép được với FD: / ICE).
+        /// Token Bom (BOMB) có ở bước E5.
         /// </summary>
         public static Board FromTokens(string[][] rows)
         {
@@ -113,6 +114,11 @@ namespace SuitMerge.Core.Model
                 {
                     string token = rows[r][c];
                     Cell cell = board._cells[r, c];
+                    if (TryParseSigil(token, out string rest, out Suit sigil)) // bước E4
+                    {
+                        cell.Sigil = sigil;
+                        token = rest;
+                    }
                     if (token == ".") continue;
                     if (token == "#") { cell.Exists = false; continue; }
                     if (Card.TryParse(token, out Card card)) { cell.Card = card; continue; }
@@ -165,6 +171,19 @@ namespace SuitMerge.Core.Model
             return true;
         }
 
+        /// <summary>
+        /// Bước E4: tách hậu tố ô ấn "@X" (X = H/D/C/S). <paramref name="rest"/> = phần trước "@" ("" → "."), vd "8C@S" → "8C".
+        /// </summary>
+        public static bool TryParseSigil(string token, out string rest, out Suit sigil)
+        {
+            rest = token;
+            sigil = Suit.None;
+            if (token == null || token.Length < 2 || token[token.Length - 2] != '@') return false;
+            if (!SuitUtil.TryParseCode(token[token.Length - 1], out sigil) || sigil == Suit.None) return false;
+            rest = token.Length == 2 ? "." : token.Substring(0, token.Length - 2);
+            return true;
+        }
+
         /// <summary>Token của lá (kèm tiền tố vật cản) — dùng cho <see cref="ToText"/>.</summary>
         private static string CardToken(Card card) =>
             card.FaceDown ? FaceDownPrefix + card : card.IceLayers > 0 ? "ICE" + card.IceLayers + ":" + card : card.ToString();
@@ -192,7 +211,8 @@ namespace SuitMerge.Core.Model
                 {
                     Cell cell = _cells[r, c];
                     string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : CardToken(cell.Card);
-                    sb.Append(token.PadRight(4));
+                    if (cell.Exists && cell.Sigil != Suit.None) token = (token == "." ? "" : token) + "@" + cell.Sigil.ToCode(); // bước E4
+                    sb.Append(token.PadRight(Math.Max(4, token.Length + 1))); // token dài (FD:10H@S…) vẫn cách nhau
                 }
                 sb.Append('\n');
             }

@@ -13,6 +13,8 @@ namespace SuitMerge.Core.Rules
     /// thì merge (1 bước chain). ♠ xoá lá úp, cộng điểm theo rank ẩn.
     /// Bước E3: Băng kề cạnh nhóm −1 lớp (1 lần / lá / merge); hết băng → vào cuối hàng đợi như lá vừa lật (spec 8.3).
     /// ♠ xoá cả lá băng.
+    /// Bước E4: Ô ấn (spec 4.8, 3.3 bước 2): nhóm đồng chất (chất đã mở) → hiệu ứng nhóm, ấn giữ; ngược lại neo trên ấn →
+    /// hiệu ứng chất của ấn, ấn tiêu hao. Merge ra Át: bỏ qua hiệu ứng, ấn giữ (bạn chốt 02/12).
     /// </summary>
     public sealed class MergeResolver
     {
@@ -100,9 +102,17 @@ namespace SuitMerge.Core.Rules
                 Suit effect = groupRank == Rank.King
                     ? Suit.None
                     : SuitEffects.DetermineEffectSuit(board, group, state.EnabledSuitEffects);
+                Suit sigil = board[anchor].Sigil;
+                bool useSigil = groupRank != Rank.King && effect == Suit.None && sigil != Suit.None; // bước E4
 
                 events.Add(new MergeStartedEvent(group, anchor, chainStep));
                 if (chainStep >= 2) events.Add(new ChainStepEvent(chainStep));
+                if (useSigil)
+                {
+                    effect = sigil;
+                    board[anchor].Sigil = Suit.None;
+                    events.Add(new SigilConsumedEvent(anchor, sigil));
+                }
 
                 foreach (CellPos p in group)
                     board[p].Card = null;

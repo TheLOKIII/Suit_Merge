@@ -57,6 +57,10 @@ namespace SuitMerge.View.Skins
             CellView.SkinEmpty = skin.Get(GameSkinSlot.CellEmpty);
             CellView.SkinLocked = skin.Get(GameSkinSlot.CellVoid);
             CellView.SkinStones = skin.stones ?? Array.Empty<Sprite>(); // bước E1
+            CellView.SkinSigils = skin.sigils ?? Array.Empty<Sprite>(); // bước E4
+            CellView.SigilGlyphs = skin.sigilGlyphs ?? Array.Empty<Sprite>();
+            CellView.SigilDisc = skin.sigilDisc;
+            CellView.SigilGlow = skin.sigilGlow;
             if (skin.audio != null) AudioService.Theme = skin.audio;
 
             foreach (TextMeshProUGUI t in nextLabels)

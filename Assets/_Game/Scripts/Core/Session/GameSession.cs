@@ -154,6 +154,7 @@ namespace SuitMerge.Core.Session
             Suit effect = Suit.None;
             IReadOnlyList<CellPos> spadeArea = null;
             CellPos? clubSpawn = null;
+            CellPos? sigilCell = null;
             bool inFirstStep = false;
             foreach (GameEvent e in result.Events)
             {
@@ -165,6 +166,7 @@ namespace SuitMerge.Core.Session
                         if (p != first && p != secondCell) firstGroup.Add(p);
                 }
                 else if (!inFirstStep) continue;
+                else if (e is SigilConsumedEvent sigil) sigilCell = sigil.Cell; // bước E4
                 else if (e is DiamondBonusEvent) effect = Suit.Diamond;
                 else if (e is HeartLeapEvent) effect = Suit.Heart;
                 else if (e is ClubSpawnEvent club) { effect = Suit.Club; clubSpawn = club.SpawnCell; }
@@ -172,7 +174,7 @@ namespace SuitMerge.Core.Session
             }
 
             return new PlacementPreview(true, firstGroup, result.MergeCount, result.ScoreGained, result.AcesCreated,
-                effect, spadeArea, clubSpawn);
+                effect, spadeArea, clubSpawn, sigilCell);
         }
 
         /// <summary>Khối đôi không truyền ô ② → ô cạnh ① theo hướng hiện tại; lá đơn giữ nguyên.</summary>

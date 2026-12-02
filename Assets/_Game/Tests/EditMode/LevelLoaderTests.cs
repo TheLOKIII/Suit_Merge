@@ -166,7 +166,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual("Kích hoạt Bích 2 lần", LevelLoader.Describe(g[3]));
             Assert.AreEqual(BlockerType.Stone, g[5].Blocker);
             Assert.AreEqual(new[] { Suit.Diamond, Suit.Club, Suit.Spade }, r.Level.EnabledSuitEffects.ToArray());
-            AssertWarning(r, "Ô Ấn chưa chơi được");
+            Assert.IsFalse(r.Warnings.Any(w => w.Contains("Ô Ấn chưa chơi được")), "Bước E4: Ô Ấn đã chơi được");
             Assert.IsFalse(r.Warnings.Any(w => w.Contains("chướng ngại")), "Bước E1: Phá Đá đã chơi được — không cảnh báo");
         }
 
@@ -267,7 +267,8 @@ namespace SuitMerge.Tests
             AssertError(Load(Level(board: "[['.','.'],['.']]")), "các hàng phải dài bằng nhau");
             Assert.IsTrue(Load(Level(board: "[['.','ST2'],['.','.']]")).Ok, "Bước E1: đá ST1–ST3 hợp lệ");
             AssertError(Load(Level(board: "[['.','ST4'],['.','.']]")), "đá chỉ có HP 1–3");
-            AssertError(Load(Level(board: "[['.','FD:7S'],['ICE1:7D','8C@S']]")), "chướng ngại");
+            Assert.IsTrue(Load(Level(board: "[['.','FD:7S'],['ICE1:7D','8C@S']]")).Ok, "Bước E2–E4: lá úp / băng / ô ấn hợp lệ");
+            AssertError(Load(Level(board: "[['.','BOMB8:7C'],['.','.']]")), "chướng ngại");
             AssertError(Load(Level(board: "[['2H','#'],['#','3S']]")), "không có ô trống");
             AssertError(Load(Level(board: "[]")), "không có hàng nào");
             AssertError(Load(Level(board: "[['.', 2]]")), "phải là chuỗi");
