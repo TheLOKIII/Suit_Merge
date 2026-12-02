@@ -16,8 +16,8 @@
     [".", ".", ".", ".", "."]
   ],
   "deck": {
-    "size": 36,
-    "random": { "rankRange": ["6", "10"], "rankWeights": null, "suitWeights": { "S": 0.3 }, "pairRatio": 0.2, "seed": 37005 }
+    "size": 42,
+    "random": { "rankRange": ["7", "9"], "rankWeights": null, "suitWeights": { "S": 0.3 }, "pairRatio": 0.2, "seed": 37006 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

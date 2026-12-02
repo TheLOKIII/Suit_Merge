@@ -40,10 +40,10 @@ namespace SuitMerge.Tests
             {
                 { 14, (30, 14071, 1, "Buildup", 20, false, 0) },
                 { 15, (28, 15011, 1, "Peak", 40, false, 0) },
-                { 16, (26, 16001, 1, "Onboarding", 20, false, 4) },
-                { 17, (31, 17011, 1, "Relief", 20, false, 6) },
+                { 16, (32, 16003, 1, "Onboarding", 20, false, 4) },
+                { 17, (37, 17012, 1, "Relief", 20, false, 6) },
                 { 18, (30, 18036, 1, "Relief", 20, false, 2) },
-                { 19, (38, 19008, 2, "Buildup", 20, false, 8) },
+                { 19, (44, 19010, 2, "Buildup", 20, false, 8) },
                 { 20, (32, 20011, 1, "Peak", 40, true, 5) },
             };
 
@@ -75,12 +75,12 @@ namespace SuitMerge.Tests
         {
             Assert.AreEqual(Rank.Queen, Load(14).Level.Goals[0].Rank);
             Assert.AreEqual(GoalType.Ace, Load(15).Level.Goals[0].Type);
-            Assert.AreEqual(6, Load(17).Level.Goals[0].Count);
+            Assert.AreEqual(5, Load(17).Level.Goals[0].Count, "E8: Phá 6 → 5 Đá (luật kề ô ra lá mới)");
             Assert.AreEqual(2, Load(18).Level.Goals[0].Count);
             Assert.AreEqual(Rank.Jack, Load(18).Level.Goals[0].Rank);
             LevelData l19 = Load(19).Level;
             Assert.AreEqual(BlockerType.Stone, l19.Goals[0].Blocker);
-            Assert.AreEqual(8, l19.Goals[0].Count);
+            Assert.AreEqual(7, l19.Goals[0].Count, "E8: Phá 8 → 7 Đá");
             Assert.AreEqual(4500, l19.Goals[1].Score, "L19 giữ đúng 4.500 điểm của spec (thêm 6 lá)");
             Assert.AreEqual(GoalType.Ace, Load(20).Level.Goals[0].Type);
         }

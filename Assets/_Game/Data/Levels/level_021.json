@@ -4,7 +4,7 @@
   "type": "Onboarding",
   "difficulty": 2,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "FACE_DOWN", "count": 5 }
+    { "type": "CLEAR_BLOCKER", "blocker": "FACE_DOWN", "count": 4 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER"],
@@ -16,8 +16,8 @@
     [".",     ".", "FD:5S", ".", "."    ]
   ],
   "deck": {
-    "size": 28,
-    "random": { "rankRange": ["4", "7"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 21001 }
+    "size": 34,
+    "random": { "rankRange": ["5", "7"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 21002 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

@@ -4,7 +4,7 @@
   "type": "Buildup",
   "difficulty": 3,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 8 },
+    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 7 },
     { "type": "SCORE", "score": 4500 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
@@ -17,8 +17,8 @@
     ["ST1", ".", ".", ".", "ST1"]
   ],
   "deck": {
-    "size": 38,
-    "random": { "rankRange": ["5", "9"], "rankWeights": null, "suitWeights": { "S": 0.3, "D": 0.3 }, "pairRatio": 0.2, "seed": 19008 }
+    "size": 44,
+    "random": { "rankRange": ["6", "9"], "rankWeights": null, "suitWeights": { "S": 0.3, "D": 0.3 }, "pairRatio": 0.2, "seed": 19010 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

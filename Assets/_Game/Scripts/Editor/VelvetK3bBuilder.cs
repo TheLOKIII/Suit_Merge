@@ -139,6 +139,14 @@ namespace SuitMerge.EditorTools
                 skin.stones = art != null && art.stones != null && art.stones.Length >= 3
                     ? new[] { art.stones[2], art.stones[1], art.stones[0] }
                     : System.Array.Empty<Sprite>();
+                // Bước E8 (02/12): đá vẽ lại 3 theme (Codex Đợt 32) — <Theme>/Blocker/<Theme>StoneV2_HP1..3.png, có thì dùng
+                Sprite[] stoneV2 = Enumerable.Range(1, 3)
+                    .Select(hp => AssetDatabase.LoadAssetAtPath<Sprite>(Img + Themes[t] + "/Blocker/" + Themes[t] + "StoneV2_HP" + hp + ".png")).ToArray();
+                if (stoneV2.All(x => x != null))
+                {
+                    skin.stones = stoneV2;
+                    _log.AppendLine("  + " + Themes[t] + ": ảnh Đá V2 (Đợt 32)");
+                }
                 if (skin.stones.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Đá (Theme.asset stones)");
                 // Bước E2: lưng Lá úp đỏ / đen (Theme.asset backWarm / backCool)
                 if (art != null && art.backWarm != null && art.backCool != null)
@@ -348,6 +356,16 @@ namespace SuitMerge.EditorTools
                 TakeAll(ref fx.debrisStone, debris.debrisStone);
                 TakeAll(ref fx.debrisIce, debris.debrisIce);
                 Take(ref fx.debrisPuff, debris.debrisPuff);
+            }
+            // Bước E8 (02/12): mảnh đá vẽ lại khớp đá mới (Codex Đợt 32) — Velvet/FX/VelvetDebrisStone1..3,
+            // <Theme>/FX/<Theme>DebrisStoneV2_1..3 → thay riêng mảnh ĐÁ (băng / bụi giữ như trên)
+            Sprite[] stoneDebris = Enumerable.Range(1, 3).Select(i => AssetDatabase.LoadAssetAtPath<Sprite>(Img + (t == 0
+                ? "Velvet/FX/VelvetDebrisStone" + i
+                : Themes[t] + "/FX/" + Themes[t] + "DebrisStoneV2_" + i) + ".png")).ToArray();
+            if (stoneDebris.All(x => x != null))
+            {
+                TakeAll(ref fx.debrisStone, stoneDebris);
+                debrisFrom += " · mảnh đá Đợt 32";
             }
             bool hasDebris = fx.debrisStone != null && fx.debrisStone.Length > 0 && fx.debrisIce != null && fx.debrisIce.Length > 0 && fx.debrisPuff != null;
             if (!hasDebris) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh mảnh đá / băng / bụi");

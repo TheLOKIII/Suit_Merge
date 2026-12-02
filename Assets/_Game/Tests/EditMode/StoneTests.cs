@@ -10,7 +10,7 @@ using SuitMerge.Core.Session;
 namespace SuitMerge.Tests
 {
     /// <summary>
-    /// Bước E1 — Đá (spec 8.1): chiếm ô, merge kề cạnh −1 HP (1 lần / viên / merge), ♠ −2 HP (không cộng dồn kề cạnh),
+    /// Bước E1 — Đá (spec 8.1): chiếm ô, merge kề cạnh −1 HP (1 lần / viên / merge; bước E8: "kề" = kề Ô RA LÁ MỚI), ♠ −2 HP (không cộng dồn kề cạnh),
     /// vỡ = ô trống + 50 × HP ban đầu, ♣ không sinh lên đá, Búa phá ngay (tính mục tiêu, không điểm), mục tiêu Phá Đá.
     /// </summary>
     public class StoneTests
@@ -56,19 +56,34 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void AdjacentMerge_HitsStoneOnce_EvenIfManyGroupCellsTouchIt()
+        public void AdjacentMerge_HitsOnlyStonesNextToNewCard()
         {
-            // Nhóm 3 lá 2 ở hàng 1, đá ST3 ở giữa hàng 0 kề 1 lá, ST2 ở (2,1) kề lá giữa + đá ST2 ở (0,0) kề lá trái
+            // Bước E8: lá mới ra ở (1,1) → ST3 (0,1) và ST2 (2,1) kề ô đó bị −1; ST2 (0,0) chỉ kề lá 2H bị hút → KHÔNG trúng
             GameState s = State(@"
                 ST2 ST3 .
                 2H  .   2C
                 .   ST2 .");
             TurnResult r = Place(s, "2D", 1, 1);
             Assert.AreEqual(1, r.MergeCount);
-            Assert.AreEqual(1, At(s, 0, 0).StoneHp);
+            Assert.AreEqual(2, At(s, 0, 0).StoneHp);
             Assert.AreEqual(2, At(s, 0, 1).StoneHp);
             Assert.AreEqual(1, At(s, 2, 1).StoneHp);
-            Assert.AreEqual(3, r.Events.OfType<StoneHitEvent>().Count());
+            Assert.AreEqual(2, r.Events.OfType<StoneHitEvent>().Count());
+            Assert.IsFalse(r.Events.OfType<StoneBrokenEvent>().Any());
+        }
+
+        /// <summary>Bước E8 — đúng ca bạn báo ở L20: lá kề đá bị hút sang ô khác, lá mới ra ở ô không kề đá → đá giữ nguyên.</summary>
+        [Test]
+        public void MergeAwayFromStone_DoesNotHitIt_EvenIfAbsorbedCardTouchedIt()
+        {
+            GameState s = State(@"
+                .  ST1 .
+                .  9H  .
+                9C .   .");
+            TurnResult r = Place(s, "9S", 2, 1); // hút 9H (kề đá) + 9C; lá 10 ra ở (2,1), không kề đá
+            Assert.AreEqual(1, r.MergeCount);
+            Assert.AreEqual(1, At(s, 0, 1).StoneHp);
+            Assert.IsFalse(r.Events.OfType<StoneHitEvent>().Any());
             Assert.IsFalse(r.Events.OfType<StoneBrokenEvent>().Any());
         }
 
@@ -76,15 +91,15 @@ namespace SuitMerge.Tests
         public void StoneBreaks_CellEmpty_ScoresFiftyTimesInitialHp()
         {
             GameState s = State(@"
-                ST1 .  .
-                2H  2C .");
+                .  ST1 .
+                2H .   2C");
             int before = s.Score;
-            TurnResult r = Place(s, "2D", 1, 2);
+            TurnResult r = Place(s, "2D", 1, 1);
             StoneBrokenEvent broken = r.Events.OfType<StoneBrokenEvent>().Single();
-            Assert.AreEqual(new CellPos(0, 0), broken.Cell);
+            Assert.AreEqual(new CellPos(0, 1), broken.Cell);
             Assert.AreEqual(50, broken.Score);
-            Assert.IsFalse(At(s, 0, 0).HasStone);
-            Assert.IsTrue(s.Board.IsPlaceable(new CellPos(0, 0)));
+            Assert.IsFalse(At(s, 0, 1).HasStone);
+            Assert.IsTrue(s.Board.IsPlaceable(new CellPos(0, 1)));
             // điểm merge (10 × 3 × 3 = 90) + đá 50
             Assert.AreEqual(before + 90 + 50, s.Score);
         }
@@ -92,12 +107,13 @@ namespace SuitMerge.Tests
         [Test]
         public void HitStone_KeepsInitialHp_ForBreakScore()
         {
-            GameState s = State("ST2 . .\n2H 2C .\n. . .");
-            Place(s, "2D", 1, 2);                // ST2 → 1
-            Assert.AreEqual(1, At(s, 0, 0).StoneHp);
-            Assert.AreEqual(2, At(s, 0, 0).StoneInitialHp);
+            GameState s = State(". ST2 .\n2H . 2C\n. . .");
+            Place(s, "2D", 1, 1);                // ST2 → 1 (lá mới ra ở (1,1) kề đá)
+            Assert.AreEqual(1, At(s, 0, 1).StoneHp);
+            Assert.AreEqual(2, At(s, 0, 1).StoneInitialHp);
             s.Board[1, 0].Card = Card.Parse("4H");
-            s.Board[1, 2].Card = Card.Parse("4C"); // lá 3 vừa tạo ở (1,2) → thay để ghép 4 kề đá lần nữa
+            s.Board[1, 2].Card = Card.Parse("4C");
+            s.Board[1, 1].Card = null;           // bỏ lá 3 vừa tạo để ghép 4 ở cùng ô kề đá lần nữa
             TurnResult r = Place(s, "4D", 1, 1);
             Assert.AreEqual(100, r.Events.OfType<StoneBrokenEvent>().Single().Score); // 50 × HP ban đầu 2
         }
@@ -150,10 +166,11 @@ namespace SuitMerge.Tests
         [Test]
         public void AceMerge_AlsoHitsAdjacentStone()
         {
+            // Bước E8: lá Át biến mất ngay nhưng ô vừa ra Át (1,1) vẫn tính kề đá (0,1)
             GameState s = State(@"
-                ST1 .  .
-                KH  KC .");
-            TurnResult r = Place(s, "KD", 1, 2);
+                .  ST1 .
+                KH .   KC");
+            TurnResult r = Place(s, "KD", 1, 1);
             Assert.AreEqual(1, r.AcesCreated);
             Assert.AreEqual(1, r.Events.OfType<StoneBrokenEvent>().Count());
         }
@@ -191,8 +208,8 @@ namespace SuitMerge.Tests
         [Test]
         public void Goal_ClearStone_CountsBrokenStones()
         {
-            GameSession s = LevelWithStones("ST1 . .\n2H 2C .\n. . .", 2, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
+            GameSession s = LevelWithStones(". ST1 .\n2H . 2C\n. . .", 2, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
             Assert.AreEqual(1, s.Goals[0].Current);
             Assert.AreEqual(GameStatus.Playing, s.Status);
         }
@@ -224,11 +241,11 @@ namespace SuitMerge.Tests
         [Test]
         public void Undo_RestoresStone()
         {
-            GameSession s = LevelWithStones("ST1 . .\n2H 2C .\n. . .", 3, "2D", "5S", "6S", "7S");
-            s.PlaceCard(new CellPos(1, 2));
-            Assert.IsFalse(s.Board[0, 0].HasStone);
+            GameSession s = LevelWithStones(". ST1 .\n2H . 2C\n. . .", 3, "2D", "5S", "6S", "7S");
+            s.PlaceCard(new CellPos(1, 1));
+            Assert.IsFalse(s.Board[0, 1].HasStone);
             Assert.IsNotNull(s.UseUndo());
-            Assert.AreEqual(1, s.Board[0, 0].StoneHp);
+            Assert.AreEqual(1, s.Board[0, 1].StoneHp);
             Assert.AreEqual(0, s.Goals[0].Current);
         }
 

@@ -150,8 +150,9 @@ namespace SuitMerge.Core.Rules
                     queue.AddFirst(anchor);
                 }
 
-                bonus += HitAdjacentStones(board, group, hitBySpade, events); // spec 3.3 bước 7
-                ReleaseAdjacent(board, group, queue, events);                   // bước E2 lật lá úp, E3 nứt / tan băng
+                // Bước E8 (02/12, bạn chốt): chỉ Ô RA LÁ MỚI (neo) kề vật cản mới tính — kể cả khi ra Át (ô neo vẫn tính)
+                bonus += HitAdjacentStones(board, anchor, hitBySpade, events); // spec 3.3 bước 7
+                ReleaseAdjacent(board, anchor, queue, events);                  // bước E2 lật lá úp, E3 nứt / tan băng
 
                 int oldScore = state.Score;
                 state.Score += gained + bonus;
@@ -234,30 +235,28 @@ namespace SuitMerge.Core.Rules
         }
 
         /// <summary>
-        /// Spec 8 — "merge kề cạnh": đá kề 4 hướng với ít nhất 1 ô của nhóm (kể cả neo) −1 HP; mỗi viên 1 lần mỗi merge,
-        /// bỏ qua viên ♠ vừa trúng. Thứ tự row-major. Trả điểm đá vỡ.
+        /// "Merge kề cạnh" (bước E8, 02/12 — thay luật cũ "bất kỳ ô nào của nhóm"): đá kề 4 hướng với Ô RA LÁ MỚI (neo)
+        /// −1 HP; mỗi viên 1 lần mỗi bước merge, bỏ qua viên ♠ vừa trúng. Thứ tự row-major. Trả điểm đá vỡ.
         /// </summary>
-        private int HitAdjacentStones(Board board, List<CellPos> group, HashSet<CellPos> hitBySpade, List<GameEvent> events)
+        private int HitAdjacentStones(Board board, CellPos anchor, HashSet<CellPos> hitBySpade, List<GameEvent> events)
         {
             var stones = new SortedSet<CellPos>();
-            foreach (CellPos p in group)
-                foreach (CellPos n in p.Neighbors4())
-                    if (board.InBounds(n) && board[n].HasStone && !hitBySpade.Contains(n)) stones.Add(n);
+            foreach (CellPos n in anchor.Neighbors4())
+                if (board.InBounds(n) && board[n].HasStone && !hitBySpade.Contains(n)) stones.Add(n);
             int bonus = 0;
             foreach (CellPos s in stones) bonus += DamageStone(board, s, 1, false, events);
             return bonus;
         }
 
         /// <summary>
-        /// Lá kề 4 hướng với ít nhất 1 ô của nhóm (mỗi lá 1 lần / merge), xét theo row-major (spec 3.1):
+        /// Lá kề 4 hướng với Ô RA LÁ MỚI (neo — bước E8, 02/12), mỗi lá 1 lần / bước merge, xét theo row-major (spec 3.1):
         /// E2 Lá úp → lật; E3 Băng → −1 lớp, hết băng thì tan. Ô vừa lật / tan vào cuối hàng đợi.
         /// </summary>
-        private static void ReleaseAdjacent(Board board, List<CellPos> group, LinkedList<CellPos> queue, List<GameEvent> events)
+        private static void ReleaseAdjacent(Board board, CellPos anchor, LinkedList<CellPos> queue, List<GameEvent> events)
         {
             var cells = new SortedSet<CellPos>();
-            foreach (CellPos p in group)
-                foreach (CellPos n in p.Neighbors4())
-                    if (board.InBounds(n) && board.GetCard(n) is Card c && (c.FaceDown || c.IceLayers > 0)) cells.Add(n);
+            foreach (CellPos n in anchor.Neighbors4())
+                if (board.InBounds(n) && board.GetCard(n) is Card c && (c.FaceDown || c.IceLayers > 0)) cells.Add(n);
             foreach (CellPos f in cells)
             {
                 Card card = board.GetCard(f);

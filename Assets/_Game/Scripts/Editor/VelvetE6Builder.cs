@@ -95,7 +95,7 @@ namespace SuitMerge.EditorTools
             tagText.fontSizeMin = 10f;
             tagText.fontSizeMax = 15f;
 
-            var desc = Line(panel, "Mô tả", "Ghép ngay cạnh đá → đá mất 1 máu", 48, 303.8f, 334, 32, 20, Color.white);
+            var desc = Line(panel, "Mô tả", "Ghép ra lá mới ngay cạnh đá → đá mất 1 máu", 48, 303.8f, 334, 32, 20, Color.white);
             desc.enableAutoSizing = true;
             desc.fontSizeMin = 15f;
             desc.fontSizeMax = 20f;

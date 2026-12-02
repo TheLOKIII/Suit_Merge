@@ -4,7 +4,7 @@
   "type": "Onboarding",
   "difficulty": 2,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 4 }
+    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 3 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP"],
@@ -16,8 +16,8 @@
     [".",   ".",   "ST1", ".",   "."  ]
   ],
   "deck": {
-    "size": 26,
-    "random": { "rankRange": ["3", "6"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 16001 }
+    "size": 32,
+    "random": { "rankRange": ["4", "6"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 16003 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }
