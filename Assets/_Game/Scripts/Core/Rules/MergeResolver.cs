@@ -9,6 +9,8 @@ namespace SuitMerge.Core.Rules
     /// Bước RESOLVE của một lượt (spec 3.1 bước 4 + 3.3).
     /// Có: merge, chain, điểm, Ace, hiệu ứng 4 chất (1.4), Joker (D1: rank nhóm do GroupFinder chọn, chất trung tính).
     /// Bước E1: tác động lên Đá (spec 3.3 bước 7, 8.1) — merge kề cạnh −1 HP, ♠ −2 HP, mỗi viên tối đa 1 lần mỗi merge.
+    /// Bước E2: Lá úp kề cạnh nhóm được lật (spec 8.2) → vào CUỐI hàng đợi theo row-major (spec 3.1) → lật xong có nhóm ≥ 3
+    /// thì merge (1 bước chain). ♠ xoá lá úp, cộng điểm theo rank ẩn.
     /// </summary>
     public sealed class MergeResolver
     {
@@ -133,6 +135,7 @@ namespace SuitMerge.Core.Rules
                 }
 
                 bonus += HitAdjacentStones(board, group, hitBySpade, events); // spec 3.3 bước 7
+                FlipAdjacentFaceDown(board, group, queue, events);              // bước E2
 
                 int oldScore = state.Score;
                 state.Score += gained + bonus;
@@ -224,6 +227,24 @@ namespace SuitMerge.Core.Rules
             int bonus = 0;
             foreach (CellPos s in stones) bonus += DamageStone(board, s, 1, false, events);
             return bonus;
+        }
+
+        /// <summary>
+        /// Bước E2 — spec 8.2: Lá úp kề 4 hướng với ít nhất 1 ô của nhóm được lật; ô vừa lật vào cuối hàng đợi (row-major).
+        /// </summary>
+        private static void FlipAdjacentFaceDown(Board board, List<CellPos> group, LinkedList<CellPos> queue, List<GameEvent> events)
+        {
+            var flips = new SortedSet<CellPos>();
+            foreach (CellPos p in group)
+                foreach (CellPos n in p.Neighbors4())
+                    if (board.InBounds(n) && board.GetCard(n) is Card c && c.FaceDown) flips.Add(n);
+            foreach (CellPos f in flips)
+            {
+                Card card = board.GetCard(f);
+                card.FaceDown = false;
+                events.Add(new CardFlippedEvent(f, card.Clone(), false));
+                queue.AddLast(f);
+            }
         }
 
         /// <summary>Trừ <paramref name="damage"/> HP đá ở <paramref name="p"/>; vỡ → ô trống + điểm (spec 8.1). Trả điểm.</summary>

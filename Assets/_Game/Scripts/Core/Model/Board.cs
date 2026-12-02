@@ -97,7 +97,7 @@ namespace SuitMerge.Core.Model
 
         /// <summary>
         /// Dựng bàn từ token (spec 12.1): "." ô trống, "#" ô không tồn tại, "2H"/"10S"/"QD" lá đặt sẵn.
-        /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Token blocker khác (FD, ICE, BOMB, @) có ở các bước E2–E5.
+        /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Bước E2: "FD:7S" = Lá úp 7♠. Token blocker khác (ICE, BOMB, @) có ở các bước E3–E5.
         /// </summary>
         public static Board FromTokens(string[][] rows)
         {
@@ -116,6 +116,7 @@ namespace SuitMerge.Core.Model
                     if (token == "#") { cell.Exists = false; continue; }
                     if (Card.TryParse(token, out Card card)) { cell.Card = card; continue; }
                     if (TryParseStone(token, out int hp)) { cell.StoneHp = cell.StoneInitialHp = hp; continue; }
+                    if (TryParseFaceDown(token, out Card fd)) { cell.Card = fd; continue; }
                     throw new FormatException($"Token chưa hỗ trợ tại ({r},{c}): '{token}'");
                 }
             }
@@ -132,6 +133,19 @@ namespace SuitMerge.Core.Model
             if (token == null || token.Length != 3 || !token.StartsWith("ST", StringComparison.Ordinal)) return false;
             hp = token[2] - '0';
             return hp >= 1 && hp <= MaxStoneHp;
+        }
+
+        /// <summary>Tiền tố token Lá úp (spec 12: "FD:7S").</summary>
+        public const string FaceDownPrefix = "FD:";
+
+        /// <summary>Bước E2: "FD:7S" → Lá úp 7♠ (rank / chất thật, đang úp).</summary>
+        public static bool TryParseFaceDown(string token, out Card card)
+        {
+            card = null;
+            if (token == null || !token.StartsWith(FaceDownPrefix, StringComparison.Ordinal)) return false;
+            if (!Card.TryParse(token.Substring(FaceDownPrefix.Length), out card)) return false;
+            card.FaceDown = true;
+            return true;
         }
 
         /// <summary>Dựng bàn từ chuỗi nhiều dòng, token cách nhau bởi khoảng trắng. Dòng trống bị bỏ qua.</summary>
@@ -156,7 +170,7 @@ namespace SuitMerge.Core.Model
                 for (int c = 0; c < Cols; c++)
                 {
                     Cell cell = _cells[r, c];
-                    string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : cell.Card.ToString();
+                    string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : (cell.Card.FaceDown ? FaceDownPrefix : "") + cell.Card;
                     sb.Append(token.PadRight(4));
                 }
                 sb.Append('\n');

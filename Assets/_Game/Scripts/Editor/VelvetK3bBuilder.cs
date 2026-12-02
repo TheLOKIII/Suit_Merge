@@ -130,6 +130,14 @@ namespace SuitMerge.EditorTools
                     ? new[] { art.stones[2], art.stones[1], art.stones[0] }
                     : System.Array.Empty<Sprite>();
                 if (skin.stones.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Đá (Theme.asset stones)");
+                // Bước E2: lưng Lá úp đỏ / đen (Theme.asset backWarm / backCool)
+                if (art != null && art.backWarm != null && art.backCool != null)
+                {
+                    cards.backWarm = art.backWarm;
+                    cards.backCool = art.backCool;
+                    EditorUtility.SetDirty(cards);
+                }
+                else _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh lưng Lá úp (Theme.asset backWarm / backCool)");
                 skin.nextLabelColor = NextLabel[t];
                 skin.backgroundTextColor = BackgroundText[t];
                 skin.backgroundTextShadow = TextShadowOn[t];

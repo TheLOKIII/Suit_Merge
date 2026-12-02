@@ -928,11 +928,15 @@ namespace SuitMerge.App
             else if (used is JokerEvent joker)
                 yield return eventPlayer.PlayJoker(joker);
             else if (used is HammerEvent hammer)
+            {
                 yield return eventPlayer.PlayHammer(hammer);
+                // Bước E2: Búa lật Lá úp → lật + merge nối tiếp (nếu có) + mục tiêu, phát như 1 lượt
+                if (hammer.FollowUp.Count > 0) yield return eventPlayer.Play(hammer.FollowUp, SaveData.EndlessBest);
+            }
             _turnRoutine = null;
             if (used is JokerEvent) BeginJokerNag();
             RefreshAll();
-            if (used is HammerEvent h && h.Won) // bước E1: Búa phá viên đá cuối của mục tiêu → thắng
+            if (used is HammerEvent h && h.Won) // bước E1 / E2: Búa phá viên đá / lật lá úp cuối của mục tiêu → thắng
             {
                 handView.Interactable = false;
                 yield return new WaitForSeconds(eventPlayer.GameOverDelay);

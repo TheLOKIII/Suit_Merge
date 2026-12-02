@@ -41,6 +41,15 @@ namespace SuitMerge.View.Cards
         [Tooltip("Mặt lá Joker (cả lá, không chất / hạng). D4: cả 3 theme tạm dùng icon Joker Velvet.")]
         public Sprite jokerFace;
 
+        [Header("Lá úp (bước E2)")]
+        [Tooltip("Lưng lá úp chất đỏ (♥ ♦) — ảnh Theme.asset backWarm.")]
+        public Sprite backWarm;
+        [Tooltip("Lưng lá úp chất đen (♣ ♠) — ảnh Theme.asset backCool.")]
+        public Sprite backCool;
+
+        /// <summary>Bước E2: lưng lá úp theo màu chất (spec 8.2: đỏ = ♥ ♦, đen = ♣ ♠).</summary>
+        public Sprite GetBack(Suit suit) => suit == Suit.Heart || suit == Suit.Diamond ? backWarm : backCool;
+
         [Header("Bố cục Velvet (bước B1)")]
         [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayoutV4). Tắt = bố cục cũ.")]
         public bool v4Layout;

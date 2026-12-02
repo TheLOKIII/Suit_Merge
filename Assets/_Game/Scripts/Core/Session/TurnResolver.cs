@@ -141,6 +141,17 @@ namespace SuitMerge.Core.Session
         }
 
         /// <summary>
+        /// Bước E2: resolve merge/chain bắt đầu từ ô <paramref name="pos"/> mà KHÔNG đặt lá (Búa vừa lật Lá úp).
+        /// Không tăng lượt. Event nối vào <paramref name="events"/>.
+        /// </summary>
+        public TurnResult ResolveFrom(GameState state, CellPos pos, List<GameEvent> events)
+        {
+            if (state == null) throw new ArgumentNullException(nameof(state));
+            MergeResolver.Result result = _mergeResolver.Resolve(state, pos, events);
+            return TurnResult.Success(events, result);
+        }
+
+        /// <summary>
         /// Đặt <paramref name="card"/> vào ô <paramref name="pos"/> rồi resolve merge/chain.
         /// Ô không hợp lệ → từ chối, state giữ nguyên.
         /// </summary>

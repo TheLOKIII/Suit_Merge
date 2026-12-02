@@ -45,6 +45,7 @@ namespace SuitMerge.View.Cards
             _card = card;
             gameObject.SetActive(card != null);
             if (card == null) return;
+            ShowBack(null); // hiện lại nội dung mặt lá trước khi vẽ (lá vừa lật / ô dùng lại)
 
             suitIcon.sprite = Theme.GetSuitSprite(card.Suit);
             suitIcon.enabled = suitIcon.sprite != null;
@@ -59,7 +60,54 @@ namespace SuitMerge.View.Cards
                 face.sprite = jokerArt ? Theme.jokerFace : Theme.cardFace;
                 face.preserveAspect = jokerArt;
             }
+            if (card.FaceDown)
+            {
+                Sprite back = Theme != null ? Theme.GetBack(card.Suit) : null;
+                if (back != null) ShowBack(back);
+                else rankText.text = "?"; // theme thiếu ảnh lưng: không lộ hạng
+            }
             ApplyLayout();
+        }
+
+        // ---------- Bước E2: Lá úp — ảnh lưng phủ cả lá, ẩn mặt / chất / hạng / hình chìm (bóng đổ giữ nguyên) ----------
+        private const float BackBottomBleed = 0.05f;
+        private Image _back;
+        private readonly System.Collections.Generic.List<GameObject> _hiddenByBack = new System.Collections.Generic.List<GameObject>();
+
+        /// <summary>Đang hiện lưng lá (lá úp).</summary>
+        public bool ShowingBack => _back != null && _back.gameObject.activeSelf;
+
+        /// <summary>Hiện lưng <paramref name="sprite"/>; null = bỏ lưng, hiện lại mặt lá.</summary>
+        private void ShowBack(Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                if (_back != null) _back.gameObject.SetActive(false);
+                foreach (GameObject go in _hiddenByBack)
+                    if (go != null) go.SetActive(true);
+                _hiddenByBack.Clear();
+                return;
+            }
+            if (_back == null)
+            {
+                var go = new GameObject("Back", typeof(RectTransform)) { layer = gameObject.layer };
+                go.transform.SetParent(transform, false);
+                _back = go.AddComponent<Image>();
+                _back.raycastTarget = false;
+                _back.preserveAspect = true;
+                // Ảnh lưng có lề trong suốt + đáy dày → khung cao hơn lá 5% về phía dưới, mép trên trùng lá (mô phỏng 02/12)
+                SetAnchors(_back.rectTransform, 0f, -BackBottomBleed, 1f, 1f);
+            }
+            _back.sprite = sprite;
+            _back.transform.SetAsLastSibling();
+            _back.gameObject.SetActive(true);
+            foreach (Transform child in transform)
+            {
+                if (child == _back.transform || (shadow != null && child == shadow.transform)) continue;
+                if (!child.gameObject.activeSelf) continue;
+                child.gameObject.SetActive(false);
+                _hiddenByBack.Add(child.gameObject);
+            }
         }
 
         /// <summary>Bước B1: theme Velvet vẽ lá theo bố cục Figma v4.</summary>
