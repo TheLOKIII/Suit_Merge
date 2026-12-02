@@ -39,6 +39,8 @@ namespace SuitMerge.View.Skins
         public CardTheme cards;
         [Tooltip("Nhạc + 36 âm của theme — dùng ở MỌI màn (Home, màn chơi).")]
         public SfxTheme audio;
+        [Tooltip("Bước E1: ảnh Đá theo HP — phần tử 0 = HP1, 1 = HP2, 2 = HP3.")]
+        public Sprite[] stones = Array.Empty<Sprite>();
 
         [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
         public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);

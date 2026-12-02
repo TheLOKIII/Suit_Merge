@@ -32,6 +32,15 @@ namespace SuitMerge.App
         public IReadOnlyList<int> Ids => _levels.Select(l => l.Id).ToList();
         public bool HasNext(int index) => index + 1 < _levels.Count;
 
+        /// <summary>Bước E: thêm 1 level thử (chưa có trong danh sách chính) vào CUỐI danh sách; trả vị trí. Đã có id đó → vị trí cũ.</summary>
+        public int AddExtra(LevelData level)
+        {
+            int i = IndexOf(level.Id);
+            if (i >= 0) return i;
+            _levels.Add(level);
+            return _levels.Count - 1;
+        }
+
         /// <summary>Bước K1: vị trí của level có id <paramref name="id"/>; -1 nếu không có.</summary>
         public int IndexOf(int id) => _levels.FindIndex(l => l.Id == id);
 

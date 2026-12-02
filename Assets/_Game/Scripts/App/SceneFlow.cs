@@ -41,6 +41,7 @@ namespace SuitMerge.App
             Mode = LaunchMode.Level;
             LevelId = levelId;
             TrialTheme = null;
+            DevLevel = null;
             Load(GameScene);
         }
 
@@ -49,10 +50,30 @@ namespace SuitMerge.App
             Mode = LaunchMode.Endless;
             LevelId = 0;
             TrialTheme = null;
+            DevLevel = null;
             Load(GameScene);
         }
 
-        public static void GoHome() => Load(HomeScene);
+        public static void GoHome()
+        {
+            DevLevel = null;
+            Load(HomeScene);
+        }
+
+        /// <summary>
+        /// Bước E: level thử vật cản (menu Suit Merge › Vật cản (thử)) — chưa nằm trong danh sách level chính (bước F),
+        /// không ghi tiến trình, không cộng coin. null = không phải màn thử.
+        /// </summary>
+        public static SuitMerge.Core.Level.LevelData DevLevel { get; private set; }
+
+        public static void PlayDevLevel(SuitMerge.Core.Level.LevelData level)
+        {
+            Mode = LaunchMode.Level;
+            LevelId = level.Id;
+            TrialTheme = null;
+            DevLevel = level;
+            Load(GameScene);
+        }
 
         // ------------------------------------------------------------------ Bước K3b: chơi thử theme
 

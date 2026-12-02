@@ -1,0 +1,43 @@
+using System.IO;
+using SuitMerge.App;
+using SuitMerge.Core.Level;
+using UnityEditor;
+using UnityEngine;
+
+namespace SuitMerge.EditorTools
+{
+    /// <summary>
+    /// Bước E (vật cản): mở thẳng level giới thiệu vật cản lúc đang Play — các level này nằm ở Data/Levels/VatCan/,
+    /// CHƯA vào danh sách level chính (tiến trình vẫn dừng ở L13 tới bước F). Màn thử không ghi tiến trình, không cộng coin.
+    /// Búa mở ở L18: muốn thử Búa đập đá ở L16 → menu Suit Merge › Booster (thử) › mở sớm cả 4 booster.
+    /// </summary>
+    public static class BlockerDevMenu
+    {
+        private const string Root = "Suit Merge/Vật cản (thử)/";
+        private const string Folder = "Assets/_Game/Data/Levels/VatCan/";
+
+        [MenuItem(Root + "Mở L16 · Phá Đá", priority = 1)]
+        private static void L16() => Open(16);
+
+        [MenuItem(Root + "Mở L16 · Phá Đá", true)]
+        private static bool CanOpen() => EditorApplication.isPlaying;
+
+        private static void Open(int id)
+        {
+            string path = $"{Folder}level_{id:000}.json";
+            if (!File.Exists(path))
+            {
+                EditorUtility.DisplayDialog("Vật cản (thử)", "Không thấy " + path, "OK");
+                return;
+            }
+            LevelLoadResult r = LevelLoader.Load(File.ReadAllText(path), Path.GetFileNameWithoutExtension(path));
+            if (!r.Ok)
+            {
+                Debug.LogError($"[Suit Merge] {path} lỗi:\n  • " + string.Join("\n  • ", r.Errors));
+                return;
+            }
+            Debug.Log($"[Suit Merge] (Thử vật cản) mở L{id} — {LevelLoader.Summary(r.Level)} · không ghi tiến trình, không cộng coin");
+            SceneFlow.PlayDevLevel(r.Level);
+        }
+    }
+}
