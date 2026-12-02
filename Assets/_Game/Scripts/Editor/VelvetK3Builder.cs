@@ -248,7 +248,15 @@ namespace SuitMerge.EditorTools
             CoinCounter counter = VelvetK2Builder.ScreenHeader(page, "Thanh trên · Bộ sưu tập", "BỘ SƯU TẬP", "nav.collection", out Button plus);
 
             // "Đã có" nằm bên trái, dưới dải tiêu đề, không chạm ví treo (x 312…488, y 92…148)
-            var owned = CardText(page, "Đã có", "Đã có 1/3 theme", 28, 124, 270, 22, 18, OwnedText, TextAlignmentOptions.MidlineLeft);
+            // Bản sửa 02/12 (Docs 87): chữ 18 nằm thẳng trên nền trang bị chìm (nhất là Thủy Mặc nền kem) → đặt trong ô ví sạch
+            // CurrencyPillV2 (theo theme qua AppSkin, không vệt mờ) + dấu ✓, chữ 21 trắng có viền / bóng tối.
+            NewImage("Nền Đã có", page, S("Velvet/Currency/CurrencyPillV2"), 22, 104, 250, 50, sliced: true);
+            NewImage("Dấu Đã có", page, S("Velvet/Tutorial/TutorialCheckMark"), 30, 111, 36, 36);
+            var owned = CardText(page, "Đã có", "Đã có 1/3 theme", 72, 104, 192, 50, 21, Color.white, TextAlignmentOptions.MidlineLeft);
+            owned.enableAutoSizing = true;
+            owned.fontSizeMin = 15f;
+            owned.fontSizeMax = 21f;
+            TextShadow(owned, "Shadow Purple", ShadowPurple);
 
             var preview = NewImage("Ảnh lớn", page, S("Common/Theme/CommonThemePreview_Velvet"), 100, 185, 300, 540);
             preview.preserveAspect = false;
