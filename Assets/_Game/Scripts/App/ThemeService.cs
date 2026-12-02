@@ -21,6 +21,7 @@ namespace SuitMerge.App
                 AudioService.Theme = skin.audio;
                 AudioService.PlayMusic();
             }
+            AppSkinSwap.Apply(skin); // bước H: đổi ảnh toàn app ngay khi bấm DÙNG THEME
             AudioService.Play(SfxId.ThemeEquip);
             Debug.Log($"[Suit Merge] Dùng theme {SaveData.EquippedTheme}");
         }
