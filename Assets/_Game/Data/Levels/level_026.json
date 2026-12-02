@@ -7,7 +7,7 @@
     { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 5 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
   "board": [
     [".", ".",       ".",       ".",       "."],
     [".", "ICE1:4H", ".",       "ICE1:6C", "."],
