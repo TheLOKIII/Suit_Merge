@@ -97,7 +97,7 @@ namespace SuitMerge.Core.Model
 
         /// <summary>
         /// Dựng bàn từ token (spec 12.1): "." ô trống, "#" ô không tồn tại, "2H"/"10S"/"QD" lá đặt sẵn.
-        /// Token blocker (ST, FD, ICE, BOMB, @) sẽ hỗ trợ ở M6.
+        /// Bước E1: "ST1".."ST3" = Đá HP 1–3. Token blocker khác (FD, ICE, BOMB, @) có ở các bước E2–E5.
         /// </summary>
         public static Board FromTokens(string[][] rows)
         {
@@ -115,10 +115,23 @@ namespace SuitMerge.Core.Model
                     if (token == ".") continue;
                     if (token == "#") { cell.Exists = false; continue; }
                     if (Card.TryParse(token, out Card card)) { cell.Card = card; continue; }
+                    if (TryParseStone(token, out int hp)) { cell.StoneHp = cell.StoneInitialHp = hp; continue; }
                     throw new FormatException($"Token chưa hỗ trợ tại ({r},{c}): '{token}'");
                 }
             }
             return board;
+        }
+
+        /// <summary>Đá HP tối đa (spec 8.1).</summary>
+        public const int MaxStoneHp = 3;
+
+        /// <summary>"ST1".."ST3" → HP.</summary>
+        public static bool TryParseStone(string token, out int hp)
+        {
+            hp = 0;
+            if (token == null || token.Length != 3 || !token.StartsWith("ST", StringComparison.Ordinal)) return false;
+            hp = token[2] - '0';
+            return hp >= 1 && hp <= MaxStoneHp;
         }
 
         /// <summary>Dựng bàn từ chuỗi nhiều dòng, token cách nhau bởi khoảng trắng. Dòng trống bị bỏ qua.</summary>
@@ -143,7 +156,7 @@ namespace SuitMerge.Core.Model
                 for (int c = 0; c < Cols; c++)
                 {
                     Cell cell = _cells[r, c];
-                    string token = !cell.Exists ? "#" : cell.Card == null ? "." : cell.Card.ToString();
+                    string token = !cell.Exists ? "#" : cell.HasStone ? "ST" + cell.StoneHp : cell.Card == null ? "." : cell.Card.ToString();
                     sb.Append(token.PadRight(4));
                 }
                 sb.Append('\n');

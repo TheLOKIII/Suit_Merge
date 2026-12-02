@@ -16,6 +16,8 @@ namespace SuitMerge.Core.Config
         public int heartOverflowPerRank = 500;
         public int spadeClearPerRankValue = 10;
         public int stoneBreakPerHp = 50;
+        /// <summary>Bước E1 — ♠ trúng đá: −HP (spec 8.1: −2).</summary>
+        public int spadeStoneDamage = 2;
 
         // Luật có thể đổi (spec mục 14)
         public bool clubSpawnJoinsChain = true;   // #3

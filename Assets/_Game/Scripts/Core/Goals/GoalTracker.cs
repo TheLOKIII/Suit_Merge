@@ -44,8 +44,39 @@ namespace SuitMerge.Core.Goals
                     case GoalType.SuitTrigger:
                         g.Current += turn.SuitActivations(g.Goal.Suit);
                         break;
-                    // SIGIL_TRIGGER, CLEAR_BLOCKER: M6
+                    case GoalType.ClearBlocker:
+                        g.Current += CountCleared(g.Goal.Blocker, turnEvents); // bước E1: Phá Đá
+                        break;
+                    // SIGIL_TRIGGER, Lá úp / Băng / Bom: các bước E2–E5
                 }
+                if (g.Current != before)
+                    changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));
+            }
+            return changes;
+        }
+
+        /// <summary>Bước E1: số vật cản loại <paramref name="blocker"/> bị phá trong các event (Đá: StoneBrokenEvent).</summary>
+        public static int CountCleared(BlockerType blocker, IReadOnlyList<GameEvent> events)
+        {
+            int count = 0;
+            foreach (GameEvent e in events)
+                if (blocker == BlockerType.Stone && e is StoneBrokenEvent) count++;
+            return count;
+        }
+
+        /// <summary>
+        /// Bước E1 — Búa phá vật cản: cộng mục tiêu ClearBlocker (không phải lượt, không cộng điểm). Trả event mục tiêu đổi.
+        /// </summary>
+        public static List<GoalProgressEvent> ApplyBooster(IList<GoalProgress> goals, IReadOnlyList<GameEvent> events)
+        {
+            var changes = new List<GoalProgressEvent>();
+            if (goals == null) return changes;
+            for (int i = 0; i < goals.Count; i++)
+            {
+                GoalProgress g = goals[i];
+                if (g.Goal.Type != GoalType.ClearBlocker) continue;
+                int before = g.Current;
+                g.Current += CountCleared(g.Goal.Blocker, events);
                 if (g.Current != before)
                     changes.Add(new GoalProgressEvent(i, before, g.Current, g.Target, before < g.Target && g.IsDone));
             }
