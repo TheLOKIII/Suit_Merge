@@ -41,6 +41,17 @@ namespace SuitMerge.View.Board
         /// <summary>Bước K3b: ảnh ô trống / ô khoá của theme màn chơi (null = dùng ảnh gán sẵn trong prefab).</summary>
         public static Sprite SkinEmpty { get; set; }
         public static Sprite SkinLocked { get; set; }
+        /// <summary>Bước E1: ảnh Đá theo HP của theme màn chơi (chỉ số 0 = HP1, 1 = HP2, 2 = HP3). Rỗng = không vẽ đá.</summary>
+        public static Sprite[] SkinStones { get; set; } = System.Array.Empty<Sprite>();
+
+        /// <summary>Ảnh đá HP <paramref name="hp"/> (1–3) của theme đang dùng; null nếu chưa có.</summary>
+        public static Sprite StoneSprite(int hp)
+        {
+            if (SkinStones == null || SkinStones.Length == 0 || hp <= 0) return null;
+            return SkinStones[Mathf.Clamp(hp, 1, SkinStones.Length) - 1];
+        }
+
+        private Image _stone;
         [SerializeField] private CardView cardView;
 
         // Bước 1.4 — lớp phủ vùng hiệu ứng chất (nằm TRÊN lá để thấy được cả khi ô có lá)
@@ -88,7 +99,32 @@ namespace SuitMerge.View.Board
             // 27/11 (Trọng): ô không đặt được thì không vẽ gì — bàn chỉ hiện ô chơi được.
             background.enabled = !locked;
             ShowCard(locked ? null : cell.Card);
+            ShowStone(locked ? 0 : cell.StoneHp);
         }
+
+        /// <summary>Bước E1: hiện đá HP <paramref name="hp"/> (0 = ẩn) — nằm trên nền ô, dưới lá.</summary>
+        public void ShowStone(int hp)
+        {
+            Sprite sprite = StoneSprite(hp);
+            if (sprite == null)
+            {
+                if (_stone != null) _stone.gameObject.SetActive(false);
+                return;
+            }
+            if (_stone == null)
+            {
+                _stone = CreateOverlay("Stone", sprite, Color.white, 1f);
+                _stone.preserveAspect = true;
+                _stone.transform.SetSiblingIndex(background.transform.GetSiblingIndex() + 1);
+            }
+            _stone.sprite = sprite;
+            _stone.color = Color.white;
+            _stone.rectTransform.localScale = Vector3.one;
+            _stone.gameObject.SetActive(true);
+        }
+
+        /// <summary>Ảnh đá đang hiện (cho hiệu ứng rung / vỡ); null nếu ô không có đá.</summary>
+        public RectTransform StoneRect => _stone != null && _stone.gameObject.activeSelf ? _stone.rectTransform : null;
 
         /// <summary>Hiện lá (null = ẩn) mà không cần dữ liệu Core — dùng khi phát animation.</summary>
         public void ShowCard(Card card)

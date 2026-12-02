@@ -56,6 +56,7 @@ namespace SuitMerge.View.Skins
             CardTheme.Active = skin.cards;
             CellView.SkinEmpty = skin.Get(GameSkinSlot.CellEmpty);
             CellView.SkinLocked = skin.Get(GameSkinSlot.CellVoid);
+            CellView.SkinStones = skin.stones ?? Array.Empty<Sprite>(); // bước E1
             if (skin.audio != null) AudioService.Theme = skin.audio;
 
             foreach (TextMeshProUGUI t in nextLabels)

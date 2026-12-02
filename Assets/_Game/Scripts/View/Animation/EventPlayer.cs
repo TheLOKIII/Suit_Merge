@@ -201,6 +201,8 @@ namespace SuitMerge.View.Animation
         private bool _turnDiamond;
         private Card _lastMergeCard;
         private int _goalFlights;
+        /// <summary>Bước E1: ô đá vỡ trong lượt (nguồn bay về mục tiêu Phá Đá).</summary>
+        private readonly List<CellPos> _turnStones = new List<CellPos>();
 
         // Animation phần 4 — màn vào level: mọi thứ tính theo 1 mốc thời gian t → bỏ qua = nhảy thẳng tới cuối
         private bool _introRunning, _skipIntro;
@@ -283,6 +285,7 @@ namespace SuitMerge.View.Animation
             _turnCreated.Clear();
             _turnSuits.Clear();
             _turnAces.Clear();
+            _turnStones.Clear();
             _turnDiamond = false;
             bool won = false;
 
@@ -346,6 +349,17 @@ namespace SuitMerge.View.Animation
                     case AceCreatedEvent ace:
                         _turnAces.Add(ace.Cell);
                         yield return PlayAce(ace);
+                        break;
+
+                    case StoneHitEvent stoneHit: // bước E1
+                        StartCoroutine(PlayStoneHit(stoneHit));
+                        yield return Tween.Delay(Scaled(0.06f));
+                        break;
+
+                    case StoneBrokenEvent stoneBroken: // bước E1
+                        _turnStones.Add(stoneBroken.Cell);
+                        StartCoroutine(PlayStoneBroken(stoneBroken));
+                        yield return Tween.Delay(Scaled(0.1f));
                         break;
 
                     case ScoreChangedEvent score:
@@ -854,6 +868,20 @@ namespace SuitMerge.View.Animation
 
             AudioService.Play(SfxId.BoosterHammerHit, vary: false);
             Haptics.Pulse();
+            if (cell != null && hammer.StoneHp > 0) // bước E1: Búa phá đá (không điểm, tính mục tiêu)
+            {
+                _turnStones.Clear();
+                _turnStones.Add(hammer.Cell);
+                yield return PlayStoneBroken(new StoneBrokenEvent(hammer.Cell, hammer.StoneHp, hammer.StoneHp, 0, false));
+                foreach (GoalProgressEvent g in hammer.GoalChanges)
+                    if (levelHud != null) StartCoroutine(PlayGoal(g, hammer.Cell));
+                if (hammer.Won)
+                {
+                    while (_goalFlights > 0) yield return null;
+                    yield return Tween.Delay(Scaled(0.3f));
+                }
+                else yield return Tween.Delay(Scaled(0.2f));
+            }
             if (cell != null && hammer.Card != null)
             {
                 CardView flyer = SpawnCard(hammer.Card, cell.CenterWorld, CellSize(hammer.Cell), false);
@@ -864,6 +892,63 @@ namespace SuitMerge.View.Animation
                 yield return FlyAway(flyer, Quaternion.Euler(0f, 0f, Random.Range(-35f, 35f)) * Vector3.up, Scaled(spadeBlastDuration));
             }
             IsPlaying = false;
+        }
+
+        // ------------------------------------------------------------------ Bước E1: Đá
+
+        private static readonly Color StoneTextColor = new Color32(0xE6, 0xDD, 0xF2, 0xFF);
+
+        /// <summary>Đá bị trúng (chưa vỡ): rung ngang + nảy, đổi sang ảnh HP mới, vài mảnh vụn rơi, âm StoneHit.</summary>
+        private IEnumerator PlayStoneHit(StoneHitEvent e)
+        {
+            CellView cell = boardView.GetCell(e.Cell);
+            if (cell == null) yield break;
+            AudioService.Play(SfxId.StoneHit);
+            cell.ShowStone(e.HpAfter);
+            StoneDebris(cell, e.BySpade ? 5 : 3, 0.7f);
+            RectTransform rt = cell.StoneRect;
+            if (rt == null) yield break;
+            Vector2 home = rt.anchoredPosition;
+            float amp = boardView.CellSize * 0.06f;
+            yield return Tween.Run(Scaled(0.22f), k =>
+            {
+                if (rt == null) return;
+                rt.anchoredPosition = home + new Vector2(Mathf.Sin(k * 40f) * amp * (1f - k), 0f);
+                rt.localScale = Vector3.one * (k < 0.3f ? Mathf.Lerp(1f, 0.9f, k / 0.3f) : Mathf.Lerp(0.9f, 1f, (k - 0.3f) / 0.7f));
+            });
+            if (rt != null) { rt.anchoredPosition = home; rt.localScale = Vector3.one; }
+        }
+
+        /// <summary>Đá vỡ: phồng nhẹ rồi tan thành mảnh vụn bay toé, ô trống, âm StoneBreak, chữ +điểm (nếu có).</summary>
+        private IEnumerator PlayStoneBroken(StoneBrokenEvent e)
+        {
+            CellView cell = boardView.GetCell(e.Cell);
+            if (cell == null) yield break;
+            AudioService.Play(SfxId.StoneBreak);
+            RectTransform rt = cell.StoneRect;
+            if (rt != null)
+                yield return Tween.Run(Scaled(0.08f), k => { if (rt != null) rt.localScale = Vector3.one * Mathf.Lerp(1f, 1.12f, k); });
+            cell.ShowStone(0);
+            StoneDebris(cell, 9, 1f);
+            if (screenShake) Shaker.Shake(shakeLight, Scaled(shakeDuration));
+            if (e.Score > 0)
+                StartCoroutine(FloatText("+" + e.Score, cell.CenterWorld, scoreTextSize * 0.8f, StoneTextColor,
+                    Scaled(scoreTextDuration), 1.2f, 0f));
+        }
+
+        /// <summary>Mảnh đá vụn (ảnh FxTheme.debrisStone, xoay ngẫu nhiên) toé ra từ ô.</summary>
+        private void StoneDebris(CellView cell, int count, float power)
+        {
+            if (fxTheme == null || fxTheme.debrisStone == null || fxTheme.debrisStone.Length == 0) return;
+            float size = boardView.CellSize;
+            for (int i = 0; i < fxTheme.debrisStone.Length; i++)
+            {
+                Sprite s = fxTheme.debrisStone[i];
+                if (s == null) continue;
+                int n = Mathf.Max(1, count / fxTheme.debrisStone.Length + (i < count % fxTheme.debrisStone.Length ? 1 : 0));
+                Fx.Burst(s, cell.CenterWorld, Color.white,
+                    Spray(n, size * 0.12f, size * 0.24f, 120f * power, 300f * power, 520f, 0.55f, 90f, 160f, 540f));
+            }
         }
 
         /// <summary>Bước D4 — Joker: lá trên tay lật (thu hẹp) → mặt Joker lật ra + lấp lánh vàng.</summary>
@@ -1321,6 +1406,9 @@ namespace SuitMerge.View.Animation
                     break;
                 case GoalType.Score:
                     if (!_turnDiamond && _turnCreated.Count > 0) cells.Add((lastAnchor, null, spark, GoldColor));
+                    break;
+                case GoalType.ClearBlocker when goal.Blocker == BlockerType.Stone: // bước E1: mảnh đá bay về ô mục tiêu
+                    for (int i = _turnStones.Count - 1; i >= 0; i--) cells.Add((_turnStones[i], null, CellView.StoneSprite(1), Color.white));
                     break;
             }
             if (cells.Count == 0) return;

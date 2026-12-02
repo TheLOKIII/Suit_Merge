@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using SuitMerge.App;
 using SuitMerge.View.Animation;
+using SuitMerge.View.ArtV4;
 using SuitMerge.View.Board;
 using SuitMerge.View.Cards;
 using SuitMerge.View.Hud;
@@ -123,6 +124,12 @@ namespace SuitMerge.EditorTools
                 skin.sprites = GameSkin.FileNames.Select(f => Sp(t, f)).ToArray();
                 skin.cards = cards;
                 skin.audio = Load<SfxTheme>(DataDir + Themes[t] + "/Audio.asset");
+                // Bước E1: ảnh Đá HP1..HP3 (Theme.asset lưu HP3, HP2, HP1)
+                var art = AssetDatabase.LoadAssetAtPath<ArtV4ThemeData>(DataDir + Themes[t] + "/Theme.asset");
+                skin.stones = art != null && art.stones != null && art.stones.Length >= 3
+                    ? new[] { art.stones[2], art.stones[1], art.stones[0] }
+                    : System.Array.Empty<Sprite>();
+                if (skin.stones.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Đá (Theme.asset stones)");
                 skin.nextLabelColor = NextLabel[t];
                 skin.backgroundTextColor = BackgroundText[t];
                 skin.backgroundTextShadow = TextShadowOn[t];

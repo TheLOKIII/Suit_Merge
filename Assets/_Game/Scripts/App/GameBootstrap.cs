@@ -115,6 +115,8 @@ namespace SuitMerge.App
 
         public GameSession Session => _session;
         private bool IsLevel => _levelIndex >= 0;
+        /// <summary>Bước E: đang chơi màn thử vật cản (menu) — không ghi tiến trình, không cộng coin.</summary>
+        private bool IsDevLevel => IsLevel && SceneFlow.DevLevel != null && CurrentLevel.Id == SceneFlow.DevLevel.Id;
         /// <summary>Bước K3b: ván Vô tận chơi thử theme chưa mua.</summary>
         private static bool IsTrial => SceneFlow.TrialTheme != null;
         private LevelData CurrentLevel => IsLevel ? _levels[_levelIndex] : null;
@@ -265,7 +267,7 @@ namespace SuitMerge.App
                 return;
             }
             int id = SceneFlow.LevelId > 0 ? SceneFlow.LevelId : ProgressRules.CurrentLevelId(_levels.Ids, SaveData.HighestLevelCleared);
-            int index = _levels.IndexOf(id);
+            int index = SceneFlow.DevLevel != null ? _levels.AddExtra(SceneFlow.DevLevel) : _levels.IndexOf(id); // bước E: màn thử vật cản
             StartLevel(index >= 0 ? index : 0, retry: false);
         }
 
@@ -832,10 +834,13 @@ namespace SuitMerge.App
             LevelData level = CurrentLevel;
             if (_session.Status == GameStatus.Won)
             {
-                // Bước K1: lưu tiến độ (mở level kế) + cộng coin thưởng
-                int coins = ProgressRules.RewardCoins(level.Reward);
-                SaveData.HighestLevelCleared = ProgressRules.AfterWin(SaveData.HighestLevelCleared, level.Id);
-                SaveData.AddCoins(coins);
+                // Bước K1: lưu tiến độ (mở level kế) + cộng coin thưởng. Bước E: màn thử vật cản thì không.
+                int coins = IsDevLevel ? 0 : ProgressRules.RewardCoins(level.Reward);
+                if (!IsDevLevel)
+                {
+                    SaveData.HighestLevelCleared = ProgressRules.AfterWin(SaveData.HighestLevelCleared, level.Id);
+                    SaveData.AddCoins(coins);
+                }
                 hudView.SetCoins(SaveData.Coins);
                 Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}, +{coins} coin (tổng {SaveData.Coins})");
                 levelCompletePopup.Show(level.Id, _session.Score, coins);
@@ -927,6 +932,14 @@ namespace SuitMerge.App
             _turnRoutine = null;
             if (used is JokerEvent) BeginJokerNag();
             RefreshAll();
+            if (used is HammerEvent h && h.Won) // bước E1: Búa phá viên đá cuối của mục tiêu → thắng
+            {
+                handView.Interactable = false;
+                yield return new WaitForSeconds(eventPlayer.GameOverDelay);
+                yield return eventPlayer.PlayWin();
+                AfterTurnEnded();
+                yield break;
+            }
             handView.Interactable = _session.Status == GameStatus.Playing && !_boosterModal;
             UpdateHint();
         }
