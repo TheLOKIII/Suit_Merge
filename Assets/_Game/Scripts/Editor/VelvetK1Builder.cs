@@ -230,7 +230,8 @@ namespace SuitMerge.EditorTools
             shopPage.gameObject.SetActive(false);
             collectionPage.gameObject.SetActive(false);
 
-            DevLevelPicker dev = BuildDevPicker(frame, canvas);
+            // Bước Cheat (02/12, Docs 88): bỏ nút "CHỌN LEVEL (THỬ)" (bạn chốt) — thay bằng nút ActiveCheat ẩn + popup cheat
+            var cheat = VelvetCheatBuilder.BuildInto(frame, canvas, _log);
 
             // Popup (trên mọi thứ)
             PreLevelPopup pre = BuildPreLevel(canvas);
@@ -245,7 +246,10 @@ namespace SuitMerge.EditorTools
             SetRef(controller, "preLevelPopup", pre);
             SetRef(controller, "profilePopup", profile);
             SetRef(controller, "settingsPopup", settings);
-            SetRef(controller, "devLevelPicker", dev);
+            SetRef(controller, "devLevelPicker", null);
+            SetRef(controller, "cheatButton", cheat.button);
+            SetRef(controller, "cheatCodePopup", cheat.code);
+            SetRef(controller, "cheatPopup", cheat.cheat);
 
             EditorSceneManager.SaveScene(scene, HomePath);
             _log.AppendLine("  + " + HomePath + " (Figma 02 Home + 04 Trước màn + 70 Hồ sơ + 05/71 Cài đặt + chọn level thử)");
@@ -354,36 +358,6 @@ namespace SuitMerge.EditorTools
             SetArray(nav, "activeLooks", active);
             SetArray(nav, "idleLooks", idle);
             return nav;
-        }
-
-        /// <summary>Công cụ thử chọn level (chỉ Editor): nút nhỏ dưới góc trái + bảng lưới số level.</summary>
-        private static DevLevelPicker BuildDevPicker(RectTransform frame, RectTransform canvas)
-        {
-            var open = Btn(frame, ButtonKind.Secondary, 14, 884, 150, 40, "dev.levels", "CHỌN LEVEL (THỬ)");
-            SmallButtonLabel(open.GetComponentInChildren<TextMeshProUGUI>(), 13f);
-
-            var root = Root(canvas, "DevLevelPicker (chỉ Editor)");
-            var panel = Panel(root, 420f, 540f, Mood.Neutral, "dev.levels", "CHỌN LEVEL (THỬ)");
-            var close = VelvetB4Builder.CloseButton(panel, 386, -10);
-            var grid = Place(NewUI("Lưới", panel), 35, 100, 360, 280);
-            var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(60f, 60f);
-            layout.spacing = new Vector2(15f, 15f);
-            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 5;
-            layout.childAlignment = TextAnchor.UpperCenter;
-            var template = Btn(grid, ButtonKind.Secondary, 0, 0, 60, 60, null, "1");
-            template.name = "Nút level (mẫu)";
-            SmallButtonLabel(template.GetComponentInChildren<TextMeshProUGUI>(), 22f);
-
-            var picker = frame.gameObject.AddComponent<DevLevelPicker>();
-            SetRef(picker, "openButton", open);
-            SetRef(picker, "panel", root.gameObject);
-            SetRef(picker, "grid", grid);
-            SetRef(picker, "template", template);
-            SetRef(picker, "closeButton", close);
-            root.gameObject.SetActive(false);
-            return picker;
         }
 
         // ------------------------------------------------------------------ Popup Trước màn (Figma 04)

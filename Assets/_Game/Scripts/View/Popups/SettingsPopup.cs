@@ -44,16 +44,22 @@ namespace SuitMerge.View.Popups
 
         public event Action Closed;
 
+        /// <summary>Bước Cheat (Docs 88): vừa làm đúng thao tác ẩn — 3 vòng Âm thanh → Nhạc nền → Rung trong 15 giây.</summary>
+        public event Action CheatGestureDone;
+
+        private readonly Core.Rules.CheatGesture _cheat = new Core.Rules.CheatGesture();
+
         private void Awake()
         {
             if (vietnameseButton != null) vietnameseButton.onClick.AddListener(() => Pick(StringTable.Vietnamese));
             if (englishButton != null) englishButton.onClick.AddListener(() => Pick(StringTable.English));
-            if (sfxToggle != null) sfxToggle.Toggled += AudioService.SetSfxOn;
-            if (musicToggle != null) musicToggle.Toggled += AudioService.SetMusicOn;
+            if (sfxToggle != null) sfxToggle.Toggled += on => { AudioService.SetSfxOn(on); CheatTap(Core.Rules.CheatSwitch.Sound); };
+            if (musicToggle != null) musicToggle.Toggled += on => { AudioService.SetMusicOn(on); CheatTap(Core.Rules.CheatSwitch.Music); };
             if (vibrateToggle != null) vibrateToggle.Toggled += on =>
             {
                 Haptics.SetOn(on);
                 if (on) Haptics.Pulse(); // rung thử 1 lần khi bật
+                CheatTap(Core.Rules.CheatSwitch.Vibrate);
             };
             if (fxToggle != null) fxToggle.Toggled += on => FxSettings.SetReduced(!on);
             // Bản sửa B4: Cài đặt không có hàng Hiệu ứng → luôn đầy đủ (máy đã lưu "giảm bớt" từ trước cũng trả về)
@@ -88,8 +94,14 @@ namespace SuitMerge.View.Popups
 
         public void Show()
         {
+            _cheat.Reset();
             Refresh();
             Open();
+        }
+
+        private void CheatTap(Core.Rules.CheatSwitch which)
+        {
+            if (_cheat.Press(which, Time.unscaledTimeAsDouble)) CheatGestureDone?.Invoke();
         }
 
         private void Pick(string language)
