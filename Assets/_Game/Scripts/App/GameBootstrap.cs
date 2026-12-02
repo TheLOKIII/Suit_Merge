@@ -59,6 +59,8 @@ namespace SuitMerge.App
         [SerializeField] private LevelCompletePopup levelCompletePopup;
         [SerializeField] private LevelFailPopup levelFailPopup;
         [SerializeField] private UnlockPopup unlockPopup;
+        [Tooltip("Bước E6 — Figma 41–45: giới thiệu vật cản lần đầu gặp.")]
+        [SerializeField] private BlockerGuidePopup blockerGuidePopup;
         [SerializeField] private SettingsPopup settingsPopup;
         [Tooltip("Bước B2 (Figma 20): hỏi \"RỜI VÁN?\" khi bấm VỀ HOME trong Tạm dừng. Bỏ trống = về luôn như trước.")]
         [SerializeField] private LeaveConfirmPopup leavePopup;
@@ -105,6 +107,7 @@ namespace SuitMerge.App
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
         private bool _pairUnlockPending; // bước C3: level đầu tiên có Khối đôi → MỞ KHÓA sau các chất
+        private readonly Queue<BlockerKind> _blockerGuides = new Queue<BlockerKind>(); // bước E6
         private readonly Queue<BoosterType> _boosterUnlocks = new Queue<BoosterType>(); // bước D3: MỞ KHÓA booster sau cùng
         private bool _boosterModal;              // bước D2: đang mở popup booster (26 / 27 / 29)
         private bool _hammerMode;                // bước D4: đang chọn mục tiêu Búa
@@ -177,6 +180,7 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked += OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed += ShowNextUnlock;
+            if (blockerGuidePopup != null) blockerGuidePopup.Closed += OnBlockerGuideClosed;
             if (tutorialOverlay != null) tutorialOverlay.Continued += OnTutorialContinue;
             if (revivePopup != null)
             {
@@ -243,6 +247,7 @@ namespace SuitMerge.App
                 levelNoSpacePopup.GiveUpClicked -= OnHome;
             }
             if (unlockPopup != null) unlockPopup.Closed -= ShowNextUnlock;
+            if (blockerGuidePopup != null) blockerGuidePopup.Closed -= OnBlockerGuideClosed;
             if (tutorialOverlay != null) tutorialOverlay.Continued -= OnTutorialContinue;
             if (revivePopup != null)
             {
@@ -397,6 +402,9 @@ namespace SuitMerge.App
 
             _unlockQueue.Clear();
             _pairUnlockPending = !retry && _levels.NewPairs(index);
+            _blockerGuides.Clear();
+            foreach (BlockerKind k in LevelBlockers.KindsOn(_session.Board)) // bước E6: lần đầu gặp vật cản (cờ lưu)
+                if (!SaveData.BlockerGuideSeen(k)) _blockerGuides.Enqueue(k);
             _boosterUnlocks.Clear();
             if (boosters != null) // bước D3: chỉ 1 lần duy nhất (cờ lưu) → không phụ thuộc chơi lại
                 foreach (BoosterType b in boosters.PendingUnlocks(level.Id)) _boosterUnlocks.Enqueue(b);
@@ -419,6 +427,13 @@ namespace SuitMerge.App
                 unlockPopup.ShowPair(id);
                 return;
             }
+            if (blockerGuidePopup != null && _blockerGuides.Count > 0) // bước E6 (Figma 41–45)
+            {
+                handView.Interactable = false;
+                ClearDragFeedback();
+                blockerGuidePopup.Show(_blockerGuides.Dequeue());
+                return;
+            }
             if (boosters != null && _boosterUnlocks.Count > 0) // bước D3 (Figma 28)
             {
                 handView.Interactable = false;
@@ -426,6 +441,14 @@ namespace SuitMerge.App
                 boosters.ShowUnlock(_boosterUnlocks.Dequeue(), id);
                 return;
             }
+        }
+
+        /// <summary>Bước E6: đóng popup giới thiệu vật cản → lưu cờ đã xem → popup kế (nếu còn) / mở tay.</summary>
+        private void OnBlockerGuideClosed(BlockerKind kind)
+        {
+            SaveData.SetBlockerGuideSeen(kind, true);
+            handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null;
+            ShowNextUnlock();
         }
 
         /// <summary>Bước D3: đóng popup MỞ KHÓA booster → popup kế (nếu còn) / mở tay.</summary>
@@ -1272,6 +1295,7 @@ namespace SuitMerge.App
             if (levelCompletePopup != null) levelCompletePopup.HideImmediate();
             if (levelFailPopup != null) levelFailPopup.HideImmediate();
             if (unlockPopup != null) unlockPopup.HideImmediate();
+            if (blockerGuidePopup != null) blockerGuidePopup.HideImmediate();
             if (settingsPopup != null) settingsPopup.HideImmediate();
             if (pairNoSpacePopup != null) pairNoSpacePopup.HideImmediate();
             if (leavePopup != null) leavePopup.HideImmediate();
