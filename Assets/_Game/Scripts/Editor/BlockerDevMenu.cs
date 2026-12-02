@@ -38,6 +38,13 @@ namespace SuitMerge.EditorTools
         [MenuItem(Root + "Mở L21 · Lật Lá úp", true)]
         private static bool CanOpen() => EditorApplication.isPlaying;
 
+        [MenuItem(Root + "Xem lại giới thiệu vật cản (xoá cờ đã xem)", priority = 20)]
+        private static void ResetGuides()
+        {
+            foreach (BlockerKind k in (BlockerKind[])System.Enum.GetValues(typeof(BlockerKind))) SaveData.SetBlockerGuideSeen(k, false);
+            Debug.Log("[Suit Merge] (Thử vật cản) đã xoá cờ giới thiệu 5 vật cản — vào lại L16 / L21 / L26 / L31 / L41 để xem popup.");
+        }
+
         private static void Open(int id)
         {
             string path = $"{Folder}level_{id:000}.json";

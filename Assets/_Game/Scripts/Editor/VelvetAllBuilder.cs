@@ -33,6 +33,7 @@ namespace SuitMerge.EditorTools
                 ("D2 · Thanh booster", VelvetD2Builder.Apply),
                 ("D3 · Mở khoá + hướng dẫn booster", VelvetD3Builder.Apply),
                 ("D4 · Búa + Joker", VelvetD4Builder.Apply),
+                ("E6 · Giới thiệu vật cản", VelvetE6Builder.Apply),
                 ("Âm thanh v2", VelvetAudioBuilder.Apply),
                 ("Cân độ to (bước A)", () => { if (!AudioBalanceMenu.Balance(false)) VelvetPopupKit.LastFailed = true; }),
                 ("R · Bố cục co giãn (vùng an toàn + ghim theo vùng)", VelvetResponsiveBuilder.Apply),

@@ -138,6 +138,19 @@ namespace SuitMerge.App
             PlayerPrefs.Save();
         }
 
+        // ------------------------------------------------------------------ Bước E6: giới thiệu vật cản (Figma 41–45)
+
+        private static string BlockerGuideKey(Core.Level.BlockerKind kind) => "blocker.guide_seen." + kind.ToString().ToLowerInvariant();
+
+        /// <summary>Đã xem popup giới thiệu vật cản này (chỉ hiện 1 lần — bạn chốt 02/12).</summary>
+        public static bool BlockerGuideSeen(Core.Level.BlockerKind kind) => PlayerPrefs.GetInt(BlockerGuideKey(kind), 0) == 1;
+
+        public static void SetBlockerGuideSeen(Core.Level.BlockerKind kind, bool seen)
+        {
+            PlayerPrefs.SetInt(BlockerGuideKey(kind), seen ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
         /// <summary>Đã xem popup hướng dẫn (Figma 37–40) của booster này — lần đầu bấm ô mới hiện.</summary>
         public static bool BoosterGuideSeen(BoosterType type) => PlayerPrefs.GetInt(GuideSeenKey(type), 0) == 1;
 
