@@ -44,13 +44,20 @@ MonoBehaviour:
   boosterDenied: {fileID: 8300000, guid: c0b33511999e453ebb1b8777812683a4, type: 3}
   stoneHit: {fileID: 8300000, guid: 4a5fe3d544694ff29b89cf37d552297e, type: 3}
   stoneBreak: {fileID: 8300000, guid: 50cae75cd4eb485ab0ba60906b8e782a, type: 3}
+  cardFlip: {fileID: 0}
+  iceCrack: {fileID: 0}
+  iceBreak: {fileID: 0}
+  bombTick: {fileID: 0}
+  bombDefuse: {fileID: 0}
+  bombExplode: {fileID: 0}
+  sigilTrigger: {fileID: 0}
   coinGain: {fileID: 8300000, guid: bbe65728043548339ff27ba706c95d0d, type: 3}
   purchase: {fileID: 8300000, guid: 31c9b4193f634833b2fd1210ef51d9cd, type: 3}
   themeEquip: {fileID: 8300000, guid: 72cb7fa94015493ab978a0527888e618, type: 3}
   chestOpen: {fileID: 8300000, guid: 8ec0f0d5196949a3ae30ebb7e8ecaf1c, type: 3}
   music: {fileID: 8300000, guid: 814dd52ed85446bbaa8607bf7321e3bb, type: 3}
   sfxVolume: 0.45
-  musicVolume: 0.36
+  musicVolume: 0.255
   duckDb: -10
   gains:
   - id: 0
@@ -88,11 +95,11 @@ MonoBehaviour:
   - id: 16
     gainDb: 0.2
   - id: 17
-    gainDb: -0
-  - id: 18
     gainDb: 0.1
+  - id: 18
+    gainDb: 0.3
   - id: 19
-    gainDb: 0.2
+    gainDb: 0.1
   - id: 20
     gainDb: -0
   - id: 21

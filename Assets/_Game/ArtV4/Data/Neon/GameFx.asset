@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db224a2e33717449a7de549dc052501, type: 3}
+  m_Name: GameFx
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Animation.FxTheme
+  ring: {fileID: 21300000, guid: 8f5eeb75e23d84a429173bd36f96d0df, type: 3}
+  glow: {fileID: 21300000, guid: a0a3bc30e29e09448b29ba3d67690937, type: 3}
+  spark: {fileID: 21300000, guid: 0f4a7f0902fa73d4690ffd45cb716634, type: 3}
+  flash: {fileID: 21300000, guid: ef120b52e22748ddac2346f1c2335877, type: 3}
+  rays: {fileID: 21300000, guid: d7fde6f822c491b4a819f52aaf538c87, type: 3}
+  edgeGlow: {fileID: 21300000, guid: db1edc67921c4c21a9b7ff6e9c95e079, type: 3}
+  overlayValid: {fileID: 21300000, guid: cc95c491941777845b6489a88bd508c1, type: 3}
+  overlayMerge: {fileID: 21300000, guid: eeee13432c45ecb40bd9ff17a798b0b4, type: 3}
+  overlaySpade: {fileID: 21300000, guid: fdac07c0a1bc0b4418bd7af6ad2b9134, type: 3}
+  overlayClub: {fileID: 21300000, guid: 863744be0663cde42b5ca8ac5e30a614, type: 3}
+  overlayHint: {fileID: 21300000, guid: 13d9ae407851af942bd6b34afd44f4e0, type: 3}
+  overlayInvalid: {fileID: 21300000, guid: 2a26cbca57014aa44ae40ec22c3dc044, type: 3}
+  badgeDiamond: {fileID: 21300000, guid: 0292363c1fe64d6bbb4e9b889937f146, type: 3}
+  badgeHeart: {fileID: 21300000, guid: aff07478ebcc451497e2a6d16398e494, type: 3}
+  badgeClub: {fileID: 21300000, guid: 0bd8ee606b594a51bc898cbe9ea335b7, type: 3}
+  badgeSpade: {fileID: 21300000, guid: 06fa4303c41848c28fa3ef45e5dc27c1, type: 3}
+  handPairH: {fileID: 21300000, guid: c5de052e489b4b0cb3f9b591886cc6f8, type: 3}
+  handPairV: {fileID: 21300000, guid: 0186a6c7f9ca4d079441c6eef10806d6, type: 3}
+  rotateArrow: {fileID: 21300000, guid: 98151f167a064c29af74c68d961ecb04, type: 3}
+  confetti:
+  - {fileID: 21300000, guid: 8260b192e24f4199b8803613faa786c1, type: 3}
+  - {fileID: 21300000, guid: 3713f850ed30434184aac29fef7ccc6f, type: 3}
+  - {fileID: 21300000, guid: f2ecc5bfa30d4d56a698e57e14eaa29f, type: 3}
+  aceBanner: {fileID: 21300000, guid: 3bade7d1e6b5402d9b0eabef969af509, type: 3}
+  debrisStone:
+  - {fileID: 21300000, guid: 8d1087d2e5ff4ef3b87f32640063368f, type: 3}
+  - {fileID: 21300000, guid: 7dba718e35d64cb6a399b0f2201990b6, type: 3}
+  - {fileID: 21300000, guid: 4efdf75193904b579fd4e113e423b0f2, type: 3}
+  debrisIce:
+  - {fileID: 21300000, guid: 4e1f0668c6fa45ce8252291051b93c3b, type: 3}
+  - {fileID: 21300000, guid: 2b9cce98c83940a1839c7e9b44be3280, type: 3}
+  - {fileID: 21300000, guid: bb258055dbb04800bef64b98fa4bcbb7, type: 3}
+  debrisPuff: {fileID: 21300000, guid: 4a1660beccaa4b9f9a13fc6f8c87a9a5, type: 3}
+  diamondColor: {r: 0.9647059, g: 0.83137256, b: 0.46666667, a: 1}
+  heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}
+  clubColor: {r: 0.30980393, g: 0.6392157, b: 0.96862745, a: 1}
+  spadeColor: {r: 0.84705883, g: 0.28235295, b: 0.24705882, a: 1}
+  stamp: {fileID: 0}
+  diamond: {fileID: 0}
+  heartStep: {fileID: 0}
+  club: {fileID: 0}
+  spade: {fileID: 0}
+  volume: 0.8

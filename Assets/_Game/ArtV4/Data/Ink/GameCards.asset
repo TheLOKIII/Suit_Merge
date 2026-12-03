@@ -28,7 +28,16 @@ MonoBehaviour:
   ornA: {fileID: 0}
   tierWatermark: {r: 0.65, g: 0.48, b: 0.18, a: 0.16}
   jokerFace: {fileID: 21300000, guid: 0fde1bfc118249c69bfd23d8add4bdc0, type: 3}
+  backWarm: {fileID: 21300000, guid: 599b2c4188d288b4888193ac764238e7, type: 3}
+  backCool: {fileID: 21300000, guid: e0706448a6e99fa4cacbb601e52f4e67, type: 3}
+  ice1: {fileID: 21300000, guid: 6c32da66d868da04099a243174da5d53, type: 3}
+  ice2: {fileID: 21300000, guid: 453f44b808a9e4146a16b236e577446a, type: 3}
+  bombNormal: {fileID: 21300000, guid: 9c345786f6c82364a8a119527062041f, type: 3}
+  bombDanger: {fileID: 21300000, guid: a0ea0a23810e75b448ac0ac4052f5677, type: 3}
+  bombRect: {x: 0, y: -0.05, z: 1, w: 1}
+  bombTextBox: {x: 0.56, y: 0.69, z: 0.93, w: 0.96}
+  bombTextColor: {r: 1, g: 0.96862745, b: 0.9098039, a: 1}
   v4Layout: 1
-  font: {fileID: 11400000, guid: 27f645931c8b3f6468704f5b7c18bfc8, type: 2}
+  font: {fileID: 11400000, guid: 62667ba80df88e24bacb95097f68160c, type: 2}
   redRankColor: {r: 0.7411765, g: 0.16078432, b: 0.14117648, a: 1}
   blackRankColor: {r: 0.14117648, g: 0.13725491, b: 0.14901961, a: 1}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89e6a039f45fa19479c1a97805363ce9, type: 3}
+  m_Name: GameUI
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Popups.UiTheme
+  font: {fileID: 11400000, guid: 08961471f48ae034390bc40357c236a8, type: 2}
+  cardPrefab: {fileID: 2248357269061557776, guid: 0bf20d88e01d3b244b3498dcc4ef9134, type: 3}
+  cardBlank: {fileID: 21300000, guid: 09054070a466afb40b174854b4388239, type: 3}
+  rankFont: {fileID: 11400000, guid: 27f645931c8b3f6468704f5b7c18bfc8, type: 2}
+  goalScore: {fileID: 21300000, guid: ead0fc0eb608451bbf211a60afd211c9, type: 3}
+  goalCheck: {fileID: 21300000, guid: 44e613c61ad545db92e3031df5238d08, type: 3}
+  goalDiamond: {fileID: 21300000, guid: 9ea949b158b24b748d2147aa5f3587a3, type: 3}
+  goalClub: {fileID: 21300000, guid: 7eea0f2931f94ca9bc2479e514b7f525, type: 3}
+  goalSpade: {fileID: 21300000, guid: aa016fc1ffcd44a8baa293c8166c4e09, type: 3}
+  goalHeart: {fileID: 21300000, guid: 617984cc5b264d41aed34b7c41b4249e, type: 3}
+  goalSigilHeart: {fileID: 21300000, guid: 99eccc6988b94ce6b2edc89a92f59067, type: 3}
+  goalSigilDiamond: {fileID: 21300000, guid: 2f128f2f240547c693db0ece248cb5cc, type: 3}
+  goalSigilClub: {fileID: 21300000, guid: af38eaaef83248c9a5f9b3ba5e804c83, type: 3}
+  goalSigilSpade: {fileID: 21300000, guid: 9134e50ec943454ea6919e9b4b9e579c, type: 3}
+  goalStone: {fileID: 21300000, guid: 20c0d70603524ccf8c22db5d3bba1a2f, type: 3}
+  goalIce: {fileID: 21300000, guid: 225ca3bdeb954d76b9073253b59d3b8a, type: 3}
+  goalFaceDown: {fileID: 21300000, guid: e36c42222e4341b98bee342839017d2b, type: 3}
+  goalBomb: {fileID: 21300000, guid: 3ba6f089c4df4db79d526eecb81a3210, type: 3}
+  goalRowDone: {fileID: 21300000, guid: ef239a317788ace4dade3bcd970b2906, type: 3}
+  goalRowMissed: {fileID: 21300000, guid: 4da6140844b28d2469225efcf22d0329, type: 3}
+  buttonTeal: {fileID: 21300000, guid: b2c67b95176e1c947bec74271b47a4e5, type: 3}
+  buttonPink: {fileID: 21300000, guid: 0fba31c1c53b4d839c5fbf016995e964, type: 3}
+  buttonGold: {fileID: 21300000, guid: 4eff3c4246e566045a15e0eee3333239, type: 3}
+  buttonPurple: {fileID: 21300000, guid: 86cc15b78581a3d4784cb7bd2af86649, type: 3}
