@@ -16,10 +16,10 @@ MonoBehaviour:
   sprites:
   - {fileID: 21300000, guid: 7a53e6367a50430e95313e1be4222ec1, type: 3}
   - {fileID: 21300000, guid: 5e1dfa5097351bd44a8a43973d6a6510, type: 3}
-  - {fileID: 21300000, guid: f65d9935341415c41aa22d09ca059db8, type: 3}
-  - {fileID: 21300000, guid: d74a56c26e2c3e447a31741a285cd746, type: 3}
-  - {fileID: 21300000, guid: bf7782bd6dff2d144bbe5202da55bc29, type: 3}
-  - {fileID: 21300000, guid: 915cf50dade57b34b8652c0774f41910, type: 3}
+  - {fileID: 21300000, guid: d6652fab7d9d47deaea606cdf9567eb6, type: 3}
+  - {fileID: 21300000, guid: 74b558010d534b39baea21bb9b9133ca, type: 3}
+  - {fileID: 21300000, guid: 08b2f97c69a24a1ab8d882656e65058e, type: 3}
+  - {fileID: 21300000, guid: 8cabd75b23474643beec0540818075c1, type: 3}
   - {fileID: 21300000, guid: 7c2c9d9699344186bd7ed928731e165e, type: 3}
   - {fileID: 21300000, guid: 2951949120094256bf2956106da33131, type: 3}
   - {fileID: 21300000, guid: c78fcabe5d6c69449be4dcadc3bb8a02, type: 3}
@@ -37,6 +37,31 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 0b7282cf01df40d297102aea1d55b187, type: 3}
   cards: {fileID: 11400000, guid: 5c8998206bfa03f42bde87c41e0397bb, type: 2}
   audio: {fileID: 11400000, guid: d7a25716783a4c8488ca4c65ab7d0925, type: 2}
+  stones:
+  - {fileID: 21300000, guid: 864ef8f6db844745b411b0b6a1cd5af2, type: 3}
+  - {fileID: 21300000, guid: 2569f036841d4a789fdb83fd1ba091bf, type: 3}
+  - {fileID: 21300000, guid: 919391f7e58e4a8b851a56225a63e7f3, type: 3}
+  sigils:
+  - {fileID: 21300000, guid: 0d4f1efcde15afe4e8d366cfa1c0d459, type: 3}
+  - {fileID: 21300000, guid: 9853ea7f5b02efb44ac90f3198e1ed6f, type: 3}
+  - {fileID: 21300000, guid: 24c1e868101b54f449af06bc670a7465, type: 3}
+  - {fileID: 21300000, guid: d4c1f31733c871d449fd4f2b85eded32, type: 3}
+  sigilGlyphs:
+  - {fileID: 21300000, guid: 085551d9af034f73a40fc63491d4944e, type: 3}
+  - {fileID: 21300000, guid: 65680d1432ec4573bdc7a50111778407, type: 3}
+  - {fileID: 21300000, guid: ec28b25ca8a04193b3e8857ee51db260, type: 3}
+  - {fileID: 21300000, guid: 22776d0abe844da283c12429088426dc, type: 3}
+  sigilDisc: {fileID: 21300000, guid: 30289fc33c9244319ee1482b6fa19039, type: 3}
+  sigilGlow: {fileID: 21300000, guid: f52cf89a3a6d4f70bf0b8560a6896359, type: 3}
+  boosterIcons:
+  - {fileID: 21300000, guid: 558ff7feef95a4144bcc1942fe22b723, type: 3}
+  - {fileID: 21300000, guid: 91fd78b255769de49b2f1d038728e911, type: 3}
+  - {fileID: 21300000, guid: b1cd96c898aaf7943946161a06451972, type: 3}
+  - {fileID: 21300000, guid: f31935e597d39254797f8c7bf6ab30ad, type: 3}
+  ui: {fileID: 11400000, guid: 69717919c89e2bb408c0e72f1d5d66f0, type: 2}
+  fx: {fileID: 11400000, guid: e78815a3f3f1c3445aa242002d13768e, type: 2}
+  rotateArrow: {fileID: 21300000, guid: a306310822da48ecad3e7d46223f0949, type: 3}
+  app: {fileID: 11400000, guid: 44fa68e7088128442a401db3fbfde2c2, type: 2}
   nextLabelColor: {r: 0.36862746, g: 0.14509805, b: 0.16078432, a: 1}
   backgroundTextColor: {r: 0.36862746, g: 0.14509805, b: 0.16078432, a: 1}
   backgroundTextShadow: 0
