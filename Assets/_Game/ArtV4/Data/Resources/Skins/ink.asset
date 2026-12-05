@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af489ee969764dfe99917365c0e09deb, type: 3}
-  m_Name: GameSkin
+  m_Name: ink
   m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Skins.GameSkin
   themeId: ink
   sprites:

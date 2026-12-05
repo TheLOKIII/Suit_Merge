@@ -157,7 +157,7 @@ namespace SuitMerge.View.Hud
 
         /// <summary>
         /// Piece UP NEXT; null = hết lá (ẩn). M4.5: khối đôi hiện 2 lá nhỏ đúng hướng (Figma up-next-pair 177:375):
-        /// ngang = 2 lá cạnh nhau căn giữa chỗ lá đơn, dọc = lá ② nằm dưới lá ①; khe 4.
+        /// 2 lá cạnh nhau căn giữa chỗ lá đơn, khe 4 (Docs 114: khối dọc cũng vẽ ngang — trước xếp lá ② dưới lá ① nên tràn khung).
         /// </summary>
         public void SetNext(Piece piece)
         {
@@ -171,15 +171,11 @@ namespace SuitMerge.View.Hud
             first.anchoredPosition = _nextHome;
             if (piece == null || !piece.IsPair) return;
 
+            // Docs 114: khung KẾ TIẾP chỉ đủ 1 hàng → khối đôi luôn vẽ NẰM NGANG (khối dọc cũng vậy), lá ① trái lá ② phải
             Vector2 size = first.rect.size * _nextScale;
-            if (piece.IsVertical)
-                second.anchoredPosition = _nextHome + new Vector2(0f, -(size.y + PairNextGap));
-            else
-            {
-                float half = size.x / 2f + PairNextGap / 2f;
-                first.anchoredPosition = _nextHome + new Vector2(-half, 0f);
-                second.anchoredPosition = _nextHome + new Vector2(half, 0f);
-            }
+            float half = size.x / 2f + PairNextGap / 2f;
+            first.anchoredPosition = _nextHome + new Vector2(-half, 0f);
+            second.anchoredPosition = _nextHome + new Vector2(half, 0f);
         }
 
         /// <summary>Lối tắt: lá UP NEXT (thành Piece lá đơn); null = hết lá (ẩn).</summary>

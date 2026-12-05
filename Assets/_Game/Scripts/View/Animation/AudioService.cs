@@ -30,6 +30,32 @@ namespace SuitMerge.View.Animation
         /// <summary>Đổi BẬT / TẮT (popup Cài đặt nghe để đổi màu nút).</summary>
         public static event Action Changed;
 
+        private static readonly HashSet<object> OpenPopups = new HashSet<object>();
+        /// <summary>Popup đã bị huỷ (đổi scene) hoặc bị tắt thẳng (cha tắt, SetActive) mà không qua Hide → bỏ khỏi danh sách.</summary>
+        private static readonly Predicate<object> Gone = o => o is Component c && (c == null || !c.gameObject.activeInHierarchy);
+
+        /// <summary>Docs 112: true = đang trong màn chơi → nhạc dịu hơn Home (−3 dB, bớt chói). GameBootstrap bật, Home / Loading tắt.</summary>
+        public static bool GameplayMusic { get; set; }
+
+        /// <summary>Docs 112: số popup đang mở (≥ 1 → nhạc nhỏ + trầm).</summary>
+        public static int OpenPopupCount => OpenPopups.Count;
+
+        /// <summary>Popup <paramref name="popup"/> mở / đóng → nhạc trầm xuống / lên lại. Gọi lặp không sao (đếm theo từng popup).</summary>
+        public static void SetPopupOpen(object popup, bool open)
+        {
+            if (popup == null) return;
+            if (open) OpenPopups.Add(popup);
+            else OpenPopups.Remove(popup);
+        }
+
+        /// <summary>Play mode không nạp lại domain → xoá trạng thái tĩnh mỗi lần vào Play.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            OpenPopups.Clear();
+            GameplayMusic = false;
+        }
+
         public static bool SfxOn => _sfxOn ??= PlayerPrefs.GetInt(SfxKey, 1) == 1;
         public static bool MusicOn => _musicOn ??= PlayerPrefs.GetInt(MusicKey, 1) == 1;
 
@@ -118,7 +144,10 @@ namespace SuitMerge.View.Animation
             private readonly List<Voice> _voices = new List<Voice>();
             private readonly Dictionary<AudioClip, float> _lastPlayed = new Dictionary<AudioClip, float>();
             private AudioSource _music;
+            private AudioLowPassFilter _musicFilter;
             private float _musicVolume;
+            /// <summary>Docs 112: 0..1 đã làm mượt — đang trong màn chơi / đang có popup.</summary>
+            private float _gameplayMix, _popupMix;
             /// <summary>Mờ theo Cài đặt NHẠC (0..1) và mức giảm khi có âm lớn (1 = không giảm).</summary>
             private float _level, _duck = 1f, _duckTo = 1f, _duckUntil;
 
@@ -188,10 +217,18 @@ namespace SuitMerge.View.Animation
             {
                 if (_music == null)
                 {
-                    _music = gameObject.AddComponent<AudioSource>();
+                    // Docs 112: nhạc ở GameObject con riêng — bộ lọc trầm gắn cùng GameObject sẽ lọc MỌI nguồn trên đó,
+                    // để chung với 8 kênh hiệu ứng thì SFX cũng bị trầm theo.
+                    var go = new GameObject("Music");
+                    go.transform.SetParent(transform, false);
+                    _music = go.AddComponent<AudioSource>();
                     _music.playOnAwake = false;
                     _music.loop = true;
                     _music.volume = 0f;
+                    _musicFilter = go.AddComponent<AudioLowPassFilter>();
+                    _musicFilter.cutoffFrequency = AudioMix.OpenCutoffHz;
+                    _musicFilter.lowpassResonanceQ = 1f;
+                    _gameplayMix = GameplayMusic ? 1f : 0f; // vào thẳng màn chơi → không trượt từ mức Home
                 }
                 _musicVolume = volume;
                 if (_music.clip != clip)
@@ -227,7 +264,17 @@ namespace SuitMerge.View.Animation
                 _level = Mathf.MoveTowards(_level, MusicOn ? 1f : 0f, dt / MusicFade);
                 bool ducking = Time.unscaledTime < _duckUntil;
                 _duck = Mathf.MoveTowards(_duck, ducking ? _duckTo : 1f, dt / (ducking ? DuckDown : DuckUp));
-                _music.volume = _musicVolume * _level * _duck;
+                _gameplayMix = Mathf.MoveTowards(_gameplayMix, GameplayMusic ? 1f : 0f, dt / MusicFade);
+                if (OpenPopups.Count > 0) OpenPopups.RemoveWhere(Gone);
+                bool popup = OpenPopups.Count > 0;
+                _popupMix = Mathf.MoveTowards(_popupMix, popup ? 1f : 0f, dt / (popup ? AudioMix.PopupFadeDown : AudioMix.PopupFadeUp));
+                (float shape, float cutoff) = AudioMix.MusicShape(_gameplayMix, _popupMix);
+                _music.volume = _musicVolume * _level * _duck * shape;
+                if (_musicFilter != null)
+                {
+                    _musicFilter.enabled = cutoff < AudioMix.OpenCutoffHz - 1f; // không lọc thì tắt cho nhẹ máy
+                    _musicFilter.cutoffFrequency = cutoff;
+                }
                 if (_level <= 0f && !MusicOn && _music.isPlaying) _music.Pause();
             }
         }

@@ -282,6 +282,7 @@ namespace SuitMerge.App
 
         private void Start()
         {
+            AudioService.GameplayMusic = true; // Docs 112: trong màn chơi nhạc dịu hơn Home (−3 dB, bớt chói)
             hudView.SetCoins(SaveData.Coins);
             // Bước K3b: ảnh + lá + âm theo theme đang dùng (hoặc theme đang chơi thử) — trước khi vẽ bàn / phát nhạc
             GameSkin skin = ThemeRegistry.Get(SceneFlow.TrialTheme ?? SaveData.EquippedTheme);
@@ -289,7 +290,11 @@ namespace SuitMerge.App
             AppSkinSwap.Apply(skin); // bước H: popup + nút trong màn chơi theo theme
             if (boosters != null) boosters.ApplySkin(skin); // bước D2: ô booster đổi ảnh theo trạng thái → tự giữ bộ ảnh theme
             if (targetOverlay != null && skin != null) targetOverlay.SetIcons(skin.boosterIcons); // bước G2: icon băng chọn mục tiêu
-            if (IsTrial) Debug.Log($"[Suit Merge] Chơi thử theme {SceneFlow.TrialTheme}: 1 ván Vô tận, không tính kỷ lục");
+            if (IsTrial)
+            {
+                Debug.Log($"[Suit Merge] Chơi thử theme {SceneFlow.TrialTheme}: 1 ván Vô tận, không tính kỷ lục");
+                ThemeMemoryLog.ReleaseAndLog("chơi thử theme"); // Docs 110 · T2.4: nhả theme đang dùng trong lúc chơi thử
+            }
             AudioService.PlayMusic(); // Animation phần 5: nhạc nền (Cài đặt NHẠC: TẮT → im)
             // Bước K1: vào theo yêu cầu từ Home. Bấm Play thẳng ở scene Game → level đang chơi theo tiến độ.
             if (SceneFlow.Mode == LaunchMode.Endless || _levels.Count == 0)

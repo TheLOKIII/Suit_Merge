@@ -24,6 +24,7 @@ namespace SuitMerge.EditorTools
     {
         private const string Menu = "Suit Merge/Build/";
         private const string RegistryPath = "Assets/_Game/ArtV4/Data/Resources/ThemeRegistry.asset";
+        private const string SkinDir = "Assets/_Game/ArtV4/Data/Resources/Skins/";
 
         [MenuItem(Menu + "1 · Cài đặt build (Player Settings)", priority = 1)]
         public static void ApplyMenu()
@@ -129,11 +130,15 @@ namespace SuitMerge.EditorTools
             foreach (string s in AppBuildInfo.Scenes)
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(s) == null) err.AppendLine("  · thiếu scene " + s);
             var reg = AssetDatabase.LoadAssetAtPath<ThemeRegistry>(RegistryPath);
-            if (reg == null || reg.skins == null) err.AppendLine("  · chưa có ThemeRegistry — chạy Velvet › Dựng lại tất cả");
+            if (reg == null || reg.themeIds == null) err.AppendLine("  · chưa có ThemeRegistry — chạy Velvet › Dựng lại tất cả");
             else
             {
-                if (reg.skins.Length != 3 || reg.skins.Any(s => s == null)) err.AppendLine("  · ThemeRegistry cần đủ 3 theme");
-                foreach (GameSkin s in reg.skins.Where(s => s != null).Skip(1))
+                if (reg.themeIds.Length != 3) err.AppendLine("  · ThemeRegistry cần đủ 3 theme");
+                // Docs 110 · T2: GameSkin nằm ở Resources/Skins/<id>.asset, nạp theo tên khi cần
+                GameSkin[] skins = reg.themeIds.Select(id => AssetDatabase.LoadAssetAtPath<GameSkin>(SkinDir + id + ".asset")).ToArray();
+                for (int i = 0; i < skins.Length; i++)
+                    if (skins[i] == null) err.AppendLine("  · thiếu " + SkinDir + reg.themeIds[i] + ".asset — chạy Velvet › Dựng lại tất cả");
+                foreach (GameSkin s in skins.Where(s => s != null).Skip(1))
                     if (s.app == null) err.AppendLine("  · theme " + s.themeId + " thiếu AppSkin (ảnh toàn app)");
             }
             if (AssetDatabase.LoadAssetAtPath<Texture2D>(AppBuildInfo.Icon) == null) w.AppendLine("  · chưa có icon app (Codex Đợt 34) — dùng icon Unity mặc định");

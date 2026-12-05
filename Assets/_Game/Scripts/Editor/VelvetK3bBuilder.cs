@@ -38,6 +38,13 @@ namespace SuitMerge.EditorTools
         private const string GamePath = "Assets/_Game/Scenes/Game.unity";
         private const string DataDir = "Assets/_Game/ArtV4/Data/";
         private const string RegistryDir = DataDir + "Resources";
+        private const string SkinDir = RegistryDir + "/Skins";
+
+        private static void EnsureSkinDir()
+        {
+            if (!AssetDatabase.IsValidFolder(RegistryDir)) AssetDatabase.CreateFolder(DataDir.TrimEnd('/'), "Resources");
+            if (!AssetDatabase.IsValidFolder(SkinDir)) AssetDatabase.CreateFolder(RegistryDir, "Skins");
+        }
         private static readonly string[] Themes = { "Velvet", "Ink", "Neon" };
         private static readonly string[] ThemeIds = { "velvet", "ink", "neon" };
 
@@ -114,7 +121,18 @@ namespace SuitMerge.EditorTools
             for (int t = 0; t < 3; t++)
             {
                 CardTheme cards = t == 0 ? velvetCards : GameCards(t, velvetCards);
-                string path = DataDir + Themes[t] + "/GameSkin.asset";
+                // Docs 110 · T2: GameSkin ở Resources/Skins/<id>.asset (nạp theo tên khi cần). Bản cũ ở <Theme>/GameSkin.asset
+                // được CHUYỂN sang (giữ GUID → chỗ nào đang trỏ vẫn đúng).
+                string path = SkinDir + "/" + ThemeIds[t] + ".asset";
+                string oldPath = DataDir + Themes[t] + "/GameSkin.asset";
+                if (AssetDatabase.LoadAssetAtPath<GameSkin>(oldPath) != null && AssetDatabase.LoadAssetAtPath<GameSkin>(path) == null)
+                {
+                    EnsureSkinDir();
+                    string moveErr = AssetDatabase.MoveAsset(oldPath, path);
+                    if (!string.IsNullOrEmpty(moveErr)) throw new Exception("Không chuyển được " + oldPath + ": " + moveErr);
+                    _log.AppendLine("  · chuyển " + oldPath + " → " + path);
+                }
+                EnsureSkinDir();
                 var skin = AssetDatabase.LoadAssetAtPath<GameSkin>(path);
                 if (skin == null)
                 {
@@ -205,7 +223,7 @@ namespace SuitMerge.EditorTools
                 EditorUtility.SetDirty(skin);
                 skins[t] = skin;
             }
-            _log.AppendLine("  + 3 GameSkin (ArtV4/Data/<Theme>/GameSkin.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
+            _log.AppendLine("  + 3 GameSkin (ArtV4/Data/Resources/Skins/<id>.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
 
             if (!AssetDatabase.IsValidFolder(RegistryDir)) AssetDatabase.CreateFolder(DataDir.TrimEnd('/'), "Resources");
             string regPath = RegistryDir + "/" + ThemeRegistry.ResourceName + ".asset";
@@ -215,9 +233,9 @@ namespace SuitMerge.EditorTools
                 reg = ScriptableObject.CreateInstance<ThemeRegistry>();
                 AssetDatabase.CreateAsset(reg, regPath);
             }
-            reg.skins = skins;
+            reg.themeIds = (string[])ThemeIds.Clone(); // Docs 110 · T2: chỉ giữ tên — không trỏ thẳng GameSkin (tránh nạp cả 3 theme)
             EditorUtility.SetDirty(reg);
-            _log.AppendLine("  + " + regPath + " (Velvet · Thủy Mặc · Midnight Neon)");
+            _log.AppendLine("  + " + regPath + " (Velvet · Thủy Mặc · Midnight Neon — chỉ tên, nạp theme khi cần)");
             return skins;
         }
 

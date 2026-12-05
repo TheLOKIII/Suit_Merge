@@ -45,6 +45,7 @@ namespace SuitMerge.View.Popups
             StopAnim();
             _closing = true;
             Group.blocksRaycasts = false;
+            AudioService.SetPopupOpen(this, false); // Docs 112: bắt đầu đóng → nhạc lên lại cùng lúc popup mờ đi
             _anim = StartCoroutine(AnimateOut());
         }
 
@@ -55,6 +56,7 @@ namespace SuitMerge.View.Popups
             _closing = false;
             ResetVisual();
             gameObject.SetActive(false);
+            AudioService.SetPopupOpen(this, false);
         }
 
         protected void Open()
@@ -65,6 +67,7 @@ namespace SuitMerge.View.Popups
             transform.SetAsLastSibling(); // trên mọi thứ khác trong Canvas
             Group.blocksRaycasts = true;
             AudioService.Play(SfxId.PopupOpen); // Animation phần 5
+            AudioService.SetPopupOpen(this, true); // Docs 112: nhạc nền nhỏ + trầm khi có popup
             _anim = StartCoroutine(AnimateIn());
         }
 
@@ -150,6 +153,7 @@ namespace SuitMerge.View.Popups
             _closing = false;
             ResetVisual();
             gameObject.SetActive(false);
+            AudioService.SetPopupOpen(this, false);
         }
     }
 }

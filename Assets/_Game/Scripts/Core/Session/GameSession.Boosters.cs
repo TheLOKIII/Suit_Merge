@@ -114,7 +114,7 @@ namespace SuitMerge.Core.Session
             GameState s = S;
             Piece current = s.CurrentPiece;
             s.CurrentPiece = s.NextPiece;
-            s.NextPiece = current;
+            s.NextPiece = current.Upright(); // Docs 114: khối đã xoay dọc về KẾ TIẾP nằm ngang gốc (không tràn khung)
             return new SwapEvent(s.CurrentPiece.Clone(), s.NextPiece.Clone());
         }
 

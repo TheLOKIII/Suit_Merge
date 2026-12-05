@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cdc40d9cf574ca8874b778930322f9f, type: 3}
   m_Name: ThemeRegistry
   m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Skins.ThemeRegistry
-  skins:
-  - {fileID: 11400000, guid: 02e81ac8a7d7f954b8948113e626d430, type: 2}
-  - {fileID: 11400000, guid: 843f74328d50ed940bdd5b0a928eca0b, type: 2}
-  - {fileID: 11400000, guid: 23192b8fee2c5434a8dccf77675c5dcc, type: 2}
+  themeIds:
+  - velvet
+  - ink
+  - neon

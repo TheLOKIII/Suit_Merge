@@ -274,7 +274,7 @@ namespace SuitMerge.Tests
         // ================================================================== Đổi lá
 
         [Test]
-        public void Swap_SingleAndPair_KeepsOrientation()
+        public void Swap_SingleAndPair_PairBackUpright()
         {
             GameSession s = Pieces(". . .\n. . .", null, Single("2H"), Pair("3C", "4D"), Single("5S"));
             SwapEvent e = s.UseSwap();
@@ -286,11 +286,35 @@ namespace SuitMerge.Tests
             s.RotateCurrentPiece();
             s.UseSwap();
             Assert.AreEqual("2H", s.CurrentPiece.ToString());
-            Assert.AreEqual(PieceOrientation.V_AB, s.NextPiece.Orientation, "Giữ hướng xoay");
+            Assert.AreEqual(PieceOrientation.H_AB, s.NextPiece.Orientation, "Docs 114 (bạn chốt): khối đã xoay dọc về KẾ TIẾP nằm ngang gốc");
 
             s.PlacePiece(new CellPos(0, 0));
-            Assert.AreEqual("[3C/4D]", s.CurrentPiece.ToString(), "Khối đôi lên tay sau lượt, rồi mới rút lá mới");
+            Assert.AreEqual("[3C 4D]", s.CurrentPiece.ToString(), "Khối đôi lên tay sau lượt (ngang), rồi mới rút lá mới");
             Assert.AreEqual("5S", s.NextPiece.ToString());
+        }
+
+        [Test]
+        public void Swap_RotatedPair_ToNextUpright_SwapBackStaysUpright_UndoOk()
+        {
+            GameSession s = Pieces(". . .\n. . .", null, Pair("3C", "4D"), Single("2H"), Single("5S"));
+            s.RotateCurrentPiece();
+            s.RotateCurrentPiece(); // [4D 3C] ngang đảo
+            s.RotateCurrentPiece(); // [4D/3C] dọc đảo
+            Assert.AreEqual(PieceOrientation.V_BA, s.CurrentPiece.Orientation);
+            SwapEvent e = s.UseSwap();
+            Assert.AreEqual("[3C 4D]", e.NextPiece.ToString(), "về ngang gốc: lá ① trái, lá ② phải như lúc chia");
+            Assert.AreEqual("[3C 4D]", s.NextPiece.ToString());
+
+            s.UseSwap();
+            Assert.AreEqual(PieceOrientation.H_AB, s.CurrentPiece.Orientation, "Đổi lại lên tay vẫn ngang");
+            Assert.AreEqual("2H", s.NextPiece.ToString());
+
+            s.PlacePiece(new CellPos(0, 0));
+            Assert.AreEqual("3C", At(s, 0, 0), "đặt ngang: lá ① bên trái");
+            Assert.AreEqual("4D", At(s, 0, 1), "đặt ngang: lá ② bên phải");
+            s.UseUndo();
+            Assert.AreEqual(".", At(s, 0, 0));
+            Assert.AreEqual(PieceOrientation.H_AB, s.CurrentPiece.Orientation, "Hoàn tác trả khối ngang về tay");
         }
 
         [Test]

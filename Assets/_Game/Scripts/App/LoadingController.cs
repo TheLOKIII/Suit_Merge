@@ -1,4 +1,5 @@
 using System.Collections;
+using SuitMerge.View.Animation;
 using SuitMerge.View.Home;
 using SuitMerge.View.Skins;
 using UnityEngine;
@@ -19,8 +20,10 @@ namespace SuitMerge.App
         private IEnumerator Start()
         {
             Application.targetFrameRate = 60;
+            AudioService.GameplayMusic = false;
             AppSkinSwap.Apply(ThemeRegistry.Get(SaveData.EquippedTheme)); // bước H: Loading theo theme đang dùng
             yield return null; // vẽ khung đầu (logo, thanh 0%) trước khi nạp
+            ThemeMemoryLog.Log("sau Loading"); // Docs 110 · T2.5: so RAM ảnh trước / sau T2
 
             AsyncOperation op = SceneManager.LoadSceneAsync(SceneFlow.HomeScene);
             if (op == null)
