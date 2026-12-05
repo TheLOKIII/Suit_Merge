@@ -290,7 +290,11 @@ namespace SuitMerge.View.Hud
                 case GoalType.SuitTrigger:
                     Center(NewImage("Suit", root, theme.SuitCircle(goal.Suit)).rectTransform, size);
                     break;
-                case GoalType.SigilTrigger when goal.Suit == Suit.None && theme.SigilIcon(Suit.Heart) != null: // bước E4
+                case GoalType.SigilTrigger when goal.Suit == Suit.None && theme.goalSigilAny != null:
+                    // Docs 106 (04/12): ô ấn chất bất kỳ — 1 icon to như icon mục tiêu khác (lưới 2×2 cũ bé và tràn khung)
+                    Center(NewImage("Sigil", root, theme.goalSigilAny).rectTransform, size);
+                    break;
+                case GoalType.SigilTrigger when goal.Suit == Suit.None && theme.SigilIcon(Suit.Heart) != null: // bước E4 (theme chưa có icon chung)
                 {
                     Suit[] four = { Suit.Heart, Suit.Diamond, Suit.Club, Suit.Spade };
                     float q = size * 0.5f;

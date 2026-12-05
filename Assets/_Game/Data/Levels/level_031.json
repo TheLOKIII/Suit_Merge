@@ -4,21 +4,85 @@
   "type": "Onboarding",
   "difficulty": 2,
   "goals": [
-    { "type": "SIGIL_TRIGGER", "count": 3 }
+    {
+      "type": "SIGIL_TRIGGER",
+      "count": 3
+    }
   ],
-  "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "enabledSuitEffects": [
+    "D",
+    "C",
+    "S",
+    "H"
+  ],
+  "unlockedBoosters": [
+    "UNDO",
+    "SWAP",
+    "HAMMER",
+    "JOKER"
+  ],
   "board": [
-    [".", ".",  ".",  ".",  "."],
-    [".", "@H", ".",  "@D", "."],
-    [".", ".",  "@S", ".",  "."],
-    [".", "@C", ".",  "@H", "."],
-    [".", ".",  ".",  ".",  "."]
+    [
+      ".",
+      ".",
+      ".",
+      "6H",
+      "."
+    ],
+    [
+      ".",
+      "@H",
+      ".",
+      "@D",
+      "6S"
+    ],
+    [
+      ".",
+      ".",
+      "@S",
+      ".",
+      "."
+    ],
+    [
+      ".",
+      "@C",
+      ".",
+      "@H",
+      "."
+    ],
+    [
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+    ]
   ],
   "deck": {
     "size": 30,
-    "random": { "rankRange": ["5", "8"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 31001 }
+    "random": {
+      "rankRange": [
+        "5",
+        "8"
+      ],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 31004
+    },
+    "script": [
+      {
+        "card": "6C",
+        "hint": [
+          1,
+          3
+        ]
+      }
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

@@ -707,9 +707,37 @@ namespace SuitMerge.App
             BoosterType? booster = boosters != null ? boosters.Pointing : null;
             bool boosterPointing = !pointing && booster.HasValue && playing && handView.Interactable && !handView.IsDragging
                                    && !_boosterModal;
-            if (pointing) hintPointer.Show(handView.HomeCenterWorld, boardView.CellCenterWorld(target.Value));
-            else if (boosterPointing) hintPointer.Show(boosters.TileTopWorld(booster.Value), boosters.TileCenterWorld(booster.Value));
+            BoosterType? guiding = boosters != null ? boosters.Guiding : null;
+            // Docs 108 (L13): khối đôi tới khác hướng ô gợi ý → bàn tay CHẠM khối trên tay (xoay) trước, đúng hướng mới kéo
+            if (pointing && piece != null && piece.IsPair && piece.HasHint && piece.Orientation != piece.HintOrientation)
+                hintPointer.ShowTap(handView.HomeCenterWorld);
+            else if (pointing) hintPointer.Show(handView.HomeCenterWorld, PointerTargetWorld(piece, target.Value));
+            // Docs 104: booster → bàn tay CHẠM ô (trước trượt từ khay lá xuống nên nhìn như kéo lá trên tay)
+            else if (boosterPointing) hintPointer.ShowTap(boosters.TileCenterWorld(booster.Value));
+            // Docs 104: Búa "dùng thử" → chạm vật cản nên đập (đá trước)
+            else if (_hammerMode && guiding == BoosterType.Hammer && _session.SuggestHammerTarget() is CellPos hit)
+                hintPointer.ShowTap(boardView.CellCenterWorld(hit));
+            // Docs 104: Joker "dùng thử" vừa vào tay → kéo tới ô ghép tốt nhất
+            else if (_jokerNag && guiding == BoosterType.Joker && playing && handView.Interactable && !handView.IsDragging && !_boosterModal
+                     && _session.SuggestPlacement() is CellPos jokerCell)
+                hintPointer.Show(handView.HomeCenterWorld, boardView.CellCenterWorld(jokerCell));
             else hintPointer.Hide();
+        }
+
+        /// <summary>
+        /// Docs 108 (L12, bạn chốt): sau MỞ KHÓA ĐỔI LÁ, lá KẾ TIẾP là lá hướng dẫn (có ô gợi ý), lá trên tay thì không →
+        /// khoá đặt lá trên tay tới khi bấm Đổi (tay chạm ô Đổi), để người chơi thử Đổi rồi kéo lá vừa lên tay vào ô ghép.
+        /// </summary>
+        private bool SwapGuideLocked =>
+            boosters != null && boosters.Guiding == BoosterType.Swap && _session.CurrentPiece != null && !_session.CurrentPiece.HasHint
+            && _session.NextPiece != null && _session.NextPiece.HasHint;
+
+        /// <summary>Docs 104: khối đôi có 2 ô gợi ý → kéo tới GIỮA 2 ô (lá cầm ở giữa khối); lá đơn → tâm ô.</summary>
+        private Vector3 PointerTargetWorld(Piece piece, CellPos target)
+        {
+            if (piece != null && piece.IsPair && piece.Hint.Count > 1 && piece.Hint[0] == target)
+                return (boardView.CellCenterWorld(piece.Hint[0]) + boardView.CellCenterWorld(piece.Hint[1])) * 0.5f;
+            return boardView.CellCenterWorld(target);
         }
 
         // ------------------------------------------------------------------ Hướng dẫn (bước C2)
@@ -847,6 +875,12 @@ namespace SuitMerge.App
                 return;
             }
 
+            if (SwapGuideLocked) // Docs 108 (L12): đang dạy Đổi — lá trên tay chưa được đặt, phải bấm Đổi trước
+            {
+                AudioService.Play(SfxId.BoosterDenied);
+                UpdateHint();
+                return;
+            }
             TurnResult result = _session.PlacePiece(cell.Pos);
             if (!result.Accepted) // ô có lá / ô khóa / không phải ô gợi ý → lá bay về tay + lắc (Animation phần 2)
             {
@@ -1059,17 +1093,23 @@ namespace SuitMerge.App
             if (hintPointer != null) hintPointer.Hide();
             ShowTutorial(null);
             if (targetOverlay != null) targetOverlay.Show(BoosterType.Hammer, Loc.Get("booster.target_hammer"), choose: true);
-            if (boosters != null) boosters.SetSelected(BoosterType.Hammer);
+            if (boosters != null)
+            {
+                boosters.SetSelected(BoosterType.Hammer);
+                boosters.RaiseAboveOverlay(BoosterType.Hammer); // Docs 106: bấm lại ô Búa (nổi trên lớp tối) = huỷ
+            }
             AudioService.Play(SfxId.BoosterHammerReady, vary: false);
             boardView.SetHints(_targetCells);
+            UpdateHint(); // Docs 104: đang hướng dẫn Búa → bàn tay chạm ô cần đập
             return true;
         }
 
-        /// <summary>✕ / chạm ngoài bàn / ô không đập được / bấm lại ô Búa → thoát, không trừ lượt.</summary>
+        /// <summary>Bấm lại ô Búa → thoát, không trừ lượt. Docs 106: chạm vùng tối / ô không đập được không huỷ nữa.</summary>
         public void CancelHammer()
         {
             if (!_hammerMode) return;
             EndHammer();
+            if (boosters != null && boosters.Guiding == BoosterType.Hammer) boosters.PointAt(BoosterType.Hammer, untilUsed: true); // tay quay lại ô Búa
             handView.Interactable = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null && !_boosterModal;
             UpdateHint();
         }
@@ -1081,7 +1121,11 @@ namespace SuitMerge.App
             _onHammerHit = null;
             if (!_jokerNag) _targetCells = null;
             if (targetOverlay != null && !_jokerNag) targetOverlay.Hide();
-            if (boosters != null) boosters.SetSelected(null);
+            if (boosters != null)
+            {
+                boosters.SetSelected(null);
+                boosters.RaiseAboveOverlay(null);
+            }
             boardView.SetHints(null);
         }
 
@@ -1091,7 +1135,8 @@ namespace SuitMerge.App
             if (!boardView.TryGetCellAt(screenPoint, out CellView cell) ||
                 _session.CanUse(BoosterType.Hammer, cell.Pos) != BoosterDenyReason.None)
             {
-                CancelHammer();
+                // Docs 106: chạm ô không đập được → báo nhẹ, vẫn ở chế độ chọn (huỷ = bấm lại ô Búa)
+                AudioService.Play(SfxId.BoosterDenied);
                 return;
             }
             System.Action onHit = _onHammerHit;
@@ -1103,6 +1148,7 @@ namespace SuitMerge.App
                 return;
             }
             onHit?.Invoke();
+            if (boosters != null) boosters.EndGuide(BoosterType.Hammer);
             Debug.Log($"[Suit Merge] Booster — {hit}");
             _previewCache.Clear();
             if (eventPlayer == null)
@@ -1135,6 +1181,7 @@ namespace SuitMerge.App
         {
             if (!_jokerNag) return;
             _jokerNag = false;
+            if (boosters != null) boosters.EndGuide(BoosterType.Joker);
             if (!_hammerMode)
             {
                 _targetCells = null;

@@ -159,17 +159,24 @@ namespace SuitMerge.EditorTools
         /// </summary>
         private static UnlockPopup BuildUnlock(RectTransform canvas)
         {
-            const float height = 351f; // 427 − 76
+            const float height = 359f; // 427 − 76, Docs 106: nút chính ĐÃ HIỂU cao 64 (+8)
             var root = Root(canvas, UnlockName);
             var panel = Panel(root, height, 405f + height / 2f, Mood.Neutral, "unlock.new", "CƠ CHẾ MỚI");
             var hero = Hero(panel, "Velvet/Hero/HeroUnlock");
             CenterPivot(hero.rectTransform); // nảy quanh tâm, tia sáng xoay sau ổ khoá
 
-            var sub = NewText("Phụ đề", panel, "Màn 03 · Hiệu ứng Rô", 40, 100, 350, 30, 20, TextSub);
-            var badge = NewImage("Icon chất", sub.transform, null, 0, 0, 26, 26);
-            var desc = Wrap(NewText("Nội dung", panel, "Ghép 3 lá CÙNG CHẤT RÔ\n→ điểm merge ×3", 40, 132, 350, 64, 19, TextBody));
+            // Docs 104 (04/12): bỏ "Màn xx ·" — tên cơ chế thành dòng chính to đậm có viền / bóng; nội dung nằm trong khung
+            var sub = NewText("Phụ đề", panel, "Hiệu ứng Rô", 40, 96, 350, 34, 26, TextSub);
+            sub.fontStyle = FontStyles.Bold;
+            TextShadow(sub, "Popup Headline", TitleShadowNeutral);
+            var badge = NewImage("Icon chất", sub.transform, null, 0, 0, 30, 30);
+            Inset(panel, 36, 134, 358, 68);
+            var desc = Wrap(NewText("Nội dung", panel, "Ghép 3 lá CÙNG CHẤT RÔ\n→ điểm merge ×3", 46, 138, 338, 60, 20, TextBody));
+            desc.enableAutoSizing = true;
+            desc.fontSizeMin = 14f;
+            desc.fontSizeMax = 20f;
             Divider(panel, 208);
-            var later = Btn(panel, ButtonKind.Secondary, 53, 243, 324, 56, "btn.later", "ĐỂ SAU");
+            var later = Btn(panel, ButtonKind.Primary, 53, 243, 324, 64, "btn.got_it", "ĐÃ HIỂU"); // Docs 106: bỏ ĐỂ SAU — chỉ 1 nút ĐÃ HIỂU
 
             var popup = root.gameObject.AddComponent<UnlockPopup>();
             SetRef(popup, "theme", Load<UiTheme>("Assets/_Game/ArtV4/Data/Velvet/UI.asset"));
@@ -181,7 +188,7 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "subtitleText", sub);
             SetRef(popup, "suitBadge", badge);
             SetRef(popup, "pairBadge", S("Velvet/UI/UIPairBadge")); // bước C3: MỞ KHÓA Khối đôi (L13)
-            _log.AppendLine("  + " + UnlockName + " (Figma 17: ổ khoá + icon chất cạnh phụ đề; XEM HƯỚNG DẪN ẩn tới bước G)");
+            _log.AppendLine("  + " + UnlockName + " (Figma 17: ổ khoá + icon chất cạnh phụ đề; Docs 106: nút ĐÃ HIỂU)");
             return popup;
         }
     }

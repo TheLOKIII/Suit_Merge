@@ -38,10 +38,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2cb56600e85e4d07b4394af35fff334a, type: 3}
   - {fileID: 21300000, guid: 2e1ebbfa37564287991c2b2065d77840, type: 3}
   debrisIce:
-  - {fileID: 21300000, guid: bfc212864dc14e84b53d64d9f68083f9, type: 3}
-  - {fileID: 21300000, guid: 8144e134fe614c1b93d9f422e9ed21e1, type: 3}
-  - {fileID: 21300000, guid: 2a33f51637474adc8ff2d5c5176187b5, type: 3}
-  debrisPuff: {fileID: 21300000, guid: 6e1007d6a3fb49e990e6b8aa5ed85c84, type: 3}
+  - {fileID: -3529960661746407237, guid: e66bfae1ad9cb624b83e8469e5acbd81, type: 3}
+  - {fileID: 7998568936840271618, guid: cdf7e23b0692d434f807ca7af04402d2, type: 3}
+  - {fileID: -6745221149639839789, guid: 23d6c5c08c610ed4bb0a29132654ea5c, type: 3}
+  debrisPuff: {fileID: -6185345046525723009, guid: 3778d3d79c66f9046884633e5ca6039e, type: 3}
   diamondColor: {r: 0.9647059, g: 0.83137256, b: 0.46666667, a: 1}
   heartColor: {r: 1, g: 0.41960785, b: 0.6039216, a: 1}
   clubColor: {r: 0.30980393, g: 0.6392157, b: 0.96862745, a: 1}

@@ -1,0 +1,9 @@
+<!--
+  Bước I1 (Docs 96, 03/12): giữ toàn bộ code game khi build IL2CPP (Android).
+  AppSkinSwap đọc trường Sprite / Color của component SuitMerge.* bằng reflection; strip code có thể cắt mất → giữ nguyên 3 assembly.
+-->
+<linker>
+  <assembly fullname="SuitMerge.Core" preserve="all" />
+  <assembly fullname="SuitMerge.View" preserve="all" />
+  <assembly fullname="SuitMerge.App" preserve="all" />
+</linker>

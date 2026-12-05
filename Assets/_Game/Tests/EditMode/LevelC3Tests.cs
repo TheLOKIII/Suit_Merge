@@ -54,6 +54,9 @@ namespace SuitMerge.Tests
             LevelData l = Load(12);
             var s = new GameSession();
             s.StartLevel(l);
+            // Docs 108 (05/12): kịch bản Đổi lá mới — trên tay 5♦, KẾ TIẾP 6♥ (lá thiếu giữa 2 lá 6♥) → Đổi rồi đặt
+            Assert.AreEqual("5D", s.CurrentPiece.ToString());
+            Assert.IsNotNull(s.UseSwap());
             Assert.AreEqual("6H", s.CurrentPiece.ToString());
             Assert.IsTrue(s.PlacePiece(new CellPos(2, 2)).Accepted);
             Assert.AreEqual("10H", At(s, 2, 2), "6♥ ×3 → 9♥, ghép tiếp 9♣ 9♠ → 10");

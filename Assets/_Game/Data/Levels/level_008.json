@@ -20,7 +20,7 @@
     "script": [
       { "card": "6S", "hint": [2, 2] }
     ],
-    "random": { "rankRange": ["2", "7"], "rankWeights": null, "suitWeights": { "S": 0.45 }, "pairRatio": 0, "seed": 8001 }
+    "random": { "rankRange": ["2", "7"], "rankWeights": null, "suitWeights": { "S": 0.45 }, "pairRatio": 0, "seed": 8003 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

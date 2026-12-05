@@ -78,7 +78,7 @@ namespace SuitMerge.EditorTools
                 var ui=Data<UiTheme>(dir+"/UI.asset","Assets/_Game/Data/Theme/UiTheme.asset");
                 ui.cardBlank=cards.cardFace;ui.buttonTeal=Sprite(key+"/ButtonPrimary");ui.buttonPurple=Sprite(key+"/ButtonSecondary");ui.buttonPink=Sprite(key+"/ButtonDanger");ui.buttonGold=Sprite(key+"/ButtonGold");
                 ui.goalScore=Sprite(key+"/GoalScore");ui.goalCheck=Sprite(key+"/GoalCheck");ui.goalDiamond=Sprite(key+"/GoalSuitD");ui.goalClub=Sprite(key+"/GoalSuitC");ui.goalSpade=Sprite(key+"/GoalSuitS");ui.goalHeart=Sprite(key+"/GoalSuitH");
-                ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");
+                ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");ui.goalSigilAny=Sprite(key+"/GoalSigilAny")??ui.goalSigilAny; // Docs 106
                 ui.goalStone=Sprite(key+"/GoalStone");ui.goalIce=Sprite(key+"/GoalIce");ui.goalFaceDown=Sprite(key+"/GoalFaceDown");ui.goalBomb=Sprite(key+"/GoalBomb");
                 var audio=Data<SfxTheme>(dir+"/Audio.asset"); // bước Âm thanh: bảng âm v1 Data/Theme/SfxTheme.asset đã xoá
                 foreach(var f in new[]{"pick","place","invalid","rotate","button","toggleOn","toggleOff","merge","create","combo","draw","tierUp",

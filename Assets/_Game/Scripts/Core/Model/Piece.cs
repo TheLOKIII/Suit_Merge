@@ -70,14 +70,18 @@ namespace SuitMerge.Core.Model
         /// Khối đôi [A B] theo <paramref name="orientation"/>. <paramref name="hint"/> = null hoặc đúng 2 ô (ô lá ①, ô lá ②)
         /// viết cho chính hướng này.
         /// </summary>
-        public static Piece Pair(Card a, Card b, PieceOrientation orientation = PieceOrientation.H_AB, IReadOnlyList<CellPos> hint = null)
+        public static Piece Pair(Card a, Card b, PieceOrientation orientation = PieceOrientation.H_AB, IReadOnlyList<CellPos> hint = null) =>
+            Pair(a, b, orientation, hint, orientation);
+
+        /// <summary>Docs 108: như trên, nhưng 2 ô gợi ý viết cho hướng <paramref name="hintOrientation"/> (phải xoay tới mới thả được).</summary>
+        public static Piece Pair(Card a, Card b, PieceOrientation orientation, IReadOnlyList<CellPos> hint, PieceOrientation hintOrientation)
         {
             if (a == null) throw new ArgumentNullException(nameof(a));
             if (b == null) throw new ArgumentNullException(nameof(b));
             if (hint != null && hint.Count != 0 && hint.Count != 2)
                 throw new ArgumentException("Khối đôi cần 0 hoặc 2 ô gợi ý.", nameof(hint));
             CellPos[] cells = hint != null && hint.Count == 2 ? new[] { hint[0], hint[1] } : null;
-            return new Piece(new[] { a, b }, orientation, cells, orientation);
+            return new Piece(new[] { a, b }, orientation, cells, hintOrientation);
         }
 
         /// <summary>

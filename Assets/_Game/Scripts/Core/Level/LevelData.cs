@@ -62,6 +62,11 @@ namespace SuitMerge.Core.Level
         public PieceOrientation Orientation { get; set; } = PieceOrientation.H_AB;
         /// <summary>Ô gợi ý: lá đơn 1 ô, khối đôi 2 ô (① ②). Rỗng = không gợi ý.</summary>
         public IReadOnlyList<CellPos> Hint { get; set; } = Array.Empty<CellPos>();
+        /// <summary>
+        /// Docs 108: hướng khối đôi mà 2 ô gợi ý được viết cho (khoá "hintOrientation"; null = như <see cref="Orientation"/>).
+        /// Khác hướng lúc rút → người chơi phải chạm xoay tới hướng này rồi mới thả được (L13 dạy xoay).
+        /// </summary>
+        public PieceOrientation? HintOrientation { get; set; }
 
         public bool IsPair => Cards.Count == 2;
         public int CardCount => Cards.Count;
@@ -205,6 +210,10 @@ namespace SuitMerge.Core.Level
         /// Bước C2: hướng dẫn chỉ hiện LẦN ĐẦU; chơi lại sau khi xem xong thì chơi tự do (bỏ cả ô gợi ý trong deck).
         /// </summary>
         public bool TutorialOnce { get; set; }
+        /// <summary>
+        /// Docs 104 (04/12): ô đặt sẵn lá đầu deck.script lúc vào màn (vd L4 Hoàn tác: 4♠ "đặt nhầm" ở góc). null = không có.
+        /// </summary>
+        public CellPos? Opening { get; set; }
         public RewardData Reward { get; set; } = new RewardData();
 
         /// <summary>Bước C3: deck có khối đôi (script hoặc pairRatio &gt; 0) — level đầu tiên có thì hiện MỞ KHÓA Khối đôi.</summary>

@@ -46,6 +46,19 @@ namespace SuitMerge.View.Hand
             _loop = StartCoroutine(Loop(fromWorld, toWorld));
         }
 
+        /// <summary>
+        /// Docs 104 (04/12): kiểu CHẠM — đầu ngón đứng yên trên <paramref name="targetWorld"/> (ô booster, ô cần đập…),
+        /// nhấn 2 nhịp rồi nghỉ; không trượt (trước đây đi từ trên xuống nên nhìn như đang kéo lá trên tay).
+        /// </summary>
+        public void ShowTap(Vector3 targetWorld)
+        {
+            if (hand == null) return;
+            if (_loop != null) StopCoroutine(_loop);
+            hand.gameObject.SetActive(true);
+            hand.SetAsLastSibling();
+            _loop = StartCoroutine(TapLoop(targetWorld));
+        }
+
         public void Hide()
         {
             if (_loop != null) StopCoroutine(_loop);
@@ -81,6 +94,25 @@ namespace SuitMerge.View.Hand
         {
             _loop = null;
             if (hand != null) hand.gameObject.SetActive(false);
+        }
+
+        private IEnumerator TapLoop(Vector3 target)
+        {
+            var group = hand.GetComponent<CanvasGroup>();
+            if (group == null) group = hand.gameObject.AddComponent<CanvasGroup>();
+            group.blocksRaycasts = false;
+            hand.position = target;
+            hand.localScale = Vector3.one;
+            yield return Tween.Run(0.2f, k => group.alpha = k);
+            while (true)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    yield return Tween.Run(0.14f, k => hand.localScale = Vector3.one * Mathf.Lerp(1f, 0.82f, k)); // nhấn
+                    yield return Tween.Run(0.18f, k => hand.localScale = Vector3.one * Mathf.Lerp(0.82f, 1f, Ease.OutCubic(k)));
+                }
+                yield return Tween.Delay(pauseDuration + 0.3f);
+            }
         }
 
         private IEnumerator Loop(Vector3 from, Vector3 to)

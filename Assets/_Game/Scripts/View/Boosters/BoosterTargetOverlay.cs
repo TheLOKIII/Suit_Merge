@@ -26,15 +26,15 @@ namespace SuitMerge.View.Boosters
 
         /// <summary>Chạm vào bàn (toạ độ màn hình).</summary>
         public event Action<Vector2> BoardTapped;
-        /// <summary>✕ hoặc chạm ra ngoài bàn.</summary>
+        /// <summary>✕ (bộ dựng cũ). Docs 106: bộ dựng mới bỏ ✕, huỷ bằng bấm lại ô Búa.</summary>
         public event Action Cancelled;
 
         public bool IsShown => gameObject.activeSelf;
 
         private void Awake()
         {
-            foreach (UiClickRelay c in dimCatchers)
-                if (c != null) c.Clicked += _ => Cancelled?.Invoke();
+            // Docs 106 (04/12): chạm vùng tối không huỷ nữa (dễ huỷ nhầm) — huỷ = bấm lại ô Búa (nổi trên lớp tối).
+            // Lớp tối vẫn bắt chạm để chặn kéo lá / bấm nút khác khi đang chọn mục tiêu.
             if (boardCatcher != null) boardCatcher.Clicked += p => BoardTapped?.Invoke(p);
             if (cancelButton != null) cancelButton.onClick.AddListener(() => Cancelled?.Invoke());
         }

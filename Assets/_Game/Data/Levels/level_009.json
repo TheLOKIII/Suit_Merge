@@ -17,8 +17,8 @@
     [".",   ".",   ".",   "4C",  "."]
   ],
   "deck": {
-    "size": 28,
-    "random": { "rankRange": ["5", "8"], "rankWeights": null, "suitWeights": { "C": 0.3, "S": 0.3 }, "pairRatio": 0, "seed": 9001 }
+    "size": 25,
+    "random": { "rankRange": ["5", "8"], "rankWeights": null, "suitWeights": { "C": 0.3, "S": 0.3 }, "pairRatio": 0, "seed": 9006 }
   },
   "tutorial": [],
   "reward": { "coins": 20, "chest": false }

@@ -57,7 +57,8 @@ namespace SuitMerge.Core.Deck
                 _drawnCards += entry.CardCount;
                 bool hint = _hints && entry.Hint.Count > 0;
                 return entry.IsPair
-                    ? Piece.Pair(entry.Cards[0].Clone(), entry.Cards[1].Clone(), entry.Orientation, hint ? entry.Hint : null)
+                    ? Piece.Pair(entry.Cards[0].Clone(), entry.Cards[1].Clone(), entry.Orientation, hint ? entry.Hint : null,
+                        entry.HintOrientation ?? entry.Orientation)
                     : Piece.Single(entry.Cards[0].Clone(), hint ? entry.Hint[0] : (CellPos?)null);
             }
 

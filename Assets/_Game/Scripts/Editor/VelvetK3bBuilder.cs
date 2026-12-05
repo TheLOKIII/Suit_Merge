@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using SuitMerge.App;
+using SuitMerge.Core.Rules;
 using SuitMerge.View.Animation;
 using SuitMerge.View.ArtV4;
 using SuitMerge.View.Board;
@@ -134,8 +135,6 @@ namespace SuitMerge.EditorTools
                 skin.fx = GameFx(t, art);
                 skin.rotateArrow = AssetDatabase.LoadAssetAtPath<Sprite>(Img + (t == 0 ? "Velvet/FX/" : Themes[t] + "/") + "FXRotateArc.png");
                 if (skin.rotateArrow == null) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh mũi tên xoay FXRotateArc");
-                // Bước H (02/12): ảnh toàn app (Home, Shop, popup, Loading, nút) theo theme — Velvet là bản gốc
-                skin.app = t == 0 ? null : AppSkinFor(t, skin.ui, skin.boosterIcons);
                 skin.stones = art != null && art.stones != null && art.stones.Length >= 3
                     ? new[] { art.stones[2], art.stones[1], art.stones[0] }
                     : System.Array.Empty<Sprite>();
@@ -148,6 +147,9 @@ namespace SuitMerge.EditorTools
                     _log.AppendLine("  + " + Themes[t] + ": ảnh Đá V2 (Đợt 32)");
                 }
                 if (skin.stones.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Đá (Theme.asset stones)");
+                // Bước H (02/12): ảnh toàn app (Home, Shop, popup, Loading, nút) theo theme — Velvet là bản gốc
+                // Docs 90 (03/12): + chữ (material bóng / viền, màu tím) + ảnh trong popup hướng dẫn (ô bàn, băng gợi ý, đá)
+                skin.app = t == 0 ? null : AppSkinFor(t, skin);
                 // Bước E2: lưng Lá úp đỏ / đen (Theme.asset backWarm / backCool)
                 if (art != null && art.backWarm != null && art.backCool != null)
                 {
@@ -275,6 +277,7 @@ namespace SuitMerge.EditorTools
                 Take(ref ui.goalSigilDiamond, src.goalSigilDiamond);
                 Take(ref ui.goalSigilClub, src.goalSigilClub);
                 Take(ref ui.goalSigilSpade, src.goalSigilSpade);
+                Take(ref ui.goalSigilAny, src.goalSigilAny); // Docs 106: ô ấn chất bất kỳ
                 Take(ref ui.goalStone, src.goalStone);
                 Take(ref ui.goalIce, src.goalIce);
                 Take(ref ui.goalFaceDown, src.goalFaceDown);
@@ -384,8 +387,10 @@ namespace SuitMerge.EditorTools
         /// AppSkin.asset của theme <paramref name="t"/>: mỗi ảnh Velvet/&lt;Nhóm&gt;/&lt;Tên&gt;.png ghép với &lt;Theme&gt;/&lt;Nhóm&gt;/&lt;Tên&gt;.png
         /// (bước H xuất từ Figma, cùng kích thước + 9-slice); thêm icon booster và icon mục tiêu của theme. Thiếu ảnh → giữ Velvet.
         /// </summary>
-        private static AppSkin AppSkinFor(int t, UiTheme ui, Sprite[] boosters)
+        private static AppSkin AppSkinFor(int t, GameSkin skin)
         {
+            UiTheme ui = skin.ui;
+            Sprite[] boosters = skin.boosterIcons;
             string path = DataDir + Themes[t] + "/AppSkin.asset";
             var app = AssetDatabase.LoadAssetAtPath<AppSkin>(path);
             if (app == null)
@@ -429,13 +434,115 @@ namespace SuitMerge.EditorTools
                     from.Add(v); to.Add(th); extra++;
                 }
             }
+            extra += GuideArt(t, skin, from, to);
             app.velvet = from.ToArray();
             app.themed = to.ToArray();
+            TextTables(t, app);
             EditorUtility.SetDirty(app);
             _log.AppendLine("  + " + path + " (" + (from.Count - extra) + " ảnh toàn app + " + extra + " icon booster / mục tiêu · " +
                             "giữ Velvet: " + (missing.Count == 0 ? "không" : string.Join(", ", missing)) + ")");
             return app;
         }
+
+        // ------------------------------------------------------------------ Docs 90 (03/12): dọn nốt theme
+
+        /// <summary>
+        /// T2: ảnh màn chơi nằm trong popup hướng dẫn (Hoàn tác / Đổi lá / Búa / Joker, vật cản) — ô bàn trống, băng gợi ý, đá HP3 —
+        /// ghép Velvet → ảnh màn chơi của theme (cùng ảnh GameSkin dùng nên bàn chơi không bị lệch). Trả số cặp thêm.
+        /// </summary>
+        private static int GuideArt(int t, GameSkin skin, List<Sprite> from, List<Sprite> to)
+        {
+            int added = 0;
+            void Pair(Sprite v, Sprite th)
+            {
+                if (v == null || th == null || v == th || from.Contains(v)) return;
+                from.Add(v); to.Add(th); added++;
+            }
+            Pair(Sp(0, GameSkin.FileNames[(int)GameSkinSlot.CellEmpty]), skin.sprites[(int)GameSkinSlot.CellEmpty]);
+            Pair(Sp(0, GameSkin.FileNames[(int)GameSkinSlot.HintBanner]), skin.sprites[(int)GameSkinSlot.HintBanner]);
+            Sprite velvetStone = AssetDatabase.LoadAssetAtPath<Sprite>(GuideStonePath);
+            if (skin.stones != null && skin.stones.Length >= 3) Pair(velvetStone, skin.stones[2]);
+            _log.AppendLine("  + " + Themes[t] + ": " + added + " ảnh popup hướng dẫn (ô bàn, băng gợi ý, đá) theo theme");
+            return added;
+        }
+
+        /// <summary>Ảnh đá trong minh hoạ Búa (D4): đá Velvet Đợt 32 đầy máu; thiếu thì dùng đá cũ.</summary>
+        internal const string GuideStonePath = Img + "Velvet/Blocker/VelvetStoneV2_HP3.png";
+
+        private const string FontDir = "Assets/_Game/Fonts/";
+
+        /// <summary>Màu chữ tím Velvet có trong scene (quét 03/12): chữ phụ tím nhạt + chữ tím đậm. Trắng / vàng / đỏ / xanh lá giữ nguyên.</summary>
+        internal static readonly int[] VelvetTextColors =
+        {
+            0xD9C2EA, 0xE8C6F0, 0xE3CCF2, 0xE9D5FF, 0xB79CC8, 0xB79BC2, 0xF2E6F7, 0xE8CFEF, 0x8A6A9C,
+            0x3D1256, 0x3A1A48, 0x290F38,
+        };
+
+        /// <summary>Sắc độ theme: [theme] = (chữ sáng, bóng / chữ tối, bóng chữ nút phụ). Thủy Mặc: kem / nâu mực / nâu; Neon: xanh băng / navy / xanh đậm.</summary>
+        private static readonly float[][] TextHues = { null, new[] { 37f, 11f, 30f }, new[] { 211f, 226f, 226f } };
+
+        /// <summary>Material chữ có bóng là "nút phụ" (nút tím Velvet → nút be Thủy Mặc / nút xanh Neon).</summary>
+        private static readonly string[] SecondaryButtonMats = { "Button Secondary", "Button Small", "Shop Purple" };
+
+        /// <summary>
+        /// T1: chép mỗi material Fonts/Velvet/Baloo2 Velvet *.mat thành Fonts/&lt;Theme&gt;/Baloo2 &lt;Theme&gt; *.mat, đổi màu bóng / viền tím
+        /// theo sắc độ theme (giữ độ đậm, độ dày, độ lệch). Bóng đỏ / xanh lá / nâu vàng giữ nguyên. Thêm bảng màu chữ tím → màu theme.
+        /// </summary>
+        private static void TextTables(int t, AppSkin app)
+        {
+            float[] hue = TextHues[t];
+            string dir = FontDir + Themes[t];
+            if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder(FontDir.TrimEnd('/'), Themes[t]);
+            var from = new List<Material>();
+            var to = new List<Material>();
+            int recolored = 0;
+            string prefix = "Baloo2 Velvet ";
+            foreach (string file in Directory.GetFiles(FontDir + "Velvet", prefix + "*.mat").OrderBy(f => f, StringComparer.Ordinal))
+            {
+                var src = AssetDatabase.LoadAssetAtPath<Material>(file.Replace('\\', '/'));
+                if (src == null) continue;
+                string suffix = Path.GetFileNameWithoutExtension(file).Substring(prefix.Length);
+                string path = dir + "/Baloo2 " + Themes[t] + " " + suffix + ".mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (mat == null)
+                {
+                    mat = new Material(src);
+                    AssetDatabase.CreateAsset(mat, path);
+                }
+                else
+                {
+                    mat.shader = src.shader;
+                    mat.CopyPropertiesFromMaterial(src);
+                    mat.shaderKeywords = src.shaderKeywords;
+                }
+                float dark = SecondaryButtonMats.Contains(suffix) ? hue[2] : hue[1];
+                bool changed = false;
+                foreach (string prop in new[] { "_UnderlayColor", "_OutlineColor" })
+                {
+                    if (!mat.HasProperty(prop)) continue;
+                    Color c = mat.GetColor(prop);
+                    int rgb = AppSkin.Rgb(c);
+                    if (!ThemeTint.IsPurple(rgb, 0.2f)) continue;
+                    int n = ThemeTint.Shift(rgb, dark);
+                    mat.SetColor(prop, new Color(((n >> 16) & 0xFF) / 255f, ((n >> 8) & 0xFF) / 255f, (n & 0xFF) / 255f, c.a));
+                    changed = true;
+                }
+                if (changed) recolored++;
+                EditorUtility.SetDirty(mat);
+                from.Add(src);
+                to.Add(mat);
+            }
+            app.velvetFonts = from.ToArray();
+            app.themedFonts = to.ToArray();
+
+            int[] themed = ThemeTint.Table(VelvetTextColors, hue[0], hue[1]);
+            app.velvetColors = VelvetTextColors.Select(ToColor32).ToArray();
+            app.themedColors = themed.Select(ToColor32).ToArray();
+            _log.AppendLine("  + " + Themes[t] + ": chữ theo theme — " + to.Count + " material (" + recolored + " đổi màu bóng / viền) + " +
+                            themed.Length + " màu chữ tím");
+        }
+
+        private static Color32 ToColor32(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 0xFF);
 
         /// <summary>Bộ lá v4 của Ink / Neon: chép từ bộ lá Velvet (font số, màu số, bố cục v4) rồi thay mặt lá + chất + bóng.</summary>
         private static CardTheme GameCards(int t, CardTheme velvet)

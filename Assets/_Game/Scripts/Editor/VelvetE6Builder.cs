@@ -80,14 +80,19 @@ namespace SuitMerge.EditorTools
             var panel = Panel(root, Height, 274f + Height / 2f, Mood.Neutral, null, "ĐÁ");
             var title = VelvetK2Builder.AutoTitle(panel);
 
-            var level = Line(panel, "Xuất hiện từ màn", "Xuất hiện từ màn 16", 48, 90, 334, 29, 18, TextGold);
-            NewImage("Vùng minh hoạ", panel, S("Velvet/Popup/PopupReviveArea"), 48, 124, 334, 165.8f, sliced: true);
-            Line(panel, "TRƯỚC", "TRƯỚC", 58, 128, 146, 24, 15, TextLilac, "revive.before");
-            Line(panel, "SAU", "SAU", 226, 128, 146, 24, 15, TextLilac, "revive.after");
-            var before = NewImage("Bàn mini TRƯỚC", panel, S("Velvet/Popup/PopupReviveTray"), 58, 156, 146, 103.8f, sliced: true).rectTransform;
-            var after = NewImage("Bàn mini SAU", panel, S("Velvet/Popup/PopupReviveTray"), 226, 156, 146, 103.8f, sliced: true).rectTransform;
-            NewImage("Mũi tên", panel, S("Velvet/Tutorial/TutorialArrowStraight"), 207, 205.2f, 16, 5.33f);
-            var tag = NewImage("Nhãn", panel, null, 244, 259, 110, 26); // Figma 41: nhãn vàng dưới khay SAU
+            // Docs 104 (04/12): bỏ dòng "Xuất hiện từ màn xx" → khối minh hoạ dời lên; nội dung vào khung nổi bật
+            var art = NewUI(VelvetD3Builder.ArtBlockName, panel);
+            art.anchorMin = Vector2.zero;
+            art.anchorMax = Vector2.one;
+            art.offsetMin = art.offsetMax = Vector2.zero;
+            art.anchoredPosition = new Vector2(0f, VelvetD3Builder.ArtLift);
+            NewImage("Vùng minh hoạ", art, S("Velvet/Popup/PopupReviveArea"), 48, 124, 334, 165.8f, sliced: true);
+            Line(art, "TRƯỚC", "TRƯỚC", 58, 128, 146, 24, 15, TextLilac, "revive.before");
+            Line(art, "SAU", "SAU", 226, 128, 146, 24, 15, TextLilac, "revive.after");
+            var before = NewImage("Bàn mini TRƯỚC", art, S("Velvet/Popup/PopupReviveTray"), 58, 156, 146, 103.8f, sliced: true).rectTransform;
+            var after = NewImage("Bàn mini SAU", art, S("Velvet/Popup/PopupReviveTray"), 226, 156, 146, 103.8f, sliced: true).rectTransform;
+            NewImage("Mũi tên", art, S("Velvet/Tutorial/TutorialArrowStraight"), 207, 205.2f, 16, 5.33f);
+            var tag = NewImage("Nhãn", art, null, 244, 259, 110, 26); // Figma 41: nhãn vàng dưới khay SAU
             tag.color = new Color32(0xF6, 0xC9, 0x4A, 0xFF);
             var tagText = Line(tag.transform, "Chữ", "ĐÁ −1 MÁU", 0, 1, 110, 24, 15, TagGold);
             tagText.fontStyle = FontStyles.Bold;
@@ -95,12 +100,8 @@ namespace SuitMerge.EditorTools
             tagText.fontSizeMin = 10f;
             tagText.fontSizeMax = 15f;
 
-            var desc = Line(panel, "Mô tả", "Ghép ra lá mới ngay cạnh đá → đá mất 1 máu", 48, 303.8f, 334, 32, 20, Color.white);
-            desc.enableAutoSizing = true;
-            desc.fontSizeMin = 15f;
-            desc.fontSizeMax = 20f;
-            var note = Wrap(Line(panel, "Ghi chú", "Nhóm Bích làm đá mất 2 máu. Búa phá ngay.", 48, 339.8f, 334, 27, 17, TextLilac));
-            note.alignment = TextAlignmentOptions.Top;
+            (TextMeshProUGUI desc, TextMeshProUGUI note) = VelvetD3Builder.ContentBox(panel, 38, 263, 354, 108,
+                "Ghép ra lá mới ngay cạnh đá → đá mất 1 máu", "Nhóm Bích làm đá mất 2 máu. Búa phá ngay.");
 
             var lower = NewUI("Khối nút", panel);
             lower.anchorMin = lower.anchorMax = new Vector2(0f, 1f);
@@ -113,19 +114,18 @@ namespace SuitMerge.EditorTools
             var popup = root.gameObject.AddComponent<BlockerGuidePopup>();
             SetRef(popup, "theme", theme);
             SetRef(popup, "titleText", title);
-            SetRef(popup, "levelText", level);
+            SetRef(popup, "levelText", null);
             SetRef(popup, "descText", desc);
             SetRef(popup, "noteText", note);
             SetRef(popup, "tagText", tagText);
             SetRef(popup, "beforeTray", before);
             SetRef(popup, "afterTray", after);
-            SetRef(popup, "lowerBlock", lower);
+            SetRef(popup, "lowerBlock", null); // Docs 104: khung nội dung cố định, chữ tự co — không nới khung theo ghi chú
             SetFloat(popup, "baseHeight", Height);
             SetRef(popup, "cellFallback", S("Velvet/Game/GameCell_Empty"));
             SetRef(popup, "placedGlow", S("Velvet/FX/FXCellTarget"));
             SetRef(popup, "mergeGlow", S("Velvet/Tutorial/TutorialMergeBurst"));
-            Sprite hand = S("Common/UI/CommonUIHandPointerV2");
-            SetRef(popup, "handSprite", hand != null ? hand : S("UI/hand-pointer"));
+            SetRef(popup, "handSprite", VelvetC2Builder.HandArt().sprite); // Docs 104: bỏ tay V2 vẽ sai
             SetRef(popup, "okButton", ok);
             root.gameObject.SetActive(false);
             _log.AppendLine("  + " + PopupName + " (Figma 41–45: khung 430×526.8 đỉnh y 274, bàn mini 3×2 vẽ lúc chạy, nhãn vàng, ĐÃ HIỂU)");

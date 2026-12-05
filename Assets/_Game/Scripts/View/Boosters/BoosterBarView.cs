@@ -5,6 +5,7 @@ using SuitMerge.Core.Shop;
 using SuitMerge.View.Skins;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SuitMerge.View.Boosters
 {
@@ -51,6 +52,39 @@ namespace SuitMerge.View.Boosters
         {
             for (int i = 0; i < tiles.Length; i++)
                 if (tiles[i] != null) tiles[i].SetSelected(type.HasValue && (int)type.Value == i);
+        }
+
+        /// <summary>
+        /// Docs 106 (04/12): đang chọn mục tiêu Búa — ô Búa nổi lên trên lớp tối (canvas con vẽ sau + nhận chạm) để người chơi thấy
+        /// và bấm lại ô đó để huỷ. null = trả mọi ô về chỗ cũ.
+        /// </summary>
+        public void RaiseAboveOverlay(BoosterType? type)
+        {
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                BoosterTileView t = tiles[i];
+                if (t == null) continue;
+                bool on = type.HasValue && (int)type.Value == i;
+                var c = t.GetComponent<Canvas>();
+                if (!on)
+                {
+                    if (c != null) c.overrideSorting = false;
+                    continue;
+                }
+                Canvas parent = t.transform.parent != null ? t.transform.parent.GetComponentInParent<Canvas>() : null;
+                if (c == null)
+                {
+                    c = t.gameObject.AddComponent<Canvas>();
+                    t.gameObject.AddComponent<GraphicRaycaster>();
+                }
+                c.overrideSorting = true;
+                if (parent != null)
+                {
+                    Canvas root = parent.rootCanvas;
+                    c.sortingLayerID = root.sortingLayerID;
+                    c.sortingOrder = root.sortingOrder + 20;
+                }
+            }
         }
 
         /// <summary>Bước D2: ảnh ô / huy hiệu + màu chữ "L12" theo theme đang dùng (ô booster đổi ảnh theo trạng thái nên không đi qua GameSkinApplier).</summary>

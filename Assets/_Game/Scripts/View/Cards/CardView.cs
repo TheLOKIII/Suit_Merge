@@ -183,12 +183,9 @@ namespace SuitMerge.View.Cards
             if (_bombPulse != null) _bombPulse.Defuse = on;
         }
 
-        // ---------- Bước E3: Băng — sương xanh phủ mặt lá (dưới chất / hạng) + ảnh băng của theme ở trên cùng ----------
-        /// <summary>Màu sương (nhân với mặt lá): mô phỏng 02/12 — 1 lớp 0,55, 2 lớp 0,85; hạng / chất vẫn rõ.</summary>
-        private static readonly Color FrostTint = new Color32(150, 205, 255, 255);
-        private const float FrostAlpha1 = 0.55f;
-        private const float FrostAlpha2 = 0.85f;
-        private Image _frost;
+        // ---------- Bước E3: Băng — tấm kính băng của theme phủ cả lá, nằm trên cùng ----------
+        // Docs 102 (03/12): bỏ lớp sương xanh tô mặt lá (nhìn như lá thường); ảnh băng mới tự có mặt kính đục 36–50 %,
+        // cạnh dày sáng, vệt bóng, vết nứt (lớp 2 thêm tuyết) — chất / hạng vẫn đọc được qua mặt kính.
         private Image _ice;
 
         /// <summary>Ảnh lớp băng đang hiện (cho hiệu ứng nứt); null nếu lá không băng.</summary>
@@ -199,29 +196,15 @@ namespace SuitMerge.View.Cards
         {
             if (layers <= 0)
             {
-                if (_frost != null) _frost.gameObject.SetActive(false);
                 if (_ice != null) _ice.gameObject.SetActive(false);
                 return;
             }
-            if (_frost == null)
+            if (_ice == null)
             {
-                _frost = NewChild("Frost");
-                SetAnchors(_frost.rectTransform, 0f, 0f, 1f, 1f);
                 _ice = NewChild("Ice");
                 _ice.preserveAspect = true;
                 SetAnchors(_ice.rectTransform, 0f, -BackBottomBleed, 1f, 1f); // ảnh băng cùng khuôn ảnh lưng
             }
-            // Sương: cùng hình mặt lá, nằm ngay trên mặt lá (dưới chất / hạng)
-            _frost.sprite = face != null ? face.sprite : null;
-            _frost.type = face != null ? face.type : Image.Type.Simple;
-            _frost.preserveAspect = face != null && face.preserveAspect;
-            Color c = FrostTint;
-            c.a = layers >= 2 ? FrostAlpha2 : FrostAlpha1;
-            _frost.color = c;
-            _frost.enabled = _frost.sprite != null;
-            if (face != null && face.transform.parent == transform)
-                _frost.transform.SetSiblingIndex(face.transform.GetSiblingIndex() + 1);
-            _frost.gameObject.SetActive(true);
 
             Sprite ice = Theme != null ? Theme.GetIce(layers) : null;
             _ice.sprite = ice;

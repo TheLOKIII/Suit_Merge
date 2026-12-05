@@ -304,8 +304,11 @@ namespace SuitMerge.Tests
         [Test]
         public void Swap_Denied_TutorialPiece()
         {
+            // Docs 108: UP NEXT là lá hướng dẫn → Đổi ĐƯỢC (L12 dạy Đổi), lá gợi ý lên tay giữ ô gợi ý
             GameSession next = Pieces(". . .", null, Single("2H"), Piece.Single(Card.Parse("3D"), new CellPos(0, 1)));
-            Assert.AreEqual(BoosterDenyReason.TutorialPiece, next.CanUse(BoosterType.Swap), "UP NEXT là lá hướng dẫn (spec 9)");
+            Assert.AreEqual(BoosterDenyReason.None, next.CanUse(BoosterType.Swap), "UP NEXT là lá hướng dẫn → vẫn Đổi được (Docs 108)");
+            Assert.IsNotNull(next.UseSwap());
+            Assert.IsTrue(next.CurrentPiece.HasHint, "lá gợi ý lên tay vẫn mang ô gợi ý");
 
             GameSession current = Pieces(". . .", null, Piece.Single(Card.Parse("3D"), new CellPos(0, 1)), Single("2H"));
             Assert.AreEqual(BoosterDenyReason.TutorialPiece, current.CanUse(BoosterType.Swap), "Lá trên tay là lá hướng dẫn");

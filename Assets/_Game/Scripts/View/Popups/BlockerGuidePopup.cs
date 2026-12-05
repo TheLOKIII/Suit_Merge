@@ -100,9 +100,9 @@ namespace SuitMerge.View.Popups
         {
             string k = "blocker." + Key(_kind);
             titleText.text = Loc.Get(k + ".name");
-            levelText.text = Loc.Format("blocker.guide_level", LevelBlockers.IntroLevel(_kind));
+            if (levelText != null) levelText.text = Loc.Format("blocker.guide_level", LevelBlockers.IntroLevel(_kind)); // Docs 104: bộ dựng mới bỏ dòng này
             descText.text = Loc.Get(k + ".desc");
-            noteText.text = Loc.Get(k + ".note");
+            noteText.text = TextAccent.Apply(Loc.Get(k + ".note"), descText.color);
             if (tagText != null) tagText.text = Loc.Get(k + ".tag");
             Resize();
         }
@@ -154,7 +154,28 @@ namespace SuitMerge.View.Popups
                     if (center && !placed && mergeGlow != null) Img(tray, mergeGlow, x - 15f, y - 15f, Cell + 30f, Cell + 30f);
                     if (cell.Card != null) CardAt(tray, cell.Card, x, y, cell.Sigil, ghost: center && placed && cell.Sigil != Suit.None);
                 }
-            if (placed && handSprite != null) Img(tray, handSprite, Pad + Step + 31.7f, Pad + Step + 28.2f, 26.4f, 32.8f);
+            if (placed && handSprite != null) Hand(tray);
+        }
+
+        /// <summary>Docs 106 (04/12): đầu ngón (pivot) trên ảnh tay V3 (Codex Đợt 35, 480×596, đầu ngón (240, 36)).</summary>
+        private static readonly Vector2 HandTipV3 = new Vector2(240f / 480f, 1f - 36f / 596f);
+        /// <summary>Docs 108: tay V4 (ảnh Codex chỉ ngang, xoay lên + nghiêng 20° sẵn) — đầu ngón (100,3; 30,5) trên 520×600.</summary>
+        private static readonly Vector2 HandTipV4 = new Vector2(100.3f / 520f, 1f - 30.5f / 600f);
+        private static readonly Vector2 HandTipOld = new Vector2(102f / 240f, 1f - 14f / 298f);
+        private const float HandWidth = 34f;
+        private const float HandTilt = 20f; // nghiêng ~20°: ngón chỉ chéo lên trái, bàn tay nằm dưới-phải lá giữa
+
+        /// <summary>Bàn tay ấn vào lá giữa vừa đặt: đầu ngón ở (60 %, 64 %) lá, xoay quanh đầu ngón.</summary>
+        private void Hand(RectTransform tray)
+        {
+            Rect r = handSprite.rect;
+            float h = HandWidth * r.height / r.width;
+            Image img = Img(tray, handSprite, 0f, 0f, HandWidth, h);
+            var rt = img.rectTransform;
+            bool v4 = handSprite.name.Contains("V4");
+            rt.pivot = v4 ? HandTipV4 : handSprite.name.Contains("V3") ? HandTipV3 : HandTipOld;
+            rt.anchoredPosition = new Vector2(Pad + Step + Cell * 0.6f, -(Pad + Step + Cell * 0.64f));
+            rt.localEulerAngles = new Vector3(0f, 0f, v4 ? 0f : HandTilt); // V4 đã nghiêng 20° trong ảnh
         }
 
         private static Sprite SigilFloor(Suit suit)

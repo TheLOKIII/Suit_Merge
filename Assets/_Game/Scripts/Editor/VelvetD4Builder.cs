@@ -178,13 +178,14 @@ namespace SuitMerge.EditorTools
             var bannerImg = NewImage("Băng", banner, S("Velvet/Game/GameHintBanner"), 14, 120, 430, 72, sliced: true);
             RegisterSkinImage(bannerImg, GameSkinSlot.HintBanner); // Đợt 31: băng đổi theo theme
             var icon = NewImage("Icon booster", banner, S("Velvet/Booster/BoosterIcon_Hammer"), 32, 124, 56, 56);
-            var text = Line(banner, "Gợi ý", "Chọn một lá hoặc vật cản để phá", 96, 137, 306, 34, 19, Color.white,
+            // Docs 106 (04/12): bỏ nút ✕ (mờ, khó thấy) — dòng 2 nhắc "Bấm lại Búa để huỷ"; chữ rộng thêm chỗ nút cũ
+            var text = Line(banner, "Gợi ý", "Chọn một lá hoặc vật cản để phá\nBấm lại Búa để huỷ", 96, 126, 336, 60, 19, Color.white,
                 align: TextAlignmentOptions.MidlineLeft);
+            text.textWrappingMode = TextWrappingModes.Normal;
+            text.lineSpacing = -10f;
             text.enableAutoSizing = true;
-            text.fontSizeMin = 14f;
+            text.fontSizeMin = 13f;
             text.fontSizeMax = 19f;
-            var cancel = VelvetB4Builder.CloseButton((RectTransform)banner, 436, 128);
-            ((RectTransform)cancel.transform).sizeDelta = new Vector2(56, 56);
 
             var overlay = root.gameObject.AddComponent<BoosterTargetOverlay>();
             SetRef(overlay, "dim", dim.gameObject);
@@ -194,9 +195,9 @@ namespace SuitMerge.EditorTools
             SetRef(overlay, "icon", icon);
             SetRefs(overlay, "icons", Enumerable.Range(0, 4).Select(i => (Object)S("Velvet/Booster/BoosterIcon_" + Icons[i])).ToList());
             SetRef(overlay, "text", text);
-            SetRef(overlay, "cancelButton", cancel);
+            SetRef(overlay, "cancelButton", null);
             root.gameObject.SetActive(false);
-            _log.AppendLine("  + " + OverlayName + " (Figma 68 / 69: băng 430×72 ở y 120, icon 56, nút huỷ; lớp tối khoét lỗ 452×452 quanh bàn)");
+            _log.AppendLine("  + " + OverlayName + " (Figma 68 / 69: băng 430×72 ở y 120, icon 56; lớp tối khoét lỗ 452×452 quanh bàn; Docs 106: bỏ ✕, bấm lại Búa để huỷ)");
             return overlay;
         }
 
@@ -274,7 +275,9 @@ namespace SuitMerge.EditorTools
 
         private static void UnlockArt(BoosterUnlockPopup popup)
         {
-            var panel = (RectTransform)popup.transform.Find("Panel");
+            // Docs 104: minh hoạ nằm trong khối minh hoạ của D3 (đã dời lên vì bỏ dòng "Màn xx")
+            var root = (RectTransform)popup.transform.Find("Panel");
+            var panel = root.Find(VelvetD3Builder.ArtBlockName) as RectTransform ?? root;
             var hammer = Group(panel, "Minh hoạ Búa");
             CardSlot(hammer, "7S", 71, 146, 84);
             Line(hammer, "Chú thích trái", "Trên bàn", 53, 240, 120, 26, 16, TextCream, "booster.lbl.board");
@@ -297,13 +300,16 @@ namespace SuitMerge.EditorTools
 
         private static void GuideArt(BoosterGuidePopup popup)
         {
-            var panel = (RectTransform)popup.transform.Find("Panel");
+            var root = (RectTransform)popup.transform.Find("Panel");
+            var panel = root.Find(VelvetD3Builder.ArtBlockName) as RectTransform ?? root; // Docs 106: khối minh hoạ dời lên
 
             // 39: TRƯỚC 8♥ [đá + búa] 6♣ → SAU 8♥ [nổ] 6♣ + nhãn PHÁ NGAY
             var hammer = Group(panel, "Minh hoạ Búa");
             var before = Tray(hammer, "Trước", 58);
             MiniRow(before, "8H", null, "6C");
-            NewImage("Đá", before, S("Velvet/Blocker/BlockerStone1"), 54.5f, 14, 40.5f, 40.5f);
+            // Docs 90 (03/12): đá mới Đợt 32 (AppSkin đổi sang đá của theme); chưa có ảnh thì dùng đá cũ
+            Sprite stone = AssetDatabase.LoadAssetAtPath<Sprite>(VelvetK3bBuilder.GuideStonePath) ?? S("Velvet/Blocker/BlockerStone1");
+            NewImage("Đá", before, stone, 54.5f, 14, 40.5f, 40.5f);
             NewImage("Búa", before, S("Velvet/Booster/BoosterIcon_Hammer"), 74, 2, 30, 30);
             var after = Tray(hammer, "Sau", 226);
             MiniRow(after, "8H", null, "6C");

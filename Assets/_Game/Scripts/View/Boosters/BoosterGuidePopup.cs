@@ -52,9 +52,9 @@ namespace SuitMerge.View.Boosters
         private void Refresh()
         {
             titleText.text = BoosterText.Upper(_type);
-            levelText.text = Loc.Format("booster.guide_level", _unlockLevel);
+            if (levelText != null) levelText.text = Loc.Format("booster.guide_level", _unlockLevel); // Docs 106: bộ dựng mới bỏ dòng này
             descText.text = Loc.Get("booster.short." + BoosterText.Key(_type));
-            noteText.text = Loc.Get("booster.note." + BoosterText.Key(_type));
+            noteText.text = TextAccent.Apply(Loc.Get("booster.note." + BoosterText.Key(_type)), descText.color);
         }
     }
 }

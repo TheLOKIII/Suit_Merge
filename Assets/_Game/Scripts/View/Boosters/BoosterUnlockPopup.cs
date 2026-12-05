@@ -10,7 +10,7 @@ namespace SuitMerge.View.Boosters
 {
     /// <summary>
     /// Bước D3 (Figma 28 "MỞ KHÓA ĐỔI LÁ"): booster mới mở — ổ khoá vàng, "Màn 12 · Booster mới", minh hoạ (lá thật),
-    /// mô tả + ghi chú, "Quà mở khóa: [icon] ×N", DÙNG THỬ NGAY, ✕. Mỗi booster 1 khối minh hoạ riêng (bộ dựng tạo).
+    /// mô tả + ghi chú, "Quà mở khóa: [icon] ×N". Docs 106: chỉ 1 nút ĐÃ HIỂU (bỏ DÙNG THỬ NGAY, ✕). Mỗi booster 1 khối minh hoạ riêng.
     /// </summary>
     public class BoosterUnlockPopup : PopupView
     {
@@ -25,9 +25,11 @@ namespace SuitMerge.View.Boosters
         [Tooltip("Khối minh hoạ theo thứ tự Undo, Swap, Hammer, Joker (trống = không có).")]
         [SerializeField] private GameObject[] illustrations = Array.Empty<GameObject>();
         [SerializeField] private Button tryButton;
+        [Tooltip("Docs 104: chữ trên nút — Hoàn tác ghi ĐÃ HIỂU (đầu màn chưa có gì để hoàn tác thử; L4 dựng sẵn lá đặt nhầm).")]
+        [SerializeField] private TextMeshProUGUI tryLabel;
         [SerializeField] private Button closeButton;
 
-        /// <summary>Đóng popup; true = bấm DÙNG THỬ NGAY.</summary>
+        /// <summary>Đóng popup; true = bấm ĐÃ HIỂU (nút chính) → bàn tay hướng dẫn chạm ô booster.</summary>
         public event Action<BoosterType, bool> Closed;
 
         private BoosterType _type;
@@ -37,7 +39,7 @@ namespace SuitMerge.View.Boosters
         private void Awake()
         {
             tryButton.onClick.AddListener(() => Close(true));
-            closeButton.onClick.AddListener(() => Close(false));
+            if (closeButton != null) closeButton.onClick.AddListener(() => Close(false)); // Docs 106: bộ dựng mới bỏ ✕
             Loc.Changed += Refresh;
         }
 
@@ -64,9 +66,16 @@ namespace SuitMerge.View.Boosters
         private void Refresh()
         {
             titleText.text = Loc.Format("booster.unlock_title", BoosterText.Upper(_type));
-            subText.text = Loc.Format("booster.unlock_sub", _levelId);
+            if (subText != null) subText.text = Loc.Format("booster.unlock_sub", _levelId); // Docs 104: bộ dựng mới bỏ dòng này
             descText.text = Loc.Get("booster.short." + BoosterText.Key(_type));
-            noteText.text = Loc.Get("booster.note." + BoosterText.Key(_type));
+            noteText.text = TextAccent.Apply(Loc.Get("booster.note." + BoosterText.Key(_type)), descText.color);
+            if (tryLabel != null)
+            {
+                var label = tryLabel.GetComponent<LocalizedLabel>();
+                const string key = "btn.got_it"; // Docs 106: popup giới thiệu chỉ còn ĐÃ HIỂU (cả 4 booster)
+                if (label != null) label.Key = key;
+                else tryLabel.text = Loc.Get(key);
+            }
             giftText.text = "×" + _gift;
         }
     }

@@ -96,6 +96,12 @@ namespace SuitMerge.App
             if (bar != null) bar.SetSelected(type);
         }
 
+        /// <summary>Docs 106: ô booster nổi trên lớp tối chọn mục tiêu (bấm lại để huỷ); null = hạ xuống.</summary>
+        public void RaiseAboveOverlay(BoosterType? type)
+        {
+            if (bar != null) bar.RaiseAboveOverlay(type);
+        }
+
         public bool AnyPopupShown =>
             (outPopup != null && outPopup.IsShown) || (deniedPopup != null && deniedPopup.IsShown) ||
             (noCoinPopup != null && noCoinPopup.IsShown) || (guidePopup != null && guidePopup.IsShown) ||
@@ -160,9 +166,27 @@ namespace SuitMerge.App
             unlockPopup.Show(type, levelId, gift);
         }
 
+        /// <summary>
+        /// Docs 104 (04/12): booster đang được hướng dẫn sau popup MỞ KHÓA (DÙNG THỬ NGAY / ĐÃ HIỂU của Hoàn tác) — bàn tay chạm ô,
+        /// rồi chỉ tiếp bước sau (Búa: ô cần đập · Joker: ô kéo Joker vào) tới khi dùng xong.
+        /// </summary>
+        public BoosterType? Guiding { get; private set; }
+
+        /// <summary>Kết thúc hướng dẫn booster <paramref name="type"/> (đã đập / đã đặt Joker / đã Hoàn tác…).</summary>
+        public void EndGuide(BoosterType type)
+        {
+            if (Guiding == type) Guiding = null;
+        }
+
         private void OnUnlockClosed(BoosterType type, bool tryNow)
         {
-            if (tryNow) PointAt(type, untilUsed: true);
+            SaveData.SetBoosterGuideSeen(type, true);
+            if (tryNow)
+            {
+                Guiding = type;
+                // Docs 106: popup MỞ KHÓA vừa giải thích → không mở thêm popup hướng dẫn lần đầu (cả 4 booster), bấm ô là dùng luôn
+                PointAt(type, untilUsed: true);
+            }
             UnlockClosed?.Invoke(type, tryNow);
         }
 
@@ -245,6 +269,7 @@ namespace SuitMerge.App
                 case BoosterTapAction.Use:
                     if (Pointing == type) PointAt(null);
                     Use(type);
+                    if (type == BoosterType.Undo || type == BoosterType.Swap) EndGuide(type); // Búa / Joker: còn bước chọn ô
                     break;
 
                 case BoosterTapAction.OfferBuy:
