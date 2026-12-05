@@ -30,14 +30,7 @@
     [
       ".",
       ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      ".",
+      "5D",
       ".",
       "."
     ],
@@ -45,6 +38,13 @@
       ".",
       ".",
       ".",
+      ".",
+      "6C"
+    ],
+    [
+      ".",
+      ".",
+      "5C",
       ".",
       "."
     ],
@@ -62,9 +62,20 @@
       {
         "pair": [
           "5H",
-          "5S"
+          "6S"
         ],
-        "orientation": "H_AB"
+        "orientation": "V_BA",
+        "hintOrientation": "H_AB",
+        "hint": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
       }
     ],
     "random": {
@@ -82,8 +93,8 @@
     {
       "turn": 1,
       "text": {
-        "vi": "Khối đôi: chạm để xoay, kéo để đặt cả 2 lá cùng lúc.",
-        "en": "Pair: tap to rotate, drag to place both cards at once."
+        "vi": "Chạm khối đôi để xoay ngang, rồi kéo vào 2 ô sáng. Lá mới ghép ra nằm ở ô của lá ghép được.",
+        "en": "Tap the pair to turn it sideways, then drag it onto the glowing cells. The new card appears where the matched card was."
       },
       "handPointer": [
         2,

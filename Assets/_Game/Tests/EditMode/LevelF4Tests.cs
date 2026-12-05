@@ -44,7 +44,7 @@ namespace SuitMerge.Tests
         private static readonly Dictionary<int, (int deck, uint seed, int goals, string type, int coins)> Table =
             new Dictionary<int, (int, uint, int, string, int)>
             {
-                { 41, (32, 41039, 1, "Onboarding", 20) },
+                { 41, (32, 41040, 1, "Onboarding", 20) }, // Docs 108: seed 41039 → 41040 (kịch bản bom mới)
                 { 42, (42, 42002, 1, "Relief", 20) },
                 { 43, (38, 43007, 1, "Relief", 20) },
                 { 44, (42, 44001, 1, "Buildup", 40) },

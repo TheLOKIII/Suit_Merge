@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -16,6 +17,8 @@ namespace SuitMerge.View.Skins
     ///   · trường Sprite / Sprite[] / List&lt;Sprite&gt; của component SuitMerge.* (ảnh trạng thái mà code tự gán: tab điều hướng, công tắc…).
     /// Không lưu trạng thái: ảnh đang gắn được quy về Velvet (qua mọi AppSkin) rồi mới đổi sang theme mới → đổi qua lại không lệch.
     /// Ảnh màn chơi (bàn, ô, lá, HUD…) vẫn do GameSkinApplier lo — các ảnh đó không nằm trong AppSkin.
+    /// Docs 90 · T1: chữ TMP cũng đổi — material bóng / viền tím (Baloo2 Velvet *) → bản theme, màu chữ tím nhạt / tím đậm → màu theme;
+    /// trường Color của component SuitMerge.* (màu chữ code tự gán) cũng đổi theo bảng màu. Chỉ đổi màu có trong bảng (so đúng RGB).
     /// </summary>
     public static class AppSkinSwap
     {
@@ -46,6 +49,13 @@ namespace SuitMerge.View.Skins
                 nw.disabledSprite = Map(st.disabledSprite, app, all);
                 if (!Same(st, nw)) { sel.spriteState = nw; n++; }
             }
+            foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                Material m = MapFont(t.fontSharedMaterial, app, all);
+                if (m != t.fontSharedMaterial) { t.fontSharedMaterial = m; n++; }
+                Color c = MapColor(t.color, app, all);
+                if (c != t.color) { t.color = c; n++; }
+            }
             foreach (MonoBehaviour mb in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (mb == null) continue;
@@ -66,6 +76,30 @@ namespace SuitMerge.View.Skins
             }
             Sprite t = app != null ? app.Lookup(velvet) : null;
             return t != null ? t : velvet;
+        }
+
+        /// <summary>Material chữ sau khi đổi sang theme <paramref name="app"/>: quy về material Velvet trước, rồi tra bảng theme.</summary>
+        public static Material MapFont(Material m, AppSkin app, List<AppSkin> all)
+        {
+            if (m == null) return null;
+            Material velvet = m;
+            foreach (AppSkin a in all)
+            {
+                Material v = a.ReverseFont(m);
+                if (v != null) { velvet = v; break; }
+            }
+            Material t = app != null ? app.LookupFont(velvet) : null;
+            return t != null ? t : velvet;
+        }
+
+        /// <summary>Màu chữ sau khi đổi sang theme <paramref name="app"/>: quy về màu Velvet trước, rồi tra bảng theme (giữ alpha).</summary>
+        public static Color MapColor(Color c, AppSkin app, List<AppSkin> all)
+        {
+            Color velvet = c;
+            foreach (AppSkin a in all)
+                if (a.ReverseColor(c, out Color v)) { velvet = v; break; }
+            if (app != null && app.LookupColor(velvet, out Color t)) return t;
+            return velvet;
         }
 
         private static List<AppSkin> AllSkins(AppSkin app)
@@ -95,7 +129,8 @@ namespace SuitMerge.View.Skins
                     foreach (FieldInfo f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
                     {
                         if (!f.IsPublic && f.GetCustomAttribute<SerializeField>() == null) continue;
-                        if (f.FieldType == typeof(Sprite) || f.FieldType == typeof(Sprite[]) || f.FieldType == typeof(List<Sprite>)) list.Add(f);
+                        if (f.FieldType == typeof(Sprite) || f.FieldType == typeof(Sprite[]) || f.FieldType == typeof(List<Sprite>) ||
+                            f.FieldType == typeof(Color) || f.FieldType == typeof(Color32)) list.Add(f);
                     }
                 }
             }
@@ -113,6 +148,20 @@ namespace SuitMerge.View.Skins
                 {
                     Sprite m = Map(s, app, all);
                     if (m == s) return 0;
+                    f.SetValue(mb, m);
+                    return 1;
+                }
+                case Color c:
+                {
+                    Color m = MapColor(c, app, all);
+                    if (m == c) return 0;
+                    f.SetValue(mb, m);
+                    return 1;
+                }
+                case Color32 c32:
+                {
+                    Color32 m = MapColor(c32, app, all);
+                    if (m.r == c32.r && m.g == c32.g && m.b == c32.b && m.a == c32.a) return 0;
                     f.SetValue(mb, m);
                     return 1;
                 }

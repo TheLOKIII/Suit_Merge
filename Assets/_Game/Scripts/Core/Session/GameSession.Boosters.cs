@@ -73,7 +73,9 @@ namespace SuitMerge.Core.Session
                 case BoosterType.Swap:
                     if (s.CurrentPiece == null) return BoosterDenyReason.NoCurrentPiece;
                     if (s.NextPiece == null) return BoosterDenyReason.NoNextPiece;
-                    if (s.CurrentPiece.HasHint || s.NextPiece.HasHint) return BoosterDenyReason.TutorialPiece;
+                    // Docs 108 (05/12, bạn chốt): chỉ chặn khi lá TRÊN TAY là lá hướng dẫn. Lá KẾ TIẾP có gợi ý thì Đổi được —
+                    // L12 dạy Đổi: KẾ TIẾP là lá cần (có ô gợi ý), Đổi để đưa nó lên tay. (Trước: spec 9 chặn cả UP NEXT.)
+                    if (s.CurrentPiece.HasHint) return BoosterDenyReason.TutorialPiece;
                     if (s.NextPiece.IsPair && !s.Board.HasPairSlot()) return BoosterDenyReason.PairNoSpace;
                     return BoosterDenyReason.None;
 

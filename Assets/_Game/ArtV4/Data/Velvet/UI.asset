@@ -26,6 +26,7 @@ MonoBehaviour:
   goalSigilDiamond: {fileID: 21300000, guid: c02ded482aaf40be8670513a4eb0b1b8, type: 3}
   goalSigilClub: {fileID: 21300000, guid: 335dade799f74b7783128ff26dba33c6, type: 3}
   goalSigilSpade: {fileID: 21300000, guid: 6d437665694346efa36302dc88b40e1c, type: 3}
+  goalSigilAny: {fileID: 21300000, guid: 669271c03127488e85f8cbf1dd136775, type: 3}
   goalStone: {fileID: 21300000, guid: 7ccbf5f0cf5d4e5397b998c4fb997a14, type: 3}
   goalIce: {fileID: 21300000, guid: d61d650cf6dc43179cc14b09302bd5c1, type: 3}
   goalFaceDown: {fileID: 21300000, guid: 630321952789464aa7c04d7b2fff1c3f, type: 3}

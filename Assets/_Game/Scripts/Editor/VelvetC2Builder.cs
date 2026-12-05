@@ -141,32 +141,47 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>
-        /// Bàn tay gợi ý 86,4×107,28. Bước V4 (01/12): tay Velvet cũ trông như chỉ bằng ngón GIỮA →
-        /// có ảnh Codex Đợt 31 <c>CommonUIHandPointerV2</c> (ngón trỏ, đầu ngón (94, 103) / 480×596) thì dùng;
-        /// chưa có thì dùng TẠM tay trắng cũ <c>Images/UI/hand-pointer.png</c> (ngón trỏ thẳng đứng, đầu ngón (102, 14) / 240×298).
+        /// Bàn tay gợi ý 86,4×107,28. Docs 104 (04/12): ảnh Codex Đợt 31 <c>CommonUIHandPointerV2</c> vẽ sai (ngón cái mọc trong nắm tay,
+        /// nhìn như giơ ngón cái) → BỎ. Có ảnh Codex Đợt 35 <c>CommonUIHandPointerV3</c> thì dùng; chưa có thì dùng tay trắng Figma cũ.
         /// </summary>
         private static void SkinHand(HintPointerView pointer)
         {
             var so = new SerializedObject(pointer);
             var hand = so.FindProperty("hand").objectReferenceValue as RectTransform;
             if (hand == null) throw new Exception("HintPointerView chưa có bàn tay (hand).");
-            Sprite v2 = AssetDatabase.LoadAssetAtPath<Sprite>(Img + "Common/UI/CommonUIHandPointerV2.png");
-            Sprite sprite = v2 != null ? v2 : AssetDatabase.LoadAssetAtPath<Sprite>(TempHandPath);
-            if (sprite == null) throw new Exception("Thiếu ảnh bàn tay " + TempHandPath);
-            so.FindProperty("fingerTip").vector2Value = v2 != null
-                ? new Vector2(94f / 480f, 1f - 103f / 596f)
-                : new Vector2(102f / 240f, 1f - 14f / 298f);
+            (Sprite sprite, Vector2 tip, string label) = HandArt();
+            so.FindProperty("fingerTip").vector2Value = tip;
             so.ApplyModifiedPropertiesWithoutUndo();
-            hand.sizeDelta = new Vector2(86.4f, 107.28f);
+            // Docs 108: khung theo đúng tỉ lệ ảnh (preserveAspect không chừa lề) → pivot đầu ngón khớp hình
+            Rect sr = sprite.rect;
+            hand.sizeDelta = new Vector2(107.28f * sr.width / sr.height, 107.28f);
             var img = hand.GetComponent<Image>();
             if (img != null)
             {
                 img.sprite = sprite;
                 img.preserveAspect = true;
             }
-            _log.AppendLine(v2 != null
-                ? "  · Bàn tay gợi ý: ảnh mới CommonUIHandPointerV2 (ngón trỏ, Codex Đợt 31)"
-                : "  · Bàn tay gợi ý: TẠM tay trắng cũ hand-pointer (ngón trỏ) — chờ ảnh Codex Đợt 31 CommonUIHandPointerV2");
+            _log.AppendLine("  · Bàn tay gợi ý: " + label);
+        }
+
+        /// <summary>Ảnh Codex Đợt 35: 480×596, đầu ngón trỏ ở (240, 36) — xem SuitMerge_KhoArt/ArtV4/CODEX_PROMPT_DOT35_BAN_TAY.md.</summary>
+        public const string HandV3Path = "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV3.png";
+        public const string HandV4Path = "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV4.png";
+        /// <summary>Đầu ngón tay V4 (pivot, gốc dưới-trái) — in ra bởi Tools/art/gen_hand_pointer.py.</summary>
+        public static readonly Vector2 HandV4Tip = new Vector2(100.3f / 520f, 1f - 30.5f / 600f);
+
+        /// <summary>Docs 104: ảnh bàn tay hướng dẫn dùng chung (gợi ý, lớp hướng dẫn, popup vật cản) + điểm đầu ngón (pivot).</summary>
+        public static (Sprite sprite, Vector2 tip, string label) HandArt()
+        {
+            // Docs 108 (05/12): ảnh Codex Đợt 35 chỉ ngang (PoseReference/HandPointer_Right) xoay lên + nghiêng 20° trái
+            // (Tools/art/gen_hand_pointer.py) — sprite nguyên ảnh 520×600, đầu ngón (100,3; 30,5)
+            Sprite v4 = AssetDatabase.LoadAssetAtPath<Sprite>(HandV4Path);
+            if (v4 != null) return (v4, HandV4Tip, "ảnh mới CommonUIHandPointerV4 (Codex Đợt 35 chỉ ngang, xoay lên nghiêng 20°)");
+            Sprite v3 = AssetDatabase.LoadAssetAtPath<Sprite>(HandV3Path);
+            if (v3 != null) return (v3, new Vector2(240f / 480f, 1f - 36f / 596f), "ảnh mới CommonUIHandPointerV3 (Codex Đợt 35)");
+            Sprite old = AssetDatabase.LoadAssetAtPath<Sprite>(TempHandPath);
+            if (old == null) throw new Exception("Thiếu ảnh bàn tay " + TempHandPath);
+            return (old, new Vector2(102f / 240f, 1f - 14f / 298f), "TẠM tay trắng Figma hand-pointer (chờ Codex Đợt 35 CommonUIHandPointerV3)");
         }
 
         private const string TempHandPath = "Assets/_Game/Images/UI/hand-pointer.png";

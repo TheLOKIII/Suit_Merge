@@ -33,7 +33,7 @@ namespace SuitMerge.Tests
         private static readonly Dictionary<int, (int deck, uint seed, int goals, string type, int coins, bool chest)> Table =
             new Dictionary<int, (int, uint, int, string, int, bool)>
             {
-                { 31, (30, 31001, 1, "Onboarding", 20, false) },
+                { 31, (30, 31004, 1, "Onboarding", 20, false) }, // Docs 108: seed 31001 → 31004 (kịch bản ô ấn mới)
                 { 32, (40, 32009, 1, "Relief", 20, false) },
                 { 33, (34, 33011, 1, "Relief", 20, false) },
                 { 34, (38, 34005, 1, "Buildup", 40, false) },

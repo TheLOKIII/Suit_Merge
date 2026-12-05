@@ -33,6 +33,22 @@ namespace SuitMerge.Core.Session
             Start(level.CreateBoard(), new LevelDeck(level.Deck, hints), GameMode.Level, level.EnabledSuitEffects);
             CurrentLevel = level;
             foreach (GoalData goal in level.Goals) _state.Goals.Add(new GoalProgress(goal));
+            if (level.Opening.HasValue) ApplyOpening(level.Opening.Value);
+        }
+
+        /// <summary>
+        /// Docs 104 (04/12): đặt sẵn lá đang cầm (lá đầu deck.script) vào <paramref name="cell"/> bằng luật thật — lượt 1 đã chơi,
+        /// lá UP NEXT lên tay. Lịch sử Hoàn tác giữ bản CÓ gợi ý của lá này → Hoàn tác trả lá về tay kèm ô gợi ý (đặt lại đúng chỗ).
+        /// </summary>
+        private void ApplyOpening(CellPos cell)
+        {
+            GameState s = S;
+            Snapshot withHint = CaptureForUndo();
+            s.CurrentPiece = Piece.Single(s.CurrentPiece.First); // bỏ khoá ô gợi ý để đặt vào ô mở đầu
+            TurnResult result = PlacePiece(cell);
+            if (!result.Accepted)
+                throw new InvalidOperationException($"Level {CurrentLevel?.Id}: không đặt được lá mở đầu vào {cell} ({result.RejectReason}).");
+            if (withHint != null && _history.Count > 0) _history[_history.Count - 1] = (withHint, _history[_history.Count - 1].placed);
         }
 
         /// <summary>

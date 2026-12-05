@@ -67,10 +67,10 @@ namespace SuitMerge.View.Popups
             }
             if (subtitleText != null)
             {
-                subtitleText.text = levelId > 0 ? Loc.Format("unlock.sub", levelId.ToString("00"), name) : name;
+                subtitleText.text = name; // Docs 104 (04/12): bỏ "Màn xx ·" — chỉ còn tên cơ chế + huy hiệu
                 PlaceSuitBadge(theme != null ? theme.SuitCircle(suit) : null);
             }
-            descText.text = Loc.Get($"unlock.{code}.desc");
+            descText.text = TextAccent.Apply(Loc.Get($"unlock.{code}.desc"), subtitleText != null ? subtitleText.color : descText.color);
             if (icon != null) icon.transform.localScale = Vector3.zero;
             Open();
         }
@@ -89,11 +89,11 @@ namespace SuitMerge.View.Popups
             }
             if (subtitleText != null)
             {
-                subtitleText.text = levelId > 0 ? Loc.Format("unlock.sub", levelId.ToString("00"), name) : name;
+                subtitleText.text = name; // Docs 104 (04/12): bỏ "Màn xx ·" — chỉ còn tên cơ chế + huy hiệu
                 SetBadgeAspect(2f);
                 PlaceSuitBadge(pairBadge);
             }
-            descText.text = Loc.Get("unlock.pair.desc");
+            descText.text = TextAccent.Apply(Loc.Get("unlock.pair.desc"), subtitleText != null ? subtitleText.color : descText.color);
             if (icon != null) icon.transform.localScale = Vector3.zero;
             Open();
         }

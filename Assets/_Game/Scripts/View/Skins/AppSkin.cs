@@ -17,7 +17,19 @@ namespace SuitMerge.View.Skins
         [Tooltip("Ảnh theme thay cho phần tử cùng chỉ số của 'velvet'.")]
         public Sprite[] themed = Array.Empty<Sprite>();
 
+        [Header("Chữ theo theme (Docs 90 · T1)")]
+        [Tooltip("Material chữ Velvet (Fonts/Velvet/Baloo2 Velvet *) — bóng / viền tím.")]
+        public Material[] velvetFonts = Array.Empty<Material>();
+        [Tooltip("Bản của theme (Fonts/<Theme>/…): cùng thông số, bóng / viền đổi màu theo theme.")]
+        public Material[] themedFonts = Array.Empty<Material>();
+        [Tooltip("Màu chữ tím Velvet (chữ phụ tím nhạt, chữ tím đậm) — so đúng RGB, giữ alpha.")]
+        public Color32[] velvetColors = Array.Empty<Color32>();
+        [Tooltip("Màu thay cho phần tử cùng chỉ số của 'velvetColors' (mỗi màu khác nhau để quy ngược được).")]
+        public Color32[] themedColors = Array.Empty<Color32>();
+
         [NonSerialized] private Dictionary<Sprite, Sprite> _map, _back;
+        [NonSerialized] private Dictionary<Material, Material> _fontMap, _fontBack;
+        [NonSerialized] private Dictionary<int, Color32> _colorMap, _colorBack;
 
         public int Count => Math.Min(velvet?.Length ?? 0, themed?.Length ?? 0);
 
@@ -50,6 +62,78 @@ namespace SuitMerge.View.Skins
             return _back.TryGetValue(themedSprite, out Sprite s) ? s : null;
         }
 
-        private void OnValidate() => _map = _back = null;
+        /// <summary>Khoá màu chỉ theo RGB (alpha giữ nguyên khi đổi).</summary>
+        public static int Rgb(Color c)
+        {
+            Color32 k = c;
+            return (k.r << 16) | (k.g << 8) | k.b;
+        }
+
+        private void BuildText()
+        {
+            if (_fontMap != null) return;
+            _fontMap = new Dictionary<Material, Material>();
+            _fontBack = new Dictionary<Material, Material>();
+            int nf = Math.Min(velvetFonts?.Length ?? 0, themedFonts?.Length ?? 0);
+            for (int i = 0; i < nf; i++)
+            {
+                if (velvetFonts[i] == null || themedFonts[i] == null) continue;
+                _fontMap[velvetFonts[i]] = themedFonts[i];
+                _fontBack[themedFonts[i]] = velvetFonts[i];
+            }
+            _colorMap = new Dictionary<int, Color32>();
+            _colorBack = new Dictionary<int, Color32>();
+            int nc = Math.Min(velvetColors?.Length ?? 0, themedColors?.Length ?? 0);
+            for (int i = 0; i < nc; i++)
+            {
+                _colorMap[Rgb(velvetColors[i])] = themedColors[i];
+                _colorBack[Rgb(themedColors[i])] = velvetColors[i];
+            }
+        }
+
+        /// <summary>Material chữ của theme cho material Velvet <paramref name="velvetMat"/>; không có → null.</summary>
+        public Material LookupFont(Material velvetMat)
+        {
+            if (velvetMat == null) return null;
+            BuildText();
+            return _fontMap.TryGetValue(velvetMat, out Material m) ? m : null;
+        }
+
+        /// <summary>Material Velvet gốc của material theme <paramref name="themedMat"/>; không phải của theme này → null.</summary>
+        public Material ReverseFont(Material themedMat)
+        {
+            if (themedMat == null) return null;
+            BuildText();
+            return _fontBack.TryGetValue(themedMat, out Material m) ? m : null;
+        }
+
+        /// <summary>Màu theme cho màu Velvet <paramref name="velvet"/> (giữ alpha); không có trong bảng → false.</summary>
+        public bool LookupColor(Color velvet, out Color themed)
+        {
+            BuildText();
+            themed = velvet;
+            if (!_colorMap.TryGetValue(Rgb(velvet), out Color32 c)) return false;
+            themed = WithAlpha(c, velvet.a);
+            return true;
+        }
+
+        /// <summary>Màu Velvet gốc của màu theme <paramref name="themedColor"/> (giữ alpha); không phải màu của theme này → false.</summary>
+        public bool ReverseColor(Color themedColor, out Color velvet)
+        {
+            BuildText();
+            velvet = themedColor;
+            if (!_colorBack.TryGetValue(Rgb(themedColor), out Color32 c)) return false;
+            velvet = WithAlpha(c, themedColor.a);
+            return true;
+        }
+
+        private static Color WithAlpha(Color32 c, float a) => new Color(c.r / 255f, c.g / 255f, c.b / 255f, a);
+
+        private void OnValidate()
+        {
+            _map = _back = null;
+            _fontMap = _fontBack = null;
+            _colorMap = _colorBack = null;
+        }
     }
 }

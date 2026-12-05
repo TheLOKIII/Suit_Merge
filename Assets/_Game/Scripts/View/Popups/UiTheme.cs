@@ -32,6 +32,8 @@ namespace SuitMerge.View.Popups
 
         [Header("Icon mục tiêu ô ấn & phá blocker (Art v4 Đợt 4) · trống = dùng goalScore")]
         public Sprite goalSigilHeart, goalSigilDiamond, goalSigilClub, goalSigilSpade;
+        [Tooltip("Docs 106: mục tiêu ô ấn chất bất kỳ — 1 icon to, không chất (trống = lưới 4 icon chất cũ).")]
+        public Sprite goalSigilAny;
         public Sprite goalStone, goalIce, goalFaceDown, goalBomb;
 
         [Header("Bước B3 (Velvet, Figma 21): dấu cuối hàng mục tiêu ở màn thua · trống = dùng goalCheck / không dấu")]

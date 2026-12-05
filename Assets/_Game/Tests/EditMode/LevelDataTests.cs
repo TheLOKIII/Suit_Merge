@@ -58,10 +58,11 @@ namespace SuitMerge.Tests
         {
             // spec 12.3: (deck, số mục tiêu, chất mở). Bước C3 (bạn chọn sau mô phỏng): L5 deck 22 → 26 (+ 1.500 điểm),
             // L13 deck 30 → 36 (+ 3.000 điểm) — spec ghi deck L13+ có khối đôi "cần tính lại".
+            // Docs 100 (03/12, mô phỏng lại 50 màn): L9 deck 28 → 25 (seed 9001 → 9006, 95 % → 72 %, mức Buildup 50–80); L8 chỉ đổi seed 8001 → 8003.
             var expected = new Dictionary<int, (int deck, int goals, string suits)>
             {
                 { 1, (12, 1, "") }, { 2, (14, 1, "") }, { 3, (18, 1, "D") }, { 4, (24, 1, "D") }, { 5, (26, 1, "D") },
-                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (28, 2, "DCS") }, { 10, (26, 1, "DCS") },
+                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (25, 2, "DCS") }, { 10, (26, 1, "DCS") },
                 { 11, (22, 1, "DCSH") }, { 12, (26, 1, "DCSH") }, { 13, (36, 1, "DCSH") }
             };
             foreach (KeyValuePair<int, (int deck, int goals, string suits)> e in expected)

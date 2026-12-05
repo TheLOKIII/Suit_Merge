@@ -36,7 +36,7 @@ namespace SuitMerge.Core.Level
         private const double Epsilon = 1e-6;
 
         private static readonly string[] RootKeys =
-            { "id", "phase", "type", "difficulty", "goals", "enabledSuitEffects", "unlockedBoosters", "board", "deck", "tutorial", "tutorialOnce", "reward" };
+            { "id", "phase", "type", "difficulty", "goals", "enabledSuitEffects", "unlockedBoosters", "board", "deck", "tutorial", "tutorialOnce", "opening", "reward" };
 
         public static LevelLoadResult Load(string json, string fileName = null)
         {
@@ -81,6 +81,7 @@ namespace SuitMerge.Core.Level
             level.Deck = ReadDeck(root, board, ctx);
             level.Tutorial = ReadTutorial(root, board, ctx);
             level.TutorialOnce = ReadBool(root, "tutorialOnce", "tutorialOnce", ctx);
+            level.Opening = ReadOpening(root, board, level.Deck, ctx);
             level.Reward = ReadReward(root, ctx);
 
             CrossCheck(level, ctx);
@@ -401,7 +402,7 @@ namespace SuitMerge.Core.Level
 
         private static DeckScriptEntry ReadPairEntry(Dictionary<string, object> obj, string path, Board board, Context ctx)
         {
-            ctx.CheckKeys(obj, path, "pair", "orientation", "hint");
+            ctx.CheckKeys(obj, path, "pair", "orientation", "hint", "hintOrientation");
             if (!(obj["pair"] is List<object> pair) || pair.Count != 2)
             {
                 ctx.Error($"{path}.pair: khối đôi phải có đúng 2 lá, vd [\"9H\", \"10D\"]");
@@ -426,6 +427,19 @@ namespace SuitMerge.Core.Level
             }
 
             var entry = new DeckScriptEntry { Cards = cards, Orientation = orientation };
+            // Docs 108: hướng mà ô gợi ý viết cho (khác hướng rút → phải chạm xoay trước)
+            PieceOrientation hintOrientation = orientation;
+            string ho = ctx.String(obj, "hintOrientation", path, required: false);
+            if (ho != null)
+            {
+                if (int.TryParse(ho, out _) || !Enum.TryParse(ho, false, out hintOrientation))
+                {
+                    ctx.Error($"{path}.hintOrientation: \"{ho}\" không hợp lệ — dùng H_AB, V_AB, H_BA, V_BA");
+                    return null;
+                }
+                if (!obj.ContainsKey("hint")) ctx.Error($"{path}.hintOrientation: cần \"hint\" đi kèm");
+                entry.HintOrientation = hintOrientation;
+            }
             if (obj.TryGetValue("hint", out object hintRaw) && hintRaw != null)
             {
                 if (!(hintRaw is List<object> hints) || hints.Count != 2)
@@ -436,11 +450,11 @@ namespace SuitMerge.Core.Level
                 bool ok = TryReadCell(hints[0], path + ".hint[0]", board, ctx, out CellPos h1)
                           & TryReadCell(hints[1], path + ".hint[1]", board, ctx, out CellPos h2);
                 if (!ok) return entry;
-                bool vertical = orientation == PieceOrientation.V_AB || orientation == PieceOrientation.V_BA;
+                bool vertical = hintOrientation == PieceOrientation.V_AB || hintOrientation == PieceOrientation.V_BA;
                 CellPos expected = vertical ? h1.Down : h1.Right;
                 if (h2 != expected)
                 {
-                    ctx.Error($"{path}.hint: khối {(vertical ? "dọc" : "ngang")} ({orientation}) thì ô lá ② phải ở {(vertical ? "ngay dưới" : "ngay phải")} ô lá ① — cần {expected}, đang ghi {h2}");
+                    ctx.Error($"{path}.hint: khối {(vertical ? "dọc" : "ngang")} ({hintOrientation}) thì ô lá ② phải ở {(vertical ? "ngay dưới" : "ngay phải")} ô lá ① — cần {expected}, đang ghi {h2}");
                     return entry;
                 }
                 WarnIfOccupied(board, h1, path + ".hint[0]", ctx);
@@ -455,6 +469,27 @@ namespace SuitMerge.Core.Level
             if (Card.TryParse(token, out card)) return true;
             ctx.Error($"{path}: lá \"{token}\" không hợp lệ — dùng rank 2..10, J, Q, K + chất H, D, C, S, vd \"2S\", \"10H\", \"QD\"");
             return false;
+        }
+
+        /// <summary>
+        /// Docs 104 (04/12): "opening": [hàng, cột] — lá ĐẦU của deck.script (lá đơn) được đặt sẵn vào ô này lúc vào màn,
+        /// coi như người chơi vừa đặt (có trong lịch sử Hoàn tác). Ô phải trống; lá đầu script nên có "hint" (ô đặt lại sau Hoàn tác).
+        /// </summary>
+        private static CellPos? ReadOpening(Dictionary<string, object> root, Board board, DeckData deck, Context ctx)
+        {
+            if (!root.TryGetValue("opening", out object raw) || raw == null) return null;
+            if (!TryReadCell(raw, "opening", board, ctx, out CellPos cell)) return null;
+            if (!board.IsPlaceable(cell))
+            {
+                ctx.Error("opening: ô đặt sẵn phải là ô trống chơi được");
+                return null;
+            }
+            if (deck == null || deck.Script.Count == 0 || deck.Script[0].IsPair)
+            {
+                ctx.Error("opening: cần deck.script với lá đầu là lá đơn (lá được đặt sẵn)");
+                return null;
+            }
+            return cell;
         }
 
         private static void WarnIfOccupied(Board board, CellPos cell, string path, Context ctx)

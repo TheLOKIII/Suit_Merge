@@ -61,6 +61,9 @@
     "size": 26,
     "script": [
       {
+        "card": "5D"
+      },
+      {
         "card": "6H",
         "hint": [
           2,
