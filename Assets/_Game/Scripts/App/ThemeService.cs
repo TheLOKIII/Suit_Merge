@@ -24,6 +24,7 @@ namespace SuitMerge.App
             AppSkinSwap.Apply(skin); // bước H: đổi ảnh toàn app ngay khi bấm DÙNG THEME
             AudioService.Play(SfxId.ThemeEquip);
             Debug.Log($"[Suit Merge] Dùng theme {SaveData.EquippedTheme}");
+            ThemeMemoryLog.ReleaseAndLog("sau khi đổi theme"); // Docs 110 · T2.4: nhả ảnh + âm theme cũ
         }
 
         /// <summary>Thêm các theme <paramref name="product"/> mở khoá (gói theme lẻ / trọn bộ) vào danh sách đã có.</summary>

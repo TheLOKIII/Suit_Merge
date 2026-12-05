@@ -32,8 +32,9 @@ namespace SuitMerge.View.Skins
 
         public static int Apply(AppSkin app)
         {
+            AppSkin previous = Current;
             Current = app;
-            List<AppSkin> all = AllSkins(app);
+            List<AppSkin> all = AllSkins(previous, app);
             int n = 0;
             foreach (Image img in Object.FindObjectsByType<Image>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -102,16 +103,21 @@ namespace SuitMerge.View.Skins
             return velvet;
         }
 
-        private static List<AppSkin> AllSkins(AppSkin app)
+        /// <summary>
+        /// Docs 110 · T2: bảng để quy ảnh về Velvet = AppSkin đang áp trước đó (ảnh đang gắn chỉ có thể là Velvet hoặc theme đó)
+        /// + AppSkin mới. Không nạp AppSkin của theme thứ ba (trước đây duyệt cả 3 → cả 3 theme nằm trong RAM).
+        /// </summary>
+        private static List<AppSkin> AllSkins(AppSkin previous, AppSkin app)
         {
             var list = new List<AppSkin>();
-            ThemeRegistry r = ThemeRegistry.Instance;
-            if (r != null && r.skins != null)
-                foreach (GameSkin g in r.skins)
-                    if (g != null && g.app != null && !list.Contains(g.app)) list.Add(g.app);
+            if (previous != null) list.Add(previous);
             if (app != null && !list.Contains(app)) list.Add(app);
             return list;
         }
+
+        /// <summary>Play mode không nạp lại domain → xoá theme đang áp (scene mới luôn dựng bằng ảnh Velvet).</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => Current = null;
 
         private static bool Same(SpriteState a, SpriteState b) =>
             a.highlightedSprite == b.highlightedSprite && a.pressedSprite == b.pressedSprite &&

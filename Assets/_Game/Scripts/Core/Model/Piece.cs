@@ -94,6 +94,16 @@ namespace SuitMerge.Core.Model
             return new Piece(_cards, next, Hint.Count > 0 ? new List<CellPos>(Hint).ToArray() : null, HintOrientation);
         }
 
+        /// <summary>
+        /// Docs 114: khối đôi về hướng ngang gốc [A B] (lá ① trái, lá ② phải như lúc chia) — dùng khi Đổi lá đẩy khối đã xoay
+        /// về KẾ TIẾP. Lá đơn / đã ngang gốc trả về chính nó.
+        /// </summary>
+        public Piece Upright()
+        {
+            if (!IsPair || Orientation == PieceOrientation.H_AB) return this;
+            return new Piece(_cards, PieceOrientation.H_AB, Hint.Count > 0 ? new List<CellPos>(Hint).ToArray() : null, HintOrientation);
+        }
+
         /// <summary>Ô của lá ② khi lá ① nằm ở <paramref name="first"/>: khối ngang → ô bên phải, khối dọc → ô bên dưới.</summary>
         public CellPos SecondCell(CellPos first) => IsVertical ? first.Down : first.Right;
 

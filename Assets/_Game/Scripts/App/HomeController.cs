@@ -48,6 +48,7 @@ namespace SuitMerge.App
 
         private void Awake()
         {
+            AudioService.GameplayMusic = false; // Docs 112: Home giữ mức nhạc như cũ
             Application.targetFrameRate = 60;
             _levels = new LevelFlow(levelFiles);
             // Bước K3b: âm thanh theo theme đang dùng ở MỌI màn (đã chốt) — chưa dựng ThemeRegistry thì dùng bảng âm gán sẵn

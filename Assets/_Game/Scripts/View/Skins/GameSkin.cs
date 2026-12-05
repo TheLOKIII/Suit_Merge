@@ -18,7 +18,7 @@ namespace SuitMerge.View.Skins
 
     /// <summary>
     /// Bước K3b: bộ ảnh + bộ lá + bảng âm của 1 theme cho MÀN CHƠI (Home / Shop / popup vẫn Velvet — đã chốt).
-    /// Bộ dựng K3b tạo 3 file ArtV4/Data/&lt;Theme&gt;/GameSkin.asset; <see cref="ThemeRegistry"/> giữ danh sách.
+    /// Bộ dựng K3b tạo 3 file ArtV4/Data/Resources/Skins/&lt;id&gt;.asset (Docs 110 · T2: nạp theo tên khi cần); <see cref="ThemeRegistry"/> giữ tên theme.
     /// </summary>
     [CreateAssetMenu(menuName = "Suit Merge/Game Skin", fileName = "GameSkin")]
     public class GameSkin : ScriptableObject

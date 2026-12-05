@@ -905,6 +905,10 @@ namespace SuitMerge.View.Animation
             AudioService.Play(SfxId.BoosterSwap, vary: false);
             float d = Scaled(boosterFlyDuration * 1.2f);
             handView.SetCurrent((Piece)null);
+            // Docs 114: khối về KẾ TIẾP nằm ngang gốc (Cards[0] = lá ① trái) → lấy ô đích theo bố cục KẾ TIẾP mới rồi mới ẩn
+            Vector3[] nextSources = { hudView.NextCardCenterWorld(0), hudView.NextCardCenterWorld(1) }; // khối đang ở KẾ TIẾP
+            hudView.SetNext(swap.NextPiece);
+            Vector3[] nextTargets = { hudView.NextCardCenterWorld(0), hudView.NextCardCenterWorld(1) };
             hudView.SetNext((Piece)null);
 
             if (oldCurrent != null)
@@ -914,9 +918,9 @@ namespace SuitMerge.View.Animation
                 for (int i = 0; i < oldCurrent.Count; i++)
                 {
                     Card card = oldCurrent.Cards[i];
-                    int slot = ReferenceEquals(card, oldCurrent.First) ? 0 : 1;
+                    int slot = i == 0 ? 0 : 1;
                     Vector3 from = handView.HomeCardCenterWorld(oldCurrent, i);
-                    StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, hudView.NextCardCenterWorld(slot), 1f, endScale, d, 0.35f));
+                    StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, nextTargets[slot], 1f, endScale, d, 0.35f));
                 }
             }
             Piece newCurrent = swap.CurrentPiece;
@@ -928,7 +932,7 @@ namespace SuitMerge.View.Animation
                 {
                     Card card = newCurrent.Cards[i];
                     int slot = ReferenceEquals(card, newCurrent.First) ? 0 : 1;
-                    Vector3 from = hudView.NextCardCenterWorld(slot);
+                    Vector3 from = nextSources[slot];
                     StartCoroutine(FlyCard(SpawnCard(card, from, size, true), from, handView.HomeCardCenterWorld(newCurrent, i),
                         startScale, 1f, d, -0.35f));
                 }
