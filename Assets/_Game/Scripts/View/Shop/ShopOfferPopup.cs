@@ -24,6 +24,8 @@ namespace SuitMerge.View.Shop
         [SerializeField] private RewardTray tray;
         [Tooltip("52: \"Còn 47:59:12\".")]
         [SerializeField] private TextMeshProUGUI timerText;
+        [Tooltip("Docs 118: icon đồng hồ trong ô viên thuốc — lắc nhẹ khi còn dưới 1 giờ.")]
+        [SerializeField] private RectTransform timerIcon;
         [Tooltip("52: giá gốc bị gạch.")]
         [SerializeField] private TextMeshProUGUI oldPriceText;
         [SerializeField] private TextMeshProUGUI priceText;
@@ -69,15 +71,41 @@ namespace SuitMerge.View.Shop
                 if (hasFull) discountText.text = "−" + Mathf.RoundToInt(100f * (1f - (float)product.PriceVnd / product.FullPriceVnd)) + "%";
             }
             if (tray != null) tray.Show(product.Reward);
-            SetTimer(timer);
-            if (oldPriceText != null) oldPriceText.text = product.FullPriceVnd > 0 ? "<s>" + Vnd(product.FullPriceVnd) + "</s>" : "";
+            SetTimer(timer, _urgent);
+            if (oldPriceText != null)
+            {
+                bool hasOld = product.FullPriceVnd > product.PriceVnd;
+                oldPriceText.gameObject.SetActive(hasOld);
+                oldPriceText.text = hasOld ? "<s>" + Vnd(product.FullPriceVnd) + "</s>" : "";
+            }
             priceText.text = Vnd(product.PriceVnd);
             Open();
         }
 
-        public void SetTimer(string timer)
+        private static readonly Color UrgentRed = new Color32(0xC8, 0x14, 0x1E, 0xFF); // Docs 120: chữ đỏ đậm trên ô vàng
+        private Color? _timerColor;
+        private bool _urgent;
+
+        public void SetTimer(string timer) => SetTimer(timer, false);
+
+        /// <summary>Docs 118 (bạn chốt): <paramref name="urgent"/> = còn dưới 1 giờ → chữ đỏ, icon đồng hồ lắc nhẹ.</summary>
+        public void SetTimer(string timer, bool urgent)
         {
-            if (timerText != null) timerText.text = timer ?? "";
+            if (timerText == null) return;
+            timerText.text = timer ?? "";
+            _timerColor ??= timerText.color;
+            timerText.color = urgent ? UrgentRed : _timerColor.Value;
+            _urgent = urgent;
+            if (!urgent && timerIcon != null) timerIcon.localRotation = Quaternion.identity;
+        }
+
+        // Docs 120: LateUpdate → khi gấp, nhịp lắc này đè nhịp "tích tắc" của OfferHighlight
+        private void LateUpdate()
+        {
+            if (!_urgent || timerIcon == null) return;
+            // lắc 3 nhịp nhanh rồi nghỉ, mỗi 1,5 giây
+            float k = Time.unscaledTime % 1.5f;
+            timerIcon.localRotation = Quaternion.Euler(0f, 0f, k < 0.45f ? Mathf.Sin(k / 0.45f * Mathf.PI * 6f) * 12f * (1f - k / 0.45f) : 0f);
         }
 
         public static string Vnd(int amount) => Loc.Number(amount) + "₫";

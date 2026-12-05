@@ -184,7 +184,7 @@ namespace SuitMerge.App
             StarterState starter = StarterNow();
             string starterLeft = StarterCountdown(utc);
             page.SetStarter(starter == StarterState.Active, starterLeft);
-            if (starterPopup.IsShown) starterPopup.SetTimer(Loc.Format("shop.time_left", starterLeft));
+            if (starterPopup.IsShown) starterPopup.SetTimer(Loc.Format("shop.time_left", starterLeft), StarterUrgent(utc));
 
             string untilMidnight = ShopRules.Countdown(ShopRules.UntilMidnight(local));
             page.SetDaily(ShopRules.DailyGiftReady(SaveData.DailyGiftDay, local), untilMidnight);
@@ -199,6 +199,13 @@ namespace SuitMerge.App
         {
             DateTime? start = SaveData.StarterStartUtc;
             return ShopRules.Countdown(start.HasValue ? ShopRules.StarterRemaining(start.Value, utc) : TimeSpan.FromHours(ShopCatalog.StarterHours));
+        }
+
+        /// <summary>Docs 118: còn dưới 1 giờ → ô đồng hồ đỏ + lắc.</summary>
+        private static bool StarterUrgent(DateTime utc)
+        {
+            DateTime? start = SaveData.StarterStartUtc;
+            return start.HasValue && ShopRules.StarterRemaining(start.Value, utc) < TimeSpan.FromHours(1);
         }
 
         private static int AdLeft(DateTime local) => ShopRules.AdGiftsLeft(SaveData.AdGiftDay, SaveData.AdGiftCount, local);
@@ -480,9 +487,7 @@ namespace SuitMerge.App
                 Body = Loc.Get(ThemeDetailKeys[ThemeCatalog.IndexOf(id)]),
                 Primary = Loc.Number(price),
                 OnPrimary = () => ShowConfirm(id),
-                Secondary = Loc.Get("btn.try"),
-                SecondaryTall = true,
-                OnSecondary = () => ShowTrial(id),
+                // Docs 118 (bạn yêu cầu): bỏ CHƠI THỬ — không còn nút phụ
             });
         }
 
@@ -503,9 +508,7 @@ namespace SuitMerge.App
                 },
                 Primary = Loc.Get("btn.buy_coins"),
                 OnPrimary = ScrollToCoins,
-                Secondary = Loc.Get("btn.try"),
-                SecondaryTall = true,
-                OnSecondary = () => ShowTrial(id),
+                // Docs 118 (bạn yêu cầu): bỏ CHƠI THỬ — không còn nút phụ
             });
         }
 

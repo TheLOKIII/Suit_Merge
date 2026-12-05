@@ -37,6 +37,20 @@ namespace SuitMerge.Core.Progress
         public static bool IsUnlocked(IReadOnlyList<int> sortedIds, int highestCleared, int levelId) =>
             levelId <= highestCleared || levelId == CurrentLevelId(sortedIds, highestCleared);
 
+        // Docs 116 (05/12, bạn chốt): người chơi mới học đủ 4 chất (♥ Cơ ở L10) rồi mới được tự do.
+        /// <summary>Màn mốc: xong màn này mới có VỀ HOME ở popup thắng / thua và mở Vô tận.</summary>
+        public const int TutorialLevel = 10;
+
+        /// <summary>Đã qua màn mốc (L10) → popup thắng / thua có VỀ HOME, Vô tận mở.</summary>
+        public static bool TutorialDone(int highestCleared) => highestCleared >= TutorialLevel;
+
+        /// <summary>Mở game: người chơi mới hoàn toàn (chưa từng mở, chưa qua màn nào) vào thẳng L1, còn lại vào Home.</summary>
+        public static bool LaunchIntoLevel(bool launchedBefore, int highestCleared) => !launchedBefore && highestCleared == 0;
+
+        /// <summary>Khối đôi trong Vô tận: đã bấm ĐÃ HIỂU popup KHỐI ĐÔI, hoặc người chơi cũ đã qua màn khối đôi.</summary>
+        public static bool EndlessPairs(bool pairIntroSeen, int highestCleared, int pairUnlockLevel) =>
+            pairIntroSeen || highestCleared >= pairUnlockLevel;
+
         /// <summary>Thắng level <paramref name="levelId"/> → "level cao nhất đã qua" mới (chơi lại level cũ không làm lùi).</summary>
         public static int AfterWin(int highestCleared, int levelId) => Math.Max(highestCleared, levelId);
 

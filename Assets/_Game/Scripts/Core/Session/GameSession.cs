@@ -60,10 +60,13 @@ namespace SuitMerge.Core.Session
         /// Ván Endless mới: bàn 5×5 trống, mở cả 4 chất (spec 4.7, 5.2). Gọi lại để chơi lại.
         /// Có khối đôi khi endlessPairRatio &gt; 0 (spec 4.9); = 0 thì dãy lá y hệt trước M4.5.
         /// </summary>
-        public void StartEndless(uint seed)
+        public void StartEndless(uint seed) => StartEndless(seed, pairs: true);
+
+        /// <summary>Docs 116: <paramref name="pairs"/> = false (chưa học khối đôi ở L13) → chỉ chia lá đơn.</summary>
+        public void StartEndless(uint seed, bool pairs)
         {
             var cards = new EndlessCardGenerator(seed, _config);
-            IPieceSource source = _config.endlessPairRatio > 0
+            IPieceSource source = pairs && _config.endlessPairRatio > 0
                 ? new EndlessPieceSource(cards, _config.endlessPairRatio, seed)
                 : (IPieceSource)new SinglePieceSource(cards);
             Start(new Board(EndlessBoardSize, EndlessBoardSize), source, GameMode.Endless, AllSuits);

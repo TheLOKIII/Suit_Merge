@@ -60,8 +60,14 @@ namespace SuitMerge.View.Popups
             if (_press != null) _press.Pressed -= StopInvite;
         }
 
-        public void Show(int levelId, int score, int coins)
+        private Vector2? _continueHome;
+
+        public void Show(int levelId, int score, int coins) => Show(levelId, score, coins, true);
+
+        /// <summary>Docs 116: <paramref name="homeAllowed"/> = false (người chơi mới chưa qua L10) → ẩn VỀ HOME, chỉ MÀN TIẾP THEO.</summary>
+        public void Show(int levelId, int score, int coins, bool homeAllowed)
         {
+            PopupButtonLayout.SetSecondary(continueButton, homeButton, homeAllowed, ref _continueHome);
             _score = score;
             _coins = coins;
             if (levelText != null) levelText.text = Loc.Format("complete.level", levelId.ToString("00"));

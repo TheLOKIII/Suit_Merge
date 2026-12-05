@@ -75,8 +75,14 @@ namespace SuitMerge.View.Popups
         public void Show(LoseReason reason, IReadOnlyList<GoalProgress> goals) => Show(reason, goals, 0);
 
         /// <summary>Bước B3: <paramref name="levelId"/> = số màn cho phụ đề "Màn 09 · Chưa hoàn thành".</summary>
-        public void Show(LoseReason reason, IReadOnlyList<GoalProgress> goals, int levelId)
+        public void Show(LoseReason reason, IReadOnlyList<GoalProgress> goals, int levelId) => Show(reason, goals, levelId, true);
+
+        private Vector2? _retryHome;
+
+        /// <summary>Docs 116: <paramref name="homeAllowed"/> = false (người chơi mới chưa qua L10) → chỉ CHƠI LẠI.</summary>
+        public void Show(LoseReason reason, IReadOnlyList<GoalProgress> goals, int levelId, bool homeAllowed)
         {
+            PopupButtonLayout.SetSecondary(retryButton, giveUpButton, homeAllowed, ref _retryHome);
             if (titleText != null)
                 titleText.text = Loc.Get(reason == LoseReason.BoardFull ? "fail.board_full"
                     : reason == LoseReason.NoSpaceForPair ? "fail.no_space_pair" : "fail.out_of_cards");

@@ -400,12 +400,33 @@ namespace SuitMerge.EditorTools
             CardText(slot, "Số lượng", count, 0, size - h - 2f, size - 4f, h, countSize, Color.white, TextAlignmentOptions.MidlineRight, _matCard);
         }
 
-        internal static Image CornerTag(Transform parent, float x, float y, float w, float h, string text, float size, string key = null)
+        /// <summary>
+        /// Docs 120 (bạn chốt "ôm góc, không vượt mép phải"): ảnh nhãn 384×256, hình nổ chiếm x 34–350, y 30–224.
+        /// Mép phải hình nổ cách mép phải thẻ <see cref="TagInset"/>; đỉnh hình nổ chồng lên viền trên <paramref name="overhang"/> px.
+        /// Chữ chỉ nằm trong phần giữa hình nổ (68 % × 40 %), tự co. Tâm xoay ở giữa (nhịp đập).
+        /// </summary>
+        internal static Image CornerTag(Transform card, float cardW, float w, float h, string text, float size, string key = null, float overhang = 14f)
         {
-            var tag = NewImage("Nhãn góc", parent, S("Common/Shop/CommonShopCornerTag"), x, y, w, h);
-            var t = CardText(tag.transform, "Chữ", text, 0, h * 0.25f, w, h * 0.42f, size, Color.white, TextAlignmentOptions.Center, _matCard);
+            var tag = NewImage("Nhãn góc", card, S("Common/Shop/CommonShopCornerTag"), TagX(cardW, w), TagY(h, overhang), w, h);
+            tag.raycastTarget = false;
+            var t = CardText(tag.transform, "Chữ", text, w * 0.16f, h * 0.3f, w * 0.68f, h * 0.4f, size, Color.white, TextAlignmentOptions.Center, _matCard);
+            AutoSize(t, 10f, size);
             Localize(t, key);
+            CenterPivot(tag.rectTransform);
             return tag;
+        }
+
+        internal const float TagInset = 4f;
+        internal static float TagX(float cardW, float w) => cardW - TagInset - w * 350f / 384f;
+        internal static float TagY(float h, float overhang) => -overhang - h * 30f / 256f;
+
+        /// <summary>Docs 120: chữ tự co PHẢI có cỡ min / max (để mặc định 0 → chữ cỡ 0, không hiện — lỗi giá nút "Theme +").</summary>
+        internal static TextMeshProUGUI AutoSize(TextMeshProUGUI t, float min, float max)
+        {
+            t.enableAutoSizing = true;
+            t.fontSizeMin = min;
+            t.fontSizeMax = max;
+            return t;
         }
 
         internal static Sprite BoosterIcon(int i) => S("Velvet/Booster/BoosterIcon_" + BoosterNames[i]);
@@ -425,23 +446,27 @@ namespace SuitMerge.EditorTools
             Localize(CardText(c, "Tên gói", "GÓI KHỞI ĐẦU", 0, 32, 452, 38, 34, Cream, mat: _matCard), "shop.starter");
             Localize(CardText(c, "Dòng phụ", "Cơ hội đầu tiên · chỉ mua được một lần", 0, 80, 452, 19, 17, Lilac), "shop.starter_sub");
 
+            // Docs 120: tia sáng xoay tại tâm, nằm trong ô cắt bằng lòng thẻ (không lấn viền)
+            RectTransform rays = MaskedRays(c, 452, 411, 322, 194, 230);
+            Image glow = TrayGlow(c, 34, 117, 184, 184);
             NewImage("Khay thưởng", c, S("Velvet/Shop/ShopItemTray"), 34, 117, 184, 184, sliced: true);
             float[,] pos = { { 48, 131 }, { 132, 131 }, { 48, 215 }, { 132, 215 } };
             for (int i = 0; i < 4; i++)
                 ItemSlot(c, "Ô " + BoosterNames[i], pos[i, 0], pos[i, 1], 72, BoosterIcon(i), 52, 10, 6,
                     "×" + p.Reward.Booster((BoosterType)i), 20);
-            NewImage("Tia sáng", c, S("Common/Shop/CommonShopHeroRays"), 207, 79, 230, 230);
             NewImage("Hình gói", c, S("Common/Shop/CommonShopCombo2"), 242, 109, 160, 160);
             CoinRow(c, "Số coin", 242, 259, 160, 38, 38, 34, Gold, Num(p.Reward.Coins), _matCard);
 
-            NewImage("Đồng hồ", c, S("Common/Shop/CommonShopIconClock"), 32, 337, 26, 26);
-            timer = CardText(c, "Đếm ngược", "47:59:12", 64, 339, 100, 21, 19, TimerGold, TextAlignmentOptions.MidlineLeft);
-            TextShadow(timer, "Shop Timer", new Color32(0x14, 0x03, 0x1F, 0xB3));
-            CardText(c, "Giá gốc", "<s>" + Vnd(p.FullPriceVnd) + "</s>", 160, 340, 90, 20, 18, OldPrice, TextAlignmentOptions.MidlineLeft);
-            var buy = UiButton(c, "Gold", "Nút giá", 244, 319, 176, 62);
-            ButtonLabel(buy, Vnd(p.PriceVnd), 28, _matGold);
+            // Docs 120: đồng hồ trong ô viên vàng (cùng kiểu popup), giá gạch nằm trong nút, thẻ có đủ hiệu ứng mời mua
+            (TextMeshProUGUI t, RectTransform clock, Image pillGlow) = TimerPill(c, 32, 320, 196, 52, 22);
+            timer = t;
+            var buy = UiButton(c, "Gold", "Nút giá", 244, 316, 176, 64);
+            TextMeshProUGUI price = ButtonLabel(buy, Vnd(p.PriceVnd), 28, _matGold);
+            PriceStack(buy, price, Vnd(p.FullPriceVnd), Vnd(p.PriceVnd));
             Hook(buy.gameObject, p.Id, details: false);
-            CornerTag(c, 358, -30, 104, 69, "−80%", 23);
+            Image shine = Shine(buy);
+            Image tag = CornerTag(c, 452, 124, 83, "−80%", 26);
+            Highlight(card.gameObject, rays, new[] { tag.rectTransform }, buy, shine, glow, new Graphic[] { pillGlow }, clock);
             return sec;
         }
 
@@ -508,8 +533,8 @@ namespace SuitMerge.EditorTools
                 var buy = UiButton(c, "Gold", "Nút giá", 252, 181, 176, 60);
                 ButtonLabel(buy, Vnd(p.PriceVnd), 26, _matGold);
                 Hook(buy.gameObject, p.Id, details: false);
-                if (k == 2) CornerTag(c, 358, -30, 104, 69, "Phổ biến", 23, "shop.tag_popular");
-                if (k == 3) CornerTag(c, 358, -30, 104, 69, "Tốt nhất", 23, "shop.tag_best");
+                if (k == 2) CornerTag(c, 452, 124, 83, "Phổ biến", 22, "shop.tag_popular");
+                if (k == 3) CornerTag(c, 452, 124, 83, "Tốt nhất", 22, "shop.tag_best");
             }
             return sec;
         }
@@ -585,7 +610,7 @@ namespace SuitMerge.EditorTools
                 price.fontSizeMax = 20f;
                 Hook(buy.gameObject, p.Id, details: false);
                 string tag = ShopCatalog.CoinPackTags[i];
-                if (!string.IsNullOrEmpty(tag)) CornerTag(c, 77, -12, 72, 48, tag, 16);
+                if (!string.IsNullOrEmpty(tag)) CornerTag(c, 141, 76, 51, tag, 15, overhang: 8f);
             }
             return sec;
         }
@@ -688,7 +713,9 @@ namespace SuitMerge.EditorTools
             var title = panel.Find("Tiêu đề").GetComponent<TextMeshProUGUI>();
             title.enableAutoSizing = true;
             title.fontSizeMin = 20f;
-            title.fontSizeMax = 40f; // bản sửa UI 01/12: tiêu đề to hơn
+            // Docs 118: "ƯU ĐÃI KHỞI ĐẦU" ở cỡ 40 tràn ra 2 đuôi ruy băng → chữ chỉ nằm trong THÂN ruy băng (lề 22 mỗi bên), tối đa 34
+            title.fontSizeMax = 34f;
+            title.margin = new Vector4(22f, 0f, 22f, 0f);
             return title;
         }
 
@@ -763,21 +790,31 @@ namespace SuitMerge.EditorTools
         private static ShopOfferPopup BuildStarterPopup(RectTransform canvas)
         {
             var root = Root(canvas, "StarterPopup (Velvet)");
-            var panel = Panel(root, 713f, 529.5f, Mood.Neutral, null, "ƯU ĐÃI KHỞI ĐẦU");
+            var panel = Panel(root, 730f, 529.5f, Mood.Neutral, null, "ƯU ĐÃI KHỞI ĐẦU"); // Docs 118: +17 cho ô đồng hồ + nút 78
             VelvetB4Builder.Widen(panel, 430f, new Rect(7, -14, 392, 97), new Rect(55, -4, 296, 51));
             var close = VelvetB4Builder.CloseButton(panel, 386, -10);
             var title = AutoTitle(panel);
             var sub = CardText(panel, "Phụ đề", "Chào mừng bạn vượt qua màn 08!", 40, 100, 350, 30, 19, TextSub);
-            var hero = NewImage("Hình gói", panel, S("Common/Shop/CommonShopCoin6"), 140, 127, 150, 150);
+            // Docs 118: tia sáng xoay sau hình gói (vẽ trước → nằm dưới)
+            var rays = NewImage("Tia sáng", panel, S("Common/Shop/CommonShopHeroRays"), 95, 92, 240, 240);
+            rays.raycastTarget = false;
+            CenterPivot(rays.rectTransform); // Docs 120: xoay tại tâm hình gói (trước xoay quanh góc trên-trái → quét khắp popup)
+            sub.transform.SetAsLastSibling(); // dòng chào nằm trên tia sáng
+            var hero = NewImage("Hình gói", panel, S("Common/Shop/CommonShopCoin6"), 140, 137, 150, 150);
             var discount = CardText(panel, "Giảm giá", "−80%", 280, 138, 110, 45, 28, Discount, mat: _matCard);
-            RewardTray tray = BuildTray(panel, 61, 280);
-            NewImage("Đồng hồ", panel, S("Common/Shop/CommonShopIconClock"), 122, 509, 24, 24);
-            var timer = CardText(panel, "Đếm giờ", "Còn 47:59:12", 54, 506, 350, 30, 19, PopupTimer);
-            var old = CardText(panel, "Giá cũ", "<s>109.000₫</s>", 40, 536, 350, 29, 18, PopupOld);
-            Divider(panel, 562);
-            (Button buy, TextMeshProUGUI price) = BuyButton(panel, 53, 597, 324, 64);
-            price.text = "22.000₫";
+            CenterPivot(discount.rectTransform); // nhịp đập quanh tâm chữ
+            Image glow = TrayGlow(panel, 61, 290);
+            RewardTray tray = BuildTray(panel, 61, 290);
+            // Docs 118 (bạn chốt): đồng hồ trong ô viên thuốc nền tối viền vàng, icon 34, chữ 24 vàng
+            // Docs 120 (bạn chốt "viên vàng sáng"): ô 300×58 nền vàng, chữ tím đậm 28, icon + chữ căn giữa, viền ánh nhấp nháy, đồng hồ tích tắc
+            (TextMeshProUGUI timer, RectTransform clock, Image pillGlow) = TimerPill(panel, 65, 513, 300, 58, 28);
+            Divider(panel, 580);
+            // Docs 118 (bạn chốt): giá gạch NẰM TRONG nút — 109.000₫ nhỏ gạch đỏ ở trên, 22.000₫ to ở dưới; nút cao 78
+            (Button buy, TextMeshProUGUI price) = BuyButton(panel, 53, 602, 324, 78);
+            TextMeshProUGUI old = PriceStack(buy, price, "109.000₫", "22.000₫");
             DongSign(buy);
+            Image shine = Shine(buy);
+            Highlight(panel.gameObject, rays.rectTransform, new[] { discount.rectTransform }, buy, shine, glow, new Graphic[] { pillGlow }, clock);
 
             var popup = root.gameObject.AddComponent<ShopOfferPopup>();
             SetRef(popup, "titleText", title);
@@ -786,13 +823,134 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "discountText", discount);
             SetRef(popup, "tray", tray);
             SetRef(popup, "timerText", timer);
+            SetRef(popup, "timerIcon", clock);
             SetRef(popup, "oldPriceText", old);
             SetRef(popup, "priceText", price);
             SetRef(popup, "buyButton", buy);
             SetRef(popup, "closeButton", close);
             root.gameObject.SetActive(false);
-            _log.AppendLine("  + StarterPopup (Velvet) (Figma 52: −80%, 5 vật phẩm, đếm 48 giờ, giá gạch)");
+            _log.AppendLine("  + StarterPopup (Velvet) (Figma 52: −80%, 5 vật phẩm, đếm 48 giờ, giá gạch) · Docs 118: ô đồng hồ, giá gạch trong nút, tia sáng / nhịp đập / vệt sáng");
             return popup;
+        }
+
+        // ------------------------------------------------------------------ Docs 118: giá gạch trong nút, ô đồng hồ, hiệu ứng mời mua
+
+        private static readonly Color StrikeRed = new Color32(0xFF, 0x9A, 0x9A, 0xFF);
+
+        /// <summary>
+        /// Giá trong nút 2 tầng: <paramref name="oldText"/> nhỏ gạch đỏ ở trên, <paramref name="newText"/> to ở dưới (nhãn có sẵn của nút).
+        /// Trả chữ giá cũ. Vùng chữ giữ lề trái / phải của nhãn gốc (ô "₫" của BuyButton vẫn nằm trái).
+        /// </summary>
+        internal static TextMeshProUGUI PriceStack(Button btn, TextMeshProUGUI price, string oldText, string newText)
+        {
+            RectTransform lr = price.rectTransform;
+            var oldRt = NewUI("Giá cũ", btn.transform);
+            oldRt.anchorMin = new Vector2(0f, 0.62f);
+            oldRt.anchorMax = new Vector2(1f, 1f);
+            oldRt.offsetMin = new Vector2(lr.offsetMin.x, 0f);
+            oldRt.offsetMax = new Vector2(lr.offsetMax.x, -5f);
+            var old = oldRt.gameObject.AddComponent<TextMeshProUGUI>();
+            Style(old, 18f, StrikeRed);
+            old.text = "<s>" + oldText + "</s>";
+            old.fontSharedMaterial = _matGold;
+            lr.anchorMax = new Vector2(1f, 0.66f);
+            lr.offsetMax = new Vector2(lr.offsetMax.x, 0f);
+            price.fontSize = 30f;
+            price.text = newText;
+            return old;
+        }
+
+        private static readonly Color TimerInk = new Color32(0x4A, 0x10, 0x6B, 0xFF);
+
+        /// <summary>
+        /// Docs 120 (bạn chốt "viên vàng sáng"): ô nền vàng kim (ảnh nút Gold, không bấm được) + viền ánh vàng nhạt phía sau
+        /// (OfferHighlight nhấp nháy); icon đồng hồ + chữ tím đậm cỡ cố định xếp thành 1 cụm CĂN GIỮA ô (HorizontalLayoutGroup).
+        /// </summary>
+        internal static (TextMeshProUGUI timer, RectTransform icon, Image glow) TimerPill(Transform parent, float x, float y, float w, float h, float size)
+        {
+            var glow = NewImage("Ánh ô đồng hồ", parent, S("Velvet/Button/UIButton_Gold_Default"), x - 5f, y - 5f, w + 10f, h + 10f, sliced: true);
+            glow.color = new Color(1f, 0.93f, 0.55f, 0.6f);
+            glow.raycastTarget = false;
+            var pill = NewImage("Ô đồng hồ", parent, S("Velvet/Button/UIButton_Gold_Default"), x, y, w, h, sliced: true);
+            pill.raycastTarget = false;
+            var row = NewUI("Cụm giữa", pill.transform);
+            row.anchorMin = Vector2.zero;
+            row.anchorMax = Vector2.one;
+            row.offsetMin = new Vector2(8f, 6f); // chừa đế nút phía dưới
+            row.offsetMax = new Vector2(-8f, 0f);
+            var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hl.childAlignment = TextAnchor.MiddleCenter;
+            hl.spacing = 6f;
+            hl.childControlWidth = true;
+            hl.childControlHeight = true;
+            hl.childForceExpandWidth = false;
+            hl.childForceExpandHeight = false;
+            float icon = Mathf.Round(size * 1.3f);
+            var clock = NewImage("Đồng hồ", row, S("Common/Shop/CommonShopIconClock"), 0, 0, icon, icon);
+            clock.raycastTarget = false;
+            var le = clock.gameObject.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = icon;
+            le.minHeight = le.preferredHeight = icon;
+            var timer = NewText("Đếm giờ", row, "Còn 47:59:12", 0, 0, 10, h - 6f, size, TimerInk);
+            return (timer, clock.rectTransform, glow);
+        }
+
+        /// <summary>Docs 120: tia sáng trong ô cắt RectMask2D bằng lòng thẻ (viền trong cách mép 27) — xoay tại tâm (cx, cy) tính từ góc thẻ.</summary>
+        internal static RectTransform MaskedRays(Transform card, float cardW, float cardH, float cx, float cy, float size)
+        {
+            const float inset = 27f;
+            var clip = Place(NewUI("Vùng tia sáng", card), inset, inset, cardW - 2f * inset, cardH - 2f * inset);
+            clip.gameObject.AddComponent<RectMask2D>();
+            clip.SetAsFirstSibling(); // nằm dưới chữ / hình của thẻ
+            var rays = NewImage("Tia sáng", clip, S("Common/Shop/CommonShopHeroRays"), cx - inset - size / 2f, cy - inset - size / 2f, size, size);
+            rays.raycastTarget = false;
+            CenterPivot(rays.rectTransform);
+            return rays.rectTransform;
+        }
+
+        /// <summary>Viền ánh vàng sau khay vật phẩm (cùng ảnh khay, nở 6 px, tô vàng — OfferHighlight làm sáng / tối).</summary>
+        internal static Image TrayGlow(Transform parent, float trayX, float trayY, float w = 308f, float h = 212f)
+        {
+            var g = NewImage("Ánh vàng khay", parent, S("Velvet/Shop/ShopItemTray"), trayX - 6f, trayY - 6f, w + 12f, h + 12f, sliced: true);
+            g.color = new Color(1f, 0.82f, 0.3f, 0.6f);
+            g.raycastTarget = false;
+            return g;
+        }
+
+        /// <summary>Vệt sáng lướt qua nút: ô cắt RectMask2D (thụt vào khỏi góc bo) + dải sáng nghiêng 18° (ảnh tạo lúc chạy).</summary>
+        internal static Image Shine(Button btn)
+        {
+            var host = NewUI("Vệt sáng", btn.transform);
+            host.anchorMin = Vector2.zero;
+            host.anchorMax = Vector2.one;
+            host.offsetMin = new Vector2(10f, 10f);
+            host.offsetMax = new Vector2(-10f, -6f);
+            host.gameObject.AddComponent<RectMask2D>();
+            host.SetSiblingIndex(0); // dưới chữ
+            var bandRt = NewUI("Dải sáng", host);
+            bandRt.anchorMin = bandRt.anchorMax = bandRt.pivot = new Vector2(0.5f, 0.5f);
+            bandRt.sizeDelta = new Vector2(44f, ((RectTransform)btn.transform).rect.height * 1.8f);
+            bandRt.localRotation = Quaternion.Euler(0f, 0f, -18f);
+            var band = bandRt.gameObject.AddComponent<Image>();
+            band.color = new Color(1f, 1f, 1f, 0.55f);
+            band.raycastTarget = false;
+            band.enabled = false;
+            return band;
+        }
+
+        /// <summary>Gắn OfferHighlight (tia sáng xoay, nhãn nhịp đập, nút phập phồng + vệt sáng, khay ánh vàng).</summary>
+        internal static OfferHighlight Highlight(GameObject host, RectTransform rays, RectTransform[] beats, Button pulse, Image shine, Graphic glow,
+            Graphic[] extraGlows = null, RectTransform tick = null)
+        {
+            var h = host.AddComponent<OfferHighlight>();
+            SetRef(h, "rays", rays);
+            if (beats != null) SetRefs(h, "beats", beats.Cast<Object>().ToList());
+            SetRef(h, "pulseButton", pulse != null ? pulse.transform : null);
+            SetRef(h, "shine", shine);
+            SetRef(h, "glow", glow);
+            if (extraGlows != null) SetRefs(h, "extraGlows", extraGlows.Cast<Object>().ToList());
+            SetRef(h, "tick", tick);
+            return h;
         }
 
         /// <summary>Ký hiệu "₫" ở ô trái nút mua (Figma "Ký hiệu ₫" 48×45, chữ 28).</summary>
@@ -811,13 +969,20 @@ namespace SuitMerge.EditorTools
             VelvetB4Builder.Widen(panel, 430f, new Rect(7, -14, 392, 97), new Rect(55, -4, 296, 51));
             var close = VelvetB4Builder.CloseButton(panel, 386, -10);
             var title = AutoTitle(panel);
+            var rays = NewImage("Tia sáng", panel, S("Common/Shop/CommonShopHeroRays"), 95, 50, 240, 240); // Docs 118
+            rays.raycastTarget = false;
+            CenterPivot(rays.rectTransform); // Docs 120: xoay tại tâm
             var hero = NewImage("Hình gói", panel, S("Common/Shop/CommonShopCombo1"), 140, 95, 150, 150);
             Localize(CardText(panel, "Nội dung", "Nhận đủ coin và bộ booster dưới đây.", 40, 248, 350, 32, 20, TextBody), "shop.pack_body");
+            Image glow = TrayGlow(panel, 61, 292);
             RewardTray tray = BuildTray(panel, 61, 292);
             Divider(panel, 518);
             (Button buy, TextMeshProUGUI price) = BuyButton(panel, 53, 553, 324, 64);
             price.text = "49.000₫";
+            price.fontSize = 28f; // Docs 118: giá to hơn
             DongSign(buy);
+            Image shine = Shine(buy);
+            Highlight(panel.gameObject, rays.rectTransform, null, buy, shine, glow);
 
             var popup = root.gameObject.AddComponent<ShopOfferPopup>();
             SetRef(popup, "titleText", title);

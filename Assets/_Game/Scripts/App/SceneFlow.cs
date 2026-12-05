@@ -45,6 +45,15 @@ namespace SuitMerge.App
             Load(GameScene);
         }
 
+        /// <summary>Docs 116: Loading vào thẳng màn chơi (người chơi mới) — chỉ ghi yêu cầu "level theo tiến độ", Loading tự nạp scene.</summary>
+        public static void NoteFirstLaunch()
+        {
+            Mode = LaunchMode.Level;
+            LevelId = 0;
+            TrialTheme = null;
+            DevLevel = null;
+        }
+
         public static void PlayEndless()
         {
             Mode = LaunchMode.Endless;

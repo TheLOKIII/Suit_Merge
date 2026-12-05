@@ -1,100 +1,24 @@
 {
   "id": 11,
   "phase": 2,
-  "type": "Onboarding",
-  "difficulty": 2,
+  "type": "Peak",
+  "difficulty": 3,
   "goals": [
-    {
-      "type": "CREATE_RANK",
-      "rank": "9",
-      "count": 1
-    }
+    { "type": "CREATE_RANK", "rank": "J", "count": 1 }
   ],
-  "enabledSuitEffects": [
-    "D",
-    "C",
-    "S",
-    "H"
-  ],
-  "unlockedBoosters": [
-    "UNDO"
-  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      "5H",
-      ".",
-      "5H",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      "6H",
-      ".",
-      "6H",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      "4C",
-      ".",
-      "."
-    ]
+    [".",   ".",   ".",   ".",   "."],
+    [".",   ".",   "8D",  ".",   "."],
+    [".",   "10H", ".",   "10S", "."],
+    [".",   ".",   "8C",  ".",   "."],
+    [".",   ".",   ".",   ".",   "."]
   ],
   "deck": {
-    "size": 22,
-    "script": [
-      {
-        "card": "5H",
-        "hint": [
-          1,
-          2
-        ]
-      }
-    ],
-    "random": {
-      "rankRange": [
-        "4",
-        "6"
-      ],
-      "rankWeights": null,
-      "suitWeights": {
-        "H": 0.5
-      },
-      "pairRatio": 0,
-      "seed": 11023
-    }
+    "size": 26,
+    "random": { "rankRange": ["6", "9"], "rankWeights": null, "suitWeights": { "C": 0.2, "H": 0.15 }, "pairRatio": 0, "seed": 26 }
   },
-  "tutorial": [
-    {
-      "turn": 1,
-      "text": {
-        "vi": "3 lá cùng chất Cơ: lá mới nhảy thêm 3 hạng! (5 → 8)",
-        "en": "3 Heart cards: the new card jumps 3 ranks! (5 → 8)"
-      },
-      "handPointer": [
-        1,
-        2
-      ]
-    }
-  ],
-  "reward": {
-    "coins": 20,
-    "chest": false
-  }
+  "tutorial": [],
+  "reward": { "coins": 40, "chest": true }
 }

@@ -26,6 +26,10 @@ namespace SuitMerge.View.Home
         [SerializeField] private Button playButton;
         [SerializeField] private TextMeshProUGUI playLevelText;
         [SerializeField] private Button endlessButton;
+        [Tooltip("Docs 116: ổ khoá trên nút VÔ TẬN (hiện khi người chơi mới chưa qua L10).")]
+        [SerializeField] private Image endlessLockIcon;
+        [Tooltip("Docs 116: nhãn dưới nút VÔ TẬN — khoá thì đổi sang \"SAU MÀN 10\".")]
+        [SerializeField] private LocalizedLabel endlessLabel;
 
         [Header("Tab")]
         [SerializeField] private NavBar navBar;
@@ -47,6 +51,15 @@ namespace SuitMerge.View.Home
         public event Action SettingsClicked;
         public event Action PlayClicked;
         public event Action EndlessClicked;
+        /// <summary>Docs 116: bấm VÔ TẬN khi còn khoá (nút đã tự rung, nhãn nháy vàng).</summary>
+        public event Action EndlessLockedClicked;
+
+        private static readonly Color LockedTint = new Color(0.55f, 0.55f, 0.62f, 1f);
+        private static readonly Color HintYellow = new Color(1f, 0.85f, 0.3f, 1f);
+        private bool _endlessLocked;
+        private Coroutine _shake;
+        private Vector3? _endlessHome;
+        private Color? _endlessLabelColor;
 
         private string _playerName = "";
         private int _levelId;
@@ -57,7 +70,7 @@ namespace SuitMerge.View.Home
             coinButton.onClick.AddListener(() => CoinsClicked?.Invoke());
             settingsButton.onClick.AddListener(() => SettingsClicked?.Invoke());
             playButton.onClick.AddListener(() => PlayClicked?.Invoke());
-            endlessButton.onClick.AddListener(() => EndlessClicked?.Invoke());
+            endlessButton.onClick.AddListener(OnEndless);
             if (navBar != null) navBar.TabChanged += ShowPage;
             Loc.Changed += Refresh;
         }
@@ -120,6 +133,50 @@ namespace SuitMerge.View.Home
                 if (fitter != null) fitter.aspectRatio = background.sprite.rect.width / background.sprite.rect.height;
             }
             TabShown?.Invoke(tab);
+        }
+
+        /// <summary>Docs 116: Vô tận khoá tới khi xong L10 — nút xám mờ + ổ khoá, nhãn "SAU MÀN 10".</summary>
+        public void SetEndlessLocked(bool locked)
+        {
+            _endlessLocked = locked;
+            if (endlessButton.targetGraphic != null) endlessButton.targetGraphic.color = locked ? LockedTint : Color.white;
+            if (endlessLockIcon != null) endlessLockIcon.gameObject.SetActive(locked);
+            if (endlessLabel != null)
+            {
+                endlessLabel.Key = locked ? "home.endless_locked" : "home.endless";
+            }
+        }
+
+        private void OnEndless()
+        {
+            if (!_endlessLocked)
+            {
+                EndlessClicked?.Invoke();
+                return;
+            }
+            EndlessLockedClicked?.Invoke();
+            if (_shake != null) StopCoroutine(_shake);
+            _shake = StartCoroutine(ShakeLocked());
+        }
+
+        /// <summary>Nút rung ngang nhẹ, nhãn nháy vàng rồi về trắng.</summary>
+        private System.Collections.IEnumerator ShakeLocked()
+        {
+            var rt = (RectTransform)endlessButton.transform;
+            Vector3 home = _endlessHome ??= rt.localPosition; // bấm liên tục → không lệch dần
+            TMP_Text label = endlessLabel != null ? endlessLabel.GetComponent<TMP_Text>() : null;
+            Color baseColor = label == null ? Color.white : _endlessLabelColor ??= label.color; // màu theo theme (AppSkinSwap)
+            const float duration = 0.45f;
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                float k = t / duration;
+                rt.localPosition = home + new Vector3(Mathf.Sin(k * Mathf.PI * 6f) * 7f * (1f - k), 0f, 0f);
+                if (label != null) label.color = Color.Lerp(HintYellow, baseColor, k * k);
+                yield return null;
+            }
+            rt.localPosition = home;
+            if (label != null) label.color = baseColor;
+            _shake = null;
         }
 
         private void Refresh()

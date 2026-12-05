@@ -43,6 +43,7 @@ namespace SuitMerge.EditorTools
         private static readonly Color OwnedText = new Color32(0xFF, 0xE7, 0xA3, 0xFF);
         private static readonly Color UsingGreen = new Color32(0x99, 0xF0, 0x6B, 0xFF);
         private static readonly Color ShadowPurple = new Color32(0x3B, 0x0F, 0x5C, 0xE6);
+        private static readonly Color DescLight = new Color32(0xF1, 0xE4, 0xFA, 0xFF); // Docs 120: mô tả sáng hơn Lilac
 
         private static StringBuilder _log;
 
@@ -133,13 +134,13 @@ namespace SuitMerge.EditorTools
 
             // Bước K3b (Figma 06): header 64 · Velvet 228 · Thủy Mặc / Neon 284 (đã có → 228) · TRỌN BỘ 359; cách nhau 16.
             // Lúc chạy ShopPage.SetThemes xếp lại theo theme đã có (thẻ co lại, TRỌN BỘ ẩn khi đã có 1 theme).
-            var sec = Section((RectTransform)content, ThemeSectionName, 1283);
+            var sec = Section((RectTransform)content, ThemeSectionName, 1328); // Docs 120: thẻ bán 300, TRỌN BỘ 372
             sec.SetSiblingIndex(noAds != null ? noAds.GetSiblingIndex() + 1 : 1);
             SectionHeader(sec, "Purple", "shop.sec_theme", "THEME");
-            float[] ys = { 80, 324, 624 };
+            float[] ys = { 80, 324, 640 };
             var cards = new List<Object>();
             for (int i = 0; i < 3; i++) cards.Add(ThemeCard(sec, i, ys[i]));
-            RectTransform all = AllThemesCard(sec, 924);
+            RectTransform all = AllThemesCard(sec, 956);
             SetRefs(shopPage, "themeCards", cards);
             SetRef(shopPage, "allThemesCard", all);
             _log.AppendLine("  + Cửa hàng · mục Theme (Figma 06): Velvet · Thủy Mặc 500 coin / 49.000₫ · Midnight Neon 700 coin / 69.000₫ · CHƠI THỬ · TRỌN BỘ 99.000₫");
@@ -150,16 +151,21 @@ namespace SuitMerge.EditorTools
         private static ThemeShopCard ThemeCard(RectTransform sec, int i, float y)
         {
             bool velvet = i == 0;
-            var card = Card(sec, "Thẻ theme · " + NameVi[i], 24, y, 452, velvet ? 228 : 284, featured: false);
+            var card = Card(sec, "Thẻ theme · " + NameVi[i], 24, y, 452, velvet ? ThemeShopCard.OwnedHeight : ThemeShopCard.SaleHeight, featured: false);
             Transform c = card.transform;
-            var thumb = NewImage("Ảnh theme", c, S("Common/Theme/CommonThemeThumb_" + Ids[i]), 32, 37, 124, 157);
+            // Docs 118: ảnh + khung trong 1 khối — ThemeShopCard căn giữa khối theo chiều cao thẻ (bán 270 / đã có 228)
+            var thumbRoot = Place(NewUI("Khối ảnh", c), 28, 31, 132, 166);
+            var thumb = NewImage("Ảnh theme", thumbRoot, S("Common/Theme/CommonThemeThumb_" + Ids[i]), 4, 5, 124, 157);
             thumb.raycastTarget = true;
             var thumbBtn = thumb.gameObject.AddComponent<Button>();
             thumbBtn.targetGraphic = thumb;
             thumbBtn.transition = Selectable.Transition.None;
-            NewImage("Khung vàng", c, S("Velvet/Shop/ShopThemeCoverFrame"), 28, 32, 132, 166, sliced: true);
-            Localize(CardText(c, "Tên", NameVi[i], 174, 32, 250, 34, 30, Cream, TextAlignmentOptions.MidlineLeft, _matCard), NameKeys[i]);
-            Localize(CardText(c, "Mô tả", DescVi[i], 174, 74, 250, 18, 16, Lilac, TextAlignmentOptions.MidlineLeft), DescKeys[i]);
+            NewImage("Khung vàng", thumbRoot, S("Velvet/Shop/ShopThemeCoverFrame"), 0, 0, 132, 166, sliced: true);
+            Localize(CardText(c, "Tên", NameVi[i], 176, 26, 250, 34, 30, Cream, TextAlignmentOptions.MidlineLeft, _matCard), NameKeys[i]);
+            // Docs 120: mô tả sáng hơn + bóng chữ tối (trước mờ nhạt)
+            var desc = CardText(c, "Mô tả", DescVi[i], 176, 64, 250, 20, 16, DescLight, TextAlignmentOptions.MidlineLeft);
+            TextShadow(desc, "Shadow Purple", ShadowPurple);
+            Localize(desc, DescKeys[i]);
 
             // Đã có: DÙNG THEME (xanh) / ĐANG DÙNG (xám) + gợi ý
             var owned = Place(NewUI("Đã có", c), 0, 0, 452, 228);
@@ -170,26 +176,35 @@ namespace SuitMerge.EditorTools
             Localize(CardText(owned, "Gợi ý", "Đổi theme trong Bộ sưu tập", 174, 164, 250, 18, 16, Gold, TextAlignmentOptions.MidlineLeft), "theme.change_hint");
 
             GameObject sale = null;
-            Button coinBtn = null, trialBtn = null;
+            Button coinBtn = null;
             if (!velvet)
             {
                 ThemeInfo info = ThemeCatalog.All[i];
-                var g = Place(NewUI("Bán", c), 0, 0, 452, 284);
+                var g = Place(NewUI("Bán", c), 0, 0, 452, ThemeShopCard.SaleHeight);
                 sale = g.gameObject;
-                Localize(CardText(g, "Chỉ theme", "Chỉ theme", 174, 116, 120, 20, 18, Color.white, TextAlignmentOptions.MidlineLeft), "shop.theme_only");
-                coinBtn = UiButton(g, "Gold", "Nút coin", 308, 100, 116, 52);
-                CoinRow(coinBtn.transform, "Giá", 0, 1, 116, 44, 32, 26, Color.white, Num(info.CoinPrice), _matGold);
-                Localize(CardText(g, "Theme + quà", "Theme + quà", 174, 160, 130, 20, 18, Color.white, TextAlignmentOptions.MidlineLeft), "shop.theme_gift");
+                // Docs 118 (bạn chốt "2 nút to chứa cả nội dung"): mỗi gói = 1 nút rộng ghi luôn nội dung bên trái, giá bên phải.
+                // Bỏ CHƠI THỬ (bạn yêu cầu).
+                coinBtn = UiButton(g, "Gold", "Nút coin", 176, 94, 252, 56); // Docs 120: thẻ bán 300 → 2 nút nằm gọn trong viền (lòng tới y 273)
+                Localize(CardText(coinBtn.transform, "Nội dung", "Chỉ theme", 16, 0, 130, 52, 20, Color.white, TextAlignmentOptions.MidlineLeft, _matGold),
+                    "shop.theme_only");
+                CoinRow(coinBtn.transform, "Giá", 136, 2, 104, 46, 30, 26, Color.white, Num(info.CoinPrice), _matGold);
+
                 ShopReward r = info.Bundle.Reward;
-                ItemSlot(g, "Ô coin", 174, 184, 52, S("Common/Shop/CommonShopCoinBalance"), 37, 7, 3, Num(r.Coins), 15);
+                var bundle = UiButton(g, "Gold", "Nút gói", 176, 160, 252, 90);
+                Localize(CardText(bundle.transform, "Nội dung", "Theme +", 14, 8, 120, 22, 17, Color.white, TextAlignmentOptions.MidlineLeft, _matGold),
+                    "shop.theme_gift");
+                ItemSlot(bundle.transform, "Ô coin", 14, 32, 46, S("Common/Shop/CommonShopCoinBalance"), 33, 6, 3, Num(r.Coins), 13);
+                float sx = 64;
                 for (int b = 0; b < 4; b++)
                     if (r.Booster((BoosterType)b) > 0)
-                        ItemSlot(g, "Ô booster", 232, 184, 52, BoosterIcon(b), 37, 7, 3, "×" + r.Booster((BoosterType)b), 15);
-                var bundle = UiButton(g, "Gold", "Nút gói", 308, 172, 116, 52);
-                ButtonLabel(bundle, Vnd(info.Bundle.PriceVnd), 22, _matGold);
+                    {
+                        ItemSlot(bundle.transform, "Ô booster", sx, 32, 46, BoosterIcon(b), 33, 6, 3, "×" + r.Booster((BoosterType)b), 13);
+                        sx += 50;
+                    }
+                // Docs 120: chữ tự co PHẢI có cỡ min / max — trước để mặc định 0 nên giá ₫ có cỡ 0 (mất giá)
+                var bundlePrice = CardText(bundle.transform, "Giá", Vnd(info.Bundle.PriceVnd), sx + 2, 6, 240 - sx - 2, 76, 24, Color.white, TextAlignmentOptions.MidlineRight, _matGold);
+                VelvetK2Builder.AutoSize(bundlePrice, 16f, 26f);
                 Hook(bundle.gameObject, info.Bundle.Id, details: false);
-                trialBtn = UiButton(g, "Secondary", "Nút CHƠI THỬ", 32, 208, 124, 46);
-                ButtonLabel(trialBtn, "CHƠI THỬ", 19, _matPurple, "btn.try");
             }
 
             var view = card.gameObject.AddComponent<ThemeShopCard>();
@@ -199,7 +214,8 @@ namespace SuitMerge.EditorTools
             SetRef(view, "thumbButton", thumbBtn);
             SetRef(view, "saleGroup", sale);
             SetRef(view, "coinButton", coinBtn);
-            SetRef(view, "trialButton", trialBtn);
+            SetRef(view, "trialButton", null); // Docs 118: bỏ CHƠI THỬ
+            SetRef(view, "thumbRoot", thumbRoot);
             SetRef(view, "ownedGroup", owned.gameObject);
             SetRef(view, "useButton", use);
             SetRef(view, "inUseLook", inUse.gameObject);
@@ -212,25 +228,64 @@ namespace SuitMerge.EditorTools
         private static RectTransform AllThemesCard(RectTransform sec, float y)
         {
             ShopProduct p = ThemeCatalog.AllThemes;
-            var card = Card(sec, "Thẻ · TRỌN BỘ THEME", 24, y, 452, 359, featured: true);
+            var card = Card(sec, "Thẻ · TRỌN BỘ THEME", 24, y, 452, AllThemesHeight, featured: true);
             Transform c = card.transform;
-            Localize(CardText(c, "Tên", "TRỌN BỘ THEME", 0, 32, 452, 36, 32, Cream, TextAlignmentOptions.Center, _matCard), "shop.all_themes");
-            Localize(CardText(c, "Mô tả", "Cả hai theme + coin + đủ 4 booster", 0, 78, 452, 19, 17, Lilac), "shop.all_themes_sub");
-            NewImage("Ảnh Thủy Mặc", c, S("Common/Theme/CommonThemeThumb_Ink"), 39, 132, 86, 109);
-            NewImage("Khung Thủy Mặc", c, S("Velvet/Shop/ShopThemeCoverFrame"), 36, 129, 92, 116, sliced: true);
-            NewImage("Ảnh Neon", c, S("Common/Theme/CommonThemeThumb_Neon"), 92, 119, 86, 109);
-            NewImage("Khung Neon", c, S("Velvet/Shop/ShopThemeCoverFrame"), 90, 115, 92, 116, sliced: true);
-            CoinRow(c, "Số coin", 251, 135, 112, 34, 34, 30, Gold, Num(p.Reward.Coins), _matCard);
-            float[] xs = { 194, 252, 310, 368 };
+            // Docs 120: tiêu đề + mô tả căn trái để nhãn TIẾT KIỆM to (ôm góc phải) không đè chữ; mô tả sáng + bóng chữ
+            var title = CardText(c, "Tên", "TRỌN BỘ THEME", 32, 28, 250, 38, 32, Cream, TextAlignmentOptions.MidlineLeft, _matCard);
+            VelvetK2Builder.AutoSize(title, 22f, 32f);
+            Localize(title, "shop.all_themes");
+            var desc = CardText(c, "Mô tả", "Cả hai theme + coin + đủ 4 booster", 32, 72, 390, 20, 17, DescLight, TextAlignmentOptions.MidlineLeft);
+            TextShadow(desc, "Shadow Purple", ShadowPurple);
+            Localize(desc, "shop.all_themes_sub");
+            // Docs 120: tia sáng xoay TẠI TÂM cụm 2 ảnh theme, nằm trong ô cắt bằng lòng thẻ (trước xoay quanh góc → quét cả màn hình)
+            RectTransform rays = VelvetK2Builder.MaskedRays(c, 452, AllThemesHeight, 117, 187, 220);
+            NewImage("Ảnh Thủy Mặc", c, S("Common/Theme/CommonThemeThumb_Ink"), 30, 128, 104, 132);
+            NewImage("Khung Thủy Mặc", c, S("Velvet/Shop/ShopThemeCoverFrame"), 26, 124, 112, 140, sliced: true);
+            NewImage("Ảnh Neon", c, S("Common/Theme/CommonThemeThumb_Neon"), 100, 110, 104, 132);
+            NewImage("Khung Neon", c, S("Velvet/Shop/ShopThemeCoverFrame"), 96, 106, 112, 140, sliced: true);
+            // Docs 120: khay thu vào trong viền (x 222…412, ánh vàng tới 418 < viền trong 425)
+            Image glow = VelvetK2Builder.TrayGlow(c, 222, 104, 190, 142);
+            NewImage("Khay quà", c, S("Velvet/Shop/ShopItemTray"), 222, 104, 190, 142, sliced: true);
+            // Docs 120 (bạn chốt "hàng coin to trên cùng"): ô ví tối viền vàng + icon 46 + "1.000" cỡ 36 vàng
+            var coinPill = NewImage("Ô coin", c, S("Velvet/Currency/CurrencyPillV2"), 232, 114, 170, 54, sliced: true);
+            coinPill.pixelsPerUnitMultiplier = 2f;
+            coinPill.raycastTarget = false;
+            CoinRow(c, "Số coin", 232, 114, 170, 54, 46, 36, Gold, Num(p.Reward.Coins), _matCard);
+            float[] xs = { 226, 272, 318, 364 };
             for (int b = 0; b < 4; b++)
-                ItemSlot(c, "Ô booster " + b, xs[b], 177, 52, BoosterIcon(b), 37, 7, 3, "×" + p.Reward.Booster((BoosterType)b), 15);
-            var retail = CardText(c, "Giá lẻ", "Lẻ: " + Vnd(p.FullPriceVnd), 32, 288, 200, 20, 18, new Color32(0xB7, 0x9C, 0xC8, 0xFF), TextAlignmentOptions.MidlineLeft);
-            retail.name = "Giá lẻ (giữ số, không dịch)";
-            var buy = UiButton(c, "Gold", "Nút giá", 244, 267, 176, 62);
-            ButtonLabel(buy, Vnd(p.PriceVnd), 28, _matGold);
+                ItemSlot(c, "Ô booster " + b, xs[b], 182, 44, BoosterIcon(b), 31, 6, 3, "×" + p.Reward.Booster((BoosterType)b), 13);
+            // Docs 118 (bạn chốt): giá lẻ gạch NẰM TRONG nút như popup ƯU ĐÃI — 118.000₫ nhỏ gạch đỏ trên, 99.000₫ to dưới
+            var buy = UiButton(c, "Gold", "Nút giá", 96, 270, 260, 70);
+            TextMeshProUGUI price = ButtonLabel(buy, Vnd(p.PriceVnd), 30, _matGold);
+            VelvetK2Builder.PriceStack(buy, price, Vnd(p.FullPriceVnd), Vnd(p.PriceVnd)).name = "Giá lẻ (giữ số, không dịch)";
             Hook(buy.gameObject, p.Id, details: false);
-            CornerTag(c, 350, -30, 112, 75, "Tiết kiệm", 25, "shop.tag_save");
+            Image shine = VelvetK2Builder.Shine(buy);
+            RectTransform tag = SaveTag(c, p);
+            VelvetK2Builder.Highlight(c.gameObject, rays, new[] { tag }, buy, shine, glow);
             return card.rectTransform;
+        }
+
+        /// <summary>Docs 120: thẻ TRỌN BỘ cao 372 (trước 359) — nút giá nằm gọn trong lòng thẻ (tới y 345).</summary>
+        internal const float AllThemesHeight = 372f;
+
+        /// <summary>
+        /// Docs 120 (bạn chốt "to vừa 190×126"): nhãn "TIẾT KIỆM 16%" ôm góc trên phải, KHÔNG vượt mép phải thẻ
+        /// (hình nổ x 34–350 / 384, y 30–224 / 256 của ảnh). "TIẾT KIỆM" tối đa 22, "16%" tối đa 36 vàng; % tính từ giá.
+        /// </summary>
+        private static RectTransform SaveTag(Transform card, ShopProduct p)
+        {
+            const float w = 190f, h = 126f;
+            var tag = NewImage("Nhãn TIẾT KIỆM", card, S("Common/Shop/CommonShopCornerTag"), VelvetK2Builder.TagX(452f, w), VelvetK2Builder.TagY(h, 26f), w, h);
+            tag.raycastTarget = false;
+            CenterPivot(tag.rectTransform); // nhịp đập quanh tâm
+            tag.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -6f);
+            int pct = Mathf.RoundToInt(100f * (1f - (float)p.PriceVnd / p.FullPriceVnd));
+            var top = CardText(tag.transform, "Chữ", "TIẾT KIỆM", w * 0.2f, h * 0.26f, w * 0.6f, h * 0.24f, 22, Color.white, TextAlignmentOptions.Center, _matCard);
+            VelvetK2Builder.AutoSize(top, 12f, 22f);
+            Localize(top, "shop.tag_save");
+            var num = CardText(tag.transform, "Phần trăm (giữ số)", pct + "%", w * 0.2f, h * 0.47f, w * 0.6f, h * 0.31f, 36, Gold, TextAlignmentOptions.Center, _matCard);
+            VelvetK2Builder.AutoSize(num, 16f, 36f);
+            return tag.rectTransform;
         }
 
         // ------------------------------------------------------------------ 2. Tab Bộ sưu tập (Figma 08)

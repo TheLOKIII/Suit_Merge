@@ -32,6 +32,9 @@ namespace SuitMerge.App
             if (levelIds != null)
                 foreach (int id in levelIds) SaveData.SetTutorialSeen(id, id < level);
             SaveData.FinishSeen = false;
+            // Docs 116: khối đôi trong Vô tận theo L13; đặt về Level 1 = như người chơi mới → lần mở game sau vào thẳng L1
+            SaveData.PairIntroSeen = CheatShortcuts.SeenBefore(LevelLoader.PairUnlockLevel, level);
+            if (level == 1) SaveData.LaunchedBefore = false;
             Debug.Log($"[Suit Merge] Cheat: tiến trình → Level {level} (đã qua {level - 1})");
         }
 
@@ -50,6 +53,7 @@ namespace SuitMerge.App
                 SaveData.SetBoosterHintSeen((BoosterType)i, false);
             }
             foreach (BlockerKind k in (BlockerKind[])System.Enum.GetValues(typeof(BlockerKind))) SaveData.SetBlockerGuideSeen(k, false);
+            SaveData.PairIntroSeen = false; // Docs 116
             if (levelIds != null)
                 foreach (int id in levelIds) SaveData.SetTutorialSeen(id, false);
             SaveData.FinishSeen = false;

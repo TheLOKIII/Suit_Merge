@@ -62,8 +62,8 @@ namespace SuitMerge.Tests
             var expected = new Dictionary<int, (int deck, int goals, string suits)>
             {
                 { 1, (12, 1, "") }, { 2, (14, 1, "") }, { 3, (18, 1, "D") }, { 4, (24, 1, "D") }, { 5, (26, 1, "D") },
-                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (25, 2, "DCS") }, { 10, (26, 1, "DCS") },
-                { 11, (22, 1, "DCSH") }, { 12, (26, 1, "DCSH") }, { 13, (36, 1, "DCSH") }
+                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (25, 2, "DCS") }, { 10, (22, 1, "DCSH") },
+                { 11, (26, 1, "DCSH") }, { 12, (26, 1, "DCSH") }, { 13, (36, 1, "DCSH") }
             };
             foreach (KeyValuePair<int, (int deck, int goals, string suits)> e in expected)
             {
@@ -79,8 +79,10 @@ namespace SuitMerge.Tests
                 Assert.AreEqual(e.Key >= 4, r.Level.UnlockedBoosters.Contains(BoosterType.Undo), $"L{e.Key} Undo mở từ L4");
             }
             Assert.AreEqual(1001u, Load(1).Deck.Random.Seed);
-            Assert.AreEqual(40, Load(10).Reward.Coins);
-            Assert.IsTrue(Load(10).Reward.Chest);
+            // Docs 116: đổi chỗ L10 ↔ L11 — ♥ ở L10, màn Đỉnh Tạo J + Rương ở L11
+            Assert.AreEqual(40, Load(11).Reward.Coins);
+            Assert.IsTrue(Load(11).Reward.Chest);
+            Assert.IsFalse(Load(10).Reward.Chest);
         }
 
         // ------------------------------------------------------------------ Lời giải spec 12.2
@@ -185,9 +187,9 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void L10_Seed_FirstFourAre8899_AndSolutionMakesJack()
+        public void L11_Seed_FirstFourAre8899_AndSolutionMakesJack()
         {
-            LevelData level = Load(10);
+            LevelData level = Load(11); // Docs 116: màn Tạo J (L10 cũ) giờ là L11
             List<Rank> first4 = LevelDeck.Preview(level.Deck).Take(4).Select(p => p.First.Rank).ToList();
             CollectionAssert.AreEqual(new[] { Rank.Eight, Rank.Eight, Rank.Nine, Rank.Nine }, first4,
                 "Seed L10 phải cho 4 lá đầu 8, 8, 9, 9 (quyết định 18/10/2026)");
@@ -204,9 +206,9 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void L10_Trap_NineStuckInCenter()
+        public void L11_Trap_NineStuckInCenter()
         {
-            GameSession s = Start(10);
+            GameSession s = Start(11);
             s.SetHand(Card.Parse("8H"), Card.Parse("8S"));
             Place(s, 2, 2);                                    // 8♦ 8 8♣ cột → 9 chiếm ô giữa
             Assert.AreEqual(Rank.Nine, s.Board.GetCard(new CellPos(2, 2)).Rank);

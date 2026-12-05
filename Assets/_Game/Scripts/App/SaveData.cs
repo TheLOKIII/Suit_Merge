@@ -140,6 +140,28 @@ namespace SuitMerge.App
 
         // ------------------------------------------------------------------ Bước F4: popup hoàn thành màn cuối
 
+        /// <summary>Docs 116: đã từng mở game (lần đầu mở vào thẳng L1, các lần sau vào Home).</summary>
+        public static bool LaunchedBefore
+        {
+            get => PlayerPrefs.GetInt("game.launched", 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt("game.launched", value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>Docs 116: đã bấm ĐÃ HIỂU popup KHỐI ĐÔI (L13) → Vô tận mới chia khối đôi.</summary>
+        public static bool PairIntroSeen
+        {
+            get => PlayerPrefs.GetInt("game.pair_intro_seen", 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt("game.pair_intro_seen", value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
         /// <summary>Đã xem popup "HOÀN THÀNH 50 MÀN!" (chỉ hiện lần đầu qua màn cuối).</summary>
         public static bool FinishSeen
         {

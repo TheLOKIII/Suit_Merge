@@ -33,10 +33,11 @@ namespace SuitMerge.Tests
         private static string At(GameSession s, int r, int c) => s.Board.GetCard(new CellPos(r, c))?.ToString() ?? ".";
 
         [Test]
-        public void L11_HeartLeapTutorial_5HeartsMake8()
+        public void L10_HeartLeapTutorial_5HeartsMake8()
         {
-            LevelData l = Load(11);
-            CollectionAssert.Contains(l.EnabledSuitEffects, Suit.Heart, "L11 mở ♥ (spec 4.7)");
+            // Docs 116 (05/12, bạn chốt): màn mở ♥ đổi chỗ L11 → L10 (mốc học đủ 4 chất)
+            LevelData l = Load(10);
+            CollectionAssert.Contains(l.EnabledSuitEffects, Suit.Heart, "L10 mở ♥ (spec 4.7, Docs 116)");
             Assert.AreEqual(1, l.Tutorial.Count);
             Assert.AreEqual(new CellPos(1, 2), l.Tutorial[0].HandPointer);
             Assert.IsFalse(l.Tutorial[0].HasSpotlight, "Bong bóng kiểu L3, không lớp tối");

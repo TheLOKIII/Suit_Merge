@@ -105,6 +105,11 @@ namespace SuitMerge.App
         private int _levelIndex = -1; // -1 = Endless
         private Coroutine _turnRoutine;
         private Coroutine _introRoutine; // Animation phần 4: màn vào level / ván Endless
+        /// <summary>
+        /// Docs 116: đã dựng ván mới nhưng màn vào level CHƯA chạy (StartLevel gọi RefreshAll trước StartIntro) → chưa hiện
+        /// lớp hướng dẫn: lúc đó khay tay / HUD còn ở vị trí đầu animation, đo vào là đường kẻ + ô sáng lệch (lỗi L1).
+        /// </summary>
+        private bool _introPending;
         private CellView _hoverCell;
         private readonly Dictionary<CellPos, PlacementPreview> _previewCache = new Dictionary<CellPos, PlacementPreview>();
         private readonly Queue<Suit> _unlockQueue = new Queue<Suit>();
@@ -125,6 +130,9 @@ namespace SuitMerge.App
         /// <summary>Bước E: đang chơi màn thử vật cản (menu) — không ghi tiến trình, không cộng coin.</summary>
         private bool IsDevLevel => IsLevel && SceneFlow.DevLevel != null && CurrentLevel.Id == SceneFlow.DevLevel.Id;
         /// <summary>Bước K3b: ván Vô tận chơi thử theme chưa mua.</summary>
+        /// <summary>Docs 116: popup thắng / thua có VỀ HOME khi đã qua màn mốc L10 (màn thử vật cản luôn có).</summary>
+        private bool HomeAllowed => IsDevLevel || ProgressRules.TutorialDone(SaveData.HighestLevelCleared);
+
         private static bool IsTrial => SceneFlow.TrialTheme != null;
         private LevelData CurrentLevel => IsLevel ? _levels[_levelIndex] : null;
 
@@ -313,11 +321,14 @@ namespace SuitMerge.App
         public void StartNewGame()
         {
             StopTurn();
+            _introPending = true; // Docs 116
             _levelIndex = -1;
             _tutorialOn = false;
 
             var seed = (uint)System.Environment.TickCount;
-            _session.StartEndless(seed);
+            // Docs 116: khối đôi trong Vô tận chỉ khi đã bấm ĐÃ HIỂU popup KHỐI ĐÔI (L13); chơi thử theme luôn đủ
+            bool pairs = IsTrial || ProgressRules.EndlessPairs(SaveData.PairIntroSeen, SaveData.HighestLevelCleared, LevelLoader.PairUnlockLevel);
+            _session.StartEndless(seed, pairs);
             SceneFlow.NoteEndless();
             Debug.Log($"[Suit Merge] Ván Endless mới — seed {seed}");
 
@@ -366,6 +377,7 @@ namespace SuitMerge.App
         {
             if (_introRoutine != null) StopCoroutine(_introRoutine);
             _introRoutine = null;
+            _introPending = false;
             if (eventPlayer == null)
             {
                 ShowNextUnlock();
@@ -379,6 +391,7 @@ namespace SuitMerge.App
             handView.Interactable = false;
             if (hintPointer != null) hintPointer.Hide();
             boardView.SetHints(null);
+            ShowTutorial(null); // Docs 116: bỏ lớp hướng dẫn cũ (nếu có) — hiện lại SAU màn vào, đo vị trí mới
             yield return eventPlayer.PlayIntro(level);
             _introRoutine = null;
             if (level && levelHud != null) levelHud.EnsurePanelsVisible(); // bước V1: lưới an toàn khung MÀN / MỤC TIÊU
@@ -393,6 +406,7 @@ namespace SuitMerge.App
         private void StartLevel(int index, bool retry)
         {
             StopTurn();
+            _introPending = true; // Docs 116
             LevelData level = _levels[index];
             // Bước C2: hướng dẫn "chỉ lần đầu" đã xem → chơi tự do (bỏ cả ô gợi ý trong deck, dãy lá giữ nguyên)
             bool tutorialDone = level.TutorialOnce && SaveData.TutorialSeen(level.Id);
@@ -432,8 +446,16 @@ namespace SuitMerge.App
             StartIntro(level: true); // Animation phần 4: MỞ KHÓA hiện SAU màn vào level
         }
 
+        /// <summary>Docs 116: popup KHỐI ĐÔI đang hiện → đóng (ĐÃ HIỂU, nút duy nhất) = đã học khối đôi → Vô tận mới chia khối đôi.</summary>
+        private bool _pairPopupOpen;
+
         private void ShowNextUnlock()
         {
+            if (_pairPopupOpen)
+            {
+                _pairPopupOpen = false;
+                if (!IsDevLevel) SaveData.PairIntroSeen = true;
+            }
             int id = CurrentLevel != null ? CurrentLevel.Id : 0;
             if (unlockPopup != null && _unlockQueue.Count > 0)
             {
@@ -443,6 +465,7 @@ namespace SuitMerge.App
             if (unlockPopup != null && _pairUnlockPending)
             {
                 _pairUnlockPending = false;
+                _pairPopupOpen = true;
                 unlockPopup.ShowPair(id);
                 return;
             }
@@ -693,7 +716,7 @@ namespace SuitMerge.App
                 return;
             }
             Piece piece = _session.CurrentPiece;
-            bool playing = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null;
+            bool playing = _session.Status == GameStatus.Playing && _turnRoutine == null && _introRoutine == null && !_introPending;
             boardView.SetHints(_targetCells != null ? _targetCells : playing && piece != null && piece.HasHint ? piece.Hint : null);
 
             TutorialStep step = null;
@@ -763,6 +786,7 @@ namespace SuitMerge.App
             if (step.TapToContinue) handView.Interactable = false; // "Chạm để chơi tiếp": chưa cho kéo lá
             if (ReferenceEquals(step, _shownStep) && tutorialOverlay.IsShown) return;
             _shownStep = step;
+            Canvas.ForceUpdateCanvases(); // Docs 116: bố cục (co giãn theo màn, khay vừa vào chỗ) cập nhật xong rồi mới đo
 
             var holes = new List<TutorialOverlay.Hole>();
             if (step.FocusFrom.HasValue)
@@ -975,7 +999,8 @@ namespace SuitMerge.App
                 hudView.SetCoins(SaveData.Coins);
                 Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}, +{coins} coin (tổng {SaveData.Coins})");
                 _pendingFinish = !IsDevLevel && !_levels.HasNext(_levelIndex) && !SaveData.FinishSeen; // bước F4
-                levelCompletePopup.Show(level.Id, _session.Score, coins);
+                // Docs 116: người chơi mới chưa qua L10 → chỉ MÀN TIẾP THEO (vẫn về Home được qua Tạm dừng)
+                levelCompletePopup.Show(level.Id, _session.Score, coins, HomeAllowed);
             }
             else
             {
@@ -1392,7 +1417,7 @@ namespace SuitMerge.App
             LoseReason reason = _session.LoseReason;
             LevelFailPopup popup = reason == LoseReason.BombExploded && levelBombPopup != null ? levelBombPopup // bước E5 (Figma 76)
                 : reason != LoseReason.OutOfCards && levelNoSpacePopup != null ? levelNoSpacePopup : levelFailPopup;
-            popup.Show(reason, _session.Goals, CurrentLevel?.Id ?? 0);
+            popup.Show(reason, _session.Goals, CurrentLevel?.Id ?? 0, HomeAllowed); // Docs 116: trước L10 chỉ CHƠI LẠI
         }
 
         /// <summary>Tắt NGAY mọi popup, không animation (chơi lại / đổi level — Animation phần 1).</summary>

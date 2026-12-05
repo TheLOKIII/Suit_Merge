@@ -6,13 +6,14 @@ namespace SuitMerge.View.Shop
 {
     /// <summary>
     /// Bước K3b: 1 thẻ theme trong mục THEME (Figma 06).
-    /// Chưa có → cao 284: "Chỉ theme" nút coin · "Theme + quà" vật phẩm + nút ₫ (ShopProductHook) · CHƠI THỬ dưới ảnh.
+    /// Chưa có → cao 300 (Docs 120): nút to "Chỉ theme · coin" · nút to "Theme + quà · ₫" (ShopProductHook); bỏ CHƠI THỬ.
     /// Đã có (đã chốt: giống thẻ Velvet) → cao 228: nút xanh DÙNG THEME / xám ĐANG DÙNG + "Đổi theme trong Bộ sưu tập".
     /// Bấm ảnh theme (chưa có) → chi tiết (Figma 09 / 10).
     /// </summary>
     public class ThemeShopCard : MonoBehaviour
     {
-        public const float SaleHeight = 284f;
+        /// <summary>Docs 118: bỏ CHƠI THỬ, 2 nút gói to. Docs 120: cao 300 để nút gói nằm gọn trong viền trong (lòng tới y 273).</summary>
+        public const float SaleHeight = 300f;
         public const float OwnedHeight = 228f;
 
         [SerializeField] private string themeId;
@@ -21,6 +22,8 @@ namespace SuitMerge.View.Shop
         [SerializeField] private GameObject saleGroup;
         [SerializeField] private Button coinButton;
         [SerializeField] private Button trialButton;
+        [Tooltip("Docs 118: khối ảnh + khung — căn giữa theo chiều cao thẻ (bán / đã có).")]
+        [SerializeField] private RectTransform thumbRoot;
         [Tooltip("DÙNG THEME / ĐANG DÙNG + dòng gợi ý (khi đã có).")]
         [SerializeField] private GameObject ownedGroup;
         [SerializeField] private Button useButton;
@@ -59,6 +62,8 @@ namespace SuitMerge.View.Shop
             float h = owned ? OwnedHeight : SaleHeight;
             var rt = (RectTransform)transform;
             rt.sizeDelta = new Vector2(rt.sizeDelta.x, h);
+            if (thumbRoot != null) // neo trên-trái: y âm = xuống dưới
+                thumbRoot.anchoredPosition = new Vector2(thumbRoot.anchoredPosition.x, -Mathf.Round((h - thumbRoot.rect.height) * 0.5f));
             return h;
         }
     }

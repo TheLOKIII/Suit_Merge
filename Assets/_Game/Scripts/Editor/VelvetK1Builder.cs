@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using SuitMerge.View.Localization;
 using SuitMerge.App;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Home;
@@ -186,6 +187,13 @@ namespace SuitMerge.EditorTools
             var endlessLabel = NewText("VÔ TẬN", homePage, "VÔ TẬN", 372, 846, 100, 22, 16, Color.white);
             Localize(endlessLabel, "home.endless");
             TextShadow(endlessLabel, "Shadow Purple", ShadowPurple);
+            // Docs 116: Vô tận khoá tới khi xong L10 → ổ khoá góc dưới phải nút (ẩn sẵn, HomeView bật), nhãn tự co cho "SAU MÀN 10"
+            endlessLabel.enableAutoSizing = true;
+            endlessLabel.fontSizeMin = 11f;
+            endlessLabel.fontSizeMax = 16f;
+            var endlessLock = NewImage("Ổ khoá", endless.transform, S("Common/UI/CommonUILock"), 64, 62, 36, 36);
+            endlessLock.raycastTarget = false;
+            endlessLock.gameObject.SetActive(false);
 
             // Thanh trên: thẻ người chơi · ví coin · bánh răng
             var card = NewImage("Thẻ người chơi", frame, S("Velvet/Home/HomeProfileCardV2"), 14, 30, 226, 68, sliced: true); // U5: thẻ sạch Đợt 30
@@ -225,6 +233,8 @@ namespace SuitMerge.EditorTools
             SetRef(view, "playButton", play);
             SetRef(view, "playLevelText", playLevel);
             SetRef(view, "endlessButton", endless);
+            SetRef(view, "endlessLockIcon", endlessLock);
+            SetRef(view, "endlessLabel", endlessLabel.GetComponent<LocalizedLabel>());
             SetRef(view, "navBar", nav);
             SetArray(view, "pages", new[] { shopPage.gameObject, homePage.gameObject, collectionPage.gameObject });
             shopPage.gameObject.SetActive(false);

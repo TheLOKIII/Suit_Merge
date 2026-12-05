@@ -62,6 +62,7 @@ namespace SuitMerge.App
         {
             home.PlayClicked += OnPlay;
             home.EndlessClicked += OnEndless;
+            home.EndlessLockedClicked += OnEndlessLocked;
             home.ProfileClicked += OnProfile;
             home.SettingsClicked += OnSettings;
             home.CoinsClicked += OnCoins;
@@ -93,6 +94,7 @@ namespace SuitMerge.App
         {
             home.PlayClicked -= OnPlay;
             home.EndlessClicked -= OnEndless;
+            home.EndlessLockedClicked -= OnEndlessLocked;
             home.ProfileClicked -= OnProfile;
             home.SettingsClicked -= OnSettings;
             home.CoinsClicked -= OnCoins;
@@ -158,6 +160,7 @@ namespace SuitMerge.App
             home.SetProfile(Avatar(SaveData.AvatarIndex), SaveData.PlayerName);
             home.SetCoins(SaveData.Coins);
             home.SetLevel(CurrentLevelId);
+            home.SetEndlessLocked(!ProgressRules.TutorialDone(SaveData.HighestLevelCleared)); // Docs 116: Vô tận mở sau L10
         }
 
         private Sprite Avatar(int index) =>
@@ -190,6 +193,9 @@ namespace SuitMerge.App
         }
 
         private void OnEndless() => SceneFlow.PlayEndless();
+
+        /// <summary>Docs 116: Vô tận còn khoá → âm "không được" (nút tự rung, nhãn "SAU MÀN 10" nháy vàng).</summary>
+        private void OnEndlessLocked() => AudioService.Play(SfxId.BoosterDenied, vary: false);
 
         private void OnProfile()
         {

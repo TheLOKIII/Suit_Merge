@@ -19,8 +19,8 @@ namespace SuitMerge.Core.Rules
             public Entry(string key, int level) { Key = key; Level = level; }
         }
 
-        /// <summary>Level đầu có hiệu ứng chất (theo file level hiện tại: ♦ L3, ♣ L6, ♠ L8, ♥ L11).</summary>
-        public const int Diamond = 3, Club = 6, Spade = 8, Heart = 11, Chest = 10, LastLevel = 50;
+        /// <summary>Level đầu có hiệu ứng chất (theo file level hiện tại: ♦ L3, ♣ L6, ♠ L8, ♥ L10 — Docs 116 đổi chỗ L10 ↔ L11).</summary>
+        public const int Diamond = 3, Club = 6, Spade = 8, Heart = 10, Chest = 11, LastLevel = 50;
 
         public static IReadOnlyList<Entry> All()
         {
