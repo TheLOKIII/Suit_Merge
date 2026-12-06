@@ -1,5 +1,7 @@
 using System;
+using SuitMerge.Core.Level;
 using SuitMerge.View.Localization;
+using SuitMerge.View.Skins;
 using SuitMerge.View.Shop;
 using TMPro;
 using UnityEngine;
@@ -30,6 +32,17 @@ namespace SuitMerge.View.Home
         [SerializeField] private Image endlessLockIcon;
         [Tooltip("Docs 116: nhãn dưới nút VÔ TẬN — khoá thì đổi sang \"SAU MÀN 10\".")]
         [SerializeField] private LocalizedLabel endlessLabel;
+
+        [Header("Docs 124: màn KHÓ / RẤT KHÓ trên nút CHƠI")]
+        [Tooltip("Ảnh nút CHƠI: [0] thường, [1] KHÓ (đỏ), [2] RẤT KHÓ (tím). AppSkinSwap đổi theo theme.")]
+        [SerializeField] private Sprite[] playNormal;
+        [SerializeField] private Sprite[] playPressed;
+        [Tooltip("Material bóng chữ CHƠI / MÀN theo màu nút: [0] xanh, [1] đỏ, [2] tím.")]
+        [SerializeField] private Material[] playTextMats;
+        [SerializeField] private TextMeshProUGUI playText;
+        [Tooltip("Huy hiệu ×2 / ×3 góc trên-phải nút CHƠI (ẩn ở màn thường).")]
+        [SerializeField] private GameObject playBadge;
+        [SerializeField] private TextMeshProUGUI playBadgeText;
 
         [Header("Tab")]
         [SerializeField] private NavBar navBar;
@@ -63,6 +76,7 @@ namespace SuitMerge.View.Home
 
         private string _playerName = "";
         private int _levelId;
+        private Hardness _hardness;
 
         private void Awake()
         {
@@ -101,10 +115,38 @@ namespace SuitMerge.View.Home
         public int CurrentTab => navBar != null ? navBar.Current : NavBar.Home;
 
         /// <summary>Level nút CHƠI sẽ vào (chữ "MÀN 09").</summary>
-        public void SetLevel(int levelId)
+        public void SetLevel(int levelId) => SetLevel(levelId, Hardness.Normal);
+
+        /// <summary>Docs 124: màn KHÓ → nút đỏ "MÀN 15 · KHÓ" + ×2; RẤT KHÓ → nút tím "MÀN 30 · RẤT KHÓ" + ×3.</summary>
+        public void SetLevel(int levelId, Hardness hardness)
         {
             _levelId = levelId;
+            _hardness = hardness;
+            ApplyPlayLook();
             Refresh();
+        }
+
+        private void ApplyPlayLook()
+        {
+            int k = (int)_hardness;
+            var img = playButton != null ? playButton.targetGraphic as Image : null;
+            if (img != null && playNormal != null && k < playNormal.Length && playNormal[k] != null)
+                img.sprite = AppSkinSwap.Themed(playNormal[k]);
+            if (playButton != null && playPressed != null && k < playPressed.Length && playPressed[k] != null)
+            {
+                SpriteState st = playButton.spriteState;
+                st.pressedSprite = AppSkinSwap.Themed(playPressed[k]);
+                playButton.spriteState = st;
+            }
+            if (playTextMats != null && k < playTextMats.Length && playTextMats[k] != null)
+            {
+                Material m = AppSkinSwap.ThemedFont(playTextMats[k]);
+                if (playText != null) playText.fontSharedMaterial = m;
+                if (playLevelText != null) playLevelText.fontSharedMaterial = m;
+            }
+            int mult = HardnessRules.CoinMultiplier(_hardness);
+            if (playBadge != null) playBadge.SetActive(mult > 1);
+            if (playBadgeText != null) playBadgeText.text = "×" + mult;
         }
 
         /// <summary>Chuyển tab (vd bấm ví coin → Cửa hàng).</summary>
@@ -182,7 +224,12 @@ namespace SuitMerge.View.Home
         private void Refresh()
         {
             if (nameText != null) nameText.text = string.IsNullOrEmpty(_playerName) ? Loc.Get("home.player") : _playerName;
-            if (playLevelText != null) playLevelText.text = Loc.Format("home.level", _levelId.ToString("00"));
+            if (playLevelText != null)
+            {
+                string level = Loc.Format("home.level", _levelId.ToString("00"));
+                playLevelText.text = _hardness == Hardness.Normal ? level
+                    : level + " · " + Loc.Get(_hardness == Hardness.VeryHard ? "level.very_hard" : "level.hard");
+            }
         }
     }
 }

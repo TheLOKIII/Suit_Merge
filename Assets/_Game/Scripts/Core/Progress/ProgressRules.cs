@@ -18,8 +18,13 @@ namespace SuitMerge.Core.Progress
         public const int BigChestCoins = 300;
 
         /// <summary>Coin nhận khi thắng level (thưởng + Chest / rương lớn).</summary>
-        public static int RewardCoins(RewardData reward) =>
-            reward == null ? 0 : Math.Max(0, reward.Coins) + (reward.BigChest ? BigChestCoins : reward.Chest ? ChestCoins : 0);
+        public static int RewardCoins(RewardData reward) => RewardCoins(reward, Hardness.Normal);
+
+        /// <summary>Docs 124 (bạn chốt): màn KHÓ coin thưởng ×2, RẤT KHÓ ×3 — chỉ nhân coin thắng màn, rương giữ nguyên.</summary>
+        public static int RewardCoins(RewardData reward, Hardness hardness) =>
+            reward == null ? 0
+                : Math.Max(0, reward.Coins) * HardnessRules.CoinMultiplier(hardness)
+                  + (reward.BigChest ? BigChestCoins : reward.Chest ? ChestCoins : 0);
 
         /// <summary>
         /// Level người chơi sẽ chơi khi bấm CHƠI: level đầu tiên có id lớn hơn <paramref name="highestCleared"/>.

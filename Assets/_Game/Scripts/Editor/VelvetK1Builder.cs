@@ -182,7 +182,7 @@ namespace SuitMerge.EditorTools
             var hero = NewImage("Bàn Home", homePage, S("Velvet/Home/HomeHero"), -10, 360, 520, 346.3f);
             CenterPivot(hero.rectTransform);
             hero.gameObject.AddComponent<IdleFloat>(); // bản sửa UI 01/12: bàn trôi lên xuống nhẹ, không tĩnh
-            (Button play, TextMeshProUGUI playLevel) = PlayButton(homePage);
+            (Button play, TextMeshProUGUI playLevel, TextMeshProUGUI playText, GameObject badge, TextMeshProUGUI badgeText) = PlayButton(homePage);
             Button endless = ImageButton(homePage, "Nút VÔ TẬN", "Velvet/Home/HomeEndlessButton_Normal", "Velvet/Home/HomeEndlessButton_Pressed", 372, 742, 100, 100);
             var endlessLabel = NewText("VÔ TẬN", homePage, "VÔ TẬN", 372, 846, 100, 22, 16, Color.white);
             Localize(endlessLabel, "home.endless");
@@ -232,6 +232,13 @@ namespace SuitMerge.EditorTools
             SetRef(view, "settingsButton", settingsBtn);
             SetRef(view, "playButton", play);
             SetRef(view, "playLevelText", playLevel);
+            // Docs 124: nút CHƠI đổi màu theo màn KHÓ (đỏ) / RẤT KHÓ (tím) + huy hiệu ×2 / ×3
+            SetRefs(view, "playNormal", new List<Object> { S("Velvet/Button/ButtonPrimary_Normal"), S("Velvet/Button/ButtonDanger_Normal"), S("Velvet/Button/ButtonVeryHard_Normal") });
+            SetRefs(view, "playPressed", new List<Object> { S("Velvet/Button/ButtonPrimary_Pressed"), S("Velvet/Button/ButtonDanger_Pressed"), S("Velvet/Button/ButtonVeryHard_Pressed") });
+            SetRefs(view, "playTextMats", new List<Object> { NamedShadow("Button Primary", ShadowGreen), NamedShadow("Button Danger", ShadowDanger), NamedShadow("Button VeryHard", ShadowVeryHard) });
+            SetRef(view, "playText", playText);
+            SetRef(view, "playBadge", badge);
+            SetRef(view, "playBadgeText", badgeText);
             SetRef(view, "endlessButton", endless);
             SetRef(view, "endlessLockIcon", endlessLock);
             SetRef(view, "endlessLabel", endlessLabel.GetComponent<LocalizedLabel>());
@@ -267,7 +274,7 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Nút CHƠI 330×100 (xanh Primary) với 2 dòng chữ: "CHƠI" 36 + "MÀN 09" 18.</summary>
-        private static (Button, TextMeshProUGUI) PlayButton(RectTransform parent)
+        private static (Button, TextMeshProUGUI, TextMeshProUGUI, GameObject, TextMeshProUGUI) PlayButton(RectTransform parent)
         {
             var img = NewImage("Nút CHƠI", parent, S("Velvet/Button/ButtonPrimary_Normal"), 26, 742, 330, 100, sliced: true);
             img.raycastTarget = true;
@@ -283,8 +290,20 @@ namespace SuitMerge.EditorTools
             TextShadow(play, "Button Primary", ShadowGreen);
             var level = NewText("Màn", img.transform, "MÀN 01", 0, 54, 330, 26, 18, PlaySubText);
             TextShadow(level, "Button Primary", ShadowGreen);
+            // Docs 126: huy hiệu ×2 / ×3 cùng bộ nút VÔ TẬN (ô bo góc viền vàng, ruột tím — HomeHardBadge = nút VÔ TẬN bỏ ∞),
+            // 86×86 ở góc trên-phải nút CHƠI, nghiêng −8°; trong ô: coin + "×3" vàng (ruột ô 224 px: x 38..172, tâm x 105) — ẩn ở màn thường
+            var badge = NewImage("Huy hiệu ×coin", img.transform, S("Velvet/Home/HomeHardBadge"), 330 - 34 - 43, -6 - 43, 86, 86);
+            badge.raycastTarget = false;
+            var coin = NewImage("Coin", badge.transform, S("Velvet/Currency/CurrencyCoin"), 40 - 15, 13, 30, 30);
+            coin.raycastTarget = false;
+            var badgeText = NewText("Chữ", badge.transform, "×2", 40 - 32, 40, 64, 30, 26, CountText);
+            TextShadow(badgeText, "Shadow Purple", ShadowPurple);
+            CenterPivot(badge.rectTransform);
+            badge.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -8f);
+            badge.gameObject.AddComponent<BadgeBounce>();
+            badge.gameObject.SetActive(false);
             CenterPivot(img.rectTransform);
-            return (btn, level);
+            return (btn, level, play, badge.gameObject, badgeText);
         }
 
         /// <summary>Nút ảnh (Normal / Pressed) nhún khi bấm.</summary>

@@ -41,6 +41,7 @@ namespace SuitMerge.EditorTools
                 if (player == null) throw new Exception("Không tìm thấy EventPlayer trong scene Game.");
                 AnimationSceneBuilder.EnsureAudio(player, log);
 
+                AssignSlots(log); // Docs 132: gán mọi ô âm từ file trước khi kiểm thiếu
                 var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AnimationSceneBuilder.AudioThemePath);
                 if (theme == null) throw new Exception("Không thấy " + AnimationSceneBuilder.AudioThemePath);
                 int missing = 0;
@@ -70,6 +71,33 @@ namespace SuitMerge.EditorTools
                 Debug.LogException(e);
                 VelvetPopupKit.LastFailed = true;
                 if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog(Title, "Có lỗi — xem Console.\n\n" + e.Message, "OK");
+            }
+        }
+
+        /// <summary>
+        /// Docs 132: gán MỌI ô âm của bảng âm 3 theme từ file <c>ArtV4/Audio/&lt;Theme&gt;/&lt;Tên SfxId&gt;.ogg</c> (HeartStep = Heart.ogg).
+        /// Trước đây 7 âm vật cản (bom, băng, lá úp, ô ấn) chỉ được gán ở menu "Art v4 › Build asset pack" — không nằm trong
+        /// Dựng lại tất cả → ô trống, game phát âm tạm. Không có file thì giữ nguyên ô (không xoá).
+        /// </summary>
+        internal static void AssignSlots(StringBuilder log)
+        {
+            foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
+            {
+                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/ArtV4/Data/" + theme + "/Audio.asset");
+                if (table == null) continue;
+                int set = 0;
+                foreach (SfxId id in Enum.GetValues(typeof(SfxId)))
+                {
+                    string name = id.ToString();
+                    string file = id == SfxId.HeartStep ? "Heart" : name;
+                    var field = typeof(SfxTheme).GetField(char.ToLowerInvariant(name[0]) + name.Substring(1));
+                    var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioRoot}/{theme}/{file}.ogg");
+                    if (field == null || clip == null || ReferenceEquals(field.GetValue(table), clip)) continue;
+                    field.SetValue(table, clip);
+                    set++;
+                }
+                if (set > 0) EditorUtility.SetDirty(table);
+                log.AppendLine(set > 0 ? $"  + {theme}: gán {set} ô âm từ file" : $"  = {theme}: ô âm đủ");
             }
         }
 

@@ -96,6 +96,12 @@ namespace SuitMerge.View.Animation
         }
 
         /// <summary>Bảng âm có file cho <paramref name="id"/> không (để chọn âm dự phòng).</summary>
+        /// <summary>Docs 132: nhạc nền nhỏ đi <paramref name="db"/> trong <paramref name="seconds"/> giây (gọi lặp để giữ — vd tích tắc bom).</summary>
+        public static void DuckMusic(float seconds, float db)
+        {
+            if (_host != null && db < 0f) _host.Duck(seconds, db);
+        }
+
         public static bool Has(SfxId id) => Theme != null && Theme.Get(id) != null;
 
         /// <summary>

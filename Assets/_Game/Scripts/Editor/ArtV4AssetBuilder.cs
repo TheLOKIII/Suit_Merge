@@ -88,7 +88,7 @@ namespace SuitMerge.EditorTools
                     var clip=Audio(key,f=="heartStep"?"Heart":char.ToUpper(f[0])+f.Substring(1));if(clip==null)throw new Exception("Missing audio "+key+"/"+f);
                     typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
                 // bước E7: âm vật cản — có file thì gán, chưa có thì để trống (game phát âm tạm)
-                foreach(var f in new[]{"cardFlip","iceCrack","iceBreak","bombTick","bombDefuse","bombExplode","sigilTrigger"}){
+                foreach(var f in new[]{"cardFlip","iceCrack","iceBreak","bombTick","bombDefuse","bombExplode","sigilTrigger","hardLevel","veryHardLevel"}){
                     var clip=Audio(key,char.ToUpper(f[0])+f.Substring(1));if(clip!=null)typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
                 var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");

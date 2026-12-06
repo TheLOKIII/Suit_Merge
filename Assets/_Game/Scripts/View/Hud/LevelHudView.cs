@@ -7,6 +7,7 @@ using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SuitMerge.View.Hud
 {
@@ -32,12 +33,22 @@ namespace SuitMerge.View.Hud
         [Tooltip("Chỉ hiện ở chế độ Level (nhãn MÀN / MỤC TIÊU, ô BỘ BÀI…), nằm ngoài object này.")]
         [SerializeField] private GameObject[] levelOnly;
 
+        [Header("Docs 124: màn KHÓ / RẤT KHÓ")]
+        [Tooltip("3 đầu lâu trên ô MÀN — [1] là cái giữa (KHÓ chỉ hiện cái giữa, RẤT KHÓ hiện cả 3).")]
+        [SerializeField] private GameObject[] hardSkulls;
+        [Tooltip("Ảnh ô MÀN — tô đỏ (KHÓ) / tím (RẤT KHÓ).")]
+        [SerializeField] private Graphic levelChip;
+        [SerializeField] private Color hardTint = new Color(1f, 0.62f, 0.58f, 1f);
+        [SerializeField] private Color veryHardTint = new Color(0.82f, 0.62f, 1f, 1f);
+
         private readonly List<GoalItemView> _goals = new List<GoalItemView>();
         /// <summary>Mục tiêu ĐIỂM hiện bằng thanh điểm (ẩn khỏi ô MỤC TIÊU) — −1 = không có.</summary>
         private int _barGoal = -1;
         private int _levelId;
         private int _deck;
         private Coroutine _deckBump;
+        private Hardness _hardness;
+        private Color? _chipColor;
 
         // Animation phần 3
         /// <summary>BỘ BÀI còn ≤ số này → số chuyển đỏ, đập nhịp tim.</summary>
@@ -55,6 +66,37 @@ namespace SuitMerge.View.Hud
 
         /// <summary>Bước V1: chỗ đứng gốc của khung MÀN / MỤC TIÊU (lưu lúc mở scene) để lưới an toàn trả về.</summary>
         private readonly List<(RectTransform rt, Vector2 pos, Vector3 scale)> _homes = new List<(RectTransform, Vector2, Vector3)>();
+
+        /// <summary>Docs 128: tâm xoay hàng mục tiêu về giữa (không xê dịch) để thu nhỏ quanh tâm ô.</summary>
+        private void CenterGoalsPivot()
+        {
+            if (goalsRoot == null || goalsRoot.pivot == new Vector2(0.5f, 0.5f)) return;
+            Vector2 d = new Vector2(0.5f, 0.5f) - goalsRoot.pivot;
+            goalsRoot.pivot = new Vector2(0.5f, 0.5f);
+            goalsRoot.anchoredPosition += Vector2.Scale(d, goalsRoot.rect.size);
+        }
+
+        /// <summary>
+        /// Docs 128: hàng mục tiêu rộng hơn ô (vd "12/20" + "0/6") → cả hàng thu nhỏ đều quanh tâm cho vừa (HorizontalLayoutGroup canh giữa
+        /// nên phần thừa tràn đều 2 bên, thu nhỏ quanh tâm là vừa khít). Không đụng tỉ lệ từng mục tiêu (hiệu ứng nảy dùng tỉ lệ đó).
+        /// </summary>
+        public static float GoalsFit(float available, float preferred) =>
+            preferred <= available || preferred <= 0f ? 1f : Mathf.Max(0.4f, available / preferred);
+
+        private float _goalsWidth = -1f;
+
+        private void LateUpdate()
+        {
+            if (goalsRoot == null || _goals.Count == 0) return;
+            if (_goalsWidth < 0f) _goalsWidth = goalsRoot.sizeDelta.x; // bề rộng ô thiết kế (140)
+            // Hàng hẹp hơn nội dung thì HorizontalLayoutGroup bóp từng mục tiêu (icon méo, chữ đè) → nới hàng bằng đúng nội dung
+            // rồi thu cả hàng về vừa bề rộng ô.
+            float pref = LayoutUtility.GetPreferredWidth(goalsRoot);
+            float w = Mathf.Max(_goalsWidth, pref);
+            if (Mathf.Abs(goalsRoot.sizeDelta.x - w) > 0.5f) goalsRoot.sizeDelta = new Vector2(w, goalsRoot.sizeDelta.y);
+            float s = GoalsFit(_goalsWidth, pref);
+            if (Mathf.Abs(goalsRoot.localScale.x - s) > 1e-3f) goalsRoot.localScale = new Vector3(s, s, 1f);
+        }
 
         private void Awake()
         {
@@ -104,7 +146,25 @@ namespace SuitMerge.View.Hud
                 foreach (GameObject go in levelOnly)
                     if (go != null && go.activeSelf != visible) go.SetActive(visible);
             if (visible) UpdateDeckWarning(); // ô BỘ BÀI nằm ngoài object này → bật lại nhịp tim khi hiện
+            else SetHardness(Hardness.Normal); // Vô tận: không đầu lâu, ô MÀN màu gốc
         }
+
+        /// <summary>Docs 124: 1 đầu lâu + ô đỏ (KHÓ) / 3 đầu lâu + ô tím (RẤT KHÓ) / không gì (thường).</summary>
+        public void SetHardness(Hardness hardness)
+        {
+            _hardness = hardness;
+            if (hardSkulls != null)
+                for (int i = 0; i < hardSkulls.Length; i++)
+                    if (hardSkulls[i] != null)
+                        hardSkulls[i].SetActive(hardness == Hardness.VeryHard || (hardness == Hardness.Hard && i == hardSkulls.Length / 2));
+            if (levelChip != null)
+            {
+                _chipColor ??= levelChip.color;
+                levelChip.color = hardness == Hardness.VeryHard ? veryHardTint : hardness == Hardness.Hard ? hardTint : _chipColor.Value;
+            }
+        }
+
+        public Hardness Hardness => _hardness;
 
         /// <summary>Dựng lại HUD cho level mới (mục tiêu theo thứ tự file level).</summary>
         public void Show(int levelId, IReadOnlyList<GoalProgress> goals, int deck)
@@ -125,10 +185,15 @@ namespace SuitMerge.View.Hud
                 else hasOther = true;
             }
             _barGoal = scoreBar != null && scoreIndex >= 0 && hasOther ? scoreIndex : -1;
+            // Docs 128 (bạn chốt): ô MỤC TIÊU (Chip) có từ 2 mục tiêu hiện → bản gọn xếp ngang; vẫn rộng thì cả hàng thu cho vừa (LateUpdate)
+            int shownGoals = 0;
+            for (int i = 0; i < goals.Count; i++) if (i != _barGoal) shownGoals++;
+            bool compact = goalStyle == GoalItemView.Style.Chip && shownGoals >= 2;
+            CenterGoalsPivot();
 
             for (int i = 0; i < goals.Count; i++)
             {
-                GoalItemView item = GoalItemView.Create(goalsRoot, theme, goals[i].Goal, goalStyle);
+                GoalItemView item = GoalItemView.Create(goalsRoot, theme, goals[i].Goal, goalStyle, compact);
                 item.SetProgress(goals[i].Current, animate: false);
                 if (i == _barGoal) item.gameObject.SetActive(false);
                 _goals.Add(item);

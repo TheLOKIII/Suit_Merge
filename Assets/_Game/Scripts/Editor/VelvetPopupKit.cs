@@ -323,6 +323,13 @@ namespace SuitMerge.EditorTools
         /// <summary>Bước K1: chữ có bóng dưới cùng màu chỉ định (Figma text-shadow 0 2px) — dùng chung material theo tên.</summary>
         public static void TextShadow(TMP_Text t, string name, Color c) => t.fontSharedMaterial = ShadowMat("Baloo2 Velvet " + name, c);
 
+        /// <summary>Docs 124: material bóng chữ theo tên (cùng file với <see cref="TextShadow"/>) — để gán vào trường Material[] của view.</summary>
+        public static Material NamedShadow(string name, Color c) => ShadowMat("Baloo2 Velvet " + name, c);
+
+        /// <summary>Docs 124: bóng chữ trên nút đỏ (= "Button Danger" của nút Danger) và nút tím RẤT KHÓ.</summary>
+        public static readonly Color ShadowDanger = new Color32(0x56, 0x08, 0x0D, 0xE6);
+        public static readonly Color ShadowVeryHard = new Color32(0x36, 0x0A, 0x5A, 0xE6);
+
         /// <summary>
         /// Bước K2: material chữ viền (Figma stroke 2–3 px) + bóng dưới (Figma drop shadow 0 2px) — chữ trong Cửa hàng.
         /// Tạo 1 lần trong Fonts/Velvet theo tên, chạy lại thì cập nhật màu.

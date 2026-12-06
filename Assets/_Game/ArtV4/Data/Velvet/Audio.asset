@@ -44,13 +44,15 @@ MonoBehaviour:
   boosterDenied: {fileID: 8300000, guid: 51ab7cd01ec1468aa0fa838aacf29e1d, type: 3}
   stoneHit: {fileID: 8300000, guid: e4e80ee9e85a469eb0d1d1318158b867, type: 3}
   stoneBreak: {fileID: 8300000, guid: a9aea01d0b9e4bad82e0b30dcf8eaf8b, type: 3}
-  cardFlip: {fileID: 0}
-  iceCrack: {fileID: 0}
-  iceBreak: {fileID: 0}
-  bombTick: {fileID: 0}
-  bombDefuse: {fileID: 0}
-  bombExplode: {fileID: 0}
-  sigilTrigger: {fileID: 0}
+  cardFlip: {fileID: 8300000, guid: 8486874babec46b4cbaad73c3213a777, type: 3}
+  iceCrack: {fileID: 8300000, guid: 4942161ac073a6646b3bd035a4318d15, type: 3}
+  iceBreak: {fileID: 8300000, guid: e5468faf7d43ade4c831d5c1847c06d5, type: 3}
+  bombTick: {fileID: 8300000, guid: 940b55c1cc140584c80a975f4936f5d5, type: 3}
+  bombDefuse: {fileID: 8300000, guid: f7c433edeb7ea644992503366b490be1, type: 3}
+  bombExplode: {fileID: 8300000, guid: 60300d71c10a1f0429ad997d42e58724, type: 3}
+  sigilTrigger: {fileID: 8300000, guid: e23617074728bc04aa772409709566ef, type: 3}
+  hardLevel: {fileID: 8300000, guid: a314db01215d4d92b69a756fc0b4af6a, type: 3}
+  veryHardLevel: {fileID: 8300000, guid: b12eab6af69944e5ab927fd8cb3591f1, type: 3}
   coinGain: {fileID: 8300000, guid: 1600b11d04cb4976a1f270c0fa039abb, type: 3}
   purchase: {fileID: 8300000, guid: b25bb5e2ce674550a53d265277f103da, type: 3}
   themeEquip: {fileID: 8300000, guid: db6ac4e236824cd7a8c5daed6b3b0f2e, type: 3}
@@ -132,6 +134,24 @@ MonoBehaviour:
     gainDb: 0.1
   - id: 35
     gainDb: -0
+  - id: 43
+    gainDb: 0.1
+  - id: 44
+    gainDb: 0.1
+  - id: 36
+    gainDb: -0
+  - id: 37
+    gainDb: 0.1
+  - id: 38
+    gainDb: 0.1
+  - id: 39
+    gainDb: 0.2
+  - id: 40
+    gainDb: -0
+  - id: 41
+    gainDb: -0
+  - id: 42
+    gainDb: 0.1
   variants:
   - id: 0
     clips:

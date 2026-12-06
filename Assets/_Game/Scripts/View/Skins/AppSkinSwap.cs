@@ -65,6 +65,11 @@ namespace SuitMerge.View.Skins
             return n;
         }
 
+        /// <summary>Docs 124: ảnh / material Velvet mà code gán lúc chạy (sau khi đã áp theme) → bản của theme đang dùng.</summary>
+        public static Sprite Themed(Sprite s) => Map(s, Current, AllSkins(null, Current));
+
+        public static Material ThemedFont(Material m) => MapFont(m, Current, AllSkins(null, Current));
+
         /// <summary>Ảnh <paramref name="s"/> sau khi đổi sang theme <paramref name="app"/>: quy về Velvet trước, rồi tra bảng theme.</summary>
         public static Sprite Map(Sprite s, AppSkin app, List<AppSkin> all)
         {

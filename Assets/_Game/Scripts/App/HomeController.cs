@@ -159,7 +159,7 @@ namespace SuitMerge.App
         {
             home.SetProfile(Avatar(SaveData.AvatarIndex), SaveData.PlayerName);
             home.SetCoins(SaveData.Coins);
-            home.SetLevel(CurrentLevelId);
+            home.SetLevel(CurrentLevelId, HardnessRules.Of(_levels.ById(CurrentLevelId))); // Docs 124: nút CHƠI báo màn KHÓ / RẤT KHÓ
             home.SetEndlessLocked(!ProgressRules.TutorialDone(SaveData.HighestLevelCleared)); // Docs 116: Vô tận mở sau L10
         }
 

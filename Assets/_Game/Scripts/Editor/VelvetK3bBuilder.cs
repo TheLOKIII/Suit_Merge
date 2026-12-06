@@ -49,7 +49,8 @@ namespace SuitMerge.EditorTools
         private static readonly string[] ThemeIds = { "velvet", "ink", "neon" };
 
         // Màu chữ nằm trên nền (lấy từ ảnh duyệt Codex Đợt 27b): Velvet giữ như cũ · Thủy Mặc nâu đỏ đậm, không bóng · Neon cyan
-        private static readonly Color[] NextLabel = { new Color32(0xE9, 0xD5, 0xFF, 0xFF), new Color32(0x5E, 0x25, 0x29, 0xFF), new Color32(0x7E, 0xED, 0xFF, 0xFF) };
+        // Docs 128 (bạn chốt): chữ KẾ TIẾP kem ở cả 3 theme (viền + bóng đậm theo theme do material lo)
+        private static readonly Color[] NextLabel = { new Color32(0xFF, 0xF4, 0xD6, 0xFF), new Color32(0xFF, 0xF4, 0xD6, 0xFF), new Color32(0xFF, 0xF4, 0xD6, 0xFF) };
         private static readonly Color[] BackgroundText = { Color.white, new Color32(0x5E, 0x25, 0x29, 0xFF), new Color32(0x7E, 0xED, 0xFF, 0xFF) };
         private static readonly bool[] TextShadowOn = { true, false, true };
 

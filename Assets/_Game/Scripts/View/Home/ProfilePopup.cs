@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace SuitMerge.View.Home
@@ -36,13 +38,8 @@ namespace SuitMerge.View.Home
                 int index = i;
                 avatarButtons[i].onClick.AddListener(() => Select(index));
             }
-            editButton.onClick.AddListener(() =>
-            {
-                nameInput.interactable = true;
-                nameInput.Select();
-                nameInput.ActivateInputField();
-            });
-            nameInput.onEndEdit.AddListener(_ => nameInput.interactable = false);
+            editButton.onClick.AddListener(BeginEdit);
+            nameInput.onEndEdit.AddListener(_ => EndEdit());
             saveButton.onClick.AddListener(() =>
             {
                 Saved?.Invoke(_avatar, nameInput.text);
@@ -55,9 +52,52 @@ namespace SuitMerge.View.Home
         {
             nameInput.characterLimit = maxNameLength;
             nameInput.text = string.IsNullOrEmpty(playerName) ? Loc.Get("home.player") : playerName;
+            StopEditing();
             nameInput.interactable = false;
             Select(avatar);
             Open();
+        }
+
+        // Docs 122 (06/12, bạn báo "bấm ĐỔI không gõ được"): trước đây ĐỔI bật ô + chọn + kích hoạt NGAY trong lúc EventSystem
+        // còn xử lý cú bấm nút → ô có thể bị thôi chọn, onEndEdit tắt ô ngay. Giờ đợi sang khung hình sau mới bật / tắt (giờ thực).
+        private Coroutine _begin, _end;
+
+        private void BeginEdit()
+        {
+            if (!isActiveAndEnabled) return;
+            if (_end != null) { StopCoroutine(_end); _end = null; }
+            if (_begin != null) StopCoroutine(_begin);
+            _begin = StartCoroutine(BeginNextFrame());
+        }
+
+        private IEnumerator BeginNextFrame()
+        {
+            yield return null;
+            _begin = null;
+            nameInput.interactable = true;
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(nameInput.gameObject);
+            nameInput.ActivateInputField(); // onFocusSelectAll: cả tên cũ được bôi chọn → gõ là thay
+        }
+
+        private void EndEdit()
+        {
+            if (!isActiveAndEnabled) { nameInput.interactable = false; return; }
+            if (_end != null) StopCoroutine(_end);
+            _end = StartCoroutine(EndNextFrame());
+        }
+
+        private IEnumerator EndNextFrame()
+        {
+            yield return null;
+            _end = null;
+            // vừa bấm ĐỔI lại (đang chờ bật) hoặc ô vẫn đang nhập → giữ bật
+            if (_begin == null && !nameInput.isFocused) nameInput.interactable = false;
+        }
+
+        private void StopEditing()
+        {
+            if (_begin != null) { StopCoroutine(_begin); _begin = null; }
+            if (_end != null) { StopCoroutine(_end); _end = null; }
         }
 
         private void Select(int index)

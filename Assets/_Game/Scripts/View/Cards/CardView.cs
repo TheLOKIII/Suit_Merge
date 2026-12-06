@@ -121,6 +121,9 @@ namespace SuitMerge.View.Cards
         /// <summary>Huy hiệu bom đang hiện (cho hiệu ứng); null nếu không phải bom.</summary>
         public RectTransform BombRect => _bomb != null && _bomb.gameObject.activeSelf ? _bomb.rectTransform : null;
 
+        /// <summary>Docs 132: số đếm bom đang hiện trên lá (null = không phải bom) — BombAlarm đọc để báo tích tắc.</summary>
+        public int? ShownBombCountdown => _bomb != null && _bomb.gameObject.activeSelf ? _bombCd : null;
+
         /// <summary>Hiện bom CD <paramref name="countdown"/> (null = bỏ bom).</summary>
         public void ShowBomb(int? countdown)
         {

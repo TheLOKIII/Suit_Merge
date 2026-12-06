@@ -62,7 +62,7 @@ namespace SuitMerge.View.Skins
         public AppSkin app;
 
         [Header("Chữ nằm thẳng trên nền (KẾ TIẾP, số BỘ BÀI, nhãn L4…L23 dưới booster)")]
-        public Color nextLabelColor = new Color32(0xE9, 0xD5, 0xFF, 0xFF);
+        public Color nextLabelColor = new Color32(0xFF, 0xF4, 0xD6, 0xFF); // Docs 128: kem
         public Color backgroundTextColor = Color.white;
         [Tooltip("Giữ bóng chữ tím (nền tối). Tắt = chữ phẳng (nền sáng — Thủy Mặc).")]
         public bool backgroundTextShadow = true;

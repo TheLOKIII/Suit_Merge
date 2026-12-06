@@ -65,12 +65,21 @@ namespace SuitMerge.Core.Session
             }
 
             Card dropped = current != null && current.IsPair && !board.HasPairSlot() ? current.Second.Clone() : null;
-            if (removedCells.Count == 0 && added == 0 && dropped == null && defused.Count == 0) return null;
+            bool exploded = s.LoseReason == LoseReason.BombExploded; // Docs 130: bom đã nổ (lá bị phá) → luôn chơi tiếp được
+            if (removedCells.Count == 0 && added == 0 && dropped == null && defused.Count == 0 && !exploded) return null;
             if (!board.HasPlaceableCell()) return null; // bàn không có lá nào để bỏ (chỉ có ô khoá) → không cứu được
 
             var bombCards = new List<Card>();
             foreach (CellPos p in defused) bombCards.Add(s.Board.GetCard(p).Clone());
-            return new RevivePlan(s.LoseReason, removedCells, removedCards, added, current?.Clone(), dropped, defused, bombCards);
+            var explodedCells = new List<CellPos>();
+            var explodedCards = new List<Card>();
+            foreach ((CellPos cell, Card card) in s.ExplodedBombs)
+            {
+                explodedCells.Add(cell);
+                explodedCards.Add(card.Clone());
+            }
+            return new RevivePlan(s.LoseReason, removedCells, removedCards, added, current?.Clone(), dropped, defused, bombCards,
+                explodedCells, explodedCards);
         }
 
         /// <summary>
@@ -89,6 +98,11 @@ namespace SuitMerge.Core.Session
                 bombEvents.Add(new BombDefusedEvent(p, bomb.BombCountdown ?? 0, BombDefuseCause.Revive));
                 bomb.BombCountdown = null;
             }
+            // Docs 130 (bạn chốt 06/12): bom đã nổ (lá đã bị phá) vẫn tính "Gỡ Bom" khi hồi sinh → màn mục tiêu Gỡ Bom (L41, L44) vẫn thắng được.
+            // Chỉ dùng để đếm mục tiêu, không gửi cho màn hình (ô đã trống).
+            var goalEvents = new List<GameEvent>(bombEvents);
+            foreach (CellPos p in plan.ExplodedCells) goalEvents.Add(new BombDefusedEvent(p, 0, BombDefuseCause.Revive));
+            s.ExplodedBombs.Clear();
             foreach (CellPos p in plan.RemovedCells) s.Board[p].Card = null;
 
             if (plan.AddedCards > 0)
@@ -105,7 +119,7 @@ namespace SuitMerge.Core.Session
             s.Status = GameStatus.Playing;
             s.LoseReason = LoseReason.None;
             // Bước E5: bom gỡ khi hồi sinh vẫn tính "Gỡ Bom" (bạn chốt 02/12) → đủ mục tiêu thì thắng ngay
-            List<GoalProgressEvent> goalChanges = SuitMerge.Core.Goals.GoalTracker.ApplyBooster(s.Goals, bombEvents);
+            List<GoalProgressEvent> goalChanges = SuitMerge.Core.Goals.GoalTracker.ApplyBooster(s.Goals, goalEvents);
             bool won = false;
             if (goalChanges.Count > 0 && s.Goals.Count > 0 && s.Goals.TrueForAll(g => g.IsDone))
             {
@@ -163,11 +177,17 @@ namespace SuitMerge.Core.Session
         /// <summary>Bước E5: ô bom sẽ được gỡ + lá bom (bản sao, còn CD) — popup 75 vẽ lá bom TRƯỚC → lá thường SAU.</summary>
         public IReadOnlyList<CellPos> DefusedCells { get; }
         public IReadOnlyList<Card> DefusedCards { get; }
+        /// <summary>Docs 130: bom đã nổ (lá đã bị phá, ô trống) — popup vẽ lá bom TRƯỚC → ô trống SAU; hồi sinh tính "Gỡ Bom".</summary>
+        public IReadOnlyList<CellPos> ExplodedCells { get; }
+        public IReadOnlyList<Card> ExplodedCards { get; }
 
         public RevivePlan(LoseReason reason, IReadOnlyList<CellPos> removedCells, IReadOnlyList<Card> removedCards,
             int addedCards, Piece pieceBefore, Card droppedCard,
-            IReadOnlyList<CellPos> defusedCells = null, IReadOnlyList<Card> defusedCards = null)
+            IReadOnlyList<CellPos> defusedCells = null, IReadOnlyList<Card> defusedCards = null,
+            IReadOnlyList<CellPos> explodedCells = null, IReadOnlyList<Card> explodedCards = null)
         {
+            ExplodedCells = explodedCells ?? Array.Empty<CellPos>();
+            ExplodedCards = explodedCards ?? Array.Empty<Card>();
             DefusedCells = defusedCells ?? Array.Empty<CellPos>();
             DefusedCards = defusedCards ?? Array.Empty<Card>();
             Reason = reason;

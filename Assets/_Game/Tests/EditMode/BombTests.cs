@@ -124,6 +124,7 @@ namespace SuitMerge.Tests
             Assert.GreaterOrEqual(boom, 0);
             Assert.AreEqual(boom + 1, list.FindIndex(e => e is GameOverEvent));
             Assert.AreEqual(new CellPos(0, 0), ((BombExplodedEvent)list[boom]).Cells.Single());
+            Assert.IsNull(s.Board.GetCard(new CellPos(0, 0)), "Docs 130: lá bom nổ bị phá, ô trống");
         }
 
         [Test]
@@ -136,15 +137,16 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void BombAndBoardFull_ReasonIsBomb_ReviveFixesBoth()
+        public void BombAndBoardFull_ReasonIsBomb_ExplosionFreesCell()
         {
             GameSession s = Level("BOMB1:9H 2C\n3D .", 3, "5S", "6S", "7S");
             s.PlaceCard(new CellPos(1, 1));
             Assert.AreEqual(LoseReason.BombExploded, s.LoseReason);
             RevivePlan plan = s.PlanRevive();
-            Assert.AreEqual(1, plan.DefusedCells.Count);
-            Assert.AreEqual(0, plan.DefusedCards[0].BombCountdown);
-            Assert.Greater(plan.RemovedCells.Count, 0, "bàn đầy cũng được chữa");
+            Assert.AreEqual(0, plan.DefusedCells.Count, "Docs 130: bom đã nổ không còn để gỡ");
+            Assert.AreEqual(new CellPos(0, 0), plan.ExplodedCells.Single());
+            Assert.AreEqual(0, plan.ExplodedCards[0].BombCountdown);
+            Assert.AreEqual(0, plan.RemovedCells.Count, "lá bom bị phá đã để lại ô trống → không cần bỏ lá");
             ReviveEvent e = s.Revive();
             Assert.IsNotNull(e);
             Assert.AreEqual(GameStatus.Playing, s.Status);
@@ -157,11 +159,11 @@ namespace SuitMerge.Tests
             s.PlaceCard(new CellPos(2, 2));
             Assert.AreEqual(LoseReason.BombExploded, s.LoseReason);
             ReviveEvent e = s.Revive();
-            Assert.AreEqual(2, e.DefusedBombs.Count);
-            Assert.IsNull(Cd(s, 0, 0));
+            Assert.AreEqual(1, e.DefusedBombs.Count, "Docs 130: chỉ bom còn lại được gỡ");
+            Assert.IsNull(s.Board.GetCard(new CellPos(0, 0)), "bom nổ không trả lại lá");
             Assert.IsNull(Cd(s, 0, 2));
-            Assert.AreEqual("9H", s.Board.GetCard(new CellPos(0, 0)).ToString(), "bom thành lá thường");
-            Assert.AreEqual(2, s.Goals[0].Current);
+            Assert.AreEqual("3C", s.Board.GetCard(new CellPos(0, 2)).ToString(), "bom còn lại thành lá thường");
+            Assert.AreEqual(2, s.Goals[0].Current, "bom nổ + bom gỡ đều tính Gỡ Bom khi hồi sinh");
             Assert.AreEqual(GameStatus.Playing, s.Status);
             Assert.IsFalse(e.Won);
         }

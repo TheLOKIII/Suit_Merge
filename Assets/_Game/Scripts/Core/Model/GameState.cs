@@ -55,6 +55,11 @@ namespace SuitMerge.Core.Model
         public LoseReason LoseReason { get; set; } = LoseReason.None;
         /// <summary>Bước C1: số lần đã hồi sinh trong ván (tối đa 1 mỗi level / ván Endless).</summary>
         public int RevivesUsed { get; set; }
+        /// <summary>
+        /// Docs 130 (bạn chốt 06/12): bom nổ → lá bom bị phá thật (ô trống). Lưu ô + lá (bản sao, CD 0) để popup Hồi sinh vẽ TRƯỚC
+        /// và hồi sinh tính "Gỡ Bom". Xoá khi hồi sinh.
+        /// </summary>
+        public List<(CellPos Cell, Card Card)> ExplodedBombs { get; set; } = new List<(CellPos, Card)>();
 
         public GameState(Board board, GameMode mode = GameMode.Level)
         {
@@ -74,7 +79,8 @@ namespace SuitMerge.Core.Model
                 Goals = Goals.ConvertAll(g => g.Clone()),
                 Status = Status,
                 LoseReason = LoseReason,
-                RevivesUsed = RevivesUsed
+                RevivesUsed = RevivesUsed,
+                ExplodedBombs = ExplodedBombs.ConvertAll(b => (b.Cell, b.Card.Clone()))
             };
         }
     }

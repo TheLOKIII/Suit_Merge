@@ -240,7 +240,17 @@ namespace SuitMerge.Core.Session
 
             s.Status = GameStatus.Lost;
             s.LoseReason = reason;
-            if (reason == LoseReason.BombExploded) events?.Add(new BombExplodedEvent(exploded));
+            if (reason == LoseReason.BombExploded)
+            {
+                // Docs 130 (bạn chốt 06/12): lá bom nổ bị phá thật — ô trống, không cộng điểm; hồi sinh không trả lại lá
+                s.ExplodedBombs.Clear();
+                foreach (CellPos p in exploded)
+                {
+                    s.ExplodedBombs.Add((p, s.Board.GetCard(p).Clone()));
+                    s.Board[p].Card = null;
+                }
+                events?.Add(new BombExplodedEvent(exploded));
+            }
             events?.Add(new GameOverEvent(reason, s.Score));
         }
     }

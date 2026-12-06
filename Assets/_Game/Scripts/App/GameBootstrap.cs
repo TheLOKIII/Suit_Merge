@@ -55,6 +55,8 @@ namespace SuitMerge.App
         [Tooltip("Data/Levels/level_0xx.json theo thứ tự.")]
         [SerializeField] private TextAsset[] levelFiles;
         [SerializeField] private LevelHudView levelHud;
+        [Tooltip("Docs 124: băng chữ MÀN KHÓ! / MÀN RẤT KHÓ! sau màn vào level.")]
+        [SerializeField] private HardLevelBanner hardLevelBanner;
         [SerializeField] private HintPointerView hintPointer;
         [SerializeField] private LevelCompletePopup levelCompletePopup;
         [Tooltip("Bước F4: popup HOÀN THÀNH 50 MÀN! sau màn cuối (1 lần).")]
@@ -393,6 +395,9 @@ namespace SuitMerge.App
             boardView.SetHints(null);
             ShowTutorial(null); // Docs 116: bỏ lớp hướng dẫn cũ (nếu có) — hiện lại SAU màn vào, đo vị trí mới
             yield return eventPlayer.PlayIntro(level);
+            // Docs 124: màn KHÓ / RẤT KHÓ → băng chữ cảnh báo trước khi cho chơi
+            if (level && hardLevelBanner != null && CurrentLevel != null)
+                yield return hardLevelBanner.Play(HardnessRules.Of(CurrentLevel));
             _introRoutine = null;
             if (level && levelHud != null) levelHud.EnsurePanelsVisible(); // bước V1: lưới an toàn khung MÀN / MỤC TIÊU
             handView.Interactable = _session.Status == GameStatus.Playing;
@@ -429,6 +434,7 @@ namespace SuitMerge.App
             HideAllPopups();
             SetLevelMode(true);
             levelHud.Show(level.Id, _session.Goals, _session.CardsLeftInDeck ?? 0);
+            levelHud.SetHardness(HardnessRules.Of(level)); // Docs 124: đầu lâu + màu ô MÀN
             handView.Interactable = true;
             ClearDragFeedback();
             RefreshAll();
@@ -990,7 +996,7 @@ namespace SuitMerge.App
             if (_session.Status == GameStatus.Won)
             {
                 // Bước K1: lưu tiến độ (mở level kế) + cộng coin thưởng. Bước E: màn thử vật cản thì không.
-                int coins = IsDevLevel ? 0 : ProgressRules.RewardCoins(level.Reward);
+                int coins = IsDevLevel ? 0 : ProgressRules.RewardCoins(level.Reward, HardnessRules.Of(level)); // Docs 124: KHÓ ×2, RẤT KHÓ ×3
                 if (!IsDevLevel)
                 {
                     SaveData.HighestLevelCleared = ProgressRules.AfterWin(SaveData.HighestLevelCleared, level.Id);

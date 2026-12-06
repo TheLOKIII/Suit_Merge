@@ -62,6 +62,6 @@ MonoBehaviour:
   fx: {fileID: 11400000, guid: 128c074d4d6ebfc49909245103ea41eb, type: 2}
   rotateArrow: {fileID: 21300000, guid: 98151f167a064c29af74c68d961ecb04, type: 3}
   app: {fileID: 11400000, guid: 5cb0985253c50e44e81d5e9da1bd3026, type: 2}
-  nextLabelColor: {r: 0.49411765, g: 0.92941177, b: 1, a: 1}
+  nextLabelColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   backgroundTextColor: {r: 0.49411765, g: 0.92941177, b: 1, a: 1}
   backgroundTextShadow: 1

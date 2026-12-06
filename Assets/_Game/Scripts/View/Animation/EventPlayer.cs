@@ -1088,6 +1088,8 @@ namespace SuitMerge.View.Animation
         }
 
         /// <summary>Bom nổ: lá phồng + đỏ dần → loé trắng, vòng lửa, tia lửa, rung màn mạnh (thua — popup mở sau).</summary>
+        private static readonly Color BombShardTint = new Color32(0xFF, 0x8A, 0x7A, 0xFF); // mảnh cháy đỏ (Docs 130)
+
         private IEnumerator PlayBombExploded(BombExplodedEvent boom)
         {
             var views = new List<CellView>();
@@ -1110,8 +1112,15 @@ namespace SuitMerge.View.Animation
             foreach (CellView c in views)
             {
                 if (c == null) continue;
-                c.CardView.transform.localScale = Vector3.one;
                 float size = boardView.CellSize;
+                // Docs 130 (bạn chốt 06/12): lá bom bị phá thật → vỡ tung 6–8 mảnh mặt lá bay toé ra rồi rơi, ô trống
+                Sprite shard = c.CardView.Theme != null ? c.CardView.Theme.cardFace : null;
+                if (shard != null)
+                {
+                    Fx.Burst(shard, c.CenterWorld, Color.white, Spray(5, size * 0.2f, size * 0.34f, 260f, 560f, 1100f, 0.9f, 90f, 360f, 720f));
+                    Fx.Burst(shard, c.CenterWorld, BombShardTint, Spray(3, size * 0.14f, size * 0.24f, 200f, 480f, 1100f, 0.85f, 90f, 360f, 900f));
+                }
+                c.ShowCard(null);
                 if (fxTheme != null && fxTheme.ring != null)
                     StartCoroutine(Fx.Ring(fxTheme.ring, c.CenterWorld, BombRed, size * 0.6f, size * 3f, Scaled(0.5f)));
                 if (fxTheme != null && fxTheme.spark != null)

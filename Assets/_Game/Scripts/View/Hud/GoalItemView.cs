@@ -44,6 +44,8 @@ namespace SuitMerge.View.Hud
 
         private GoalData _goal;
         private Style _style;
+        /// <summary>Docs 128: ô MỤC TIÊU có từ 2 mục tiêu → bản gọn (icon 28, "0/4" cỡ 19).</summary>
+        private bool _compact;
         private UiTheme _theme;
         private TextMeshProUGUI _value;
         private TextMeshProUGUI _label;
@@ -92,12 +94,16 @@ namespace SuitMerge.View.Hud
             _stamp = null;
         }
 
-        public static GoalItemView Create(Transform parent, UiTheme theme, GoalData goal, Style style)
+        /// <summary>Docs 128 (bạn chốt): khối gọn khi ô MỤC TIÊU chứa từ 2 mục tiêu.</summary>
+        public const float CompactIcon = 28f, CompactText = 19f;
+
+        public static GoalItemView Create(Transform parent, UiTheme theme, GoalData goal, Style style, bool compact = false)
         {
             var go = new GameObject("Goal " + goal.Type, typeof(RectTransform));
             go.layer = parent.gameObject.layer;
             go.transform.SetParent(parent, false);
             var view = go.AddComponent<GoalItemView>();
+            view._compact = compact && style == Style.Chip;
             view.Build(theme, goal, style);
             return view;
         }
@@ -179,9 +185,9 @@ namespace SuitMerge.View.Hud
         /// <summary>Bước B1: icon 38 + chữ kem 25 (Figma 46: icon ở x 348, chữ "0 / 1" căn giữa quanh x 418).</summary>
         private void BuildChip(UiTheme theme, GoalData goal)
         {
-            const float icon = 38f;
+            float icon = _compact ? CompactIcon : 38f;
             var layout = gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.spacing = 4f;
+            layout.spacing = _compact ? 2f : 4f;
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = layout.childControlHeight = true;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
@@ -200,7 +206,7 @@ namespace SuitMerge.View.Hud
             c.anchoredPosition = new Vector2(icon * 0.55f, -icon * 0.55f);
             _check.gameObject.SetActive(false);
 
-            _value = AddText(theme, "0", 25f, ChipCream);
+            _value = AddText(theme, "0", _compact ? CompactText : 25f, ChipCream);
         }
 
         /// <summary>
@@ -339,7 +345,8 @@ namespace SuitMerge.View.Hud
             if (_style == Style.Chip)
             {
                 // Velvet: "0 / 1"; mục tiêu ĐIỂM chỉ ghi mức cần đạt (tiến độ ở thanh điểm)
-                _value.text = _goal.Type == GoalType.Score ? Loc.Number(target) : Loc.Number(shown) + " / " + Loc.Number(target);
+                _value.text = _goal.Type == GoalType.Score ? Loc.Number(target)
+                    : Loc.Number(shown) + (_compact ? "/" : " / ") + Loc.Number(target);
                 _value.color = done ? UiTheme.TextTeal : ChipCream;
             }
             else

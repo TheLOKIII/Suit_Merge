@@ -100,18 +100,26 @@ namespace SuitMerge.View.Popups
                 case LoseReason.BombExploded: // bước E5 — Figma 75: lá Bom (TRƯỚC) → lá thường (SAU)
                 {
                     reasonText.text = Loc.Get("revive.reason_bomb");
-                    fixText.text = Loc.Get(plan.DefusedCards.Count > 1 ? "revive.fix_bombs" : "revive.fix_bomb");
-                    Card bomb = plan.DefusedCards.Count > 0 ? plan.DefusedCards[0] : null;
-                    if (bomb != null)
+                    // Docs 130 (bạn chốt 06/12): lá bom đã nổ bị phá → TRƯỚC lá bom, SAU ô trống; còn bom khác thì gỡ thành lá thường
+                    fixText.text = Loc.Get(plan.DefusedCards.Count > 0 ? "revive.fix_bombs" : "revive.fix_bomb");
+                    Card bomb = plan.ExplodedCards.Count > 0 ? plan.ExplodedCards[0] : plan.DefusedCards.Count > 0 ? plan.DefusedCards[0] : null;
+                    float bx = (TrayWidth - PairCardSize) / 2f;
+                    if (bomb != null) AddCard(beforeRoot, bomb, bx, PairCardY, PairCardSize);
+                    if (plan.ExplodedCards.Count > 0)
                     {
-                        float x = (TrayWidth - PairCardSize) / 2f;
-                        AddCard(beforeRoot, bomb, x, PairCardY, PairCardSize);
+                        float cx = (TrayWidth - CellSize) / 2f;
+                        AddImage(afterRoot, cellSprite, cx, CellY, CellSize);
+                        AddImage(afterRoot, sparkleSprite, (TrayWidth - SparkleSize) / 2f, 4f, SparkleSize);
+                        afterCaption.text = Loc.Get("revive.empty_cell");
+                    }
+                    else if (bomb != null)
+                    {
                         Card plain = bomb.Clone();
                         plain.BombCountdown = null;
-                        AddCard(afterRoot, plain, x, PairCardY, PairCardSize);
+                        AddCard(afterRoot, plain, bx, PairCardY, PairCardSize);
+                        afterCaption.text = Loc.Get("revive.plain_card");
                     }
                     beforeCaption.text = Loc.Get("revive.bomb_card");
-                    afterCaption.text = Loc.Get("revive.plain_card");
                     break;
                 }
 

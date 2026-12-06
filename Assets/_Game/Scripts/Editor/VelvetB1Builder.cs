@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using SuitMerge.App;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Board;
 using SuitMerge.View.Cards;
@@ -42,6 +43,7 @@ namespace SuitMerge.EditorTools
 
         // Figma tokens (Velvet)
         private static readonly Color Cream = new Color32(0xFF, 0xF4, 0xD6, 0xFF);
+        private static readonly Color NextLabelEdge = new Color32(0x3B, 0x0F, 0x5C, 0xF2); // Docs 128
         private static readonly Color Lilac = new Color32(0xE9, 0xD5, 0xFF, 0xFF);
         private static readonly Color Plum = new Color32(0x3B, 0x0F, 0x5C, 0xE6);
         private static readonly Color LockedIcon = new Color(0.62f, 0.6f, 0.66f, 0.8f);
@@ -111,6 +113,8 @@ namespace SuitMerge.EditorTools
                 BuildDeck(root, levelHud, hudParts);
                 BuildBoosters(root);
                 HideOld(frame, hud, levelHud);
+                BuildBombAlarm(frame); // Docs 132: báo bom sắp nổ (dưới màn vào màn khó)
+                BuildHardBanner(frame); // Docs 124
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
@@ -317,6 +321,7 @@ namespace SuitMerge.EditorTools
             parts.EndlessOnly.Add(Label(chip1, "Nhãn CHẾ ĐỘ", "hud.chip_mode", "CHẾ ĐỘ").gameObject);
             var levelNumber = Value(chip1, "Số màn", "01");
             parts.LevelOnly.Add(levelNumber.gameObject);
+            HardSkulls(chip1, levelHud); // Docs 124
             parts.EndlessOnly.Add(Value(chip1, "Vô tận", "∞").gameObject);
 
             // Ô 2: ĐIỂM (cả 2 chế độ)
@@ -414,7 +419,12 @@ namespace SuitMerge.EditorTools
                 {
                     Place(c, -6, -36, 96, 22);
                     var t = c.GetComponent<TextMeshProUGUI>();
-                    if (t != null) Style(t, 14, Lilac);
+                    if (t != null)
+                    {
+                        // Docs 128 (bạn chốt): chữ kem 16 viền + bóng tím đậm (theme đổi màu viền qua AppSkin) — trước tím nhạt 14 chìm vào nền bàn
+                        Style(t, 16, Cream);
+                        t.fontSharedMaterial = VelvetPopupKit.OutlineMat("Next Label", NextLabelEdge, 0.2f, NextLabelEdge);
+                    }
                     var loc = c.GetComponent<LocalizedLabel>();
                     if (loc == null) loc = c.gameObject.AddComponent<LocalizedLabel>();
                     SetString(loc, "key", "hud.next");
@@ -525,6 +535,206 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Đặt rect theo toạ độ Figma (trên-trái) trong cha phủ kín khung 500×1080 (hoặc trong ô chứa).</summary>
+        // ------------------------------------------------------------------ Docs 124: màn KHÓ / RẤT KHÓ
+
+        /// <summary>3 đầu lâu 26 trên đỉnh ô MÀN (con của ô → bay theo màn vào level); LevelHudView bật 1 (KHÓ) / 3 (RẤT KHÓ) và tô màu ô.</summary>
+        private static void HardSkulls(RectTransform chip, LevelHudView levelHud)
+        {
+            var skulls = new List<Object>();
+            float[] xs = { 26, 55, 88 }; // cái giữa 30 căn giữa ô 140, 2 bên 26
+            for (int i = 0; i < 3; i++)
+            {
+                float size = i == 1 ? 30 : 26;
+                var sk = NewImage("Đầu lâu " + (i + 1), chip, S("Velvet/UI/UIIconSkull"), xs[i], i == 1 ? -24 : -18, size, size);
+                sk.gameObject.SetActive(false);
+                skulls.Add(sk.gameObject);
+            }
+            VelvetPopupKit.SetRefs(levelHud, "hardSkulls", skulls);
+            SetRef(levelHud, "levelChip", chip.GetComponent<Image>());
+        }
+
+        /// <summary>
+        /// Docs 126: màn vào màn KHÓ / RẤT KHÓ (thay băng chữ Docs 124) — tối màn + viền màn hình, dải sọc 2 nửa full ngang,
+        /// vòm + đầu lâu to (mắt đảo) + 2 đầu lâu nhỏ, chữ KHÓ! to, nháy đỏ. Trên bàn / tay / HUD, dưới popup; ẩn sẵn.
+        /// </summary>
+        private static void BuildHardBanner(Transform frame)
+        {
+            foreach (string n in new[] { BannerName, OldBannerName })
+            {
+                Transform old = frame.Find(n);
+                if (old != null) Object.DestroyImmediate(old.gameObject);
+            }
+            var holder = Stretch(NewUI(BannerName, frame));
+            holder.SetAsLastSibling();
+            var root = Stretch(NewUI("Lớp hiệu ứng", holder));
+
+            var dim = Stretch(NewUI("Tối màn", root)).gameObject.AddComponent<Image>();
+            dim.color = new Color(0f, 0f, 0f, 0f);
+            dim.raycastTarget = true; // chặn chạm trong lúc chạy
+            var vignette = Stretch(NewUI("Viền màn", root)).gameObject.AddComponent<Image>();
+            vignette.sprite = S("Velvet/UI/HardVignette");
+            vignette.color = new Color(1f, 0.16f, 0.2f, 0f);
+            vignette.raycastTarget = false;
+
+            // sân khấu: tâm dải ở giữa khung (y 500 từ trên)
+            var stage = Centered(NewUI("Sân khấu", root), 0f, 540f - 500f, 500f, 420f);
+            var dome = Centered(NewUI("Vòm", stage), 0f, 82f - 28f + 153f / 2f, 270f, 153f).gameObject.AddComponent<Image>();
+            dome.sprite = S("Velvet/UI/HardDomeRed");
+            dome.raycastTarget = false;
+            var pupils = new List<Object>();
+            var sides = new List<Object>();
+            for (int i = 0; i < 2; i++)
+            {
+                var side = SkullWithPupils(i == 0 ? "Đầu lâu trái" : "Đầu lâu phải", stage, i == 0 ? -168f : 168f, 82f + 26f, 96f, pupils);
+                side.localRotation = Quaternion.Euler(0f, 0f, i == 0 ? 12f : -12f);
+                sides.Add(side);
+            }
+            var big = SkullWithPupils("Đầu lâu to", stage, 0f, 82f + 62f, 170f, pupils);
+
+            var stripes = new List<Object>();
+            RectTransform left = BandHalf("Nửa trái", stage, true, stripes);
+            RectTransform right = BandHalf("Nửa phải", stage, false, stripes);
+
+            Material red = VelvetPopupKit.NamedShadow("Button Danger", VelvetPopupKit.ShadowDanger);
+            Material purple = VelvetPopupKit.NamedShadow("Button VeryHard", VelvetPopupKit.ShadowVeryHard);
+            var title = NewText("Chữ KHÓ", stage, "KHÓ!", 0, 0, 500, 84, 60, Color.white);
+            Centered(title.rectTransform, 0f, 14f, 500f, 84f);
+            title.fontSharedMaterial = red;
+            var bonus = NewText("Thưởng", stage, "Thưởng coin ×2", 0, 0, 500, 36, 24, Cream);
+            Centered(bonus.rectTransform, 0f, -46f, 500f, 36f);
+            bonus.fontSharedMaterial = red;
+
+            var flash = Stretch(NewUI("Nháy đỏ", root)).gameObject.AddComponent<Image>();
+            flash.color = new Color(1f, 0.1f, 0.12f, 0f);
+            flash.raycastTarget = false;
+
+            var view = holder.gameObject.AddComponent<HardLevelBanner>();
+            SetRef(view, "root", root);
+            SetRef(view, "dim", dim);
+            SetRef(view, "vignette", vignette);
+            SetRef(view, "flash", flash);
+            SetRef(view, "stage", stage);
+            SetRef(view, "leftHalf", left);
+            SetRef(view, "rightHalf", right);
+            VelvetPopupKit.SetRefs(view, "stripes", stripes);
+            VelvetPopupKit.SetRefs(view, "stripeSprites", new List<Object> { null, S("Velvet/UI/HardBandStripeRed"), S("Velvet/UI/HardBandStripePurple") });
+            SetRef(view, "dome", dome);
+            VelvetPopupKit.SetRefs(view, "domeSprites", new List<Object> { null, S("Velvet/UI/HardDomeRed"), S("Velvet/UI/HardDomePurple") });
+            SetRef(view, "bigSkull", big);
+            VelvetPopupKit.SetRefs(view, "sideSkulls", sides);
+            VelvetPopupKit.SetRefs(view, "pupils", pupils);
+            SetRef(view, "title", title);
+            SetRef(view, "bonus", bonus);
+            VelvetPopupKit.SetRefs(view, "textMats", new List<Object> { null, red, purple });
+            root.gameObject.SetActive(false);
+            var boot = Object.FindAnyObjectByType<GameBootstrap>(FindObjectsInactive.Include);
+            if (boot == null) throw new Exception("Không tìm thấy GameBootstrap trong scene.");
+            SetRef(boot, "hardLevelBanner", view);
+            _log.AppendLine("  · Docs 126: màn vào màn KHÓ / RẤT KHÓ (dải sọc, vòm, đầu lâu to) + 3 đầu lâu trên ô MÀN");
+        }
+
+        /// <summary>
+        /// Docs 132: báo bom sắp nổ — viền màn hình đỏ (ảnh HardVignette, ẩn sẵn) + BombAlarm (tích tắc liên tục khi bom ≤ 2,
+        /// bom còn 1: viền nhấp nháy + lá rung). Trên bàn / tay / HUD, dưới màn vào màn khó và popup.
+        /// </summary>
+        private static void BuildBombAlarm(Transform frame)
+        {
+            Transform old = frame.Find(BombAlarmName);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var holder = Stretch(NewUI(BombAlarmName, frame));
+            holder.SetAsLastSibling();
+            var vignette = Stretch(NewUI("Viền đỏ", holder)).gameObject.AddComponent<Image>();
+            vignette.sprite = S("Velvet/UI/HardVignette");
+            vignette.color = new Color(1f, 0.13f, 0.12f, 0f);
+            vignette.raycastTarget = false;
+            vignette.enabled = false;
+            var alarm = holder.gameObject.AddComponent<BombAlarm>();
+            var board = Object.FindAnyObjectByType<BoardView>(FindObjectsInactive.Include);
+            if (board == null) throw new Exception("Không tìm thấy BoardView trong scene.");
+            SetRef(alarm, "boardView", board);
+            SetRef(alarm, "eventPlayer", Object.FindAnyObjectByType<EventPlayer>(FindObjectsInactive.Include));
+            SetRef(alarm, "vignette", vignette);
+            _log.AppendLine("  · Docs 132: báo bom sắp nổ (tích tắc liên tục, viền đỏ, lá rung)");
+        }
+
+        private const string BombAlarmName = "Báo bom sắp nổ (Docs 132)";
+
+        /// <summary>Nửa dải sọc 640×164 (cắt bằng RectMask2D): sọc Tiled rộng thêm 1 chu kỳ để chạy chéo + viền trên / dưới.</summary>
+        private static RectTransform BandHalf(string name, RectTransform stage, bool left, List<Object> stripes)
+        {
+            var half = NewUI(name, stage);
+            half.anchorMin = half.anchorMax = new Vector2(0.5f, 0.5f);
+            half.pivot = new Vector2(left ? 1f : 0f, 0.5f);
+            half.anchoredPosition = Vector2.zero;
+            half.sizeDelta = new Vector2(BandHalfWidth, BandHeight);
+            half.gameObject.AddComponent<RectMask2D>();
+            var stripe = NewUI("Sọc", half).gameObject.AddComponent<Image>();
+            var srt = stripe.rectTransform;
+            srt.anchorMin = srt.anchorMax = new Vector2(0f, 0.5f);
+            srt.pivot = new Vector2(0f, 0.5f);
+            srt.anchoredPosition = new Vector2(-BandPeriod, 0f);
+            srt.sizeDelta = new Vector2(BandHalfWidth + BandPeriod * 2f, BandHeight - 14f);
+            stripe.sprite = S("Velvet/UI/HardBandStripeRed");
+            stripe.type = Image.Type.Tiled;
+            stripe.raycastTarget = false;
+            stripes.Add(stripe);
+            for (int i = 0; i < 2; i++)
+            {
+                var e = NewUI(i == 0 ? "Viền trên" : "Viền dưới", half).gameObject.AddComponent<Image>();
+                var ert = e.rectTransform;
+                ert.anchorMin = new Vector2(0f, i == 0 ? 1f : 0f);
+                ert.anchorMax = new Vector2(1f, i == 0 ? 1f : 0f);
+                ert.pivot = new Vector2(0.5f, i == 0 ? 1f : 0f);
+                ert.anchoredPosition = Vector2.zero;
+                ert.sizeDelta = new Vector2(0f, 14f);
+                e.sprite = S("Velvet/UI/HardBandEdge");
+                e.raycastTarget = false;
+            }
+            return half;
+        }
+
+        /// <summary>Đầu lâu to (hốc mắt trống) + 2 con ngươi đảo; trả RectTransform đầu lâu.</summary>
+        private static RectTransform SkullWithPupils(string name, RectTransform parent, float x, float y, float size, List<Object> pupils)
+        {
+            var img = NewUI(name, parent).gameObject.AddComponent<Image>();
+            img.sprite = S("Velvet/UI/HardSkullBig");
+            img.raycastTarget = false;
+            img.preserveAspect = true;
+            var rt = Centered(img.rectTransform, x, y, size, size);
+            float k = size / 96f; // lưới vẽ 96: hốc mắt tâm (33, 44) / (63, 44), tâm sọ (48, 48)
+            for (int i = 0; i < 2; i++)
+            {
+                var p = NewUI(i == 0 ? "Con ngươi trái" : "Con ngươi phải", rt).gameObject.AddComponent<Image>();
+                p.sprite = S("Velvet/UI/HardSkullPupil");
+                p.raycastTarget = false;
+                Centered(p.rectTransform, (i == 0 ? -15f : 15f) * k, 4f * k, 13f * k, 13f * k);
+                pupils.Add(p.rectTransform);
+            }
+            return rt;
+        }
+
+        private static RectTransform Stretch(RectTransform rt)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            return rt;
+        }
+
+        /// <summary>Neo giữa cha, tâm xoay giữa; (x, y) = lệch từ tâm cha (y lên trên).</summary>
+        private static RectTransform Centered(RectTransform rt, float x, float y, float w, float h)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(x, y);
+            rt.sizeDelta = new Vector2(w, h);
+            rt.localScale = Vector3.one;
+            return rt;
+        }
+
+        private const float BandHalfWidth = 640f, BandHeight = 164f, BandPeriod = 128f;
+        private const string BannerName = "Màn vào màn khó (Docs 126)";
+        private const string OldBannerName = "Băng màn khó (Docs 124)";
+
         private static RectTransform Place(Transform t, float x, float y, float w, float h)
         {
             var rt = (RectTransform)t;
