@@ -25,13 +25,13 @@ namespace SuitMerge.Tests
         }
 
         private static string Src(string rel) => File.ReadAllText(Dir + rel);
-        private static string K2 => Src("Scripts/Editor/VelvetK2Builder.cs");
-        private static string K3 => Src("Scripts/Editor/VelvetK3Builder.cs");
+        private static string K2 => Src("Scripts/Editor/Builders/VelvetK2Builder.cs");
+        private static string K3 => Src("Scripts/Editor/Builders/VelvetK3Builder.cs");
 
         [Test]
         public void AutoSizedText_AlwaysHasMinMax()
         {
-            foreach (string f in Directory.GetFiles(Dir + "Scripts/Editor", "*.cs"))
+            foreach (string f in Directory.GetFiles(Dir + "Scripts/Editor", "*.cs", SearchOption.AllDirectories))
             {
                 string s = File.ReadAllText(f);
                 foreach (Match m in Regex.Matches(s, @"enableAutoSizing = true"))

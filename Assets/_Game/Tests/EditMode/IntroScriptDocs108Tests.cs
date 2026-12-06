@@ -137,7 +137,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual(520, p.Width);
             Assert.AreEqual(600, p.Height);
             Assert.Greater(p.Alpha(100, 40), 200, "ngay dưới điểm chạm (100, 31) là ngón trỏ");
-            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/VelvetC2Builder.cs");
+            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetC2Builder.cs");
             Assert.Less(c2.IndexOf("LoadAssetAtPath<Sprite>(HandV4Path)", StringComparison.Ordinal),
                 c2.IndexOf("LoadAssetAtPath<Sprite>(HandV3Path)", StringComparison.Ordinal), "ưu tiên V4");
         }

@@ -28,7 +28,7 @@ namespace SuitMerge.Tests
         [Test]
         public void VelvetB1_UpdatesCellVelvetInPlace_WithoutOldCellPrefab()
         {
-            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/VelvetB1Builder.cs");
+            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetB1Builder.cs");
             StringAssert.DoesNotContain("Prefabs/Board/Cell.prefab", src, "không còn phụ thuộc Cell.prefab đời cũ");
             StringAssert.DoesNotContain("Data/Theme/UiTheme.asset", src, "không còn tham chiếu UiTheme.asset đã xoá");
             StringAssert.Contains("LoadPrefabContents(CellPrefabPath)", src, "mở trực tiếp Cell_Velvet.prefab");
@@ -38,7 +38,7 @@ namespace SuitMerge.Tests
         [Test]
         public void ArtV4AssetBuilder_DoesNotReferenceDeletedUiTheme()
         {
-            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/ArtV4AssetBuilder.cs");
+            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/ArtV4AssetBuilder.cs");
             StringAssert.DoesNotContain("Data/Theme/UiTheme.asset", src);
         }
 

@@ -43,7 +43,7 @@ namespace SuitMerge.Tests
         [Test]
         public void StarterPopup_Builder()
         {
-            string k2 = Src("Scripts/Editor/VelvetK2Builder.cs");
+            string k2 = Src("Scripts/Editor/Builders/VelvetK2Builder.cs");
             StringAssert.Contains("title.fontSizeMax = 34f", k2, "tiêu đề không tràn 2 đuôi ruy băng");
             StringAssert.Contains("title.margin = new Vector4(22f, 0f, 22f, 0f)", k2);
             StringAssert.Contains("TimerPill(panel, 65, 513, 300, 58, 28)", k2, "đồng hồ trong ô viên thuốc (Docs 120: viên vàng 300×58)");
@@ -57,7 +57,7 @@ namespace SuitMerge.Tests
         [Test]
         public void ThemeCard_TwoBigButtons_NoTrial()
         {
-            string k3 = Src("Scripts/Editor/VelvetK3Builder.cs");
+            string k3 = Src("Scripts/Editor/Builders/VelvetK3Builder.cs");
             StringAssert.DoesNotContain("\"Nút CHƠI THỬ\"", k3);
             StringAssert.Contains("UiButton(g, \"Gold\", \"Nút coin\", 176, 94, 252, 56)", k3);
             StringAssert.Contains("UiButton(g, \"Gold\", \"Nút gói\", 176, 160, 252, 90)", k3);
@@ -69,7 +69,7 @@ namespace SuitMerge.Tests
         [Test]
         public void AllThemesCard_TrayStrikeInButtonTag()
         {
-            string k3 = Src("Scripts/Editor/VelvetK3Builder.cs");
+            string k3 = Src("Scripts/Editor/Builders/VelvetK3Builder.cs");
             StringAssert.Contains("\"Khay quà\"", k3);
             StringAssert.Contains("VelvetK2Builder.PriceStack(buy, price, Vnd(p.FullPriceVnd), Vnd(p.PriceVnd))", k3);
             StringAssert.Contains("SaveTag(c, p)", k3);

@@ -135,7 +135,7 @@ namespace SuitMerge.Tests
 
             string home = Src("Scripts/App/HomeController.cs");
             StringAssert.Contains("home.SetEndlessLocked(!ProgressRules.TutorialDone(", home);
-            StringAssert.Contains("SetRef(view, \"endlessLockIcon\"", Src("Scripts/Editor/VelvetK1Builder.cs"));
+            StringAssert.Contains("SetRef(view, \"endlessLockIcon\"", Src("Scripts/Editor/Builders/VelvetK1Builder.cs"));
             StringAssert.Contains("\"home.endless_locked\"", Src("Data/Localization/Resources/strings.json"));
         }
     }

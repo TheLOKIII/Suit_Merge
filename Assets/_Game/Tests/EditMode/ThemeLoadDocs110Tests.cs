@@ -86,10 +86,10 @@ namespace SuitMerge.Tests
         [Test]
         public void Builders_UseNewSkinPath()
         {
-            string k3b = Src("Scripts/Editor/VelvetK3bBuilder.cs");
+            string k3b = Src("Scripts/Editor/Builders/VelvetK3bBuilder.cs");
             StringAssert.Contains("AssetDatabase.MoveAsset(oldPath, path)", k3b);
             StringAssert.Contains("reg.themeIds", k3b);
-            string build = Src("Scripts/Editor/BuildMenu.cs");
+            string build = Src("Scripts/Editor/Tools/BuildMenu.cs");
             StringAssert.Contains("Resources/Skins/", build);
             StringAssert.Contains("reg.themeIds", build);
         }

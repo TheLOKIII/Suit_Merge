@@ -15,6 +15,7 @@ namespace SuitMerge.EditorTools
     public static class ArtV4RankFontBuilder
     {
         private const string Root = "Assets/_Game/ArtV4/";
+        private const string RankFontDir = "Assets/_Game/Fonts/Rank/";
         private const string RankCharacters = "0123456789AJQK";
         private static readonly string[] Themes = { "Velvet", "Ink", "Neon" };
         private static readonly string[] Files = { "AbrilFatface-Regular", "KaiseiTokumin-ExtraBold", "Oxanium-ExtraBold" };
@@ -25,10 +26,10 @@ namespace SuitMerge.EditorTools
             var fallback = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/_Game/Fonts/Baloo2-Bold SDF.asset");
             for (int i = 0; i < Themes.Length; i++)
             {
-                string ttfPath = Root + "Fonts/" + Files[i] + ".ttf";
+                string ttfPath = RankFontDir + Files[i] + ".ttf";
                 var font = AssetDatabase.LoadAssetAtPath<Font>(ttfPath);
                 if (font == null) throw new FileNotFoundException(ttfPath);
-                string assetPath = Root + "Fonts/" + Files[i] + " SDF.asset";
+                string assetPath = RankFontDir + Files[i] + " SDF.asset";
                 if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(assetPath) != null) AssetDatabase.DeleteAsset(assetPath);
 
                 var fa = TMP_FontAsset.CreateFontAsset(font, 90, 9, GlyphRenderMode.SDFAA, 512, 512, AtlasPopulationMode.Dynamic, false);

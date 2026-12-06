@@ -45,7 +45,7 @@ namespace SuitMerge.Tests
         [Test]
         public void IntroPopups_OnlyGotItButton()
         {
-            string d3 = Src("Scripts/Editor/VelvetD3Builder.cs");
+            string d3 = Src("Scripts/Editor/Builders/VelvetD3Builder.cs");
             string unlock = Body(d3, "private static BoosterUnlockPopup BuildUnlock(");
             StringAssert.DoesNotContain("\"btn.try_now\"", unlock, "MỞ KHÓA booster: bỏ DÙNG THỬ NGAY");
             StringAssert.DoesNotContain("CloseButton(", unlock, "MỞ KHÓA booster: bỏ ✕");
@@ -54,7 +54,7 @@ namespace SuitMerge.Tests
             string guide = Body(d3, "private static BoosterGuidePopup BuildGuide(");
             StringAssert.DoesNotContain("Mở ở màn 4", guide, "popup hướng dẫn booster: bỏ dòng Mở ở màn N");
 
-            string b2 = Body(Src("Scripts/Editor/VelvetB2Builder.cs"), "private static UnlockPopup BuildUnlock(");
+            string b2 = Body(Src("Scripts/Editor/Builders/VelvetB2Builder.cs"), "private static UnlockPopup BuildUnlock(");
             StringAssert.DoesNotContain("\"btn.later\"", b2, "CƠ CHẾ MỚI: bỏ ĐỂ SAU");
             StringAssert.Contains("\"btn.got_it\"", b2);
 
@@ -84,7 +84,7 @@ namespace SuitMerge.Tests
             StringAssert.Contains("RaiseAboveOverlay(null)", boot);
             string c = Src("Scripts/App/BoosterController.cs");
             StringAssert.Contains("if (type == BoosterType.Hammer && game.InHammerMode)", c, "bấm lại ô Búa = huỷ");
-            string d4 = Body(Src("Scripts/Editor/VelvetD4Builder.cs"), "private static BoosterTargetOverlay BuildOverlay(");
+            string d4 = Body(Src("Scripts/Editor/Builders/VelvetD4Builder.cs"), "private static BoosterTargetOverlay BuildOverlay(");
             StringAssert.DoesNotContain("CloseButton(", d4, "bỏ ✕ trên băng");
             string strings = Src("Data/Localization/Resources/strings.json");
             StringAssert.Contains("Bấm lại Búa để huỷ", strings);
@@ -109,7 +109,7 @@ namespace SuitMerge.Tests
                 }
             }
             Assert.GreaterOrEqual(n, 30, "5 vật cản × 2 + 4 booster × 2, mỗi khoá 2 ngôn ngữ");
-            string d3 = Src("Scripts/Editor/VelvetD3Builder.cs");
+            string d3 = Src("Scripts/Editor/Builders/VelvetD3Builder.cs");
             StringAssert.Contains("AddComponent<ContentBoxLayout>()", d3, "dòng phụ nằm ngay dưới dòng chính");
             StringAssert.Contains("head.fontSizeMin = 16f;", d3);
             StringAssert.Contains("Wrap(Line(panel, \"Mô tả\"", d3, "dòng chính được xuống dòng");

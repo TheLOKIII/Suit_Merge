@@ -80,7 +80,7 @@ namespace SuitMerge.Tests
         [Test]
         public void Menu_UsesAstcAndBc7_KeepsMusicStream()
         {
-            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/BuildOptimizeMenu.cs");
+            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Tools/BuildOptimizeMenu.cs");
             foreach (string s in new[] { "TextureImporterFormat.ASTC_4x4", "TextureImporterFormat.ASTC_6x6", "TextureImporterFormat.BC7",
                          "SpriteAtlasAsset.Save", "AudioClipLoadType.Streaming", "importSettingsMissing" })
                 StringAssert.Contains(s, src);

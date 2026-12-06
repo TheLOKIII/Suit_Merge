@@ -30,7 +30,7 @@ namespace SuitMerge.Tests
             }
         }
 
-        private static string BuilderSource => File.ReadAllText(Root + "Scripts/Editor/VelvetK3bBuilder.cs");
+        private static string BuilderSource => File.ReadAllText(Root + "Scripts/Editor/Builders/VelvetK3bBuilder.cs");
 
         /// <summary>Màu chữ tím trong bảng của bộ dựng (đọc từ mã nguồn).</summary>
         private static int[] BuilderColors()
@@ -101,7 +101,7 @@ namespace SuitMerge.Tests
             string src = BuilderSource;
             StringAssert.Contains("GameSkinSlot.CellEmpty", src);
             StringAssert.Contains("GameSkinSlot.HintBanner", src);
-            StringAssert.Contains("GuideStonePath", File.ReadAllText(Root + "Scripts/Editor/VelvetD4Builder.cs"));
+            StringAssert.Contains("GuideStonePath", File.ReadAllText(Root + "Scripts/Editor/Builders/VelvetD4Builder.cs"));
         }
 
         [Test]

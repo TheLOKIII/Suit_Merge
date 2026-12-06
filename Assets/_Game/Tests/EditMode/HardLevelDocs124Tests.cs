@@ -88,11 +88,11 @@ namespace SuitMerge.Tests
             StringAssert.Contains("yield return hardLevelBanner.Play(HardnessRules.Of(CurrentLevel))", boot);
             StringAssert.Contains("home.SetLevel(CurrentLevelId, HardnessRules.Of(_levels.ById(CurrentLevelId)))", Src("Scripts/App/HomeController.cs"));
 
-            string k1 = Src("Scripts/Editor/VelvetK1Builder.cs");
+            string k1 = Src("Scripts/Editor/Builders/VelvetK1Builder.cs");
             StringAssert.Contains("SetRefs(view, \"playNormal\"", k1);
             StringAssert.Contains("S(\"Velvet/Button/ButtonVeryHard_Normal\")", k1);
             StringAssert.Contains("SetRef(view, \"playBadge\", badge)", k1);
-            string b1 = Src("Scripts/Editor/VelvetB1Builder.cs");
+            string b1 = Src("Scripts/Editor/Builders/VelvetB1Builder.cs");
             StringAssert.Contains("HardSkulls(chip1, levelHud)", b1);
             StringAssert.Contains("BuildHardBanner(frame)", b1);
             StringAssert.Contains("SetRef(boot, \"hardLevelBanner\", view)", b1);

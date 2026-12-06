@@ -103,7 +103,7 @@ namespace SuitMerge.Tests
         [Test]
         public void Builder_MapsAllAppGroups()
         {
-            string src = File.ReadAllText(Path.Combine(Images, "../../Scripts/Editor/VelvetK3bBuilder.cs"));
+            string src = File.ReadAllText(Path.Combine(Images, "../../Scripts/Editor/Builders/VelvetK3bBuilder.cs"));
             foreach (string g in Groups) StringAssert.Contains("\"" + g + "\"", src, "bộ dựng AppSkin thiếu nhóm " + g);
         }
 

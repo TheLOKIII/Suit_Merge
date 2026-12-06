@@ -44,10 +44,10 @@ namespace SuitMerge.Tests
         [Test]
         public void RebuildAll_AssignsEverySlotFromFiles()
         {
-            string b = Src("Scripts/Editor/VelvetAudioBuilder.cs");
+            string b = Src("Scripts/Editor/Builders/VelvetAudioBuilder.cs");
             StringAssert.Contains("AssignSlots(log); // Docs 132", b);
             StringAssert.Contains("foreach (SfxId id in Enum.GetValues(typeof(SfxId)))", b);
-            StringAssert.Contains("(\"Âm thanh v2\", VelvetAudioBuilder.Apply)", Src("Scripts/Editor/VelvetAllBuilder.cs"));
+            StringAssert.Contains("(\"Âm thanh v2\", VelvetAudioBuilder.Apply)", Src("Scripts/Editor/Builders/VelvetAllBuilder.cs"));
         }
 
         [Test]
@@ -64,7 +64,7 @@ namespace SuitMerge.Tests
             string pulse = Src("Scripts/View/Cards/BombPulse.cs");
             StringAssert.Contains("CD ≤ 3: 1,6; CD 1: 2,6", pulse);
 
-            string b1 = Src("Scripts/Editor/VelvetB1Builder.cs");
+            string b1 = Src("Scripts/Editor/Builders/VelvetB1Builder.cs");
             StringAssert.Contains("BuildBombAlarm(frame); // Docs 132", b1);
             Assert.Less(b1.IndexOf("BuildBombAlarm(frame);", StringComparison.Ordinal), b1.IndexOf("BuildHardBanner(frame);", StringComparison.Ordinal),
                 "báo bom nằm dưới màn vào màn khó");

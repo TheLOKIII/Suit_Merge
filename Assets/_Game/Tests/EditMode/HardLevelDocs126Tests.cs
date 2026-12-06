@@ -64,7 +64,7 @@ namespace SuitMerge.Tests
             StringAssert.Contains("HardLevel, VeryHardLevel\n", sfx.Replace("\r\n", "\n"), "thêm CUỐI enum (giữ số thứ tự 43 / 44)");
             StringAssert.Contains("case SfxId.HardLevel: return hardLevel;", sfx);
             StringAssert.Contains("case SfxId.VeryHardLevel: return veryHardLevel;", sfx);
-            StringAssert.Contains("\"hardLevel\",\"veryHardLevel\"", Src("Scripts/Editor/ArtV4AssetBuilder.cs"), "Dựng lại tất cả gán lại ô âm");
+            StringAssert.Contains("\"hardLevel\",\"veryHardLevel\"", Src("Scripts/Editor/Builders/ArtV4AssetBuilder.cs"), "Dựng lại tất cả gán lại ô âm");
             foreach (string theme in Themes)
             {
                 string asset = Src("ArtV4/Data/" + theme + "/Audio.asset");
@@ -95,7 +95,7 @@ namespace SuitMerge.Tests
             StringAssert.Contains("FitToCanvas(vignette)", b, "viền phủ cả màn hình, không chỉ khung");
             StringAssert.Contains("Heartbeat(t, very ? 0.62f : 0.8f)", b);
 
-            string b1 = Src("Scripts/Editor/VelvetB1Builder.cs");
+            string b1 = Src("Scripts/Editor/Builders/VelvetB1Builder.cs");
             StringAssert.Contains("BandHalf(\"Nửa trái\", stage, true, stripes)", b1);
             StringAssert.Contains("stripe.type = Image.Type.Tiled", b1);
             StringAssert.Contains("AddComponent<RectMask2D>()", b1);
@@ -111,7 +111,7 @@ namespace SuitMerge.Tests
         [Test]
         public void HomeBadge_MatchesEndlessButton()
         {
-            string k1 = Src("Scripts/Editor/VelvetK1Builder.cs");
+            string k1 = Src("Scripts/Editor/Builders/VelvetK1Builder.cs");
             StringAssert.Contains("S(\"Velvet/Home/HomeHardBadge\")", k1);
             StringAssert.Contains("S(\"Velvet/Currency/CurrencyCoin\"), 40 - 15", k1);
             StringAssert.Contains("badge.gameObject.AddComponent<BadgeBounce>()", k1);

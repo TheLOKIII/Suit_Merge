@@ -137,12 +137,12 @@ namespace SuitMerge.Tests
         [Test]
         public void Builders_DropLevelLine_AndBadHand()
         {
-            string d3 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/VelvetD3Builder.cs");
-            string e6 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/VelvetE6Builder.cs");
+            string d3 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetD3Builder.cs");
+            string e6 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetE6Builder.cs");
             StringAssert.DoesNotContain("\"Màn · Booster mới\"", d3, "bỏ dòng Màn xx · Booster mới");
             StringAssert.DoesNotContain("\"Xuất hiện từ màn\"", e6, "bỏ dòng Xuất hiện từ màn xx");
             StringAssert.DoesNotContain("CommonUIHandPointerV2", e6, "bỏ tay V2 vẽ sai");
-            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/VelvetC2Builder.cs");
+            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetC2Builder.cs");
             StringAssert.DoesNotContain("LoadAssetAtPath<Sprite>(Img + \"Common/UI/CommonUIHandPointerV2", c2);
         }
     }

@@ -77,7 +77,7 @@ namespace SuitMerge.Tests
         [Test]
         public void BuildMenu_UsesAppBuildInfo_AndOutputIgnored()
         {
-            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/BuildMenu.cs");
+            string src = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Tools/BuildMenu.cs");
             foreach (string s in new[] { "AppBuildInfo.Package", "ScriptingImplementation.IL2CPP", "AndroidArchitecture.ARM64", "UIOrientation.Portrait", "IsBuildTargetSupported", "AppBuildInfo.ApkPath", "AppBuildInfo.WindowsPath" })
                 StringAssert.Contains(s, src);
             StringAssert.StartsWith(AppBuildInfo.OutDir, AppBuildInfo.ApkPath);

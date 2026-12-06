@@ -63,13 +63,13 @@ namespace SuitMerge.Tests
         [Test]
         public void NextLabel_CreamWithShadow()
         {
-            string b1 = Src("Scripts/Editor/VelvetB1Builder.cs");
+            string b1 = Src("Scripts/Editor/Builders/VelvetB1Builder.cs");
             StringAssert.Contains("Style(t, 16, Cream);", b1);
             StringAssert.Contains("VelvetPopupKit.OutlineMat(\"Next Label\", NextLabelEdge, 0.2f, NextLabelEdge)", b1);
             foreach (string theme in new[] { "velvet", "ink", "neon" })
                 StringAssert.Contains("nextLabelColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}",
                     Src("ArtV4/Data/Resources/Skins/" + theme + ".asset"), theme);
-            string k3b = Src("Scripts/Editor/VelvetK3bBuilder.cs");
+            string k3b = Src("Scripts/Editor/Builders/VelvetK3bBuilder.cs");
             Assert.AreEqual(3, Regex.Matches(Regex.Match(k3b, "NextLabel = \\{[^}]*\\}").Value, "0xFF, 0xF4, 0xD6").Count, "Dựng lại tất cả giữ chữ kem");
         }
     }
