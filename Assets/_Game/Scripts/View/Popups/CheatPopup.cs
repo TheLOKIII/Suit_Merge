@@ -32,6 +32,8 @@ namespace SuitMerge.View.Popups
         [SerializeField] private Button[] boosterButtons = new Button[12];
 
         [Header("Khác")]
+        [SerializeField] private Button adsToggleButton;
+        [SerializeField] private TextMeshProUGUI adsToggleLabel;
         [SerializeField] private Button resetFlagsButton;
         [SerializeField] private Button lockButton;
         [SerializeField] private Button closeButton;
@@ -43,6 +45,7 @@ namespace SuitMerge.View.Popups
         public event Action<int> PlayLevelClicked;
         public event Action CoinsClicked;
         public event Action<BoosterType, int> BoosterChanged;
+        public event Action ToggleAdsClicked;
         public event Action ResetFlagsClicked;
         public event Action LockClicked;
 
@@ -60,6 +63,7 @@ namespace SuitMerge.View.Popups
                 int delta = Deltas[i % Deltas.Length];
                 boosterButtons[i].onClick.AddListener(() => BoosterChanged?.Invoke(type, delta));
             }
+            if (adsToggleButton != null) adsToggleButton.onClick.AddListener(() => ToggleAdsClicked?.Invoke());
             resetFlagsButton.onClick.AddListener(() => ResetFlagsClicked?.Invoke());
             lockButton.onClick.AddListener(() => LockClicked?.Invoke());
             closeButton.onClick.AddListener(Hide);
@@ -67,12 +71,20 @@ namespace SuitMerge.View.Popups
         }
 
         /// <summary>Mở bảng; <paramref name="currentLevel"/> điền sẵn vào ô số level.</summary>
-        public void Show(int currentLevel, int[] boosters)
+        public void Show(int currentLevel, int[] boosters, bool adsEnabled = true)
         {
             if (levelInput != null) levelInput.text = currentLevel.ToString();
             SetBoosters(boosters);
+            SetAdsEnabled(adsEnabled);
             SetStatus("");
             Open();
+        }
+
+        /// <summary>Q15-A (06/12): cập nhật chữ nút bật/tắt quảng cáo theo trạng thái hiện tại.</summary>
+        public void SetAdsEnabled(bool enabled)
+        {
+            if (adsToggleLabel != null)
+                adsToggleLabel.text = Loc.Get(enabled ? "cheat.ads.on" : "cheat.ads.off");
         }
 
         /// <summary>Dựng nút chọn nhanh: chữ (đã dịch) + level.</summary>

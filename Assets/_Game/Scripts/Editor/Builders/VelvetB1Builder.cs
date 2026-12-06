@@ -109,6 +109,11 @@ namespace SuitMerge.EditorTools
                 SkinHand(frame, root);
                 var hudParts = BuildHud(root, hud, hudView, levelHud);
                 SkinNext(root, hud, hudView);
+                // Giữ Hand nằm ngay sau Hud (chứa ô KẾ TIẾP) để lá đang kéo không bị vẽ dưới lá kế tiếp,
+                // đồng thời vẫn nằm dưới lớp Hướng dẫn / Fx / Popup.
+                Transform handNode = frame.Find("Hand");
+                if (handNode != null && hud != null && handNode.GetSiblingIndex() < hud.GetSiblingIndex())
+                    handNode.SetSiblingIndex(hud.GetSiblingIndex());
                 BuildDeck(root, levelHud, hudParts);
                 BuildBoosters(root);
                 HideOld(frame, hud, levelHud);

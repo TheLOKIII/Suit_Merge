@@ -171,23 +171,22 @@ namespace SuitMerge.View.Board
             }
             if (_sigilFloor == null)
             {
-                int at = background.transform.GetSiblingIndex() + 1;
                 _sigilFloor = CreateOverlay("SigilFloor", null, Color.white, 1f);
                 _sigilFloor.preserveAspect = true;
-                _sigilFloor.transform.SetSiblingIndex(at);
                 _sigilGlowImg = CreateOverlay("SigilGlow", null, Color.white, SigilGlowSize);
-                _sigilGlowImg.transform.SetSiblingIndex(at + 1);
                 _sigilGlyph = CreateOverlay("SigilGlyph", null, Color.white, SigilGlyphSize);
                 _sigilGlyph.preserveAspect = true;
-                _sigilGlyph.transform.SetSiblingIndex(at + 2);
                 _sigilBreath = _sigilGlowImg.gameObject.AddComponent<SigilBreath>();
             }
+            EnsureSigilBelowCard();
             Color col = SigilColor(suit);
             _sigilFloor.sprite = floor;
             _sigilFloor.enabled = floor != null;
             _sigilFloor.color = Color.white;
             _sigilGlowImg.sprite = SigilGlow;
             _sigilGlowImg.enabled = SigilGlow != null;
+            _sigilGlowImg.rectTransform.localScale = Vector3.one;
+            if (_sigilBreath != null) _sigilBreath.enabled = true;
             _sigilBreath.Setup(_sigilGlowImg, _sigilGlyph, col, SigilGlowAlpha, Pos.Row * 0.7f + Pos.Col * 1.3f);
             _sigilGlyph.sprite = SigilGlyph(suit);
             _sigilGlyph.enabled = _sigilGlyph.sprite != null;
@@ -234,9 +233,7 @@ namespace SuitMerge.View.Board
                 yield return null;
             }
             glyph.localScale = glow.localScale = Vector3.one;
-            int at = background.transform.GetSiblingIndex() + 1;
-            _sigilGlowImg.transform.SetSiblingIndex(at + 1);
-            _sigilGlyph.transform.SetSiblingIndex(at + 2);
+            EnsureSigilBelowCard();
             if (_sigilBreath != null) _sigilBreath.enabled = true;
             ShowSigil(Suit.None);
         }
@@ -302,8 +299,8 @@ namespace SuitMerge.View.Board
             {
                 _stone = CreateOverlay("Stone", sprite, Color.white, 1f);
                 _stone.preserveAspect = true;
-                _stone.transform.SetSiblingIndex(background.transform.GetSiblingIndex() + 1);
             }
+            _stone.transform.SetSiblingIndex(UnderCardBaseIndex());
             _stone.sprite = sprite;
             _stone.color = Color.white;
             _stone.rectTransform.localScale = Vector3.one;
@@ -536,6 +533,31 @@ namespace SuitMerge.View.Board
         {
             // Coroutine dừng khi ô bị tắt → xoá sổ để lần bật sau tạo lại
             _figmaPulse.Clear();
+        }
+
+        /// <summary>
+        /// Chỉ số con an toàn để đặt các lớp nền (Ô Ấn, Đá) luôn nằm DƯỚI lá bài.
+        /// Trong Cell_Velvet.prefab, background nằm ngay trên GameObject gốc của ô (background.transform == transform)
+        /// nên không được lấy background.transform.GetSiblingIndex() (vốn là vị trí ô trên bàn chơi).
+        /// </summary>
+        private int UnderCardBaseIndex()
+        {
+            int cardIdx = cardView != null && cardView.transform.parent == transform
+                ? cardView.transform.GetSiblingIndex()
+                : transform.childCount;
+            if (background != null && background.transform.parent == transform)
+                return Mathf.Min(background.transform.GetSiblingIndex() + 1, cardIdx);
+            return 0;
+        }
+
+        /// <summary>Sắp xếp lại 3 lớp Ô Ấn theo thứ tự Floor → Glow → Glyph và luôn nằm DƯỚI lá bài.</summary>
+        private void EnsureSigilBelowCard()
+        {
+            if (_sigilFloor == null) return;
+            int at = UnderCardBaseIndex();
+            _sigilFloor.transform.SetSiblingIndex(at);
+            _sigilGlowImg.transform.SetSiblingIndex(at + 1);
+            _sigilGlyph.transform.SetSiblingIndex(at + 2);
         }
 
         /// <summary>Lớp phủ nằm trên nền ô, dưới lá bài.</summary>

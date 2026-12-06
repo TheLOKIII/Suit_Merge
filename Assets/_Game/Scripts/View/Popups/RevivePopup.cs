@@ -48,11 +48,26 @@ namespace SuitMerge.View.Popups
         public event Action SkipClicked;
 
         private readonly List<GameObject> _spawned = new List<GameObject>();
+        private Color? _noteDefaultColor;
+        private static readonly Color AdWarnColor = new Color32(0xFF, 0x9E, 0x80, 0xFF);
 
         private void Awake()
         {
             watchButton.onClick.AddListener(() => Click(WatchClicked));
             skipButton.onClick.AddListener(() => Click(SkipClicked));
+        }
+
+        /// <summary>Đợt A (Q3-A): QC thưởng chưa tải được → mở lại 2 nút và báo ngay trên popup Hồi sinh.</summary>
+        public void ShowAdUnavailable(string message)
+        {
+            if (!IsShown) return;
+            watchButton.interactable = skipButton.interactable = true;
+            if (noteText != null)
+            {
+                if (!_noteDefaultColor.HasValue) _noteDefaultColor = noteText.color;
+                noteText.color = AdWarnColor;
+                noteText.text = message;
+            }
         }
 
         /// <summary>Bấm 1 lần là khoá cả 2 nút (tránh bấm đúp xem quảng cáo / bỏ qua).</summary>
@@ -68,7 +83,12 @@ namespace SuitMerge.View.Popups
             if (plan == null) throw new ArgumentNullException(nameof(plan));
             Clear();
             watchButton.interactable = skipButton.interactable = true;
-            noteText.text = Loc.Get(endless ? "revive.note_endless" : "revive.note");
+            if (noteText != null)
+            {
+                if (!_noteDefaultColor.HasValue) _noteDefaultColor = noteText.color;
+                noteText.color = _noteDefaultColor.Value;
+                noteText.text = Loc.Get(endless ? "revive.note_endless" : "revive.note");
+            }
 
             switch (plan.Reason)
             {

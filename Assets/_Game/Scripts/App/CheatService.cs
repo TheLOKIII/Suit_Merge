@@ -58,5 +58,15 @@ namespace SuitMerge.App
                 foreach (int id in levelIds) SaveData.SetTutorialSeen(id, false);
             SaveData.FinishSeen = false;
         }
+
+        /// <summary>Q15-A (06/12): bật/tắt trạng thái Gỡ quảng cáo (SaveData.NoAds) và đồng bộ Cửa hàng + nạp lại QC xen kẽ.</summary>
+        public static bool ToggleAds()
+        {
+            SaveData.NoAds = !SaveData.NoAds;
+            bool adsOn = !SaveData.NoAds;
+            if (adsOn) AdService.ReloadInterstitialIfNeeded();
+            Debug.Log($"[Suit Merge] Cheat: quảng cáo xen kẽ → {(adsOn ? "BẬT" : "TẮT")}");
+            return adsOn;
+        }
     }
 }

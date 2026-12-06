@@ -52,6 +52,8 @@ namespace SuitMerge.App
         private static readonly string[] ComboKeys = { "shop.combo_mini", "shop.combo_power", "shop.combo_super", "shop.combo_legend" };
         private static readonly string[] BoosterKeys = { "booster.undo", "booster.swap", "booster.hammer", "booster.joker" };
 
+        private const float MinProcessingSeconds = 0.7f; // Q16-B (06/12): giữ "ĐANG XỬ LÝ" tối thiểu 0,7s khi cửa hàng trả kết quả tức thì
+
         private int _currentLevel = 1;
         private float _tick;
         private bool _busy;
@@ -96,6 +98,7 @@ namespace SuitMerge.App
             page.ThemeUseClicked -= ThemeService.Equip;
             SaveData.Changed -= OnSaveChanged;
             Loc.Changed -= OnLanguage;
+            _busy = false;
         }
 
         /// <summary>
@@ -214,7 +217,8 @@ namespace SuitMerge.App
         {
             starterPopup.Show(ShopCatalog.Starter, Loc.Get("shop.starter_title"), starterHero,
                 Loc.Format("shop.starter_welcome", ShopCatalog.StarterAfterLevel.ToString("00")),
-                Loc.Format("shop.time_left", StarterCountdown(DateTime.UtcNow)));
+                Loc.Format("shop.time_left", StarterCountdown(DateTime.UtcNow)),
+                StoreService.GetLocalizedPrice(ShopCatalog.Starter.Id));
         }
 
         private void ShowResult(ShopResultPopup.Spec spec) => resultPopup.Show(spec);
@@ -232,7 +236,8 @@ namespace SuitMerge.App
             }
             int i = IndexOf(ShopCatalog.Combos, p);
             if (i < 0) return;
-            packPopup.Show(p, Loc.Get(ComboKeys[i]), comboHeroes != null && i < comboHeroes.Length ? comboHeroes[i] : null, null, null);
+            packPopup.Show(p, Loc.Get(ComboKeys[i]), comboHeroes != null && i < comboHeroes.Length ? comboHeroes[i] : null, null, null,
+                StoreService.GetLocalizedPrice(p.Id));
         }
 
         private void OnBuy(string id)
@@ -249,32 +254,53 @@ namespace SuitMerge.App
         {
             if (_busy) return;
             _busy = true;
+            float startedAt = Time.unscaledTime;
             processingPopup.Show();
-            StartCoroutine(Process(p));
+            StoreService.Buy(p, outcome =>
+            {
+                if (this == null) return;
+                FinishProcessing(startedAt, () =>
+                {
+                    Debug.Log($"[Suit Merge] Cửa hàng: {p.Id} → {outcome}");
+                    switch (outcome)
+                    {
+                        case StoreOutcome.Success:
+                            Deliver(p);
+                            break;
+                        case StoreOutcome.Cancelled:
+                            ShowFailure(p, heroCross, "shop.cancelled", "shop.cancelled_body", "btn.back_shop");
+                            break;
+                        case StoreOutcome.Failed:
+                            ShowFailure(p, heroCross, "shop.failed", "shop.failed_body", "btn.back_shop");
+                            break;
+                        default:
+                            ShowFailure(p, heroOffline, "shop.offline", "shop.offline_body", "btn.later");
+                            break;
+                    }
+                });
+            });
         }
 
-        private IEnumerator Process(ShopProduct p)
+        private void FinishProcessing(float startedAt, Action done)
         {
-            yield return new WaitForSecondsRealtime(FakeStore.ProcessingSeconds);
+            float remaining = MinProcessingSeconds - (Time.unscaledTime - startedAt);
+            if (remaining > 0f && isActiveAndEnabled)
+            {
+                StartCoroutine(WaitProcessingThen(remaining, done));
+                return;
+            }
             processingPopup.Hide();
             _busy = false;
-            StoreOutcome outcome = FakeStore.NextOutcome;
-            Debug.Log($"[Suit Merge] Cửa hàng (giả lập): {p.Id} → {outcome}");
-            switch (outcome)
-            {
-                case StoreOutcome.Success:
-                    Deliver(p);
-                    break;
-                case StoreOutcome.Cancelled:
-                    ShowFailure(p, heroCross, "shop.cancelled", "shop.cancelled_body", "btn.back_shop");
-                    break;
-                case StoreOutcome.Failed:
-                    ShowFailure(p, heroCross, "shop.failed", "shop.failed_body", "btn.back_shop");
-                    break;
-                default:
-                    ShowFailure(p, heroOffline, "shop.offline", "shop.offline_body", "btn.later");
-                    break;
-            }
+            done?.Invoke();
+        }
+
+        private IEnumerator WaitProcessingThen(float seconds, Action done)
+        {
+            yield return new WaitForSecondsRealtime(seconds);
+            if (this == null) yield break;
+            processingPopup.Hide();
+            _busy = false;
+            done?.Invoke();
         }
 
         private void ShowFailure(ShopProduct p, Sprite hero, string title, string body, string secondary)
@@ -336,28 +362,28 @@ namespace SuitMerge.App
         {
             if (_busy) return;
             _busy = true;
+            float startedAt = Time.unscaledTime;
             processingPopup.Show();
-            StartCoroutine(RestoreRun());
-        }
-
-        private IEnumerator RestoreRun()
-        {
-            yield return new WaitForSecondsRealtime(FakeStore.ProcessingSeconds);
-            processingPopup.Hide();
-            _busy = false;
-            var restored = new List<string>();
-            if (SaveData.NoAds) restored.Add(Loc.Get("shop.noads_name"));
-            List<string> ownedThemes = SaveData.OwnedThemes;
-            foreach (ThemeInfo t in ThemeCatalog.All)
-                if (!t.IsDefault && ThemeRules.IsOwned(t.Id, ownedThemes)) restored.Add(ThemeName(t.Id));
-            ShowResult(new ShopResultPopup.Spec
+            StoreService.Restore(_ =>
             {
-                Hero = heroGift,
-                Title = Loc.Get("shop.restored"),
-                Body = restored.Count > 0
-                    ? Loc.Format("shop.restored_body", restored.Count, string.Join(" · ", restored))
-                    : Loc.Get("shop.restored_none"),
-                Primary = Loc.Get("btn.great"),
+                if (this == null) return;
+                FinishProcessing(startedAt, () =>
+                {
+                    var restored = new List<string>();
+                    if (SaveData.NoAds) restored.Add(Loc.Get("shop.noads_name"));
+                    List<string> ownedThemes = SaveData.OwnedThemes;
+                    foreach (ThemeInfo t in ThemeCatalog.All)
+                        if (!t.IsDefault && ThemeRules.IsOwned(t.Id, ownedThemes)) restored.Add(ThemeName(t.Id));
+                    ShowResult(new ShopResultPopup.Spec
+                    {
+                        Hero = heroGift,
+                        Title = Loc.Get("shop.restored"),
+                        Body = restored.Count > 0
+                            ? Loc.Format("shop.restored_body", restored.Count, string.Join(" · ", restored))
+                            : Loc.Get("shop.restored_none"),
+                        Primary = Loc.Get("btn.great"),
+                    });
+                });
             });
         }
 
@@ -417,9 +443,20 @@ namespace SuitMerge.App
 
         private void WatchAd()
         {
-            FakeAds.ShowRewarded(ok =>
+            AdService.ShowRewarded(ok =>
             {
-                if (!ok) return;
+                if (this == null) return;
+                if (!ok)
+                {
+                    ShowResult(new ShopResultPopup.Spec
+                    {
+                        Hero = heroOffline,
+                        Title = Loc.Get("ad.unavailable_title"),
+                        Body = Loc.Get("ad.unavailable_body"),
+                        Primary = Loc.Get("btn.back_shop"),
+                    });
+                    return;
+                }
                 DateTime now = DateTime.Now;
                 if (AdLeft(now) <= 0) return;
                 SaveData.SetAdGifts(ShopRules.DayKey(now), ShopRules.AdCountAfterWatch(SaveData.AdGiftDay, SaveData.AdGiftCount, now));

@@ -85,6 +85,7 @@ namespace SuitMerge.App
                 cheatPopup.PlayLevelClicked += OnCheatPlayLevel;
                 cheatPopup.CoinsClicked += OnCheatCoins;
                 cheatPopup.BoosterChanged += OnCheatBooster;
+                cheatPopup.ToggleAdsClicked += OnCheatToggleAds;
                 cheatPopup.ResetFlagsClicked += OnCheatResetFlags;
                 cheatPopup.LockClicked += OnCheatLock;
             }
@@ -117,6 +118,7 @@ namespace SuitMerge.App
                 cheatPopup.PlayLevelClicked -= OnCheatPlayLevel;
                 cheatPopup.CoinsClicked -= OnCheatCoins;
                 cheatPopup.BoosterChanged -= OnCheatBooster;
+                cheatPopup.ToggleAdsClicked -= OnCheatToggleAds;
                 cheatPopup.ResetFlagsClicked -= OnCheatResetFlags;
                 cheatPopup.LockClicked -= OnCheatLock;
             }
@@ -272,7 +274,7 @@ namespace SuitMerge.App
             foreach (CheatShortcuts.Entry e in CheatShortcuts.All())
                 if (_levels.ById(e.Level) != null) quick.Add((Loc.Get(e.Key), e.Level));
             cheatPopup.SetQuickLevels(quick);
-            cheatPopup.Show(CurrentLevelId, SaveData.BoosterCounts());
+            cheatPopup.Show(CurrentLevelId, SaveData.BoosterCounts(), !SaveData.NoAds);
         }
 
         private int ClampLevel(int level)
@@ -309,6 +311,13 @@ namespace SuitMerge.App
         {
             CheatService.AddBooster(type, delta);
             cheatPopup.SetBoosters(SaveData.BoosterCounts());
+        }
+
+        private void OnCheatToggleAds()
+        {
+            bool adsOn = CheatService.ToggleAds();
+            cheatPopup.SetAdsEnabled(adsOn);
+            cheatPopup.SetStatus(Loc.Get(adsOn ? "cheat.ads.done_on" : "cheat.ads.done_off"));
         }
 
         private void OnCheatResetFlags()

@@ -88,7 +88,7 @@ namespace SuitMerge.EditorTools
         {
             const float w = 452f, x0 = 40f, inner = 372f;
             var root = Root(canvas, "CheatPopup (Velvet)");
-            var panel = Panel(root, 880f, 540f, Mood.Neutral, "cheat.title", "CHEAT");
+            var panel = Panel(root, 936f, 540f, Mood.Neutral, "cheat.title", "CHEAT");
             VelvetB4Builder.Widen(panel, w, new Rect(8, -14, 410, 97), new Rect(58, -4, 310, 51));
             var close = VelvetB4Builder.CloseButton(panel, 406, -10);
 
@@ -150,12 +150,16 @@ namespace SuitMerge.EditorTools
                 }
             }
 
-            // Khác
-            var reset = Btn(panel, ButtonKind.Secondary, x0, 756, 182, 46, "cheat.flags", "XEM LẠI HƯỚNG DẪN");
+            // Khác (Q15-A 06/12: thêm nút bật/tắt quảng cáo xen kẽ)
+            var adsBtn = Btn(panel, ButtonKind.Secondary, x0, 756, inner, 46, null, "QUẢNG CÁO: ĐANG BẬT");
+            adsBtn.name = "Nút Bật Tắt Quảng Cáo";
+            var adsLabel = adsBtn.GetComponentInChildren<TextMeshProUGUI>();
+            SmallButtonLabel(adsLabel, 17f);
+            var reset = Btn(panel, ButtonKind.Secondary, x0, 812, 182, 46, "cheat.flags", "XEM LẠI HƯỚNG DẪN");
             SmallButtonLabel(reset.GetComponentInChildren<TextMeshProUGUI>(), 14f);
-            var lockBtn = Btn(panel, ButtonKind.Danger, x0 + 190, 756, 182, 46, "cheat.lock", "KHOÁ CHEAT");
+            var lockBtn = Btn(panel, ButtonKind.Danger, x0 + 190, 812, 182, 46, "cheat.lock", "KHOÁ CHEAT");
             SmallButtonLabel(lockBtn.GetComponentInChildren<TextMeshProUGUI>(), 16f);
-            var status = NewText("Trạng thái", panel, "", x0, 812, inner, 30, 17, Section);
+            var status = NewText("Trạng thái", panel, "", x0, 868, inner, 30, 17, Section);
             status.enableAutoSizing = true; status.fontSizeMin = 12f; status.fontSizeMax = 17f;
 
             var popup = root.gameObject.AddComponent<CheatPopup>();
@@ -167,6 +171,8 @@ namespace SuitMerge.EditorTools
             SetRef(popup, "coinsButton", coins);
             SetRefs(popup, "boosterCounts", counts);
             SetRefs(popup, "boosterButtons", buttons);
+            SetRef(popup, "adsToggleButton", adsBtn);
+            SetRef(popup, "adsToggleLabel", adsLabel);
             SetRef(popup, "resetFlagsButton", reset);
             SetRef(popup, "lockButton", lockBtn);
             SetRef(popup, "closeButton", close);

@@ -577,10 +577,19 @@ namespace SuitMerge.View.Hand
             _homePosition = _baseHome;
             _homeScale = _baseScale;
 
-            if (caption == null && hand.parent != null)
+            if (hand.parent != null)
             {
-                Transform hint = hand.parent.Find("Hint");
-                if (hint != null) caption = hint.GetComponent<TextMeshProUGUI>();
+                // Đảm bảo Hand vẽ SAU Hud (chứa ô "KẾ TIẾP") để lá đang kéo luôn nằm TRÊN ô kế tiếp,
+                // nhưng vẫn nằm DƯỚI lớp Hướng dẫn / Fx / Popup.
+                Transform hud = hand.parent.Find("Hud");
+                if (hud != null && hand.GetSiblingIndex() < hud.GetSiblingIndex())
+                    hand.SetSiblingIndex(hud.GetSiblingIndex());
+
+                if (caption == null)
+                {
+                    Transform hint = hand.parent.Find("Hint");
+                    if (hint != null) caption = hint.GetComponent<TextMeshProUGUI>();
+                }
             }
         }
 

@@ -6,4 +6,7 @@
   <assembly fullname="SuitMerge.Core" preserve="all" />
   <assembly fullname="SuitMerge.View" preserve="all" />
   <assembly fullname="SuitMerge.App" preserve="all" />
+  <assembly fullname="UnityEngine.Advertisements" preserve="all" />
+  <assembly fullname="UnityEngine.Purchasing" preserve="all" />
+  <assembly fullname="UnityEngine.Purchasing.Stores" preserve="all" />
 </linker>

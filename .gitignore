@@ -66,3 +66,11 @@ __pycache__/
 
 # Bước Âm thanh: bản nghe thử sinh bởi Tools/audio/sfx.py (không đưa lên Git)
 /Tools/audio/_review/
+
+# Cấu hình ID thật (Unity Ads / Firebase) — CHỈ lưu trên máy, KHÔNG đẩy lên GitHub công khai
+Assets/_Game/Data/Config/Resources/monetization_config.local.json
+Assets/_Game/Data/Config/Resources/monetization_config.local.json.meta
+google-services.json
+google-services.json.meta
+GoogleService-Info.plist
+GoogleService-Info.plist.meta

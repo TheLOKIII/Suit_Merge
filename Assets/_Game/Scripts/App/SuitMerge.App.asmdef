@@ -4,7 +4,10 @@
     "references": [
         "SuitMerge.Core",
         "SuitMerge.View",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "UnityEngine.Advertisements",
+        "UnityEngine.Purchasing",
+        "UnityEngine.Purchasing.Stores"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -13,6 +16,17 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ads",
+            "expression": "4.0.0",
+            "define": "SUITMERGE_UNITY_ADS"
+        },
+        {
+            "name": "com.unity.purchasing",
+            "expression": "4.0.0",
+            "define": "SUITMERGE_UNITY_IAP"
+        }
+    ],
     "noEngineReferences": false
 }

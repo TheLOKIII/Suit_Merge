@@ -208,6 +208,8 @@
   "btn.watch_ad":        { "vi": "XEM QUẢNG CÁO",       "en": "WATCH AD" },
   "shop.coins_plus":     { "vi": "+{0} COIN",           "en": "+{0} COINS" },
   "shop.ad_left":        { "vi": "Còn {0}/{1} lượt hôm nay.", "en": "{0}/{1} left today." },
+  "ad.unavailable_title": { "vi": "CHƯA CÓ QUẢNG CÁO", "en": "AD UNAVAILABLE" },
+  "ad.unavailable_body":  { "vi": "Chưa tải được quảng cáo, vui lòng thử lại sau.", "en": "Couldn't load an ad. Please try again later." },
   "shop.daily_body":     { "vi": "Quay lại vào ngày mai để nhận tiếp.", "en": "Come back tomorrow for more." },
   "shop.noads_body":     { "vi": "Quảng cáo xen kẽ đã được gỡ. {0} coin đã vào túi.", "en": "Ads between levels are removed. {0} coins added to your bag." },
   "shop.expired":        { "vi": "ƯU ĐÃI KẾT THÚC",     "en": "OFFER ENDED" },
@@ -407,6 +409,10 @@
   "cheat.flags": { "vi": "XEM LẠI HƯỚNG DẪN", "en": "REPLAY GUIDES" },
   "cheat.flags.done": { "vi": "Hướng dẫn và popup mở khoá sẽ hiện lại", "en": "Guides and unlock popups will show again" },
   "cheat.lock": { "vi": "KHOÁ CHEAT", "en": "LOCK CHEAT" },
+  "cheat.ads.on": { "vi": "QUẢNG CÁO: ĐANG BẬT", "en": "ADS: ON" },
+  "cheat.ads.off": { "vi": "QUẢNG CÁO: ĐANG TẮT", "en": "ADS: OFF" },
+  "cheat.ads.done_on": { "vi": "Đã BẬT quảng cáo xen kẽ (đồng bộ Cửa hàng)", "en": "Interstitial ads ON (synced with Shop)" },
+  "cheat.ads.done_off": { "vi": "Đã TẮT quảng cáo xen kẽ (như gói Gỡ QC)", "en": "Interstitial ads OFF (like No Ads)" },
   "cheat.q.chest": { "vi": "Rương", "en": "Chest" },
   "cheat.q.last": { "vi": "Màn cuối", "en": "Final level" }
 }

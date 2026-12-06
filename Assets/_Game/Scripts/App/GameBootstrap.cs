@@ -359,10 +359,18 @@ namespace SuitMerge.App
             screenFader.Run(change, this);
         }
 
-        private void OnPlayAgain() => Transition(StartNewGame);
+        private void OnPlayAgain() => AfterInterstitial(() => Transition(StartNewGame));
 
         /// <summary>Bước K1: về màn Home (chuyển scene, có màn tối mờ dần).</summary>
-        private void OnHome() => GoHome();
+        private void OnHome() => AfterInterstitial(GoHome);
+
+        private void AfterInterstitial(System.Action action)
+        {
+            AdService.TryShowInterstitial(IsDevLevel || IsTrial, IsLevel ? (CurrentLevel?.Id ?? 0) : 0, () =>
+            {
+                if (this != null) action?.Invoke();
+            });
+        }
 
         private void GoHome()
         {
@@ -513,15 +521,15 @@ namespace SuitMerge.App
 
         private void RetryLevel()
         {
-            if (IsLevel) Transition(() => StartLevel(_levelIndex, retry: true));
+            if (IsLevel) AfterInterstitial(() => Transition(() => StartLevel(_levelIndex, retry: true)));
         }
 
         /// <summary>Bước K1: MÀN TIẾP vào thẳng level kế (hết level → về Home).</summary>
         private void NextLevel()
         {
             if (TryShowFinish()) return; // bước F4: qua màn cuối lần đầu → popup hoàn thành
-            if (IsLevel && _levels.HasNext(_levelIndex)) Transition(() => StartLevel(_levelIndex + 1, retry: false));
-            else GoHome();
+            if (IsLevel && _levels.HasNext(_levelIndex)) AfterInterstitial(() => Transition(() => StartLevel(_levelIndex + 1, retry: false)));
+            else AfterInterstitial(GoHome);
         }
 
         // ------------------------------------------------------------------ Bước F4: hoàn thành màn cuối
@@ -532,7 +540,7 @@ namespace SuitMerge.App
         private void OnCompleteHome()
         {
             if (TryShowFinish()) return;
-            GoHome();
+            AfterInterstitial(GoHome);
         }
 
         private bool TryShowFinish()
@@ -988,11 +996,13 @@ namespace SuitMerge.App
             }
             if (!IsLevel)
             {
+                AdService.RecordRoundFinished(IsDevLevel || IsTrial, 0);
                 HandleGameOver();
                 return;
             }
 
             LevelData level = CurrentLevel;
+            AdService.RecordRoundFinished(IsDevLevel || IsTrial, level.Id);
             if (_session.Status == GameStatus.Won)
             {
                 // Bước K1: lưu tiến độ (mở level kế) + cộng coin thưởng. Bước E: màn thử vật cản thì không.
@@ -1263,14 +1273,15 @@ namespace SuitMerge.App
             return true;
         }
 
-        /// <summary>XEM QUẢNG CÁO → quảng cáo thưởng (giả lập: xong ngay) → hồi sinh.</summary>
+        /// <summary>XEM QUẢNG CÁO → quảng cáo thưởng Unity Ads → xem xong thì hồi sinh; lỗi / mất mạng báo ngay trên popup (Q3-A).</summary>
         private void OnReviveWatch()
         {
-            FakeAds.ShowRewarded(watched =>
+            AdService.ShowRewarded(watched =>
             {
-                if (!watched) // quảng cáo thật lỗi / bỏ giữa chừng (sau này): coi như bỏ qua
+                if (this == null) return;
+                if (!watched)
                 {
-                    OnReviveSkip();
+                    if (revivePopup != null) revivePopup.ShowAdUnavailable(Loc.Get("ad.unavailable_body"));
                     return;
                 }
                 revivePopup.Hide();

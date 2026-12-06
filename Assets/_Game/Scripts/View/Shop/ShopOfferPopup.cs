@@ -57,7 +57,7 @@ namespace SuitMerge.View.Shop
         /// <param name="heroSprite">Hình gói (null = giữ hình dựng sẵn).</param>
         /// <param name="sub">Dòng phụ (52) — null nếu không có.</param>
         /// <param name="timer">"Còn 47:59:12" (52) — null nếu không có.</param>
-        public void Show(ShopProduct product, string title, Sprite heroSprite, string sub, string timer)
+        public void Show(ShopProduct product, string title, Sprite heroSprite, string sub, string timer, string localizedPrice = null)
         {
             Init();
             _productId = product.Id;
@@ -78,7 +78,7 @@ namespace SuitMerge.View.Shop
                 oldPriceText.gameObject.SetActive(hasOld);
                 oldPriceText.text = hasOld ? "<s>" + Vnd(product.FullPriceVnd) + "</s>" : "";
             }
-            priceText.text = Vnd(product.PriceVnd);
+            priceText.text = !string.IsNullOrEmpty(localizedPrice) ? localizedPrice : Vnd(product.PriceVnd);
             Open();
         }
 

@@ -1,0 +1,9 @@
+{
+  "androidGameId": "5000000",
+  "iosGameId": "5000001",
+  "testMode": true,
+  "rewardedAndroid": "Rewarded_Android",
+  "interstitialAndroid": "Interstitial_Android",
+  "rewardedIos": "Rewarded_iOS",
+  "interstitialIos": "Interstitial_iOS"
+}
