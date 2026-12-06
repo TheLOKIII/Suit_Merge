@@ -257,7 +257,7 @@ namespace SuitMerge.EditorTools
 
             var controller = new GameObject("HomeController").AddComponent<HomeController>();
             SetRefs(controller, "levelFiles", LevelFiles());
-            SetRef(controller, "sfxTheme", Load<SfxTheme>(AnimationSceneBuilder.AudioThemePath));
+            SetRef(controller, "sfxTheme", Load<SfxTheme>(VelvetAudioBuilder.AudioThemePath));
             SetRefs(controller, "avatars", Enumerable.Range(1, 6).Select(i => (Object)S("Common/Avatar/CommonAvatar" + i)).ToList());
             SetRef(controller, "home", view);
             SetRef(controller, "preLevelPopup", pre);

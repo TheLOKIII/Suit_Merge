@@ -35,7 +35,6 @@ namespace SuitMerge.EditorTools
         private const string VData = "Assets/_Game/ArtV4/Data/Velvet/";
         private const string PrefabDir = "Assets/_Game/Prefabs/Velvet";
         private const string CellPrefabPath = PrefabDir + "/Cell_Velvet.prefab";
-        private const string OldCellPrefabPath = "Assets/_Game/Prefabs/Board/Cell.prefab";
         private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
         private const string MatDir = "Assets/_Game/Fonts/Velvet";
         private const string ShadowMatPath = MatDir + "/Baloo2 Velvet Shadow.mat";
@@ -150,13 +149,12 @@ namespace SuitMerge.EditorTools
             }
         }
 
-        /// <summary>Prefab ô Velvet (bản sao Cell.prefab): ô lõm / ô trống hẳn, lá 63 giữa ô 75.</summary>
+        /// <summary>Prefab ô Velvet: cập nhật trực tiếp Cell_Velvet.prefab (giữ nguyên GUID), ô lõm / ô trống hẳn, lá 63 giữa ô 75.</summary>
         private static CellView BuildCellPrefab(CardTheme cards)
         {
-            // Bước B5: mở nội dung Cell.prefab gốc rồi LƯU ĐÈ lên Cell_Velvet.prefab → giữ nguyên GUID
-            // (trước đây xoá rồi nhân bản lại nên mỗi lần chạy GUID đổi, scene phải lưu lại theo).
-            if (!File.Exists(OldCellPrefabPath)) throw new Exception("Thiếu " + OldCellPrefabPath);
-            var root = PrefabUtility.LoadPrefabContents(OldCellPrefabPath);
+            // Docs 136: mở và lưu đè trực tiếp trên Cell_Velvet.prefab (giữ nguyên GUID).
+            if (!File.Exists(CellPrefabPath)) throw new Exception("Thiếu " + CellPrefabPath);
+            var root = PrefabUtility.LoadPrefabContents(CellPrefabPath);
             try
             {
                 var cell = root.GetComponent<CellView>();
@@ -190,14 +188,12 @@ namespace SuitMerge.EditorTools
             return Load<GameObject>(CellPrefabPath).GetComponent<CellView>();
         }
 
-        /// <summary>Mọi tham chiếu CardTheme / UiTheme gốc trong scene → bản Velvet.</summary>
+        /// <summary>Mọi tham chiếu CardTheme gốc trong scene → bản Velvet.</summary>
         private static void SwapThemes(CardTheme cards, UiTheme ui)
         {
             var map = new Dictionary<Object, Object>();
             var oldCards = AssetDatabase.LoadAssetAtPath<CardTheme>("Assets/_Game/Data/Theme/CardTheme.asset");
-            var oldUi = AssetDatabase.LoadAssetAtPath<UiTheme>("Assets/_Game/Data/Theme/UiTheme.asset");
             if (oldCards != null) map[oldCards] = cards;
-            if (oldUi != null) map[oldUi] = ui;
 
             int n = 0;
             foreach (var mb in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))

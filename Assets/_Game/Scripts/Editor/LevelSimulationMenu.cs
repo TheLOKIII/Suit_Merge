@@ -18,9 +18,9 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class LevelSimulationMenu
     {
-        private const string ConfigPath = GameSceneBuilder.Root + "Data/Config/game_config.json";
-        private const string LevelFolder = GameSceneBuilder.Root + "Data/Levels";
-        private const string OutputFolder = GameSceneBuilder.Root + "Docs/Playtest";
+        private const string ConfigPath = "Assets/_Game/Data/Config/game_config.json";
+        private const string LevelFolder = "Assets/_Game/Data/Levels";
+        private const string OutputFolder = "Assets/_Game/Docs/Playtest";
         private const string OutputPath = OutputFolder + "/level-simulation.md";
         private const int RandomGames = 200;
         private const int GreedyGames = 50;

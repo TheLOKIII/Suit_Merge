@@ -179,12 +179,8 @@ namespace SuitMerge.EditorTools
             if (v4 != null) return (v4, HandV4Tip, "ảnh mới CommonUIHandPointerV4 (Codex Đợt 35 chỉ ngang, xoay lên nghiêng 20°)");
             Sprite v3 = AssetDatabase.LoadAssetAtPath<Sprite>(HandV3Path);
             if (v3 != null) return (v3, new Vector2(240f / 480f, 1f - 36f / 596f), "ảnh mới CommonUIHandPointerV3 (Codex Đợt 35)");
-            Sprite old = AssetDatabase.LoadAssetAtPath<Sprite>(TempHandPath);
-            if (old == null) throw new Exception("Thiếu ảnh bàn tay " + TempHandPath);
-            return (old, new Vector2(102f / 240f, 1f - 14f / 298f), "TẠM tay trắng Figma hand-pointer (chờ Codex Đợt 35 CommonUIHandPointerV3)");
+            throw new Exception("Thiếu ảnh bàn tay " + HandV4Path + " và " + HandV3Path);
         }
-
-        private const string TempHandPath = "Assets/_Game/Images/UI/hand-pointer.png";
 
         private static Image Outside(RectTransform root, string name, Vector2 min, Vector2 max, Vector2 offMin, Vector2 offMax)
         {

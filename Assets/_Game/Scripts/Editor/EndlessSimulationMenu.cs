@@ -13,8 +13,8 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class EndlessSimulationMenu
     {
-        private const string ConfigPath = GameSceneBuilder.Root + "Data/Config/game_config.json";
-        private const string OutputFolder = GameSceneBuilder.Root + "Docs/Playtest";
+        private const string ConfigPath = "Assets/_Game/Data/Config/game_config.json";
+        private const string OutputFolder = "Assets/_Game/Docs/Playtest";
         private const string OutputPath = OutputFolder + "/endless-simulation.md";
         private const int GamesPerBot = 200;
         private const uint FirstSeed = 1;

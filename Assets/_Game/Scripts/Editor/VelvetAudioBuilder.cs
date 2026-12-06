@@ -18,6 +18,8 @@ namespace SuitMerge.EditorTools
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
         private const string AudioRoot = "Assets/_Game/ArtV4/Audio";
         private const string Title = "Âm thanh v2";
+        /// <summary>Bảng âm mặc định của game (bộ v2 Velvet).</summary>
+        internal const string AudioThemePath = "Assets/_Game/ArtV4/Data/Velvet/Audio.asset";
 
         [MenuItem("Suit Merge/Âm thanh/Gắn âm thanh v2 (scene Game)", priority = 40)]
         public static void Apply()
@@ -39,11 +41,11 @@ namespace SuitMerge.EditorTools
             {
                 var player = Object.FindAnyObjectByType<EventPlayer>(FindObjectsInactive.Include);
                 if (player == null) throw new Exception("Không tìm thấy EventPlayer trong scene Game.");
-                AnimationSceneBuilder.EnsureAudio(player, log);
+                EnsureAudio(player, log);
 
                 AssignSlots(log); // Docs 132: gán mọi ô âm từ file trước khi kiểm thiếu
-                var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AnimationSceneBuilder.AudioThemePath);
-                if (theme == null) throw new Exception("Không thấy " + AnimationSceneBuilder.AudioThemePath);
+                var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AudioThemePath);
+                if (theme == null) throw new Exception("Không thấy " + AudioThemePath);
                 int missing = 0;
                 foreach (SfxId id in Enum.GetValues(typeof(SfxId)))
                 {
@@ -72,6 +74,27 @@ namespace SuitMerge.EditorTools
                 VelvetPopupKit.LastFailed = true;
                 if (!VelvetPopupKit.Batch) EditorUtility.DisplayDialog(Title, "Có lỗi — xem Console.\n\n" + e.Message, "OK");
             }
+        }
+
+        /// <summary>Nối bảng âm Velvet v2 vào EventPlayer.</summary>
+        internal static void EnsureAudio(EventPlayer player, StringBuilder log)
+        {
+            var theme = AssetDatabase.LoadAssetAtPath<SfxTheme>(AudioThemePath);
+            if (theme == null)
+            {
+                log.AppendLine("  ! Không thấy " + AudioThemePath + " — game sẽ không có âm thanh");
+                return;
+            }
+            var so = new SerializedObject(player);
+            SerializedProperty prop = so.FindProperty("sfxTheme");
+            if (prop.objectReferenceValue == theme)
+            {
+                log.AppendLine("  = Bảng âm Velvet v2 đã nối vào EventPlayer");
+                return;
+            }
+            prop.objectReferenceValue = theme;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            log.AppendLine("  + Nối bảng âm Velvet v2 vào EventPlayer");
         }
 
         /// <summary>

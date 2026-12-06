@@ -14,7 +14,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class LevelCheckMenu
     {
-        private const string LevelFolder = GameSceneBuilder.Root + "Data/Levels";
+        private const string LevelFolder = "Assets/_Game/Data/Levels";
 
         [MenuItem("Suit Merge/Kiểm tra file level", priority = 41)]
         private static void Run()

@@ -75,7 +75,7 @@ namespace SuitMerge.EditorTools
                 cards.tierWatermark=i==0?new Color(.65f,.48f,.18f,.16f):i==1?new Color(.59f,.39f,.12f,.16f):new Color(.64f,.51f,.19f,.16f);
                 // Màu rank theo Figma Đợt 2 (Thủy Mặc dùng son/mực riêng)
                 cards.redRankColor=i==1?new Color32(169,44,37,255):new Color32(189,41,36,255);cards.blackRankColor=i==1?new Color32(32,35,31,255):new Color32(36,35,38,255);
-                var ui=Data<UiTheme>(dir+"/UI.asset","Assets/_Game/Data/Theme/UiTheme.asset");
+                var ui=Data<UiTheme>(dir+"/UI.asset");
                 ui.cardBlank=cards.cardFace;ui.buttonTeal=Sprite(key+"/ButtonPrimary");ui.buttonPurple=Sprite(key+"/ButtonSecondary");ui.buttonPink=Sprite(key+"/ButtonDanger");ui.buttonGold=Sprite(key+"/ButtonGold");
                 ui.goalScore=Sprite(key+"/GoalScore");ui.goalCheck=Sprite(key+"/GoalCheck");ui.goalDiamond=Sprite(key+"/GoalSuitD");ui.goalClub=Sprite(key+"/GoalSuitC");ui.goalSpade=Sprite(key+"/GoalSuitS");ui.goalHeart=Sprite(key+"/GoalSuitH");
                 ui.goalSigilHeart=Sprite(key+"/GoalSigilH");ui.goalSigilDiamond=Sprite(key+"/GoalSigilD");ui.goalSigilClub=Sprite(key+"/GoalSigilC");ui.goalSigilSpade=Sprite(key+"/GoalSigilS");ui.goalSigilAny=Sprite(key+"/GoalSigilAny")??ui.goalSigilAny; // Docs 106
