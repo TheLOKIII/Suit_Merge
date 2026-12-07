@@ -151,12 +151,14 @@ namespace SuitMerge.EditorTools
             NewImage("Rãnh", frame, S("Velvet/Loading/LoadingTrack"), 50, 800, 400, 40, sliced: true);
             var fill = NewImage("Thanh", frame, S("Velvet/Loading/LoadingFill"), 50, 800, 280, 40, sliced: true);
             var percent = NewText("Phần trăm", frame, "0%", 50, 760, 400, 32, 24, Color.white);
-            Localize(NewText("Trạng thái", frame, "Đang chuẩn bị bàn chơi…", 50, 852, 400, 28, 20, TextSub), "loading.status");
+            var status = NewText("Trạng thái", frame, "Đang tải dữ liệu trò chơi…", 50, 852, 400, 28, 20, TextSub);
+            Localize(status, "loading.data");
             var version = NewText("Phiên bản", frame, "Phiên bản 1.0.0", 50, 1030, 400, 20, 14, VersionText);
 
             var view = frame.gameObject.AddComponent<LoadingView>();
             SetRef(view, "fill", fill.rectTransform);
             SetRef(view, "percentText", percent);
+            SetRef(view, "statusText", status);
             SetRef(view, "versionText", version);
             var controller = new GameObject("LoadingController").AddComponent<LoadingController>();
             SetRef(controller, "view", view);

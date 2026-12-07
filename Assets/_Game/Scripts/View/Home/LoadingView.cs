@@ -16,7 +16,13 @@ namespace SuitMerge.View.Home
         [Tooltip("Bề rộng nhỏ nhất (đủ 2 đầu bo của ảnh 9-slice).")]
         [SerializeField] private float minWidth = 40f;
         [SerializeField] private TextMeshProUGUI percentText;
+        [SerializeField] private TextMeshProUGUI statusText;
         [SerializeField] private TextMeshProUGUI versionText;
+
+        private void Awake()
+        {
+            ResolveStatusText();
+        }
 
         private void Start()
         {
@@ -30,6 +36,20 @@ namespace SuitMerge.View.Home
             progress = Mathf.Clamp01(progress);
             if (fill != null) fill.sizeDelta = new Vector2(Mathf.Lerp(minWidth, fullWidth, progress), fill.sizeDelta.y);
             if (percentText != null) percentText.text = Mathf.RoundToInt(progress * 100f) + "%";
+        }
+
+        /// <summary>07/12 (Q21-A): cập nhật dòng chữ trạng thái theo từng giai đoạn tải.</summary>
+        public void SetStatus(string text)
+        {
+            ResolveStatusText();
+            if (statusText != null && text != null) statusText.text = text;
+        }
+
+        private void ResolveStatusText()
+        {
+            if (statusText != null) return;
+            Transform t = transform.Find("Trạng thái");
+            if (t != null) statusText = t.GetComponent<TextMeshProUGUI>();
         }
     }
 }

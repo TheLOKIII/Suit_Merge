@@ -2,6 +2,7 @@ using System.Collections;
 using SuitMerge.Core.Progress;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Home;
+using SuitMerge.View.Localization;
 using SuitMerge.View.Skins;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,14 +10,14 @@ using UnityEngine.SceneManagement;
 namespace SuitMerge.App
 {
     /// <summary>
-    /// Bước K1 (Figma 01): scene đầu tiên khi mở game. Nạp scene Home ở nền; thanh tiến độ chạy theo việc nạp
-    /// nhưng hiện ít nhất <see cref="minDuration"/> giây để logo kịp hiện; xong thì chuyển sang Home.
+    /// Bước K1 (Figma 01): scene đầu tiên khi mở game. Nạp scene Home ở nền; thanh tiến độ chạy theo nhịp tải tự nhiên
+    /// (<see cref="LoadingPacing"/>, tối thiểu <see cref="minDuration"/> giây + giữ 100% ngắn) rồi chuyển sang Home / L1.
     /// </summary>
     public class LoadingController : MonoBehaviour
     {
         [SerializeField] private LoadingView view;
         [Tooltip("Thời gian hiện tối thiểu (giây).")]
-        [SerializeField] private float minDuration = 1.2f;
+        [SerializeField] private float minDuration = LoadingPacing.DefaultMinDuration;
 
         private IEnumerator Start()
         {
@@ -27,6 +28,12 @@ namespace SuitMerge.App
             AnalyticsService.EnsureInitialized();
             AnalyticsService.SetContext("Loading", SaveData.HighestLevelCleared + 1, SaveData.EquippedTheme, SaveData.NoAds);
             AppSkinSwap.Apply(ThemeRegistry.Get(SaveData.EquippedTheme)); // bước H: Loading theo theme đang dùng
+            string lastStatusKey = LoadingPacing.StatusKey(0f);
+            if (view != null)
+            {
+                view.SetProgress(0f);
+                view.SetStatus(Loc.Get(lastStatusKey));
+            }
             yield return null; // vẽ khung đầu (logo, thanh 0%) trước khi nạp
             ThemeMemoryLog.Log("sau Loading"); // Docs 110 · T2.5: so RAM ảnh trước / sau T2
 
@@ -45,18 +52,34 @@ namespace SuitMerge.App
             }
             op.allowSceneActivation = false;
 
+            float duration = Mathf.Max(minDuration, LoadingPacing.DefaultMinDuration);
             float t = 0f;
             while (true)
             {
-                t += Time.unscaledDeltaTime;
+                // Kẹp dt mỗi khung hình để khung đầu lúc khởi tạo không làm thanh nhảy cóc từ 0% lên 25–30%
+                t += Mathf.Min(Time.unscaledDeltaTime, LoadingPacing.MaxStepDelta);
                 float loaded = Mathf.Clamp01(op.progress / 0.9f); // Unity dừng ở 0.9 khi chờ cho phép kích hoạt
-                float shown = Mathf.Min(loaded, minDuration > 0f ? t / minDuration : 1f);
-                if (view != null) view.SetProgress(shown);
-                if (loaded >= 1f && t >= minDuration) break;
+                float paced = LoadingPacing.Evaluate(duration > 0f ? t / duration : 1f);
+                float shown = Mathf.Min(loaded, paced);
+                if (view != null)
+                {
+                    view.SetProgress(shown);
+                    string key = LoadingPacing.StatusKey(shown);
+                    if (key != lastStatusKey)
+                    {
+                        lastStatusKey = key;
+                        view.SetStatus(Loc.Get(key));
+                    }
+                }
+                if (loaded >= 1f && t >= duration) break;
                 yield return null;
             }
-            if (view != null) view.SetProgress(1f);
-            yield return null;
+            if (view != null)
+            {
+                view.SetProgress(1f);
+                view.SetStatus(Loc.Get(LoadingPacing.KeyReady));
+            }
+            yield return new WaitForSecondsRealtime(LoadingPacing.HoldAtFullSeconds);
             op.allowSceneActivation = true;
         }
     }
