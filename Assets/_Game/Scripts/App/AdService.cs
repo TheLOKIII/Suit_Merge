@@ -3,23 +3,26 @@ using System.Collections;
 using SuitMerge.Core.Shop;
 using UnityEngine;
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-using UnityEngine.Advertisements;
+using Unity.Services.LevelPlay;
 #endif
 
 namespace SuitMerge.App
 {
     /// <summary>
-    /// Đợt A (06/12): dịch vụ quảng cáo thật qua Unity Ads 4.x (<c>com.unity.ads</c>).
-    /// - Q1-B: Unity Ads · Q2-A: Rewarded (Hồi sinh + Quà 30 coin) + Interstitial từ màn 5 trở đi (mỗi 2 ván, tắt khi NoAds).
+    /// Đợt A (06/12): dịch vụ quảng cáo thật.
+    /// - Q1-B: Unity Ads · Q2-A: Rewarded (Hồi sinh + Quà 30 coin) + Interstitial theo <see cref="AdRules"/> (tắt khi NoAds).
     /// - Q3-A: mất mạng / chưa tải được QC thưởng → trả <c>false</c> để báo người chơi, không cộng thưởng miễn phí.
     /// - Q5-A: Android là chính; Windows Standalone tự bỏ qua an toàn không lỗi biên dịch.
+    /// 08/12: đổi SDK từ Advertisement Legacy (<c>com.unity.ads</c> 4.4.2) sang Unity LevelPlay (<c>com.unity.services.levelplay</c>)
+    /// vì Unity Ads chỉ còn nhận đấu giá (bidding) từ 31/01/2026 — Unity Ads chạy làm bidder trong LevelPlay.
+    /// API công khai, luật quảng cáo và cách báo lỗi giữ nguyên.
     /// </summary>
     public sealed class AdService : MonoBehaviour
-#if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-        , IUnityAdsInitializationListener, IUnityAdsLoadListener, IUnityAdsShowListener
-#endif
     {
         private const float RetryLoadDelay = 10f;
+        /// <summary>Đợi tối đa chừng này giây sau khi đóng QC thưởng để nhận sự kiện thưởng (Android đôi khi báo thưởng sau khi đóng).</summary>
+        private const float RewardGraceAfterClose = 1f;
+        private const string Tag = "[Suit Merge · Ads] ";
 
         private static AdService _instance;
         private static int _roundsSinceInterstitial;
@@ -68,18 +71,21 @@ namespace SuitMerge.App
         {
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
             AdService inst = Instance();
-            if (!SaveData.NoAds && Advertisement.isInitialized && !inst._interstitialLoaded)
-                inst.LoadUnit(inst._interstitialId);
+            if (!SaveData.NoAds && inst._initialized) inst.LoadInterstitial();
 #endif
         }
 
         private MonetizationConfig _config;
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-        private string _rewardedId;
-        private string _interstitialId;
-        private bool _rewardedLoaded;
-        private bool _interstitialLoaded;
+        private bool _initStarted;
+        private bool _initialized;
+        private LevelPlayRewardedAd _rewarded;
+        private LevelPlayInterstitialAd _interstitial;
+        private bool _rewardedLoading;
+        private bool _interstitialLoading;
         private bool _showing;
+        private bool _rewardEarned;
+        private bool _rewardedClosed;
         private int _lastInterstitialLevel;
         private Action<bool> _pendingRewarded;
         private Action _pendingInterstitial;
@@ -89,33 +95,21 @@ namespace SuitMerge.App
         {
             _config = MonetizationConfig.Load();
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-            _rewardedId = _config.ActiveRewardedId();
-            _interstitialId = _config.ActiveInterstitialId();
-            string gameId = _config.ActiveGameId();
-            if (string.IsNullOrEmpty(gameId))
+            if (_initStarted) return;
+            string appKey = _config.ActiveAppKey();
+            if (_config.IsPlaceholderAppKey())
             {
-                Debug.LogWarning("[Suit Merge · Ads] Thiếu Unity Ads Game ID trong monetization_config.json.");
+                Debug.LogWarning(Tag + "Chưa có App Key LevelPlay thật. Lấy App Key + Ad Unit ID trên trang LevelPlay (platform.ironsrc.com) rồi lưu vào "
+                    + "Assets/_Game/Data/Config/Resources/monetization_config.local.json để tải được QC.");
                 return;
             }
-            if (Advertisement.isInitialized)
-            {
-                LoadAll();
-                return;
-            }
-            if (!Advertisement.isSupported)
-            {
-                Debug.Log("[Suit Merge · Ads] Nền tảng hiện tại không hỗ trợ Unity Ads.");
-                return;
-            }
-            if (_config.IsPlaceholderGameId())
-            {
-                Debug.LogWarning("[Suit Merge · Ads] Đang dùng Game ID mẫu (" + gameId
-                    + "). Tạo Game ID thật trên Unity Dashboard (cloud.unity.com) rồi lưu vào Assets/_Game/Data/Config/Resources/monetization_config.local.json để tải được QC thật.");
-            }
-            Debug.Log($"[Suit Merge · Ads] Khởi tạo Unity Ads (gameId={gameId}, testMode={_config.testMode})");
-            Advertisement.Initialize(gameId, _config.testMode, this);
+            _initStarted = true;
+            LevelPlay.OnInitSuccess += OnInitSuccess;
+            LevelPlay.OnInitFailed += OnInitFailed;
+            Debug.Log($"{Tag}Khởi tạo LevelPlay (testMode={_config.testMode})");
+            LevelPlay.Init(appKey);
 #else
-            Debug.Log("[Suit Merge · Ads] Unity Ads không bật trên nền tảng này.");
+            Debug.Log(Tag + "Quảng cáo không bật trên nền tảng này.");
 #endif
         }
 
@@ -129,30 +123,32 @@ namespace SuitMerge.App
             }
             if (Application.internetReachability == NetworkReachability.NotReachable)
             {
-                Debug.LogWarning("[Suit Merge · Ads] Không có mạng — từ chối mở QC thưởng.");
+                Debug.LogWarning(Tag + "Không có mạng — từ chối mở QC thưởng.");
                 done?.Invoke(false);
                 return;
             }
-            if (!Advertisement.isInitialized)
+            if (!_initialized)
             {
-                Init();
+                Debug.LogWarning(Tag + "LevelPlay chưa khởi tạo xong — chưa mở được QC thưởng.");
+                if (!_initStarted) Init();
                 done?.Invoke(false);
                 return;
             }
-            if (!_rewardedLoaded)
+            if (_rewarded == null || !_rewarded.IsAdReady())
             {
-                Debug.LogWarning("[Suit Merge · Ads] QC thưởng chưa tải xong — đang tải lại.");
-                LoadUnit(_rewardedId);
+                Debug.LogWarning(Tag + "QC thưởng chưa tải xong — đang tải lại.");
+                LoadRewarded();
                 done?.Invoke(false);
                 return;
             }
             _showing = true;
-            _rewardedLoaded = false;
+            _rewardEarned = false;
+            _rewardedClosed = false;
             _pendingRewarded = done;
             AudioListener.pause = true;
-            Advertisement.Show(_rewardedId, this);
+            _rewarded.ShowAd();
 #else
-            Debug.LogWarning("[Suit Merge · Ads] Không có SDK QC trên nền tảng này.");
+            Debug.LogWarning(Tag + "Không có SDK QC trên nền tảng này.");
             done?.Invoke(false);
 #endif
         }
@@ -168,118 +164,204 @@ namespace SuitMerge.App
                 return;
             }
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-            if (_showing || Application.internetReachability == NetworkReachability.NotReachable || !Advertisement.isInitialized || !_interstitialLoaded)
+            if (_showing || Application.internetReachability == NetworkReachability.NotReachable || !_initialized
+                || _interstitial == null || !_interstitial.IsAdReady())
             {
-                if (Advertisement.isInitialized && !_interstitialLoaded) LoadUnit(_interstitialId);
+                if (_initialized) LoadInterstitial();
                 onClosed?.Invoke();
                 return;
             }
             _showing = true;
-            _interstitialLoaded = false;
             _roundsSinceInterstitial = 0;
             _hasShownInterstitial = true;
             _lastInterstitialLevel = levelId;
             _lastInterstitialTime = Time.realtimeSinceStartupAsDouble;
             _pendingInterstitial = onClosed;
             AudioListener.pause = true;
-            Advertisement.Show(_interstitialId, this);
+            _interstitial.ShowAd();
 #else
             onClosed?.Invoke();
 #endif
         }
 
 #if SUITMERGE_UNITY_ADS && (UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR)
-        private void LoadAll()
+        // ---------- Khởi tạo ----------
+
+        private void OnInitSuccess(LevelPlayConfiguration configuration)
         {
-            LoadUnit(_rewardedId);
-            if (!SaveData.NoAds) LoadUnit(_interstitialId);
+            _initialized = true;
+            Debug.Log(Tag + "LevelPlay khởi tạo xong — đang nạp sẵn QC.");
+            if (_config.testMode) LevelPlay.ValidateIntegration();
+            CreateAds();
+            LoadRewarded();
+            if (!SaveData.NoAds) LoadInterstitial();
         }
 
-        private void LoadUnit(string adUnitId)
+        private void OnInitFailed(LevelPlayInitError error)
         {
-            if (string.IsNullOrEmpty(adUnitId) || !Advertisement.isInitialized) return;
-            Advertisement.Load(adUnitId, this);
+            _initStarted = false;
+            Debug.LogWarning($"{Tag}Khởi tạo LevelPlay thất bại: {error}");
         }
 
-        private IEnumerator RetryLoad(string adUnitId)
+        private void CreateAds()
+        {
+            string rewardedId = _config.ActiveRewardedId();
+            if (!string.IsNullOrEmpty(rewardedId) && _rewarded == null)
+            {
+                _rewarded = new LevelPlayRewardedAd(rewardedId);
+                _rewarded.OnAdLoaded += OnRewardedLoaded;
+                _rewarded.OnAdLoadFailed += OnRewardedLoadFailed;
+                _rewarded.OnAdDisplayed += OnAdDisplayed;
+                _rewarded.OnAdDisplayFailed += OnRewardedDisplayFailed;
+                _rewarded.OnAdRewarded += OnRewardedEarned;
+                _rewarded.OnAdClosed += OnRewardedClosed;
+            }
+            else if (string.IsNullOrEmpty(rewardedId))
+                Debug.LogWarning(Tag + "Thiếu Ad Unit ID QC thưởng trong monetization_config.");
+
+            string interstitialId = _config.ActiveInterstitialId();
+            if (!string.IsNullOrEmpty(interstitialId) && _interstitial == null)
+            {
+                _interstitial = new LevelPlayInterstitialAd(interstitialId);
+                _interstitial.OnAdLoaded += OnInterstitialLoaded;
+                _interstitial.OnAdLoadFailed += OnInterstitialLoadFailed;
+                _interstitial.OnAdDisplayed += OnAdDisplayed;
+                _interstitial.OnAdDisplayFailed += OnInterstitialDisplayFailed;
+                _interstitial.OnAdClosed += OnInterstitialClosed;
+            }
+            else if (string.IsNullOrEmpty(interstitialId))
+                Debug.LogWarning(Tag + "Thiếu Ad Unit ID QC xen kẽ trong monetization_config.");
+        }
+
+        // ---------- Nạp ----------
+
+        private void LoadRewarded()
+        {
+            if (!_initialized || _rewarded == null || _rewardedLoading || _rewarded.IsAdReady()) return;
+            _rewardedLoading = true;
+            _rewarded.LoadAd();
+        }
+
+        private void LoadInterstitial()
+        {
+            if (!_initialized || _interstitial == null || _interstitialLoading || _interstitial.IsAdReady()) return;
+            _interstitialLoading = true;
+            _interstitial.LoadAd();
+        }
+
+        private IEnumerator RetryLoad(bool rewarded)
         {
             yield return new WaitForSecondsRealtime(RetryLoadDelay);
-            LoadUnit(adUnitId);
+            if (rewarded) LoadRewarded();
+            else if (!SaveData.NoAds) LoadInterstitial();
         }
 
-        public void OnInitializationComplete()
+        private void OnRewardedLoaded(LevelPlayAdInfo info)
         {
-            Debug.Log("[Suit Merge · Ads] Unity Ads khởi tạo xong — đang nạp sẵn QC.");
-            LoadAll();
+            _rewardedLoading = false;
+            Debug.Log($"{Tag}Đã nạp sẵn QC thưởng ({info?.AdNetwork})");
         }
 
-        public void OnInitializationFailed(UnityAdsInitializationError error, string message)
+        private void OnRewardedLoadFailed(LevelPlayAdError error)
         {
-            Debug.LogWarning($"[Suit Merge · Ads] Khởi tạo Unity Ads thất bại: {error} — {message}");
+            _rewardedLoading = false;
+            Debug.LogWarning($"{Tag}Nạp QC thưởng thất bại: {error}");
+            if (isActiveAndEnabled) StartCoroutine(RetryLoad(true));
         }
 
-        public void OnUnityAdsAdLoaded(string adUnitId)
+        private void OnInterstitialLoaded(LevelPlayAdInfo info)
         {
-            if (adUnitId == _rewardedId) _rewardedLoaded = true;
-            else if (adUnitId == _interstitialId) _interstitialLoaded = true;
-            Debug.Log($"[Suit Merge · Ads] Đã nạp sẵn: {adUnitId}");
+            _interstitialLoading = false;
+            Debug.Log($"{Tag}Đã nạp sẵn QC xen kẽ ({info?.AdNetwork})");
         }
 
-        public void OnUnityAdsFailedToLoad(string adUnitId, UnityAdsLoadError error, string message)
+        private void OnInterstitialLoadFailed(LevelPlayAdError error)
         {
-            if (adUnitId == _rewardedId) _rewardedLoaded = false;
-            else if (adUnitId == _interstitialId) _interstitialLoaded = false;
-            Debug.LogWarning($"[Suit Merge · Ads] Nạp thất bại {adUnitId}: {error} — {message}");
-            if (isActiveAndEnabled) StartCoroutine(RetryLoad(adUnitId));
+            _interstitialLoading = false;
+            Debug.LogWarning($"{Tag}Nạp QC xen kẽ thất bại: {error}");
+            if (isActiveAndEnabled) StartCoroutine(RetryLoad(false));
         }
 
-        public void OnUnityAdsShowStart(string adUnitId) => Debug.Log($"[Suit Merge · Ads] Bắt đầu chiếu: {adUnitId}");
-        public void OnUnityAdsShowClick(string adUnitId) { }
+        // ---------- Chiếu ----------
 
-        public void OnUnityAdsShowComplete(string adUnitId, UnityAdsShowCompletionState showCompletionState)
+        private void OnAdDisplayed(LevelPlayAdInfo info) => Debug.Log($"{Tag}Bắt đầu chiếu: {info?.AdFormat} ({info?.AdNetwork})");
+
+        private void OnRewardedEarned(LevelPlayAdInfo info, LevelPlayReward reward)
+        {
+            _rewardEarned = true;
+            Debug.Log(Tag + "Người chơi đã xem xong QC thưởng.");
+            // Android đôi khi báo thưởng sau khi đóng QC → nếu đã đóng thì trả kết quả ngay.
+            if (_rewardedClosed) FinishRewarded();
+        }
+
+        private void OnRewardedClosed(LevelPlayAdInfo info)
+        {
+            AudioListener.pause = false;
+            _rewardedClosed = true;
+            Debug.Log($"{Tag}Đóng QC thưởng (đã nhận thưởng: {_rewardEarned})");
+            if (_rewardEarned || !isActiveAndEnabled) FinishRewarded();
+            else StartCoroutine(FinishRewardedAfterGrace());
+        }
+
+        private IEnumerator FinishRewardedAfterGrace()
+        {
+            yield return new WaitForSecondsRealtime(RewardGraceAfterClose);
+            FinishRewarded();
+        }
+
+        private void FinishRewarded()
+        {
+            if (_pendingRewarded == null && !_showing) return;
+            bool completed = _rewardEarned;
+            _showing = false;
+            // Q12-A: vừa xem xong QC thưởng → miễn QC xen kẽ thêm 60 giây
+            if (completed) _lastRewardedTime = Time.realtimeSinceStartupAsDouble;
+            Action<bool> cb = _pendingRewarded;
+            _pendingRewarded = null;
+            LoadRewarded();
+            cb?.Invoke(completed);
+        }
+
+        private void OnRewardedDisplayFailed(LevelPlayAdInfo info, LevelPlayAdError error)
         {
             AudioListener.pause = false;
             _showing = false;
-            bool completed = showCompletionState == UnityAdsShowCompletionState.COMPLETED;
-            Debug.Log($"[Suit Merge · Ads] Đóng QC {adUnitId} ({showCompletionState})");
-            LoadUnit(adUnitId);
-
-            if (adUnitId == _rewardedId)
-            {
-                // Q12-A: vừa xem xong QC thưởng → miễn QC xen kẽ thêm 60 giây
-                if (completed) _lastRewardedTime = Time.realtimeSinceStartupAsDouble;
-                Action<bool> cb = _pendingRewarded;
-                _pendingRewarded = null;
-                cb?.Invoke(completed);
-            }
-            else if (adUnitId == _interstitialId)
-            {
-                AnalyticsService.LogInterstitialAd(_lastInterstitialLevel);
-                Action cb = _pendingInterstitial;
-                _pendingInterstitial = null;
-                cb?.Invoke();
-            }
+            Debug.LogWarning($"{Tag}Chiếu QC thưởng lỗi: {error}");
+            Action<bool> cb = _pendingRewarded;
+            _pendingRewarded = null;
+            LoadRewarded();
+            cb?.Invoke(false);
         }
 
-        public void OnUnityAdsShowFailure(string adUnitId, UnityAdsShowError error, string message)
+        private void OnInterstitialClosed(LevelPlayAdInfo info)
         {
             AudioListener.pause = false;
             _showing = false;
-            Debug.LogWarning($"[Suit Merge · Ads] Chiếu QC lỗi {adUnitId}: {error} — {message}");
-            LoadUnit(adUnitId);
+            Debug.Log(Tag + "Đóng QC xen kẽ.");
+            AnalyticsService.LogInterstitialAd(_lastInterstitialLevel);
+            Action cb = _pendingInterstitial;
+            _pendingInterstitial = null;
+            if (!SaveData.NoAds) LoadInterstitial();
+            cb?.Invoke();
+        }
 
-            if (adUnitId == _rewardedId)
-            {
-                Action<bool> cb = _pendingRewarded;
-                _pendingRewarded = null;
-                cb?.Invoke(false);
-            }
-            else if (adUnitId == _interstitialId)
-            {
-                Action cb = _pendingInterstitial;
-                _pendingInterstitial = null;
-                cb?.Invoke();
-            }
+        private void OnInterstitialDisplayFailed(LevelPlayAdInfo info, LevelPlayAdError error)
+        {
+            AudioListener.pause = false;
+            _showing = false;
+            Debug.LogWarning($"{Tag}Chiếu QC xen kẽ lỗi: {error}");
+            Action cb = _pendingInterstitial;
+            _pendingInterstitial = null;
+            if (!SaveData.NoAds) LoadInterstitial();
+            cb?.Invoke();
+        }
+
+        private void OnDestroy()
+        {
+            LevelPlay.OnInitSuccess -= OnInitSuccess;
+            LevelPlay.OnInitFailed -= OnInitFailed;
+            _rewarded?.DestroyAd();
+            _interstitial?.DestroyAd();
         }
 #endif
     }

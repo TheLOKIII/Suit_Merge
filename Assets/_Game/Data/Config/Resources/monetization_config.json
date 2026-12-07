@@ -1,9 +1,9 @@
 {
-  "androidGameId": "5000000",
-  "iosGameId": "5000001",
+  "androidAppKey": "YOUR_LEVELPLAY_ANDROID_APP_KEY",
+  "iosAppKey": "YOUR_LEVELPLAY_IOS_APP_KEY",
   "testMode": true,
-  "rewardedAndroid": "Rewarded_Android",
-  "interstitialAndroid": "Interstitial_Android",
-  "rewardedIos": "Rewarded_iOS",
-  "interstitialIos": "Interstitial_iOS"
+  "rewardedAndroid": "YOUR_REWARDED_AD_UNIT_ID",
+  "interstitialAndroid": "YOUR_INTERSTITIAL_AD_UNIT_ID",
+  "rewardedIos": "YOUR_REWARDED_AD_UNIT_ID",
+  "interstitialIos": "YOUR_INTERSTITIAL_AD_UNIT_ID"
 }

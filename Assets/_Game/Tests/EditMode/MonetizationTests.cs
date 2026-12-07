@@ -73,24 +73,29 @@ namespace SuitMerge.Tests
         public void Packages_Asmdef_LinkXml_AndGitignore_ConfiguredForUnityAdsAndIap()
         {
             string manifest = File.ReadAllText(Root + "Packages/manifest.json");
-            StringAssert.Contains("\"com.unity.ads\":", manifest);
+            StringAssert.Contains("\"com.unity.services.levelplay\":", manifest);
+            StringAssert.DoesNotContain("\"com.unity.ads\":", manifest, "08/12: gỡ Advertisement Legacy — Unity Ads chỉ còn đấu giá qua LevelPlay");
             StringAssert.Contains("\"com.unity.purchasing\":", manifest);
 
             string asmdef = File.ReadAllText(Root + "Assets/_Game/Scripts/App/SuitMerge.App.asmdef");
             StringAssert.Contains("SUITMERGE_UNITY_ADS", asmdef);
             StringAssert.Contains("SUITMERGE_UNITY_IAP", asmdef);
-            StringAssert.Contains("UnityEngine.Advertisements", asmdef);
+            StringAssert.Contains("Unity.LevelPlay", asmdef);
+            StringAssert.Contains("com.unity.services.levelplay", asmdef);
+            StringAssert.DoesNotContain("UnityEngine.Advertisements", asmdef);
             StringAssert.Contains("Unity.Purchasing", asmdef);
 
             string link = File.ReadAllText(Root + "Assets/link.xml");
-            StringAssert.Contains("UnityEngine.Advertisements", link);
+            StringAssert.Contains("Unity.LevelPlay", link);
             StringAssert.Contains("Unity.Purchasing", link);
 
             string gitignore = File.ReadAllText(Root + ".gitignore");
             StringAssert.Contains("monetization_config.local.json", gitignore);
             StringAssert.Contains("google-services.json", gitignore);
 
-            Assert.IsTrue(File.Exists(Root + "Assets/_Game/Data/Config/Resources/monetization_config.json"));
+            string sample = File.ReadAllText(Root + "Assets/_Game/Data/Config/Resources/monetization_config.json");
+            foreach (string s in new[] { "androidAppKey", "rewardedAndroid", "interstitialAndroid", "YOUR_" })
+                StringAssert.Contains(s, sample, "File mẫu (đẩy GitHub) chỉ chứa giá trị giả");
             string strings = File.ReadAllText(Root + "Assets/_Game/Data/Localization/Resources/strings.json");
             StringAssert.Contains("ad.unavailable_title", strings);
             StringAssert.Contains("ad.unavailable_body", strings);
@@ -100,8 +105,9 @@ namespace SuitMerge.Tests
         public void AppServices_WiredToUnityAds_UnityIap_ShopAndRevive()
         {
             string adSrc = File.ReadAllText(Root + "Assets/_Game/Scripts/App/AdService.cs");
-            foreach (string s in new[] { "IUnityAdsInitializationListener", "IUnityAdsLoadListener", "IUnityAdsShowListener", "SaveData.NoAds", "AudioListener.pause" })
+            foreach (string s in new[] { "LevelPlay.Init", "OnInitSuccess", "LevelPlayRewardedAd", "LevelPlayInterstitialAd", "OnAdRewarded", "IsAdReady", "SaveData.NoAds", "AudioListener.pause" })
                 StringAssert.Contains(s, adSrc);
+            StringAssert.DoesNotContain("UnityEngine.Advertisements", adSrc);
 
             string storeSrc = File.ReadAllText(Root + "Assets/_Game/Scripts/App/StoreService.cs");
             foreach (string s in new[] { "UnityIAPServices.StoreController()", "FetchProducts", "PurchaseProduct", "ConfirmPurchase", "RestoreTransactions", "OnPurchasePending", "OnPurchaseFailed", "IapProductCatalog.AllProducts()", "ProductType.NonConsumable", "ProductType.Consumable" })

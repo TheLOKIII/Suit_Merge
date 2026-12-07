@@ -5,7 +5,7 @@
         "SuitMerge.Core",
         "SuitMerge.View",
         "UnityEngine.UI",
-        "UnityEngine.Advertisements",
+        "Unity.LevelPlay",
         "Unity.Purchasing",
         "Unity.Purchasing.Stores"
     ],
@@ -18,8 +18,8 @@
     "defineConstraints": [],
     "versionDefines": [
         {
-            "name": "com.unity.ads",
-            "expression": "4.0.0",
+            "name": "com.unity.services.levelplay",
+            "expression": "9.0.0",
             "define": "SUITMERGE_UNITY_ADS"
         },
         {

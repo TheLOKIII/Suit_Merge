@@ -4,20 +4,24 @@ using UnityEngine;
 namespace SuitMerge.App
 {
     /// <summary>
-    /// Đợt A (06/12, Q6-A): cấu hình Unity Ads đọc từ Resources.
-    /// Ưu tiên file local <c>monetization_config.local.json</c> (nằm trong .gitignore, giữ Game ID thật trên máy bạn);
-    /// không có thì dùng file mẫu <c>monetization_config.json</c> (testMode = true, an toàn cho repo công khai).
+    /// Đợt A (06/12, Q6-A): cấu hình quảng cáo đọc từ Resources.
+    /// Ưu tiên file local <c>monetization_config.local.json</c> (nằm trong .gitignore, giữ mã thật trên máy bạn);
+    /// không có thì dùng file mẫu <c>monetization_config.json</c> (giá trị giả, an toàn cho repo công khai).
+    /// 08/12: chuyển sang Unity LevelPlay — Unity Ads chỉ còn nhận đấu giá (bidding) từ 31/01/2026.
+    /// <c>androidAppKey</c> / <c>iosAppKey</c> = App Key của LevelPlay; <c>rewarded*</c> / <c>interstitial*</c> = Ad Unit ID của LevelPlay.
+    /// Game ID / Placement ID của Unity Ads giờ chỉ khai trên trang LevelPlay (Setup › Instances), game không cần nữa.
     /// </summary>
     [Serializable]
     public sealed class MonetizationConfig
     {
-        public string androidGameId = "5000000";
-        public string iosGameId = "5000001";
+        public string androidAppKey = "";
+        public string iosAppKey = "";
+        /// <summary>true = gọi kiểm tra tích hợp LevelPlay và ghi log chi tiết (chế độ thử). QC thử bật / tắt trên trang LevelPlay / Unity (Test devices).</summary>
         public bool testMode = true;
-        public string rewardedAndroid = "Rewarded_Android";
-        public string interstitialAndroid = "Interstitial_Android";
-        public string rewardedIos = "Rewarded_iOS";
-        public string interstitialIos = "Interstitial_iOS";
+        public string rewardedAndroid = "";
+        public string interstitialAndroid = "";
+        public string rewardedIos = "";
+        public string interstitialIos = "";
 
         public static MonetizationConfig Load()
         {
@@ -29,12 +33,12 @@ namespace SuitMerge.App
             return cfg;
         }
 
-        public string ActiveGameId()
+        public string ActiveAppKey()
         {
 #if UNITY_IOS
-            return iosGameId;
+            return iosAppKey;
 #else
-            return androidGameId;
+            return androidAppKey;
 #endif
         }
 
@@ -56,11 +60,11 @@ namespace SuitMerge.App
 #endif
         }
 
-        /// <summary>True nếu vẫn đang dùng mã Game ID mẫu ("5000000" / "5000001") chứ chưa điền Game ID thật của dự án.</summary>
-        public bool IsPlaceholderGameId()
+        /// <summary>True nếu chưa điền App Key thật (trống hoặc vẫn là chữ mẫu trong file <c>monetization_config.json</c>).</summary>
+        public bool IsPlaceholderAppKey()
         {
-            string id = ActiveGameId();
-            return string.IsNullOrWhiteSpace(id) || id == "5000000" || id == "5000001";
+            string key = ActiveAppKey();
+            return string.IsNullOrWhiteSpace(key) || key.StartsWith("YOUR_", StringComparison.Ordinal);
         }
     }
 }
