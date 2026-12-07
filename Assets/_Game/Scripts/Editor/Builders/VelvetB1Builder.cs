@@ -32,7 +32,7 @@ namespace SuitMerge.EditorTools
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
         private const string Img = "Assets/_Game/Art/Images/";
-        private const string VData = "Assets/_Game/Art/Data/Velvet/";
+        private const string VData = "Assets/_Game/Data/Themes/Velvet/";
         private const string PrefabDir = "Assets/_Game/Prefabs/Velvet";
         private const string CellPrefabPath = PrefabDir + "/Cell_Velvet.prefab";
         private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
@@ -197,7 +197,7 @@ namespace SuitMerge.EditorTools
         private static void SwapThemes(CardTheme cards, UiTheme ui)
         {
             var map = new Dictionary<Object, Object>();
-            var oldCards = AssetDatabase.LoadAssetAtPath<CardTheme>("Assets/_Game/Data/Theme/CardTheme.asset");
+            var oldCards = AssetDatabase.LoadAssetAtPath<CardTheme>("Assets/_Game/Data/Themes/CardTheme.asset");
             if (oldCards != null) map[oldCards] = cards;
 
             int n = 0;

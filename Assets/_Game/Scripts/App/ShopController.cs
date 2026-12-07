@@ -77,6 +77,7 @@ namespace SuitMerge.App
             page.ThemeUseClicked += ThemeService.Equip;
             SaveData.Changed += OnSaveChanged;
             Loc.Changed += OnLanguage;
+            StoreService.StoreReady += OnStoreReady;
         }
 
         private void OnDisable()
@@ -98,6 +99,7 @@ namespace SuitMerge.App
             page.ThemeUseClicked -= ThemeService.Equip;
             SaveData.Changed -= OnSaveChanged;
             Loc.Changed -= OnLanguage;
+            StoreService.StoreReady -= OnStoreReady;
             _busy = false;
         }
 
@@ -170,9 +172,12 @@ namespace SuitMerge.App
 
         private void OnLanguage() => Refresh(false);
 
+        private void OnStoreReady() => Refresh(false);
+
         private void Refresh(bool animate)
         {
             page.SetCoins(SaveData.Coins, animate);
+            page.SetPrices(StoreService.GetLocalizedPrice);
             page.SetNoAdsOwned(SaveData.NoAds);
             page.SetBoostersUnlocked(t => ShopRules.IsBoosterUnlocked(t, _currentLevel));
             List<string> owned = SaveData.OwnedThemes;

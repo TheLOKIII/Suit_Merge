@@ -16,10 +16,10 @@ namespace SuitMerge.EditorTools
     public static class VelvetAudioBuilder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string AudioRoot = "Assets/_Game/Art/Audio";
+        private const string AudioRoot = "Assets/_Game/Audio";
         private const string Title = "Âm thanh v2";
         /// <summary>Bảng âm mặc định của game (bộ v2 Velvet).</summary>
-        internal const string AudioThemePath = "Assets/_Game/Art/Data/Velvet/Audio.asset";
+        internal const string AudioThemePath = "Assets/_Game/Data/Themes/Velvet/Audio.asset";
 
         [MenuItem("Suit Merge/Âm thanh/Gắn âm thanh v2 (scene Game)", priority = 40)]
         public static void Apply()
@@ -106,7 +106,7 @@ namespace SuitMerge.EditorTools
         {
             foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
             {
-                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/Art/Data/" + theme + "/Audio.asset");
+                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/Data/Themes/" + theme + "/Audio.asset");
                 if (table == null) continue;
                 int set = 0;
                 foreach (SfxId id in Enum.GetValues(typeof(SfxId)))
@@ -132,7 +132,7 @@ namespace SuitMerge.EditorTools
         {
             foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
             {
-                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/Art/Data/" + theme + "/Audio.asset");
+                var table = AssetDatabase.LoadAssetAtPath<SfxTheme>("Assets/_Game/Data/Themes/" + theme + "/Audio.asset");
                 if (table == null) continue;
                 int sounds = 0, files = 0;
                 foreach (SfxId id in Enum.GetValues(typeof(SfxId)))

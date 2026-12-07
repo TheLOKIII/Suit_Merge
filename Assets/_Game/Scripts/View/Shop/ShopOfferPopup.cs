@@ -76,9 +76,12 @@ namespace SuitMerge.View.Shop
             {
                 bool hasOld = product.FullPriceVnd > product.PriceVnd;
                 oldPriceText.gameObject.SetActive(hasOld);
-                oldPriceText.text = hasOld ? "<s>" + Vnd(product.FullPriceVnd) + "</s>" : "";
+                oldPriceText.text = hasOld ? "<s>" + ShopPriceFormat.Format(product.FullPriceVnd, Loc.IsEnglish) + "</s>" : "";
             }
-            priceText.text = !string.IsNullOrEmpty(localizedPrice) ? localizedPrice : Vnd(product.PriceVnd);
+            priceText.text = ShopPriceFormat.ResolvePrice(product.PriceVnd, Loc.IsEnglish, localizedPrice);
+            Transform signTf = buyButton != null ? buyButton.transform.Find("Ký hiệu ₫") : null;
+            if (signTf != null && signTf.TryGetComponent(out TextMeshProUGUI sign))
+                sign.text = ShopPriceFormat.CurrencySymbol(Loc.IsEnglish, localizedPrice);
             Open();
         }
 

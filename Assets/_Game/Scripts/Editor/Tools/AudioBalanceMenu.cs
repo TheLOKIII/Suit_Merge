@@ -35,7 +35,7 @@ namespace SuitMerge.EditorTools
             Debug.Log("[Âm thanh] Đã đặt lại độ lợi từng âm về 0 dB (3 theme).");
         }
 
-        private static SfxTheme Load(string t) => AssetDatabase.LoadAssetAtPath<SfxTheme>($"Assets/_Game/Art/Data/{t}/Audio.asset");
+        private static SfxTheme Load(string t) => AssetDatabase.LoadAssetAtPath<SfxTheme>($"Assets/_Game/Data/Themes/{t}/Audio.asset");
 
         /// <summary>Đo + điền bảng độ lợi cho 3 theme. Trả về false nếu có lỗi (đã log).</summary>
         public static bool Balance(bool showDialog)

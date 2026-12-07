@@ -31,7 +31,7 @@ namespace SuitMerge.EditorTools
     public static class VelvetD4Builder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string UiThemePath = "Assets/_Game/Art/Data/Velvet/UI.asset";
+        private const string UiThemePath = "Assets/_Game/Data/Themes/Velvet/UI.asset";
         private const string OverlayName = "Chọn mục tiêu booster";
         private const string JokerIcon = "Velvet/Booster/BoosterIcon_Joker";
 

@@ -21,7 +21,7 @@ namespace SuitMerge.EditorTools
     {
         private const string Menu = "Suit Merge/Build/Tối ưu/";
         public const string AtlasDir = "Assets/_Game/Art/Atlas/";
-        private const string AudioDir = "Assets/_Game/Art/Audio";
+        private const string AudioDir = "Assets/_Game/Audio";
         public const float SfxQuality = 0.5f;
 
         [MenuItem(Menu + "Chạy cả 3 (T1 nén ảnh, T3 atlas, T5 âm thanh)", priority = 40)]

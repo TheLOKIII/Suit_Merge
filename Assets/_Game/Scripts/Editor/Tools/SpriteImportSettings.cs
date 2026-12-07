@@ -4,14 +4,14 @@ using UnityEngine;
 namespace SuitMerge.EditorTools
 {
     /// <summary>
-    /// Ảnh mới thêm vào Assets/_Game/Images/ tự được cài chuẩn sprite UI:
+    /// Ảnh mới thêm vào Assets/_Game/Art/Effects/ tự được cài chuẩn sprite UI:
     /// Sprite (Single), Full Rect, không mipmap, Bilinear, Clamp, nén chất lượng cao.
     /// Pixels Per Unit = 200 vì ảnh xuất @2x → "Set Native Size" trên Image cho đúng kích thước Figma.
     /// Chỉ áp dụng LẦN ĐẦU nhập ảnh — chỉnh tay trong Inspector sau đó sẽ được giữ nguyên.
     /// </summary>
     public class SpriteImportSettings : AssetPostprocessor
     {
-        private const string ImagesFolder = "Assets/_Game/Images/";
+        private const string ImagesFolder = "Assets/_Game/Art/Effects/";
         private const float PixelsPerUnitAt2x = 200f;
 
         private void OnPreprocessTexture()

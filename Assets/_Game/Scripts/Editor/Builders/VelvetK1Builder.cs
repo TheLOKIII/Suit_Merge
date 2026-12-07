@@ -33,7 +33,7 @@ namespace SuitMerge.EditorTools
         private const string LoadingPath = ScenesDir + "Loading.unity";
         private const string HomePath = ScenesDir + "Home.unity";
         private const string LevelsDir = "Assets/_Game/Data/Levels";
-        private const string UiThemePath = "Assets/_Game/Art/Data/Velvet/UI.asset";
+        private const string UiThemePath = "Assets/_Game/Data/Themes/Velvet/UI.asset";
 
         private static readonly Color CameraColor = new Color32(0x2A, 0x0E, 0x45, 0xFF);
         private static readonly Color ShadowPurple = new Color32(0x3B, 0x0F, 0x5C, 0xE6);

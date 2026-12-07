@@ -68,7 +68,7 @@ namespace SuitMerge.Tests
             StringAssert.Contains("VelvetPopupKit.OutlineMat(\"Next Label\", NextLabelEdge, 0.2f, NextLabelEdge)", b1);
             foreach (string theme in new[] { "velvet", "ink", "neon" })
                 StringAssert.Contains("nextLabelColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}",
-                    Src("Art/Data/Resources/Skins/" + theme + ".asset"), theme);
+                    Src("Data/Themes/Resources/Skins/" + theme + ".asset"), theme);
             string k3b = Src("Scripts/Editor/Builders/VelvetK3bBuilder.cs");
             Assert.AreEqual(3, Regex.Matches(Regex.Match(k3b, "NextLabel = \\{[^}]*\\}").Value, "0xFF, 0xF4, 0xD6").Count, "Dựng lại tất cả giữ chữ kem");
         }

@@ -36,7 +36,7 @@ namespace SuitMerge.EditorTools
     {
         private const string HomePath = "Assets/_Game/Scenes/Home.unity";
         private const string GamePath = "Assets/_Game/Scenes/Game.unity";
-        private const string DataDir = "Assets/_Game/Art/Data/";
+        private const string DataDir = "Assets/_Game/Data/Themes/";
         private const string RegistryDir = DataDir + "Resources";
         private const string SkinDir = RegistryDir + "/Skins";
 
@@ -224,7 +224,7 @@ namespace SuitMerge.EditorTools
                 EditorUtility.SetDirty(skin);
                 skins[t] = skin;
             }
-            _log.AppendLine("  + 3 GameSkin (Art/Data/Resources/Skins/<id>.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
+            _log.AppendLine("  + 3 GameSkin (Data/Themes/Resources/Skins/<id>.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
 
             if (!AssetDatabase.IsValidFolder(RegistryDir)) AssetDatabase.CreateFolder(DataDir.TrimEnd('/'), "Resources");
             string regPath = RegistryDir + "/" + ThemeRegistry.ResourceName + ".asset";
@@ -242,7 +242,7 @@ namespace SuitMerge.EditorTools
 
         // ------------------------------------------------------------------ Bước G (02/12): icon + hiệu ứng theo theme
 
-        private const string CommonFxPath = "Assets/_Game/Data/Theme/FxTheme.asset";
+        private const string CommonFxPath = "Assets/_Game/Data/Themes/FxTheme.asset";
         private static readonly string[] BoosterNames = { "Undo", "Swap", "Hammer", "Joker" }; // thứ tự BoosterType
 
         /// <summary>Icon 4 booster: Velvet từ Velvet/Booster; Thủy Mặc / Neon từ Theme.asset boosters (Undo, Swap, Hammer, Joker).</summary>

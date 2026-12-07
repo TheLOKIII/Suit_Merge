@@ -124,7 +124,7 @@ namespace SuitMerge.Tests
             Assert.IsTrue(File.Exists(png), file);
             string meta = File.ReadAllText(png + ".meta");
             string guid = Regex.Match(meta, "^guid: ([0-9a-f]{32})", RegexOptions.Multiline).Groups[1].Value;
-            string ui = Src("Art/Data/" + theme + "/UI.asset");
+            string ui = Src("Data/Themes/" + theme + "/UI.asset");
             StringAssert.Contains("goalSigilAny: {fileID: 21300000, guid: " + guid, ui, theme + " gán icon ô ấn chung");
 
             IceGoalArtTests.Png p = IceGoalArtTests.Png.Load(png);

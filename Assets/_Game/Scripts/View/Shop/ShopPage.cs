@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using SuitMerge.Core.Level;
+using SuitMerge.Core.Shop;
 using SuitMerge.View.Animation;
+using SuitMerge.View.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -73,13 +75,15 @@ namespace SuitMerge.View.Shop
         public enum Section { Top, Combo, Coins, Theme }
 
         private bool _ready;
+        private ShopProductHook[] _productHooks = Array.Empty<ShopProductHook>();
         private Coroutine _scrollRun;
 
         private void Init()
         {
             if (_ready) return;
             _ready = true;
-            foreach (ShopProductHook hook in GetComponentsInChildren<ShopProductHook>(true))
+            _productHooks = GetComponentsInChildren<ShopProductHook>(true);
+            foreach (ShopProductHook hook in _productHooks)
             {
                 ShopProductHook h = hook;
                 h.Button.onClick.AddListener(() =>
@@ -113,6 +117,52 @@ namespace SuitMerge.View.Shop
         {
             Init();
             if (coinCounter != null) coinCounter.Set(coins, animate);
+        }
+
+        /// <summary>
+        /// Q24-A / Q25-A: cập nhật giá tiền (VNĐ ↔ USD hoặc giá thực từ Store), giá gốc bị gạch và dấu phân cách
+        /// số coin trên tất cả 15 thẻ gói trong Cửa hàng mà không cần dựng lại scene.
+        /// </summary>
+        public void SetPrices(Func<string, string> storeLocalizedPrice)
+        {
+            Init();
+            bool english = Loc.IsEnglish;
+            foreach (ShopProductHook hook in _productHooks)
+            {
+                if (hook == null || hook.Details) continue;
+                ShopProduct p = ShopCatalog.ById(hook.ProductId) ?? ThemeCatalog.ProductById(hook.ProductId);
+                if (p == null) continue;
+
+                string storePrice = storeLocalizedPrice?.Invoke(p.Id);
+                string displayPrice = ShopPriceFormat.ResolvePrice(p.PriceVnd, english, storePrice);
+
+                Transform priceTf = hook.transform.Find("Chữ") ?? hook.transform.Find("Giá");
+                if (priceTf != null && priceTf.TryGetComponent(out TextMeshProUGUI priceLabel))
+                    priceLabel.text = displayPrice;
+
+                if (p.FullPriceVnd > p.PriceVnd)
+                {
+                    Transform oldTf = hook.transform.Find("Giá cũ") ?? hook.transform.Find("Giá lẻ (giữ số, không dịch)");
+                    if (oldTf != null && oldTf.TryGetComponent(out TextMeshProUGUI oldLabel))
+                        oldLabel.text = "<s>" + ShopPriceFormat.Format(p.FullPriceVnd, english) + "</s>";
+                }
+
+                if (p.Reward.Coins > 0 && hook.transform.parent != null)
+                {
+                    Transform coinTf = hook.transform.parent.Find("Số coin");
+                    if (coinTf != null)
+                    {
+                        if (coinTf.TryGetComponent(out TextMeshProUGUI directCoin))
+                            directCoin.text = Loc.Number(p.Reward.Coins);
+                        else
+                        {
+                            Transform numTf = coinTf.Find("Số");
+                            if (numTf != null && numTf.TryGetComponent(out TextMeshProUGUI rowCoin))
+                                rowCoin.text = Loc.Number(p.Reward.Coins);
+                        }
+                    }
+                }
+            }
         }
 
         /// <summary>Thẻ Gói khởi đầu: ẩn cả mục khi chưa / hết bán.</summary>

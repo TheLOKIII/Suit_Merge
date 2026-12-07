@@ -28,8 +28,8 @@ namespace SuitMerge.Tests
                 var roots = new List<string> { Directory.GetCurrentDirectory() };
                 string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
                 if (!string.IsNullOrEmpty(env)) roots.Add(env);
-                _root = roots.FirstOrDefault(r => Directory.Exists(Path.Combine(r, "Assets/_Game/Art/Data")));
-                if (_root == null) Assert.Inconclusive("Không thấy Assets/_Game/Art/Data.");
+                _root = roots.FirstOrDefault(r => Directory.Exists(Path.Combine(r, "Assets/_Game/Data/Themes")));
+                if (_root == null) Assert.Inconclusive("Không thấy Assets/_Game/Data/Themes.");
                 return _root;
             }
         }
@@ -50,7 +50,7 @@ namespace SuitMerge.Tests
             }
         }
 
-        private static string Asset(string rel) => File.ReadAllText(Path.Combine(Root, "Assets/_Game/Art/Data/" + rel));
+        private static string Asset(string rel) => File.ReadAllText(Path.Combine(Root, "Assets/_Game/Data/Themes/" + rel));
 
         /// <summary>File mà trường <paramref name="field"/> trỏ tới (null nếu trống / mất file).</summary>
         private static string Ref(string yaml, string field)
@@ -114,7 +114,7 @@ namespace SuitMerge.Tests
             }
             Assert.IsTrue(Png("Velvet/FX/FXRotateArc"), "Velvet: mũi tên xoay");
             // FxTheme chung giữ viền ô gợi ý cho cả 3 theme (bạn chốt 02/12)
-            string common = File.ReadAllText(Path.Combine(Root, "Assets/_Game/Data/Theme/FxTheme.asset"));
+            string common = File.ReadAllText(Path.Combine(Root, "Assets/_Game/Data/Themes/FxTheme.asset"));
             foreach (string f in new[] { "overlayValid", "overlayMerge", "overlayHint", "overlayInvalid" })
                 Assert.IsNotNull(Ref(common, f), "FxTheme chung: " + f);
         }

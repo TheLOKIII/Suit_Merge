@@ -23,7 +23,7 @@ namespace SuitMerge.EditorTools
     public static class VelvetB3Builder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string UiThemePath = "Assets/_Game/Art/Data/Velvet/UI.asset";
+        private const string UiThemePath = "Assets/_Game/Data/Themes/Velvet/UI.asset";
         private const string CompleteName = "LevelCompletePopup (Velvet)";
         private const string FailName = "LevelFailPopup (Velvet)";
         private const string NoSpaceName = "LevelNoSpacePopup (Velvet)";

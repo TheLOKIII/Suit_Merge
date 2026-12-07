@@ -43,7 +43,7 @@ namespace SuitMerge.Tests
         public void InScope_OnlyArtV4Png()
         {
             Assert.IsTrue(TextureBudget.InScope(R + "Velvet/FX/VelvetDebrisIce1.png"));
-            Assert.IsFalse(TextureBudget.InScope("Assets/_Game/Images/Old.png"));
+            Assert.IsFalse(TextureBudget.InScope("Assets/_Game/Art/Effects/Old.png"));
             Assert.IsFalse(TextureBudget.InScope(R + "Velvet/Data.asset"));
         }
 

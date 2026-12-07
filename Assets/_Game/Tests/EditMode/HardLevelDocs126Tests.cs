@@ -67,10 +67,10 @@ namespace SuitMerge.Tests
             StringAssert.Contains("\"hardLevel\",\"veryHardLevel\"", Src("Scripts/Editor/Builders/ArtV4AssetBuilder.cs"), "Dựng lại tất cả gán lại ô âm");
             foreach (string theme in Themes)
             {
-                string asset = Src("Art/Data/" + theme + "/Audio.asset");
+                string asset = Src("Data/Themes/" + theme + "/Audio.asset");
                 foreach (string clip in new[] { "HardLevel", "VeryHardLevel" })
                 {
-                    string ogg = Dir + "Art/Audio/" + theme + "/" + clip + ".ogg";
+                    string ogg = Dir + "Audio/" + theme + "/" + clip + ".ogg";
                     Assert.IsTrue(File.Exists(ogg), ogg);
                     Assert.Greater(new FileInfo(ogg).Length, 8000, ogg);
                     string guid = Regex.Match(File.ReadAllText(ogg + ".meta"), "guid: ([0-9a-f]{32})").Groups[1].Value;

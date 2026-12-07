@@ -17,6 +17,8 @@ namespace SuitMerge.EditorTools
     public static class ArtV4AssetBuilder
     {
         private const string Root="Assets/_Game/Art/";
+        private const string AudioDir="Assets/_Game/Audio/";
+        private const string ThemesDir="Assets/_Game/Data/Themes/";
         [Serializable] private class ImportSpec { public SpriteSpec[] sprites; }
         [Serializable] private class SpriteSpec { public string path; public float[] border; public int pixelsPerUnit; }
         // Đợt 23 (27/11): ảnh Velvet + Common đã xếp vào thư mục con theo nhóm component Figma.
@@ -27,11 +29,11 @@ namespace SuitMerge.EditorTools
         private static Sprite Sprite(string name)
         {
             var s=AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+name+".png"); if(s!=null)return s;
-            if(aliasMap==null){ aliasMap=new System.Collections.Generic.Dictionary<string,string>(); string ap=Root+"Data/sprite-aliases.json";
+            if(aliasMap==null){ aliasMap=new System.Collections.Generic.Dictionary<string,string>(); string ap=ThemesDir+"sprite-aliases.json";
                 if(File.Exists(ap)) foreach(var a in JsonUtility.FromJson<SpriteAliasList>(File.ReadAllText(ap)).aliases) aliasMap[a.from]=a.to; }
             return aliasMap.TryGetValue(name,out var to)?AssetDatabase.LoadAssetAtPath<Sprite>(Root+"Images/"+to+".png"):null;
         }
-        private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"Audio/"+theme+"/"+name+".ogg"); // bộ âm v2 (Tools/audio)
+        private static AudioClip Audio(string theme,string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(AudioDir+theme+"/"+name+".ogg"); // bộ âm v2 (Tools/audio)
         private static T Data<T>(string path,string source=null) where T:ScriptableObject
         {
             var a=AssetDatabase.LoadAssetAtPath<T>(path); if(a!=null)return a;
@@ -44,9 +46,9 @@ namespace SuitMerge.EditorTools
         public static void Build()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport); aliasMap=null;
-            var specs=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/import-specs.json"));
+            var specs=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(ThemesDir+"import-specs.json"));
             var borders=specs.sprites.ToDictionary(s=>s.path,s=>new Vector4(s.border[0],s.border[1],s.border[2],s.border[3]));
-            var native=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(Root+"Data/native-imports.json")).sprites.ToDictionary(s=>s.path,s=>s.pixelsPerUnit);
+            var native=JsonUtility.FromJson<ImportSpec>(File.ReadAllText(ThemesDir+"native-imports.json")).sprites.ToDictionary(s=>s.path,s=>s.pixelsPerUnit);
             int imported=0;
             foreach(string path in Directory.GetFiles(Root+"Images","*.png",SearchOption.AllDirectories))
             {
@@ -66,8 +68,8 @@ namespace SuitMerge.EditorTools
             var result=new ArtV4ThemeData[3]; string[] keys={"Velvet","Ink","Neon"};
             for(int i=0;i<3;i++)
             {
-                string key=keys[i],dir=Root+"Data/"+key;Directory.CreateDirectory(dir);AssetDatabase.Refresh();
-                var cards=Data<CardTheme>(dir+"/Cards.asset","Assets/_Game/Data/Theme/CardTheme.asset");
+                string key=keys[i],dir=ThemesDir+key;Directory.CreateDirectory(dir);AssetDatabase.Refresh();
+                var cards=Data<CardTheme>(dir+"/Cards.asset","Assets/_Game/Data/Themes/CardTheme.asset");
                 cards.cardFace=Sprite(key+"/CardFace");cards.cardShadow=Sprite(key+"/CardShadow");
                 cards.heart=Sprite(key+"/SuitH");cards.diamond=Sprite(key+"/SuitD");cards.club=Sprite(key+"/SuitC");cards.spade=Sprite(key+"/SuitS");
                 cards.faceT2=Sprite(key+"/CardFaceT2");cards.faceT3=Sprite(key+"/RoyalFace");cards.faceAce=Sprite(key+"/CardFaceAce");
@@ -90,7 +92,7 @@ namespace SuitMerge.EditorTools
                 // bước E7: âm vật cản — có file thì gán, chưa có thì để trống (game phát âm tạm)
                 foreach(var f in new[]{"cardFlip","iceCrack","iceBreak","bombTick","bombDefuse","bombExplode","sigilTrigger","hardLevel","veryHardLevel"}){
                     var clip=Audio(key,char.ToUpper(f[0])+f.Substring(1));if(clip!=null)typeof(SfxTheme).GetField(f).SetValue(audio,clip);}
-                var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Theme/FxTheme.asset");
+                var fx=Data<FxTheme>(dir+"/FX.asset","Assets/_Game/Data/Themes/FxTheme.asset");
                 fx.ring=Sprite(key+"/Ring");fx.glow=Sprite(key+"/Glow");fx.spark=Sprite(key+"/Spark");fx.rays=Sprite(key+"/Rays");
                 fx.overlayValid=Sprite(key+"/OverlayValid");fx.overlayMerge=Sprite(key+"/OverlayMerge");fx.overlaySpade=Sprite(key+"/OverlaySpade");fx.overlayClub=Sprite(key+"/OverlayClub");fx.overlayHint=Sprite(key+"/OverlayHint");fx.overlayInvalid=Sprite(key+"/OverlayInvalid");
                 fx.handPairH=Sprite(key+"/HandPairH");fx.handPairV=Sprite(key+"/HandPairV");fx.rotateArrow=Sprite(key+"/FXRotateArc");

@@ -140,8 +140,14 @@ namespace SuitMerge.View.Tutorial
                 if (bubbleText != null)
                 {
                     bubbleText.text = text;
-                    // Figma: thân bong bóng cao 116; đuôi 24 ở dưới (chỉ xuống) / ở trên (chỉ lên) → chữ ở y 16 / 40
-                    bubbleText.rectTransform.anchoredPosition = new Vector2(bubbleText.rectTransform.anchoredPosition.x, pointUp ? -40f : -16f);
+                    // Thân bong bóng cao 116 (đuôi 24 ở dưới khi chỉ xuống, ở trên khi chỉ lên):
+                    // vùng chữ 320×88 (lề 14 px trên/dưới) + tự co cỡ 12–19 để câu dài không tràn viền.
+                    bubbleText.rectTransform.sizeDelta = new Vector2(320f, 88f);
+                    bubbleText.rectTransform.anchoredPosition = new Vector2(20f, pointUp ? -38f : -14f);
+                    bubbleText.textWrappingMode = TextWrappingModes.Normal;
+                    bubbleText.enableAutoSizing = true;
+                    bubbleText.fontSizeMin = 12f;
+                    bubbleText.fontSizeMax = 19f;
                 }
             }
             if (counterText != null)

@@ -14,7 +14,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class ArtV4RankFontBuilder
     {
-        private const string Root = "Assets/_Game/Art/";
+        private const string ThemesDir = "Assets/_Game/Data/Themes/";
         private const string RankFontDir = "Assets/_Game/Fonts/Rank/";
         private const string RankCharacters = "0123456789AJQK";
         private static readonly string[] Themes = { "Velvet", "Ink", "Neon" };
@@ -45,7 +45,7 @@ namespace SuitMerge.EditorTools
                 AssetDatabase.AddObjectToAsset(fa.material, fa);
                 EditorUtility.SetDirty(fa);
 
-                var cards = AssetDatabase.LoadAssetAtPath<CardTheme>(Root + "Data/" + Themes[i] + "/Cards.asset");
+                var cards = AssetDatabase.LoadAssetAtPath<CardTheme>(ThemesDir + Themes[i] + "/Cards.asset");
                 if (cards != null) { cards.font = fa; EditorUtility.SetDirty(cards); }
                 Debug.Log($"[RankFont] {Themes[i]}: {assetPath} ({fa.characterTable.Count} ký tự)");
             }

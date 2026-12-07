@@ -110,7 +110,7 @@ namespace SuitMerge.Tests
             var missing = new List<string>();
             foreach (string t in new[] { "Velvet", "Ink", "Neon" })
                 foreach (string n in new[] { "CardFlip", "IceCrack", "IceBreak", "BombTick", "BombDefuse", "BombExplode", "SigilTrigger" })
-                    if (!File.Exists(Root + "Art/Audio/" + t + "/" + n + ".ogg")) missing.Add(t + "/" + n);
+                    if (!File.Exists(Root + "Audio/" + t + "/" + n + ".ogg")) missing.Add(t + "/" + n);
             Assert.IsEmpty(missing, "thiếu âm vật cản: " + string.Join(", ", missing));
         }
     }

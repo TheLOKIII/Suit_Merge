@@ -179,12 +179,12 @@ namespace SuitMerge.EditorTools
             var later = Btn(panel, ButtonKind.Primary, 53, 243, 324, 64, "btn.got_it", "ĐÃ HIỂU"); // Docs 106: bỏ ĐỂ SAU — chỉ 1 nút ĐÃ HIỂU
 
             var popup = root.gameObject.AddComponent<UnlockPopup>();
-            SetRef(popup, "theme", Load<UiTheme>("Assets/_Game/Art/Data/Velvet/UI.asset"));
+            SetRef(popup, "theme", Load<UiTheme>("Assets/_Game/Data/Themes/Velvet/UI.asset"));
             SetRef(popup, "icon", hero);
             SetRef(popup, "nameText", null);
             SetRef(popup, "descText", desc);
             SetRef(popup, "okButton", later);
-            SetRef(popup, "fxTheme", Load<FxTheme>("Assets/_Game/Data/Theme/FxTheme.asset"));
+            SetRef(popup, "fxTheme", Load<FxTheme>("Assets/_Game/Data/Themes/FxTheme.asset"));
             SetRef(popup, "subtitleText", sub);
             SetRef(popup, "suitBadge", badge);
             SetRef(popup, "pairBadge", S("Velvet/UI/UIPairBadge")); // bước C3: MỞ KHÓA Khối đôi (L13)

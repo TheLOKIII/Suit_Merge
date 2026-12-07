@@ -104,12 +104,15 @@ namespace SuitMerge.EditorTools
             var path = NewUI("Đường kéo", root);
             Stretch(path);
 
-            // Bong bóng 360×140, tâm xoay ở giữa (nảy nhẹ khi hiện); chữ 19 tối trong thân 316×60
+            // Bong bóng 360×140, tâm xoay ở giữa (nảy nhẹ khi hiện); chữ tự co 12–19 trong thân 320×88 (lề 14 px trên/dưới)
             var bubbleImg = NewImage("Bong bóng", root, S("Velvet/UI/UITutorialBubble_Down"), 70, 72, 360, 140);
             bubbleImg.preserveAspect = false;
             CenterPivot(bubbleImg.rectTransform);
-            var text = NewText("Chữ", bubbleImg.transform, "Ghép 3 lá giống nhau! Kéo lá trên tay vào ô sáng.", 22, 16, 316, 60, 19, TextBubble);
+            var text = NewText("Chữ", bubbleImg.transform, "Ghép 3 lá giống nhau! Kéo lá trên tay vào ô sáng.", 20, 14, 320, 88, 19, TextBubble);
             text.textWrappingMode = TextWrappingModes.Normal;
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 12f;
+            text.fontSizeMax = 19f;
             text.alignment = TextAlignmentOptions.Center;
             text.lineSpacing = 0f;
 
