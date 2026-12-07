@@ -32,7 +32,7 @@ namespace SuitMerge.Tests
             StringAssert.DoesNotContain("Prefabs/Board/Cell.prefab", src, "không còn phụ thuộc Cell.prefab đời cũ");
             StringAssert.DoesNotContain("Data/Theme/UiTheme.asset", src, "không còn tham chiếu UiTheme.asset đã xoá");
             StringAssert.Contains("LoadPrefabContents(CellPrefabPath)", src, "mở trực tiếp Cell_Velvet.prefab");
-            Assert.IsTrue(File.Exists(Root + "Assets/_Game/Prefabs/Velvet/Cell_Velvet.prefab"), "Cell_Velvet.prefab tồn tại");
+            Assert.IsTrue(File.Exists(Root + "Assets/_Game/Prefabs/Cell_Velvet.prefab"), "Cell_Velvet.prefab tồn tại");
         }
 
         [Test]

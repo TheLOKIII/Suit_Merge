@@ -75,7 +75,7 @@ namespace SuitMerge.Tests
         {
             string overlay = Src("Scripts/View/Boosters/BoosterTargetOverlay.cs");
             StringAssert.DoesNotContain("c.Clicked += _ => Cancelled", overlay, "chạm vùng tối không huỷ");
-            string boot = Src("Scripts/App/GameBootstrap.cs");
+            string boot = Src("Scripts/App/GameBootstrap.BoostersAndRevive.cs");
             string tap = Body(boot.Replace("        private void OnHammerTap", "        private static OnHammerTap_"), "private static OnHammerTap_");
             int invalid = tap.IndexOf("BoosterDenyReason.None)", StringComparison.Ordinal);
             int firstReturn = tap.IndexOf("return;", invalid, StringComparison.Ordinal);

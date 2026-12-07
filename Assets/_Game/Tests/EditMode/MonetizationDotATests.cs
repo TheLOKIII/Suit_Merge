@@ -113,7 +113,7 @@ namespace SuitMerge.Tests
             StringAssert.Contains("AdService.ShowRewarded", shopSrc);
             StringAssert.Contains("ad.unavailable_body", shopSrc);
 
-            string gameSrc = File.ReadAllText(Root + "Assets/_Game/Scripts/App/GameBootstrap.cs");
+            string gameSrc = string.Concat(System.Array.ConvertAll(Directory.GetFiles(Root + "Assets/_Game/Scripts/App", "GameBootstrap*.cs"), File.ReadAllText));
             StringAssert.Contains("AdService.ShowRewarded", gameSrc);
             StringAssert.Contains("AdService.RecordRoundFinished", gameSrc);
             StringAssert.Contains("AdService.TryShowInterstitial", gameSrc);

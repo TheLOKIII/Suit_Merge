@@ -54,11 +54,11 @@ Toàn bộ tài nguyên và mã nguồn nằm gọn trong **`Assets/_Game/`**, p
 
 | Thư mục | Vai trò |
 |---|---|
-| `Assets/_Game/Art/` | **Hình ảnh & Atlas:** `Images/` (ảnh 3 theme Velvet, Ink, Neon, Common, App), `Effects/` (ảnh hiệu ứng & chất dùng chung), `Atlas/` (4 Sprite Atlas) |
+| `Assets/_Game/Art/` | **Hình ảnh & Atlas:** `Images/` (ảnh 3 theme Velvet, Ink, Neon, Common, App), `Shared/` (ảnh hiệu ứng & chất dùng chung), `Atlas/` (4 Sprite Atlas) |
 | `Assets/_Game/Audio/` | **Âm thanh:** 153 hiệu ứng SFX & 3 bản nhạc nền chia riêng theo `Velvet/`, `Ink/`, `Neon/` |
 | `Assets/_Game/Data/` | **Dữ liệu & Cấu hình:** `Levels/` (50 màn L1–L50), `Localization/` (`strings.json` Việt/Anh), `Config/` (cấu hình mẫu), `Themes/` (dữ liệu skin, bảng âm, hiệu ứng 3 theme) |
 | `Assets/_Game/Fonts/` | **Font & Material chữ:** Baloo 2, material viền/bóng theo 3 theme và font số hạng `Rank/` |
-| `Assets/_Game/Prefabs/` | **Prefab dùng lặp lúc chơi:** lá bài (`Cards/`) và ô bàn chơi (`Velvet/Cell_Velvet`) |
+| `Assets/_Game/Prefabs/` | **Prefab dùng lặp lúc chơi:** lá bài (`Cards/`) và ô bàn chơi (`Cell_Velvet.prefab`) |
 | `Assets/_Game/Scenes/` | **3 Scene chính:** `Loading.unity` → `Home.unity` → `Game.unity` |
 | `Assets/_Game/Scripts/` | **Mã nguồn C#** chia 4 tầng `Core/`, `View/`, `App/` và `Editor/` (`Builders/`, `Tools/`) |
 | `Assets/_Game/Tests/` | **637 bài test tự động** (`EditMode/`) đảm bảo ổn định luật chơi & cân bằng màn |

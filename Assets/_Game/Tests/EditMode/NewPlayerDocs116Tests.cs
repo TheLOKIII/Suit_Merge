@@ -125,7 +125,8 @@ namespace SuitMerge.Tests
             StringAssert.Contains("ProgressRules.LaunchIntoLevel(SaveData.LaunchedBefore", loading);
             StringAssert.Contains("SceneFlow.GameScene : SceneFlow.HomeScene", loading);
 
-            string boot = Src("Scripts/App/GameBootstrap.cs");
+            string boot = Src("Scripts/App/GameBootstrap.cs") + Src("Scripts/App/GameBootstrap.Level.cs")
+                + Src("Scripts/App/GameBootstrap.Input.cs") + Src("Scripts/App/GameBootstrap.BoostersAndRevive.cs");
             StringAssert.Contains("levelCompletePopup.Show(level.Id, _session.Score, coins, HomeAllowed)", boot);
             StringAssert.Contains("CurrentLevel?.Id ?? 0, HomeAllowed)", boot, "popup thua trước L10 chỉ CHƠI LẠI");
             StringAssert.Contains("SaveData.PairIntroSeen = true", boot);

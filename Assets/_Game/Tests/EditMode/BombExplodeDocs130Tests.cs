@@ -81,7 +81,7 @@ namespace SuitMerge.Tests
             string dir = Directory.Exists("Assets/_Game") ? "Assets/_Game/"
                 : (Environment.GetEnvironmentVariable("SUITMERGE_PROJECT") ?? "").TrimEnd('/', '\\') + "/Assets/_Game/";
             if (!Directory.Exists(dir)) Assert.Inconclusive("Không thấy Assets/_Game.");
-            string ep = File.ReadAllText(dir + "Scripts/View/Animation/EventPlayer.cs");
+            string ep = File.ReadAllText(dir + "Scripts/View/Animation/EventPlayer.Blockers.cs");
             int at = ep.IndexOf("private IEnumerator PlayBombExploded", StringComparison.Ordinal);
             string body = ep.Substring(at, ep.IndexOf("// ------------------------------------------------------------------ Bước E3", at, StringComparison.Ordinal) - at);
             StringAssert.Contains("Theme.cardFace", body, "mảnh vỡ = mặt lá");

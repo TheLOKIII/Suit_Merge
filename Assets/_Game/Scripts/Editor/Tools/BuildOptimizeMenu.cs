@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using SuitMerge.Core.Config;
+using TMPro;
 using UnityEditor;
 using UnityEditor.U2D;
 using UnityEngine;
@@ -22,6 +23,7 @@ namespace SuitMerge.EditorTools
         private const string Menu = "Suit Merge/Build/Tối ưu/";
         public const string AtlasDir = "Assets/_Game/Art/Atlas/";
         private const string AudioDir = "Assets/_Game/Audio";
+        private const string BalooFontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
         public const float SfxQuality = 0.5f;
 
         [MenuItem(Menu + "Chạy cả 3 (T1 nén ảnh, T3 atlas, T5 âm thanh)", priority = 40)]
@@ -31,6 +33,7 @@ namespace SuitMerge.EditorTools
             log.AppendLine(CompressTextures());
             log.AppendLine(BuildAtlases());
             log.AppendLine(CompressSfx());
+            log.AppendLine(ShrinkBalooFont());
             Debug.Log(log.ToString());
             EditorUtility.DisplayDialog("Tối ưu dung lượng", log.ToString(), "OK");
         }
@@ -43,6 +46,14 @@ namespace SuitMerge.EditorTools
 
         [MenuItem(Menu + "T5 · Nén nhẹ âm thanh SFX", priority = 43)]
         public static void SfxMenu() => Debug.Log(CompressSfx());
+
+        [MenuItem(Menu + "T6 · Thu gọn Font Baloo 2", priority = 44)]
+        public static void FontMenu()
+        {
+            string msg = ShrinkBalooFont();
+            Debug.Log(msg);
+            EditorUtility.DisplayDialog("Thu gọn Font Baloo 2", msg, "OK");
+        }
 
         // ───────────── T1 ─────────────
 
@@ -188,6 +199,26 @@ namespace SuitMerge.EditorTools
                 changed++;
             }
             return $"T5 · âm thanh: {sfx} SFX → Vorbis {SfxQuality * 100:0} % (đổi {changed}); nhạc nền stream + kênh stereo giữ nguyên.";
+        }
+
+        // ───────────── T6 ─────────────
+
+        /// <summary>Xoá dữ liệu atlas động dư trong Baloo2-Bold SDF (17+ MB → < 1 MB) và bật tự dọn khi build (giữ nguyên GUID).</summary>
+        public static string ShrinkBalooFont()
+        {
+            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BalooFontPath);
+            if (font == null) return "T6 · không tìm thấy " + BalooFontPath;
+            long before = File.Exists(BalooFontPath) ? new FileInfo(BalooFontPath).Length : 0;
+            var so = new SerializedObject(font);
+            SerializedProperty prop = so.FindProperty("m_ClearDynamicDataOnBuild");
+            if (prop != null) { prop.boolValue = true; so.ApplyModifiedPropertiesWithoutUndo(); }
+            if (font.atlasPopulationMode == AtlasPopulationMode.Dynamic)
+                font.ClearFontAssetData(setAtlasSizeToZero: true);
+            EditorUtility.SetDirty(font);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.ImportAsset(BalooFontPath, ImportAssetOptions.ForceSynchronousImport);
+            long after = File.Exists(BalooFontPath) ? new FileInfo(BalooFontPath).Length : 0;
+            return $"T6 · Font Baloo 2: {before / 1048576f:0.00} MB → {after / 1048576f:0.00} MB (đã bật Clear Dynamic Data On Build).";
         }
     }
 }

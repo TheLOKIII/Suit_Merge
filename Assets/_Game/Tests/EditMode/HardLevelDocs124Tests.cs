@@ -82,7 +82,7 @@ namespace SuitMerge.Tests
         [Test]
         public void Wiring_HomeHudBannerReward()
         {
-            string boot = Src("Scripts/App/GameBootstrap.cs");
+            string boot = Src("Scripts/App/GameBootstrap.cs") + Src("Scripts/App/GameBootstrap.Level.cs") + Src("Scripts/App/GameBootstrap.Input.cs");
             StringAssert.Contains("ProgressRules.RewardCoins(level.Reward, HardnessRules.Of(level))", boot, "popup thắng hiện đúng coin đã nhân");
             StringAssert.Contains("levelHud.SetHardness(HardnessRules.Of(level))", boot);
             StringAssert.Contains("yield return hardLevelBanner.Play(HardnessRules.Of(CurrentLevel))", boot);

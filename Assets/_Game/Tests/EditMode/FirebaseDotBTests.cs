@@ -85,7 +85,7 @@ namespace SuitMerge.Tests
             string loading = File.ReadAllText(Root + "Assets/_Game/Scripts/App/LoadingController.cs");
             StringAssert.Contains("AnalyticsService.EnsureInitialized()", loading);
 
-            string game = File.ReadAllText(Root + "Assets/_Game/Scripts/App/GameBootstrap.cs");
+            string game = string.Concat(System.Array.ConvertAll(Directory.GetFiles(Root + "Assets/_Game/Scripts/App", "GameBootstrap*.cs"), File.ReadAllText));
             foreach (string s in new[] { "LogLevelStart", "LogLevelComplete", "LogLevelFail", "LogEndlessStart", "LogEndlessEnd", "LogTutorialComplete", "LogBoosterUse", "LogRewardedAd" })
                 StringAssert.Contains(s, game);
 

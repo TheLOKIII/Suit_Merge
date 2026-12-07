@@ -33,7 +33,7 @@ namespace SuitMerge.EditorTools
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
         private const string Img = "Assets/_Game/Art/Images/";
         private const string VData = "Assets/_Game/Data/Themes/Velvet/";
-        private const string PrefabDir = "Assets/_Game/Prefabs/Velvet";
+        private const string PrefabDir = "Assets/_Game/Prefabs";
         private const string CellPrefabPath = PrefabDir + "/Cell_Velvet.prefab";
         private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
         private const string MatDir = "Assets/_Game/Fonts/Velvet";
