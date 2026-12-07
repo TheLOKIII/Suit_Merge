@@ -5,20 +5,18 @@ using SuitMerge.Core.Shop;
 using UnityEngine;
 #if SUITMERGE_UNITY_IAP
 using UnityEngine.Purchasing;
-using UnityEngine.Purchasing.Extension;
 #endif
 
 namespace SuitMerge.App
 {
     /// <summary>
-    /// Đợt A (06/12, Q4-A): dịch vụ mua hàng IAP thật qua Unity IAP 4.x (<c>com.unity.purchasing</c>).
-    /// Đăng ký đủ 15 sản phẩm từ <see cref="IapProductCatalog"/> (5 gói mua 1 lần + 10 gói tiêu hao),
-    /// hỗ trợ đọc giá bản địa từ Store, Khôi phục giao dịch và hộp thoại test chuẩn trên Editor / Windows.
+    /// Nâng cấp Unity IAP 5.x (<c>com.unity.purchasing</c> 5.1.2, 07/12):
+    /// dùng kiến trúc hướng sự kiện mới <c>UnityIAPServices.StoreController()</c> + <c>Connect()</c> + <c>FetchProducts()</c>
+    /// + <c>PurchaseProduct()</c> + <c>ConfirmPurchase()</c> + <c>RestoreTransactions()</c>.
+    /// Đăng ký đủ 15 sản phẩm từ <see cref="IapProductCatalog"/> (5 gói mua 1 lần + 10 gói tiêu hao);
+    /// FakeStore của IAP 5 mặc định ẩn hộp thoại xám trong Editor (<c>FakeStoreUIMode.Default</c>, khớp Q14-B).
     /// </summary>
     public sealed class StoreService : MonoBehaviour
-#if SUITMERGE_UNITY_IAP
-        , IDetailedStoreListener
-#endif
     {
         private static StoreService _instance;
 
@@ -52,42 +50,83 @@ namespace SuitMerge.App
 
         private bool _ready;
 #if SUITMERGE_UNITY_IAP
+        private bool _initializing;
         private string _pendingProductId;
         private Action<StoreOutcome> _pendingBuy;
-        private IStoreController _controller;
-        private IExtensionProvider _extensions;
+        private StoreController _controller;
 #endif
 
         private void Init()
         {
 #if SUITMERGE_UNITY_IAP
-            if (_ready) return;
-            var module = StandardPurchasingModule.Instance();
-#if UNITY_EDITOR || UNITY_STANDALONE
-            // Q14-B (06/12): ẩn bảng xám FakeStore trong Editor → bấm Mua đi thẳng vào UI "Đang xử lý → Mua thành công".
-            // Trên Android thật luôn dùng Google Play Billing chính thức.
-            module.useFakeStoreUIMode = FakeStoreUIMode.Default;
-#endif
-            var builder = ConfigurationBuilder.Instance(module);
-            foreach (ShopProduct p in IapProductCatalog.AllProducts())
-            {
-                ProductType type = IapProductCatalog.IsNonConsumable(p) ? ProductType.NonConsumable : ProductType.Consumable;
-                builder.AddProduct(p.Id, type);
-            }
-            Debug.Log($"[Suit Merge · IAP] Khởi tạo Unity IAP ({IapProductCatalog.AllProducts().Count} gói)...");
-            UnityPurchasing.Initialize(this, builder);
+            if (_ready || _initializing) return;
+            InitAsync();
 #else
             _ready = true;
-            Debug.Log("[Suit Merge · IAP] Chưa cài com.unity.purchasing — chạy cửa hàng giả lập dự phòng.");
+            Debug.Log("[Suit Merge · IAP] Chưa cài com.unity.purchasing 5.x — chạy cửa hàng giả lập dự phòng.");
             StoreReady?.Invoke();
 #endif
         }
+
+#if SUITMERGE_UNITY_IAP
+        private async void InitAsync()
+        {
+            _initializing = true;
+            try
+            {
+                if (_controller == null)
+                {
+                    _controller = UnityIAPServices.StoreController();
+                    _controller.OnStoreDisconnected += OnStoreDisconnected;
+                    _controller.OnProductsFetched += OnProductsFetched;
+                    _controller.OnProductsFetchFailed += OnProductsFetchFailed;
+                    _controller.OnPurchasesFetched += OnPurchasesFetched;
+                    _controller.OnPurchasesFetchFailed += OnPurchasesFetchFailed;
+                    _controller.OnPurchasePending += OnPurchasePending;
+                    _controller.OnPurchaseConfirmed += OnPurchaseConfirmed;
+                    _controller.OnPurchaseFailed += OnPurchaseFailed;
+                }
+
+                IReadOnlyList<ShopProduct> catalog = IapProductCatalog.AllProducts();
+                Debug.Log($"[Suit Merge · IAP] Khởi tạo Unity IAP 5 ({catalog.Count} gói)...");
+                await _controller.Connect();
+                if (this == null) return;
+
+                var defs = new List<ProductDefinition>(catalog.Count);
+                foreach (ShopProduct p in catalog)
+                {
+                    ProductType type = IapProductCatalog.IsNonConsumable(p) ? ProductType.NonConsumable : ProductType.Consumable;
+                    defs.Add(new ProductDefinition(p.Id, type));
+                }
+                _controller.FetchProducts(defs);
+            }
+            catch (Exception ex)
+            {
+                _initializing = false;
+                _ready = false;
+                Debug.LogWarning($"[Suit Merge · IAP] Kết nối Unity IAP 5 thất bại: {ex.Message}");
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_controller == null) return;
+            _controller.OnStoreDisconnected -= OnStoreDisconnected;
+            _controller.OnProductsFetched -= OnProductsFetched;
+            _controller.OnProductsFetchFailed -= OnProductsFetchFailed;
+            _controller.OnPurchasesFetched -= OnPurchasesFetched;
+            _controller.OnPurchasesFetchFailed -= OnPurchasesFetchFailed;
+            _controller.OnPurchasePending -= OnPurchasePending;
+            _controller.OnPurchaseConfirmed -= OnPurchaseConfirmed;
+            _controller.OnPurchaseFailed -= OnPurchaseFailed;
+        }
+#endif
 
         private string GetLocalizedPriceInternal(string productId)
         {
 #if SUITMERGE_UNITY_IAP
             if (!_ready || _controller == null || string.IsNullOrEmpty(productId)) return null;
-            Product p = _controller.products.WithID(productId);
+            Product p = _controller.GetProductById(productId);
             if (p == null || p.metadata == null || string.IsNullOrEmpty(p.metadata.localizedPriceString)) return null;
 #if UNITY_EDITOR || UNITY_STANDALONE
             // FakeStore của Unity trả "$0.01" mặc định → giữ giá VNĐ đẹp đã thiết kế khi test trên máy tính
@@ -120,7 +159,7 @@ namespace SuitMerge.App
                 onComplete?.Invoke(StoreOutcome.Offline);
                 return;
             }
-            Product p = _controller.products.WithID(product.Id);
+            Product p = _controller.GetProductById(product.Id);
             if (p == null || !p.availableToPurchase)
             {
                 Debug.LogWarning($"[Suit Merge · IAP] Sản phẩm chưa sẵn sàng trên Store: {product.Id}");
@@ -129,7 +168,7 @@ namespace SuitMerge.App
             }
             _pendingProductId = product.Id;
             _pendingBuy = onComplete;
-            _controller.InitiatePurchase(p);
+            _controller.PurchaseProduct(p);
 #else
             StartCoroutine(FallbackBuy(product, onComplete));
 #endif
@@ -143,46 +182,57 @@ namespace SuitMerge.App
                 onComplete?.Invoke(CollectSavedNonConsumables());
                 return;
             }
-#if UNITY_IOS || UNITY_STANDALONE_OSX
-            if (_extensions != null)
+            _controller.RestoreTransactions((ok, err) =>
             {
-                _extensions.GetExtension<IAppleExtensions>().RestoreTransactions((ok, err) =>
-                {
-                    Debug.Log($"[Suit Merge · IAP] Apple RestoreTransactions: {ok} {err}");
-                    onComplete?.Invoke(SyncOwnedNonConsumables());
-                });
-                return;
-            }
-#endif
-            onComplete?.Invoke(SyncOwnedNonConsumables());
+                if (this == null) return;
+                Debug.Log($"[Suit Merge · IAP] Khôi phục giao dịch IAP 5: {ok} {err}");
+                SyncOwnedFromOrderList(_controller.GetPurchases());
+                onComplete?.Invoke(CollectSavedNonConsumables());
+            });
 #else
             StartCoroutine(FallbackRestore(onComplete));
 #endif
         }
 
 #if SUITMERGE_UNITY_IAP
-        public void OnInitialized(IStoreController controller, IExtensionProvider extensions)
+        private void OnStoreDisconnected(StoreConnectionFailureDescription desc)
         {
-            _controller = controller;
-            _extensions = extensions;
+            _ready = false;
+            _initializing = false;
+            Debug.LogWarning($"[Suit Merge · IAP] Mất kết nối Store: {desc?.Message}");
+        }
+
+        private void OnProductsFetched(List<Product> products)
+        {
             _ready = true;
-            SyncOwnedNonConsumables();
-            Debug.Log("[Suit Merge · IAP] Unity IAP sẵn sàng.");
+            _initializing = false;
+            Debug.Log($"[Suit Merge · IAP] Unity IAP 5 sẵn sàng ({products?.Count ?? 0} gói).");
+            _controller.FetchPurchases();
             StoreReady?.Invoke();
         }
 
-        public void OnInitializeFailed(InitializationFailureReason error) => OnInitializeFailed(error, null);
-
-        public void OnInitializeFailed(InitializationFailureReason error, string message)
+        private void OnProductsFetchFailed(ProductFetchFailed failed)
         {
             _ready = false;
-            Debug.LogWarning($"[Suit Merge · IAP] Khởi tạo thất bại: {error} — {message}");
+            _initializing = false;
+            Debug.LogWarning($"[Suit Merge · IAP] Không tải được danh sách gói IAP 5: {failed?.FailureReason}");
         }
 
-        public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs purchaseEvent)
+        private void OnPurchasesFetched(Orders orders)
         {
-            string id = purchaseEvent.purchasedProduct.definition.id;
-            Debug.Log($"[Suit Merge · IAP] Mua thành công: {id}");
+            if (orders == null) return;
+            SyncOwnedFromOrderList(orders.ConfirmedOrders);
+        }
+
+        private void OnPurchasesFetchFailed(PurchasesFetchFailureDescription desc)
+        {
+            Debug.LogWarning($"[Suit Merge · IAP] Không đọc được lịch sử mua: {desc?.FailureReason} — {desc?.Message}");
+        }
+
+        private void OnPurchasePending(PendingOrder pendingOrder)
+        {
+            string id = FirstProductId(pendingOrder);
+            Debug.Log($"[Suit Merge · IAP] Mua thành công (IAP 5): {id}");
             if (_pendingBuy != null && string.Equals(_pendingProductId, id, StringComparison.Ordinal))
             {
                 Action<StoreOutcome> cb = _pendingBuy;
@@ -190,22 +240,26 @@ namespace SuitMerge.App
                 _pendingProductId = null;
                 cb.Invoke(StoreOutcome.Success);
             }
-            else
+            else if (!string.IsNullOrEmpty(id))
             {
                 // Giao dịch tồn đọng / tự khôi phục lúc mở app → cấp quyền NonConsumable an toàn
                 GrantEntitlementOnly(id);
             }
-            return PurchaseProcessingResult.Complete;
+            _controller.ConfirmPurchase(pendingOrder);
         }
 
-        public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason) =>
-            FinishFailed(product?.definition?.id, failureReason, null);
-
-        public void OnPurchaseFailed(Product product, PurchaseFailureDescription failureDescription) =>
-            FinishFailed(product?.definition?.id, failureDescription?.reason ?? PurchaseFailureReason.Unknown, failureDescription?.message);
-
-        private void FinishFailed(string id, PurchaseFailureReason reason, string detail)
+        private void OnPurchaseConfirmed(Order order)
         {
+            string id = FirstProductId(order);
+            if (!string.IsNullOrEmpty(id))
+                Debug.Log($"[Suit Merge · IAP] Đã xác nhận giao dịch: {id}");
+        }
+
+        private void OnPurchaseFailed(FailedOrder failedOrder)
+        {
+            string id = FirstProductId(failedOrder);
+            PurchaseFailureReason reason = failedOrder != null ? failedOrder.FailureReason : PurchaseFailureReason.Unknown;
+            string detail = failedOrder?.Details;
             Debug.LogWarning($"[Suit Merge · IAP] Mua thất bại ({id}): {reason} — {detail}");
             if (_pendingBuy == null) return;
             Action<StoreOutcome> cb = _pendingBuy;
@@ -220,15 +274,27 @@ namespace SuitMerge.App
             cb.Invoke(outcome);
         }
 
-        private List<string> SyncOwnedNonConsumables()
+        private static string FirstProductId(Order order)
         {
-            if (_controller != null)
+            IReadOnlyList<CartItem> items = order?.CartOrdered?.Items();
+            if (items == null || items.Count == 0) return null;
+            return items[0]?.Product?.definition?.id;
+        }
+
+        private static void SyncOwnedFromOrderList<T>(IReadOnlyList<T> orders) where T : Order
+        {
+            if (orders == null) return;
+            for (int i = 0; i < orders.Count; i++)
             {
-                foreach (Product p in _controller.products.all)
-                    if (p != null && p.hasReceipt && p.definition.type == ProductType.NonConsumable)
+                IReadOnlyList<CartItem> items = orders[i]?.CartOrdered?.Items();
+                if (items == null) continue;
+                for (int j = 0; j < items.Count; j++)
+                {
+                    Product p = items[j]?.Product;
+                    if (p != null && p.definition != null && p.definition.type == ProductType.NonConsumable)
                         GrantEntitlementOnly(p.definition.id);
+                }
             }
-            return CollectSavedNonConsumables();
         }
 
         private static void GrantEntitlementOnly(string productId)

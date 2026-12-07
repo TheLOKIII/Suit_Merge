@@ -64,6 +64,7 @@ namespace SuitMerge.App
         {
             SaveData.NoAds = !SaveData.NoAds;
             bool adsOn = !SaveData.NoAds;
+            AnalyticsService.SetNoAdsContext(SaveData.NoAds);
             if (adsOn) AdService.ReloadInterstitialIfNeeded();
             Debug.Log($"[Suit Merge] Cheat: quảng cáo xen kẽ → {(adsOn ? "BẬT" : "TẮT")}");
             return adsOn;

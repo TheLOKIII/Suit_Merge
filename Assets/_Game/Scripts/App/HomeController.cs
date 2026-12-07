@@ -127,6 +127,7 @@ namespace SuitMerge.App
         private void Start()
         {
             AudioService.PlayMusic();
+            AnalyticsService.SetContext("Home", CurrentLevelId, SaveData.EquippedTheme, SaveData.NoAds);
             if (devLevelPicker != null) devLevelPicker.SetLevels(_levels.Ids);
             if (preLevelPopup != null) preLevelPopup.HideImmediate();
             if (profilePopup != null) profilePopup.HideImmediate();

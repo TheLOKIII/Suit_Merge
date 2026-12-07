@@ -255,6 +255,7 @@ namespace SuitMerge.App
             if (_busy) return;
             _busy = true;
             float startedAt = Time.unscaledTime;
+            AnalyticsService.LogIapAttempt(p.Id, p.PriceVnd);
             processingPopup.Show();
             StoreService.Buy(p, outcome =>
             {
@@ -265,15 +266,20 @@ namespace SuitMerge.App
                     switch (outcome)
                     {
                         case StoreOutcome.Success:
+                            AnalyticsService.LogIapSuccess(p.Id, p.PriceVnd);
+                            if (p.Kind == ProductKind.NoAds) AnalyticsService.SetNoAdsContext(true);
                             Deliver(p);
                             break;
                         case StoreOutcome.Cancelled:
+                            AnalyticsService.LogIapFail(p.Id, outcome.ToString());
                             ShowFailure(p, heroCross, "shop.cancelled", "shop.cancelled_body", "btn.back_shop");
                             break;
                         case StoreOutcome.Failed:
+                            AnalyticsService.LogIapFail(p.Id, outcome.ToString());
                             ShowFailure(p, heroCross, "shop.failed", "shop.failed_body", "btn.back_shop");
                             break;
                         default:
+                            AnalyticsService.LogIapFail(p.Id, outcome.ToString());
                             ShowFailure(p, heroOffline, "shop.offline", "shop.offline_body", "btn.later");
                             break;
                     }
@@ -446,6 +452,7 @@ namespace SuitMerge.App
             AdService.ShowRewarded(ok =>
             {
                 if (this == null) return;
+                AnalyticsService.LogRewardedAd("shop_gift", ok);
                 if (!ok)
                 {
                     ShowResult(new ShopResultPopup.Spec

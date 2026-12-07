@@ -324,6 +324,7 @@ namespace SuitMerge.App
         {
             StopTurn();
             _introPending = true; // Docs 116
+            _revivedThisRound = false;
             _levelIndex = -1;
             _tutorialOn = false;
 
@@ -332,6 +333,11 @@ namespace SuitMerge.App
             bool pairs = IsTrial || ProgressRules.EndlessPairs(SaveData.PairIntroSeen, SaveData.HighestLevelCleared, LevelLoader.PairUnlockLevel);
             _session.StartEndless(seed, pairs);
             SceneFlow.NoteEndless();
+            if (!IsTrial)
+            {
+                AnalyticsService.SetContext("Game", 0, SaveData.EquippedTheme, SaveData.NoAds);
+                AnalyticsService.LogEndlessStart();
+            }
             Debug.Log($"[Suit Merge] Ván Endless mới — seed {seed}");
 
             HideAllPopups();
@@ -416,10 +422,13 @@ namespace SuitMerge.App
         // ------------------------------------------------------------------ Level (bước 4.5)
 
         /// <summary>Bắt đầu level thứ <paramref name="index"/>. <paramref name="retry"/> = chơi lại → không hiện lại MỞ KHÓA!.</summary>
+        private bool _revivedThisRound;
+
         private void StartLevel(int index, bool retry)
         {
             StopTurn();
             _introPending = true; // Docs 116
+            _revivedThisRound = false;
             LevelData level = _levels[index];
             // Bước C2: hướng dẫn "chỉ lần đầu" đã xem → chơi tự do (bỏ cả ô gợi ý trong deck, dãy lá giữ nguyên)
             bool tutorialDone = level.TutorialOnce && SaveData.TutorialSeen(level.Id);
@@ -437,6 +446,11 @@ namespace SuitMerge.App
             }
             _levelIndex = index;
             SceneFlow.NoteLevel(level.Id);
+            if (!IsDevLevel && !IsTrial)
+            {
+                AnalyticsService.SetContext("Game", level.Id, SaveData.EquippedTheme, SaveData.NoAds);
+                AnalyticsService.LogLevelStart(level.Id, HardnessRules.Of(level).ToString(), retry);
+            }
             Debug.Log($"[Suit Merge] Level {level.Id}{(retry ? " (chơi lại)" : "")} — {LevelLoader.Summary(level)}");
 
             HideAllPopups();
@@ -845,6 +859,7 @@ namespace SuitMerge.App
             if (level.TutorialOnce && !later)
             {
                 SaveData.SetTutorialSeen(level.Id, true);
+                AnalyticsService.LogTutorialComplete(level.Id);
                 Debug.Log($"[Suit Merge] Đã xem xong hướng dẫn L{level.Id} — lần sau chơi tự do");
             }
             ShowTutorial(null);
@@ -1013,6 +1028,8 @@ namespace SuitMerge.App
                     SaveData.AddCoins(coins);
                 }
                 hudView.SetCoins(SaveData.Coins);
+                if (!IsDevLevel && !IsTrial)
+                    AnalyticsService.LogLevelComplete(level.Id, HardnessRules.Of(level).ToString(), _session.Score, _session.Turn, _revivedThisRound);
                 Debug.Log($"[Suit Merge] Level {level.Id} THẮNG — điểm {_session.Score}, lượt {_session.Turn}, +{coins} coin (tổng {SaveData.Coins})");
                 _pendingFinish = !IsDevLevel && !_levels.HasNext(_levelIndex) && !SaveData.FinishSeen; // bước F4
                 // Docs 116: người chơi mới chưa qua L10 → chỉ MÀN TIẾP THEO (vẫn về Home được qua Tạm dừng)
@@ -1020,6 +1037,8 @@ namespace SuitMerge.App
             }
             else
             {
+                if (!IsDevLevel && !IsTrial)
+                    AnalyticsService.LogLevelFail(level.Id, HardnessRules.Of(level).ToString(), _session.LoseReason.ToString(), _session.Score, _session.Turn, _revivedThisRound);
                 Debug.Log($"[Suit Merge] Level {level.Id} THUA ({_session.LoseReason}) — điểm {_session.Score}");
                 ShowLevelFail();
             }
@@ -1072,6 +1091,7 @@ namespace SuitMerge.App
                 case BoosterType.Joker: used = _session.UseJoker(); break;
             }
             if (used == null) return false;
+            AnalyticsService.LogBoosterUse(type.ToString(), LevelId);
             Debug.Log($"[Suit Merge] Booster — {used}");
             ClearDragFeedback();
             _previewCache.Clear();
@@ -1194,6 +1214,7 @@ namespace SuitMerge.App
                 return;
             }
             onHit?.Invoke();
+            AnalyticsService.LogBoosterUse(BoosterType.Hammer.ToString(), LevelId);
             if (boosters != null) boosters.EndGuide(BoosterType.Hammer);
             Debug.Log($"[Suit Merge] Booster — {hit}");
             _previewCache.Clear();
@@ -1279,6 +1300,7 @@ namespace SuitMerge.App
             AdService.ShowRewarded(watched =>
             {
                 if (this == null) return;
+                AnalyticsService.LogRewardedAd("revive", watched);
                 if (!watched)
                 {
                     if (revivePopup != null) revivePopup.ShowAdUnavailable(Loc.Get("ad.unavailable_body"));
@@ -1299,6 +1321,7 @@ namespace SuitMerge.App
                 AfterTurnEnded();
                 yield break;
             }
+            _revivedThisRound = true;
             Debug.Log($"[Suit Merge] Hồi sinh — {revive}");
             _previewCache.Clear();
             if (eventPlayer != null) yield return eventPlayer.PlayRevive(revive, before);
@@ -1482,6 +1505,7 @@ namespace SuitMerge.App
             int score = _session.Score;
             int previousBest = SaveData.EndlessBest; // bước B3: popup 23 hiện "Kỷ lục cũ"
             bool isNewBest = SaveData.SubmitEndlessScore(score);
+            AnalyticsService.LogEndlessEnd(score, isNewBest);
             Debug.Log($"[Suit Merge] Hết chỗ — điểm {score}, kỷ lục {SaveData.EndlessBest}{(isNewBest ? " (mới!)" : "")}, seed {_session.Seed}");
             GameOverPopup popup = isNewBest && newBestPopup != null ? newBestPopup : gameOverPopup;
             popup.Show(score, SaveData.EndlessBest, isNewBest, previousBest);

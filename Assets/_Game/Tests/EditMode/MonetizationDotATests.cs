@@ -76,11 +76,11 @@ namespace SuitMerge.Tests
             StringAssert.Contains("SUITMERGE_UNITY_ADS", asmdef);
             StringAssert.Contains("SUITMERGE_UNITY_IAP", asmdef);
             StringAssert.Contains("UnityEngine.Advertisements", asmdef);
-            StringAssert.Contains("UnityEngine.Purchasing", asmdef);
+            StringAssert.Contains("Unity.Purchasing", asmdef);
 
             string link = File.ReadAllText(Root + "Assets/link.xml");
             StringAssert.Contains("UnityEngine.Advertisements", link);
-            StringAssert.Contains("UnityEngine.Purchasing", link);
+            StringAssert.Contains("Unity.Purchasing", link);
 
             string gitignore = File.ReadAllText(Root + ".gitignore");
             StringAssert.Contains("monetization_config.local.json", gitignore);
@@ -100,7 +100,7 @@ namespace SuitMerge.Tests
                 StringAssert.Contains(s, adSrc);
 
             string storeSrc = File.ReadAllText(Root + "Assets/_Game/Scripts/App/StoreService.cs");
-            foreach (string s in new[] { "IDetailedStoreListener", "StandardPurchasingModule.Instance()", "IapProductCatalog.AllProducts()", "ProductType.NonConsumable", "ProductType.Consumable", "FakeStoreUIMode.Default" })
+            foreach (string s in new[] { "UnityIAPServices.StoreController()", "FetchProducts", "PurchaseProduct", "ConfirmPurchase", "RestoreTransactions", "OnPurchasePending", "OnPurchaseFailed", "IapProductCatalog.AllProducts()", "ProductType.NonConsumable", "ProductType.Consumable" })
                 StringAssert.Contains(s, storeSrc);
 
             string shopSrc = File.ReadAllText(Root + "Assets/_Game/Scripts/App/ShopController.cs");

@@ -72,5 +72,7 @@ Assets/_Game/Data/Config/Resources/monetization_config.local.json
 Assets/_Game/Data/Config/Resources/monetization_config.local.json.meta
 google-services.json
 google-services.json.meta
+google-services-desktop.json
+google-services-desktop.json.meta
 GoogleService-Info.plist
 GoogleService-Info.plist.meta

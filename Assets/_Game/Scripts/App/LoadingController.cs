@@ -24,6 +24,8 @@ namespace SuitMerge.App
             AudioService.GameplayMusic = false;
             AdService.EnsureInitialized();
             StoreService.EnsureInitialized();
+            AnalyticsService.EnsureInitialized();
+            AnalyticsService.SetContext("Loading", SaveData.HighestLevelCleared + 1, SaveData.EquippedTheme, SaveData.NoAds);
             AppSkinSwap.Apply(ThemeRegistry.Get(SaveData.EquippedTheme)); // bước H: Loading theo theme đang dùng
             yield return null; // vẽ khung đầu (logo, thanh 0%) trước khi nạp
             ThemeMemoryLog.Log("sau Loading"); // Docs 110 · T2.5: so RAM ảnh trước / sau T2

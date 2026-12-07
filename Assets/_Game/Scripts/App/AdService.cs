@@ -78,6 +78,7 @@ namespace SuitMerge.App
         private bool _rewardedLoaded;
         private bool _interstitialLoaded;
         private bool _showing;
+        private int _lastInterstitialLevel;
         private Action<bool> _pendingRewarded;
         private Action _pendingInterstitial;
 #endif
@@ -174,6 +175,7 @@ namespace SuitMerge.App
             _showing = true;
             _interstitialLoaded = false;
             _roundsSinceInterstitial = 0;
+            _lastInterstitialLevel = levelId;
             _lastInterstitialTime = Time.realtimeSinceStartupAsDouble;
             _pendingInterstitial = onClosed;
             AudioListener.pause = true;
@@ -249,6 +251,7 @@ namespace SuitMerge.App
             }
             else if (adUnitId == _interstitialId)
             {
+                AnalyticsService.LogInterstitialAd(_lastInterstitialLevel);
                 Action cb = _pendingInterstitial;
                 _pendingInterstitial = null;
                 cb?.Invoke();
