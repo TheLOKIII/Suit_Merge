@@ -44,15 +44,15 @@ namespace SuitMerge.Tests
                              "UI/HardBandEdge.png", "UI/HardSkullBig.png", "UI/HardSkullPupil.png", "UI/HardVignette.png", "Home/HomeHardBadge.png",
                          })
                 {
-                    string path = Dir + "ArtV4/Images/" + theme + "/" + rel;
+                    string path = Dir + "Art/Images/" + theme + "/" + rel;
                     Assert.IsTrue(File.Exists(path), path);
                     Assert.IsTrue(File.Exists(path + ".meta"), path + ".meta");
                 }
                 // ô sọc lặp: rộng = bội chu kỳ 128 đơn vị (PPU 200 → 256 px), cao 150 đơn vị = dải 164 trừ 2 viền 7
-                var (w, h) = PngSize(Dir + "ArtV4/Images/" + theme + "/UI/HardBandStripeRed.png");
+                var (w, h) = PngSize(Dir + "Art/Images/" + theme + "/UI/HardBandStripeRed.png");
                 Assert.AreEqual(256, w, theme);
                 Assert.AreEqual(300, h, theme);
-                Assert.AreEqual((224, 224), PngSize(Dir + "ArtV4/Images/" + theme + "/Home/HomeHardBadge.png"), theme);
+                Assert.AreEqual((224, 224), PngSize(Dir + "Art/Images/" + theme + "/Home/HomeHardBadge.png"), theme);
             }
         }
 
@@ -67,10 +67,10 @@ namespace SuitMerge.Tests
             StringAssert.Contains("\"hardLevel\",\"veryHardLevel\"", Src("Scripts/Editor/Builders/ArtV4AssetBuilder.cs"), "Dựng lại tất cả gán lại ô âm");
             foreach (string theme in Themes)
             {
-                string asset = Src("ArtV4/Data/" + theme + "/Audio.asset");
+                string asset = Src("Art/Data/" + theme + "/Audio.asset");
                 foreach (string clip in new[] { "HardLevel", "VeryHardLevel" })
                 {
-                    string ogg = Dir + "ArtV4/Audio/" + theme + "/" + clip + ".ogg";
+                    string ogg = Dir + "Art/Audio/" + theme + "/" + clip + ".ogg";
                     Assert.IsTrue(File.Exists(ogg), ogg);
                     Assert.Greater(new FileInfo(ogg).Length, 8000, ogg);
                     string guid = Regex.Match(File.ReadAllText(ogg + ".meta"), "guid: ([0-9a-f]{32})").Groups[1].Value;

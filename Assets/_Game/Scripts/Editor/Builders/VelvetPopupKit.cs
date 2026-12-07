@@ -19,7 +19,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     internal static class VelvetPopupKit
     {
-        public const string Img = "Assets/_Game/ArtV4/Images/";
+        public const string Img = "Assets/_Game/Art/Images/";
         private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";
         private const string MatDir = "Assets/_Game/Fonts/Velvet";
 

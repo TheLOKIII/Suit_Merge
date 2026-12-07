@@ -28,7 +28,7 @@ namespace SuitMerge.Tests
         [Test]
         public void RankFonts_ConsolidatedUnderFontsRank()
         {
-            Assert.IsFalse(Directory.Exists(Root + "Assets/_Game/ArtV4/Fonts"), "không còn thư mục ArtV4/Fonts trùng");
+            Assert.IsFalse(Directory.Exists(Root + "Assets/_Game/Art/Fonts"), "không còn thư mục ArtV4/Fonts trùng");
             foreach (string f in new[] { "AbrilFatface-Regular", "KaiseiTokumin-ExtraBold", "Oxanium-ExtraBold" })
             {
                 Assert.IsTrue(File.Exists(Root + "Assets/_Game/Fonts/Rank/" + f + " SDF.asset"), "thiếu SDF " + f);

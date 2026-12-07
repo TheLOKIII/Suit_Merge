@@ -24,7 +24,7 @@ namespace SuitMerge.Tests
                 var roots = new List<string> { Directory.GetCurrentDirectory() };
                 string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
                 if (!string.IsNullOrEmpty(env)) roots.Add(env);
-                string r = roots.FirstOrDefault(x => Directory.Exists(Path.Combine(x, "Assets/_Game/ArtV4")));
+                string r = roots.FirstOrDefault(x => Directory.Exists(Path.Combine(x, "Assets/_Game/Art")));
                 if (r == null) Assert.Inconclusive("Không thấy Assets/_Game/ArtV4.");
                 return _root = Path.Combine(r, "Assets/_Game/").Replace('\\', '/');
             }
@@ -97,7 +97,7 @@ namespace SuitMerge.Tests
         [Test]
         public void GuideArt_NewStone_AndPairs()
         {
-            Assert.IsTrue(File.Exists(Root + "ArtV4/Images/Velvet/Blocker/VelvetStoneV2_HP3.png"), "thiếu đá Velvet Đợt 32");
+            Assert.IsTrue(File.Exists(Root + "Art/Images/Velvet/Blocker/VelvetStoneV2_HP3.png"), "thiếu đá Velvet Đợt 32");
             string src = BuilderSource;
             StringAssert.Contains("GameSkinSlot.CellEmpty", src);
             StringAssert.Contains("GameSkinSlot.HintBanner", src);
@@ -110,7 +110,7 @@ namespace SuitMerge.Tests
             var missing = new List<string>();
             foreach (string t in new[] { "Velvet", "Ink", "Neon" })
                 foreach (string n in new[] { "CardFlip", "IceCrack", "IceBreak", "BombTick", "BombDefuse", "BombExplode", "SigilTrigger" })
-                    if (!File.Exists(Root + "ArtV4/Audio/" + t + "/" + n + ".ogg")) missing.Add(t + "/" + n);
+                    if (!File.Exists(Root + "Art/Audio/" + t + "/" + n + ".ogg")) missing.Add(t + "/" + n);
             Assert.IsEmpty(missing, "thiếu âm vật cản: " + string.Join(", ", missing));
         }
     }

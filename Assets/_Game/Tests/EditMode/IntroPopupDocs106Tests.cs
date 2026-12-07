@@ -120,11 +120,11 @@ namespace SuitMerge.Tests
         [TestCase("Neon", "Neon/GoalSigilAny.png")]
         public void SigilAnyGoalIcon_OneBigIcon(string theme, string file)
         {
-            string png = Root + "Assets/_Game/ArtV4/Images/" + file;
+            string png = Root + "Assets/_Game/Art/Images/" + file;
             Assert.IsTrue(File.Exists(png), file);
             string meta = File.ReadAllText(png + ".meta");
             string guid = Regex.Match(meta, "^guid: ([0-9a-f]{32})", RegexOptions.Multiline).Groups[1].Value;
-            string ui = Src("ArtV4/Data/" + theme + "/UI.asset");
+            string ui = Src("Art/Data/" + theme + "/UI.asset");
             StringAssert.Contains("goalSigilAny: {fileID: 21300000, guid: " + guid, ui, theme + " gán icon ô ấn chung");
 
             IceGoalArtTests.Png p = IceGoalArtTests.Png.Load(png);
@@ -150,7 +150,7 @@ namespace SuitMerge.Tests
             string s = Src("Scripts/View/Popups/BlockerGuidePopup.cs");
             StringAssert.Contains("HandTilt = 20f", s);
             StringAssert.Contains("240f / 480f, 1f - 36f / 596f", s, "đầu ngón V3 làm tâm xoay");
-            Assert.IsTrue(File.Exists(Root + "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV3.png"), "Codex Đợt 35 đã giao tay V3");
+            Assert.IsTrue(File.Exists(Root + "Assets/_Game/Art/Images/Common/UI/CommonUIHandPointerV3.png"), "Codex Đợt 35 đã giao tay V3");
         }
     }
 }

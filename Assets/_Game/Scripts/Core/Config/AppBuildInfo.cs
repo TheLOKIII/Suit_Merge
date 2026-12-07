@@ -29,7 +29,7 @@ namespace SuitMerge.Core.Config
         };
 
         /// <summary>Icon app (Codex Đợt 34). Thiếu file → build vẫn chạy, chỉ cảnh báo.</summary>
-        public const string IconDir = "Assets/_Game/ArtV4/Images/App/";
+        public const string IconDir = "Assets/_Game/Art/Images/App/";
         public const string Icon = IconDir + "AppIcon.png";
         public const string IconForeground = IconDir + "AppIcon_Foreground.png";
         public const string IconBackground = IconDir + "AppIcon_Background.png";

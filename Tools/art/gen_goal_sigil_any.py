@@ -7,7 +7,7 @@ Chạy: python Tools/art/gen_goal_sigil_any.py  (từ thư mục gốc project)
 from PIL import Image, ImageDraw, ImageFilter
 import math
 
-IMG = "Assets/_Game/ArtV4/Images/"
+IMG = "Assets/_Game/Art/Images/"
 THEMES = {
     # tên: (icon Cơ, icon Bích, file ra, màu sao, màu viền sao)
     "Velvet": (IMG + "Velvet/Goal/GoalIcon_SigilH.png", IMG + "Velvet/Goal/GoalIcon_SigilS.png",

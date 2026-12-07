@@ -36,7 +36,7 @@ namespace SuitMerge.EditorTools
     {
         private const string HomePath = "Assets/_Game/Scenes/Home.unity";
         private const string GamePath = "Assets/_Game/Scenes/Game.unity";
-        private const string DataDir = "Assets/_Game/ArtV4/Data/";
+        private const string DataDir = "Assets/_Game/Art/Data/";
         private const string RegistryDir = DataDir + "Resources";
         private const string SkinDir = RegistryDir + "/Skins";
 
@@ -181,11 +181,11 @@ namespace SuitMerge.EditorTools
                 skin.sigils = art != null && art.sigils != null && art.sigils.Length >= 4 ? (Sprite[])art.sigils.Clone() : System.Array.Empty<Sprite>();
                 if (t == 0 && skin.sigils.Length >= 4)
                 {
-                    var velvetD = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetSigilD.png");
+                    var velvetD = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/Art/Images/Velvet/Blocker/VelvetSigilD.png");
                     if (velvetD != null) skin.sigils[1] = velvetD;
                 }
                 if (skin.sigils.Length == 0) _log.AppendLine("  ! " + Themes[t] + ": thiếu ảnh Ô ấn (Theme.asset sigils)");
-                const string sigilDir = "Assets/_Game/ArtV4/Images/Common/Sigil/";
+                const string sigilDir = "Assets/_Game/Art/Images/Common/Sigil/";
                 skin.sigilGlyphs = new[] { "H", "D", "C", "S" }
                     .Select(s => AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilGlyph" + s + ".png")).ToArray();
                 skin.sigilDisc = AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilDisc.png");
@@ -196,8 +196,8 @@ namespace SuitMerge.EditorTools
                 // Thủy Mặc / Neon: khung bom cả lá + ô số góc trên-phải (Theme.asset safeBombOverlay / bomb)
                 if (t == 0)
                 {
-                    cards.bombNormal = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetBombBadgeSafe.png");
-                    cards.bombDanger = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/ArtV4/Images/Velvet/Blocker/VelvetBombBadgeDanger.png");
+                    cards.bombNormal = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/Art/Images/Velvet/Blocker/VelvetBombBadgeSafe.png");
+                    cards.bombDanger = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Game/Art/Images/Velvet/Blocker/VelvetBombBadgeDanger.png");
                     cards.bombRect = new Vector4(0.575f, 0.53f, 0.9875f, 0.9875f);
                     cards.bombTextBox = new Vector4(0.64f, 0.56f, 0.94f, 0.86f);
                 }
@@ -224,7 +224,7 @@ namespace SuitMerge.EditorTools
                 EditorUtility.SetDirty(skin);
                 skins[t] = skin;
             }
-            _log.AppendLine("  + 3 GameSkin (ArtV4/Data/Resources/Skins/<id>.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
+            _log.AppendLine("  + 3 GameSkin (Art/Data/Resources/Skins/<id>.asset): 20 ảnh màn chơi + bộ lá + bảng âm + màu chữ trên nền");
 
             if (!AssetDatabase.IsValidFolder(RegistryDir)) AssetDatabase.CreateFolder(DataDir.TrimEnd('/'), "Resources");
             string regPath = RegistryDir + "/" + ThemeRegistry.ResourceName + ".asset";

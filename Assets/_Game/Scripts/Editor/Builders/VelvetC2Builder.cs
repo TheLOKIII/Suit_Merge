@@ -165,8 +165,8 @@ namespace SuitMerge.EditorTools
         }
 
         /// <summary>Ảnh Codex Đợt 35: 480×596, đầu ngón trỏ ở (240, 36) — xem SuitMerge_KhoArt/ArtV4/CODEX_PROMPT_DOT35_BAN_TAY.md.</summary>
-        public const string HandV3Path = "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV3.png";
-        public const string HandV4Path = "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV4.png";
+        public const string HandV3Path = "Assets/_Game/Art/Images/Common/UI/CommonUIHandPointerV3.png";
+        public const string HandV4Path = "Assets/_Game/Art/Images/Common/UI/CommonUIHandPointerV4.png";
         /// <summary>Đầu ngón tay V4 (pivot, gốc dưới-trái) — in ra bởi Tools/art/gen_hand_pointer.py.</summary>
         public static readonly Vector2 HandV4Tip = new Vector2(100.3f / 520f, 1f - 30.5f / 600f);
 

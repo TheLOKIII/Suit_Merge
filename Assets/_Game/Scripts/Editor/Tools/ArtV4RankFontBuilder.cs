@@ -14,7 +14,7 @@ namespace SuitMerge.EditorTools
     /// </summary>
     public static class ArtV4RankFontBuilder
     {
-        private const string Root = "Assets/_Game/ArtV4/";
+        private const string Root = "Assets/_Game/Art/";
         private const string RankFontDir = "Assets/_Game/Fonts/Rank/";
         private const string RankCharacters = "0123456789AJQK";
         private static readonly string[] Themes = { "Velvet", "Ink", "Neon" };

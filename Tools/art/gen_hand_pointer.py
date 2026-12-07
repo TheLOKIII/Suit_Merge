@@ -8,7 +8,7 @@ Chạy từ thư mục gốc project: python Tools/art/gen_hand_pointer.py
 from PIL import Image
 
 SRC = "ArtV4/Export/DOT35/PoseReference/HandPointer_Right.png"
-OUT = "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV4.png"
+OUT = "Assets/_Game/Art/Images/Common/UI/CommonUIHandPointerV4.png"
 TILT = 20.0
 HEIGHT = 600
 PAD = 16

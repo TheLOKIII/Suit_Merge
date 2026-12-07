@@ -23,8 +23,8 @@ namespace SuitMerge.EditorTools
     public static class BuildMenu
     {
         private const string Menu = "Suit Merge/Build/";
-        private const string RegistryPath = "Assets/_Game/ArtV4/Data/Resources/ThemeRegistry.asset";
-        private const string SkinDir = "Assets/_Game/ArtV4/Data/Resources/Skins/";
+        private const string RegistryPath = "Assets/_Game/Art/Data/Resources/ThemeRegistry.asset";
+        private const string SkinDir = "Assets/_Game/Art/Data/Resources/Skins/";
 
         [MenuItem(Menu + "1 · Cài đặt build (Player Settings)", priority = 1)]
         public static void ApplyMenu()

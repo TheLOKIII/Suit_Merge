@@ -22,7 +22,7 @@ namespace SuitMerge.EditorTools
     public static class VelvetD3Builder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string UiThemePath = "Assets/_Game/ArtV4/Data/Velvet/UI.asset";
+        private const string UiThemePath = "Assets/_Game/Art/Data/Velvet/UI.asset";
 
         private static readonly string[] Icons = { "Undo", "Swap", "Hammer", "Joker" };
         private static readonly Color TextGold = new Color32(0xFF, 0xC8, 0x3D, 0xFF);

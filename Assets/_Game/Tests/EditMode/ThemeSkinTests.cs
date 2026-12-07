@@ -28,8 +28,8 @@ namespace SuitMerge.Tests
                 var roots = new List<string> { Directory.GetCurrentDirectory() };
                 string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
                 if (!string.IsNullOrEmpty(env)) roots.Add(env);
-                _root = roots.FirstOrDefault(r => Directory.Exists(Path.Combine(r, "Assets/_Game/ArtV4/Data")));
-                if (_root == null) Assert.Inconclusive("Không thấy Assets/_Game/ArtV4/Data.");
+                _root = roots.FirstOrDefault(r => Directory.Exists(Path.Combine(r, "Assets/_Game/Art/Data")));
+                if (_root == null) Assert.Inconclusive("Không thấy Assets/_Game/Art/Data.");
                 return _root;
             }
         }
@@ -50,7 +50,7 @@ namespace SuitMerge.Tests
             }
         }
 
-        private static string Asset(string rel) => File.ReadAllText(Path.Combine(Root, "Assets/_Game/ArtV4/Data/" + rel));
+        private static string Asset(string rel) => File.ReadAllText(Path.Combine(Root, "Assets/_Game/Art/Data/" + rel));
 
         /// <summary>File mà trường <paramref name="field"/> trỏ tới (null nếu trống / mất file).</summary>
         private static string Ref(string yaml, string field)
@@ -69,7 +69,7 @@ namespace SuitMerge.Tests
                 .Select(g => Guids.TryGetValue(g.Groups[1].Value, out string p) ? p : null).ToList();
         }
 
-        private static bool Png(string rel) => File.Exists(Path.Combine(Root, "Assets/_Game/ArtV4/Images/" + rel + ".png"));
+        private static bool Png(string rel) => File.Exists(Path.Combine(Root, "Assets/_Game/Art/Images/" + rel + ".png"));
 
         private static readonly string[] GoalIcons =
         {

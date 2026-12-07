@@ -179,7 +179,7 @@ namespace SuitMerge.EditorTools
             var later = Btn(panel, ButtonKind.Primary, 53, 243, 324, 64, "btn.got_it", "ĐÃ HIỂU"); // Docs 106: bỏ ĐỂ SAU — chỉ 1 nút ĐÃ HIỂU
 
             var popup = root.gameObject.AddComponent<UnlockPopup>();
-            SetRef(popup, "theme", Load<UiTheme>("Assets/_Game/ArtV4/Data/Velvet/UI.asset"));
+            SetRef(popup, "theme", Load<UiTheme>("Assets/_Game/Art/Data/Velvet/UI.asset"));
             SetRef(popup, "icon", hero);
             SetRef(popup, "nameText", null);
             SetRef(popup, "descText", desc);

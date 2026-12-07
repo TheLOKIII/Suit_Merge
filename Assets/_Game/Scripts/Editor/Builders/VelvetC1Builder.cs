@@ -19,7 +19,7 @@ namespace SuitMerge.EditorTools
     public static class VelvetC1Builder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string UiThemePath = "Assets/_Game/ArtV4/Data/Velvet/UI.asset";
+        private const string UiThemePath = "Assets/_Game/Art/Data/Velvet/UI.asset";
         private const string PopupName = "RevivePopup (Velvet)";
 
         /// <summary>Figma 72–74: khung 430×599, đỉnh y 330.</summary>

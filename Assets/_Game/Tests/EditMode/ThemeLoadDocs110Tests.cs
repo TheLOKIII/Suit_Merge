@@ -34,7 +34,7 @@ namespace SuitMerge.Tests
         [Test]
         public void Registry_HoldsThemeIds_NotSkinReferences()
         {
-            string asset = Src("ArtV4/Data/Resources/ThemeRegistry.asset");
+            string asset = Src("Art/Data/Resources/ThemeRegistry.asset");
             StringAssert.Contains("themeIds:\n  - velvet\n  - ink\n  - neon", asset.Replace("\r\n", "\n"));
             StringAssert.DoesNotContain("guid:", asset.Substring(asset.IndexOf("m_Name", StringComparison.Ordinal)),
                 "registry không trỏ thẳng asset nào (trỏ thẳng → mở game là nạp cả 3 theme)");
@@ -55,13 +55,13 @@ namespace SuitMerge.Tests
             };
             foreach (string id in Ids)
             {
-                string p = Root + "ArtV4/Data/Resources/Skins/" + id + ".asset";
+                string p = Root + "Art/Data/Resources/Skins/" + id + ".asset";
                 Assert.IsTrue(File.Exists(p), p);
                 StringAssert.Contains("guid: " + expected[id], File.ReadAllText(p + ".meta"), "giữ GUID cũ → chỗ đang trỏ không mất");
                 StringAssert.Contains("themeId: " + id, File.ReadAllText(p));
             }
             foreach (string t in new[] { "Velvet", "Ink", "Neon" })
-                Assert.IsFalse(File.Exists(Root + "ArtV4/Data/" + t + "/GameSkin.asset"), "bản cũ đã chuyển đi");
+                Assert.IsFalse(File.Exists(Root + "Art/Data/" + t + "/GameSkin.asset"), "bản cũ đã chuyển đi");
         }
 
         [Test]

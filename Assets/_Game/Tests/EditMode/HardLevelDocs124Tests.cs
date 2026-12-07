@@ -108,7 +108,7 @@ namespace SuitMerge.Tests
             foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
                 foreach (string rel in new[] { "Button/ButtonVeryHard_Normal.png", "Button/ButtonVeryHard_Pressed.png", "UI/UIIconSkull.png", "Button/ButtonDanger_Normal.png" })
                 {
-                    string path = Dir + "ArtV4/Images/" + theme + "/" + rel;
+                    string path = Dir + "Art/Images/" + theme + "/" + rel;
                     Assert.IsTrue(File.Exists(path), path);
                     Assert.IsTrue(File.Exists(path + ".meta"), path + ".meta");
                 }

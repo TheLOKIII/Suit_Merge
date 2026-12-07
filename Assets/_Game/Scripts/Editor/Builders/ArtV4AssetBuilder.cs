@@ -16,7 +16,7 @@ namespace SuitMerge.EditorTools
 {
     public static class ArtV4AssetBuilder
     {
-        private const string Root="Assets/_Game/ArtV4/";
+        private const string Root="Assets/_Game/Art/";
         [Serializable] private class ImportSpec { public SpriteSpec[] sprites; }
         [Serializable] private class SpriteSpec { public string path; public float[] border; public int pixelsPerUnit; }
         // Đợt 23 (27/11): ảnh Velvet + Common đã xếp vào thư mục con theo nhóm component Figma.

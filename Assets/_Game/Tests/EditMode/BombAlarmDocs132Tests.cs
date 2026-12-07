@@ -29,10 +29,10 @@ namespace SuitMerge.Tests
         {
             foreach (string theme in new[] { "Velvet", "Ink", "Neon" })
             {
-                string asset = Src("ArtV4/Data/" + theme + "/Audio.asset");
+                string asset = Src("Art/Data/" + theme + "/Audio.asset");
                 foreach (string clip in new[] { "CardFlip", "IceCrack", "IceBreak", "BombTick", "BombDefuse", "BombExplode", "SigilTrigger", "HardLevel", "VeryHardLevel" })
                 {
-                    string meta = Dir + "ArtV4/Audio/" + theme + "/" + clip + ".ogg.meta";
+                    string meta = Dir + "Art/Audio/" + theme + "/" + clip + ".ogg.meta";
                     Assert.IsTrue(File.Exists(meta), meta);
                     string guid = Regex.Match(File.ReadAllText(meta), "guid: ([0-9a-f]{32})").Groups[1].Value;
                     string field = char.ToLower(clip[0]) + clip.Substring(1);

@@ -129,7 +129,7 @@ namespace SuitMerge.Tests
         [Test]
         public void HandV4_SingleSprite_PreferredByBuilder()
         {
-            string png = Root + "Assets/_Game/ArtV4/Images/Common/UI/CommonUIHandPointerV4.png";
+            string png = Root + "Assets/_Game/Art/Images/Common/UI/CommonUIHandPointerV4.png";
             Assert.IsTrue(File.Exists(png));
             string meta = File.ReadAllText(png + ".meta");
             StringAssert.Contains("spriteMode: 1", meta, "sprite đơn = cả ảnh → pivot đầu ngón tính trên ảnh 520×600 đúng");

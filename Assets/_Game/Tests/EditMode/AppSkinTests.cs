@@ -31,9 +31,9 @@ namespace SuitMerge.Tests
                 var roots = new List<string> { Directory.GetCurrentDirectory() };
                 string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
                 if (!string.IsNullOrEmpty(env)) roots.Add(env);
-                string r = roots.FirstOrDefault(x => Directory.Exists(Path.Combine(x, "Assets/_Game/ArtV4/Images/Velvet")));
-                if (r == null) Assert.Inconclusive("Không thấy Assets/_Game/ArtV4/Images/Velvet.");
-                return _root = Path.Combine(r, "Assets/_Game/ArtV4/Images/").Replace('\\', '/');
+                string r = roots.FirstOrDefault(x => Directory.Exists(Path.Combine(x, "Assets/_Game/Art/Images/Velvet")));
+                if (r == null) Assert.Inconclusive("Không thấy Assets/_Game/Art/Images/Velvet.");
+                return _root = Path.Combine(r, "Assets/_Game/Art/Images/").Replace('\\', '/');
             }
         }
 

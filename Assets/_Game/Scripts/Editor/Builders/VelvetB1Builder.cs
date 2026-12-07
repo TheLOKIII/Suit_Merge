@@ -31,8 +31,8 @@ namespace SuitMerge.EditorTools
     public static class VelvetB1Builder
     {
         private const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string Img = "Assets/_Game/ArtV4/Images/";
-        private const string VData = "Assets/_Game/ArtV4/Data/Velvet/";
+        private const string Img = "Assets/_Game/Art/Images/";
+        private const string VData = "Assets/_Game/Art/Data/Velvet/";
         private const string PrefabDir = "Assets/_Game/Prefabs/Velvet";
         private const string CellPrefabPath = PrefabDir + "/Cell_Velvet.prefab";
         private const string FontPath = "Assets/_Game/Fonts/Baloo2-Bold SDF.asset";

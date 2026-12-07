@@ -15,7 +15,7 @@ import uuid
 
 from PIL import Image, ImageDraw, ImageFilter
 
-IMG = "Assets/_Game/ArtV4/Images/"
+IMG = "Assets/_Game/Art/Images/"
 # theme: (hue tím 0..360, hệ số sáng, màu đầu lâu, màu viền, màu ánh ngoài hoặc None)
 THEMES = {
     "Velvet": (278, 0.92, (255, 252, 246), (59, 15, 92), None),

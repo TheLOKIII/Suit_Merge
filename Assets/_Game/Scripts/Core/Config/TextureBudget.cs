@@ -13,7 +13,7 @@ namespace SuitMerge.Core.Config
     {
         public enum Kind { Ui, Large, Raw }
 
-        public const string Root = "Assets/_Game/ArtV4/Images/";
+        public const string Root = "Assets/_Game/Art/Images/";
 
         /// <summary>Ảnh có cạnh dài ≤ số này (và thuộc nhóm Ui) được gộp vào Sprite Atlas của theme (T3).</summary>
         public const int AtlasMaxSide = 256;

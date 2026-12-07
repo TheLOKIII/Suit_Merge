@@ -13,7 +13,7 @@ namespace SuitMerge.Tests
     /// </summary>
     public class IceGoalArtTests
     {
-        private const string Img = "Assets/_Game/ArtV4/Images/";
+        private const string Img = "Assets/_Game/Art/Images/";
 
         private static string _root;
 
