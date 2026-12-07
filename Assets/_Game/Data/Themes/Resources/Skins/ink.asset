@@ -65,3 +65,4 @@ MonoBehaviour:
   nextLabelColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   backgroundTextColor: {r: 0.36862746, g: 0.14509805, b: 0.16078432, a: 1}
   backgroundTextShadow: 0
+  loadingTextColor: {r: 0.36862746, g: 0.14509805, b: 0.16078432, a: 1}

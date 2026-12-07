@@ -38,6 +38,21 @@ namespace SuitMerge.View.Home
             if (percentText != null) percentText.text = Mathf.RoundToInt(progress * 100f) + "%";
         }
 
+        /// <summary>
+        /// 08/12 (bạn chốt): đổi màu chữ Loading theo theme (nền sáng Thủy Mặc → nâu mực). "0%" đậm 100 %, trạng thái 85 %, phiên bản 60 %.
+        /// Màu trong suốt (a = 0) = giữ màu gốc dựng sẵn.
+        /// </summary>
+        public void ApplyTextColor(Color color)
+        {
+            if (color.a <= 0f) return;
+            ResolveStatusText();
+            if (percentText != null) percentText.color = color;
+            if (statusText != null) statusText.color = new Color(color.r, color.g, color.b, color.a * StatusAlpha);
+            if (versionText != null) versionText.color = new Color(color.r, color.g, color.b, color.a * VersionAlpha);
+        }
+
+        public const float StatusAlpha = 0.85f, VersionAlpha = 0.6f;
+
         /// <summary>07/12 (Q21-A): cập nhật dòng chữ trạng thái theo từng giai đoạn tải.</summary>
         public void SetStatus(string text)
         {

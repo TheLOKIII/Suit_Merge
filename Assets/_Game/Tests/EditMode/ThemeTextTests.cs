@@ -113,5 +113,21 @@ namespace SuitMerge.Tests
                     if (!File.Exists(Root + "Audio/" + t + "/" + n + ".ogg")) missing.Add(t + "/" + n);
             Assert.IsEmpty(missing, "thiếu âm vật cản: " + string.Join(", ", missing));
         }
+
+        /// <summary>08/12 (bạn chốt): chữ màn Loading Thủy Mặc nâu mực #5E2529 (nền giấy dó sáng); Velvet / Neon giữ màu gốc.</summary>
+        [Test]
+        public void LoadingText_InkDarkBrown_OthersKeepOriginal()
+        {
+            string skins = Root + "Data/Themes/Resources/Skins/";
+            StringAssert.Contains("loadingTextColor: {r: 0.36862746, g: 0.14509805, b: 0.16078432, a: 1}", File.ReadAllText(skins + "ink.asset"));
+            foreach (string id in new[] { "velvet", "neon" })
+                StringAssert.Contains("loadingTextColor: {r: 0, g: 0, b: 0, a: 0}", File.ReadAllText(skins + id + ".asset"), id);
+            StringAssert.Contains("LoadingText = { Color.clear, new Color32(0x5E, 0x25, 0x29, 0xFF), Color.clear }", BuilderSource);
+            StringAssert.Contains("skin.loadingTextColor = LoadingText[t];", BuilderSource);
+            StringAssert.Contains("view.ApplyTextColor(themeSkin.loadingTextColor)", File.ReadAllText(Root + "Scripts/App/LoadingController.cs"));
+            string view = File.ReadAllText(Root + "Scripts/View/Home/LoadingView.cs");
+            StringAssert.Contains("if (color.a <= 0f) return;", view, "trong suốt = giữ màu gốc");
+            StringAssert.Contains("StatusAlpha = 0.85f, VersionAlpha = 0.6f", view);
+        }
     }
 }

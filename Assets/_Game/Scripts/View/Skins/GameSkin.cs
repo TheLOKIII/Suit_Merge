@@ -66,6 +66,8 @@ namespace SuitMerge.View.Skins
         public Color backgroundTextColor = Color.white;
         [Tooltip("Giữ bóng chữ tím (nền tối). Tắt = chữ phẳng (nền sáng — Thủy Mặc).")]
         public bool backgroundTextShadow = true;
+        [Tooltip("Màu chữ màn Loading (0%, trạng thái, phiên bản) khi nền Loading của theme sáng. Trong suốt = giữ màu gốc (Velvet / Neon).")]
+        public Color loadingTextColor = Color.clear; // 08/12 (bạn chốt): Thủy Mặc nâu mực #5E2529
 
         /// <summary>Icon booster <paramref name="index"/> (thứ tự BoosterType); không có → null (giữ ảnh đang dùng).</summary>
         public Sprite BoosterIcon(int index) => boosterIcons != null && index >= 0 && index < boosterIcons.Length ? boosterIcons[index] : null;

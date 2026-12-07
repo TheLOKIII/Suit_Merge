@@ -27,7 +27,9 @@ namespace SuitMerge.App
             StoreService.EnsureInitialized();
             AnalyticsService.EnsureInitialized();
             AnalyticsService.SetContext("Loading", SaveData.HighestLevelCleared + 1, SaveData.EquippedTheme, SaveData.NoAds);
-            AppSkinSwap.Apply(ThemeRegistry.Get(SaveData.EquippedTheme)); // bước H: Loading theo theme đang dùng
+            GameSkin themeSkin = ThemeRegistry.Get(SaveData.EquippedTheme);
+            AppSkinSwap.Apply(themeSkin); // bước H: Loading theo theme đang dùng
+            if (view != null && themeSkin != null) view.ApplyTextColor(themeSkin.loadingTextColor); // 08/12: chữ Loading Thủy Mặc nâu mực
             string lastStatusKey = LoadingPacing.StatusKey(0f);
             if (view != null)
             {

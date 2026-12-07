@@ -53,6 +53,8 @@ namespace SuitMerge.EditorTools
         private static readonly Color[] NextLabel = { new Color32(0xFF, 0xF4, 0xD6, 0xFF), new Color32(0xFF, 0xF4, 0xD6, 0xFF), new Color32(0xFF, 0xF4, 0xD6, 0xFF) };
         private static readonly Color[] BackgroundText = { Color.white, new Color32(0x5E, 0x25, 0x29, 0xFF), new Color32(0x7E, 0xED, 0xFF, 0xFF) };
         private static readonly bool[] TextShadowOn = { true, false, true };
+        // 08/12 (bạn chốt): chữ màn Loading — Thủy Mặc nền giấy dó sáng → nâu mực; Velvet / Neon nền tối → giữ màu gốc (trong suốt)
+        internal static readonly Color[] LoadingText = { Color.clear, new Color32(0x5E, 0x25, 0x29, 0xFF), Color.clear };
 
         private static StringBuilder _log;
 
@@ -221,6 +223,7 @@ namespace SuitMerge.EditorTools
                 skin.nextLabelColor = NextLabel[t];
                 skin.backgroundTextColor = BackgroundText[t];
                 skin.backgroundTextShadow = TextShadowOn[t];
+                skin.loadingTextColor = LoadingText[t];
                 EditorUtility.SetDirty(skin);
                 skins[t] = skin;
             }
