@@ -76,3 +76,22 @@ google-services-desktop.json
 google-services-desktop.json.meta
 GoogleService-Info.plist
 GoogleService-Info.plist.meta
+
+# Gói SDK Firebase, Plugin, công cụ kiểm thử & báo cáo cục bộ (chỉ dùng trên máy, không đẩy lên GitHub)
+/Assets/Firebase/
+/Assets/Firebase.meta
+/Assets/ExternalDependencyManager/
+/Assets/ExternalDependencyManager.meta
+/Assets/Editor Default Resources/
+/Assets/Editor Default Resources.meta
+/Assets/Plugins/
+/Assets/Plugins.meta
+/Assets/Resources/
+/Assets/Resources.meta
+/Assets/StreamingAssets.meta
+/ProjectSettings/GvhProjectSettings.xml
+/Tools/verify/
+/Tools/audio/sfx_dot29.py
+/Tools/audio/sfx_hard_level.py
+/Tools/audio/sfx_p2.py
+/*.docx
