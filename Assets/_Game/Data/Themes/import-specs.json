@@ -1,7 +1,7 @@
 {
   "sprites": [
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CardFace.png",
+      "path": "Assets/_Game/Art/Images/Ink/CardFace.png",
       "border": [
         28,
         28,
@@ -14,7 +14,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/RoyalFace.png",
+      "path": "Assets/_Game/Art/Images/Ink/RoyalFace.png",
       "border": [
         28,
         28,
@@ -27,7 +27,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CardShadow.png",
+      "path": "Assets/_Game/Art/Images/Ink/CardShadow.png",
       "border": [
         28,
         28,
@@ -40,7 +40,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SuitH.png",
+      "path": "Assets/_Game/Art/Images/Ink/SuitH.png",
       "border": [
         0,
         0,
@@ -53,7 +53,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SuitD.png",
+      "path": "Assets/_Game/Art/Images/Ink/SuitD.png",
       "border": [
         0,
         0,
@@ -66,7 +66,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SuitC.png",
+      "path": "Assets/_Game/Art/Images/Ink/SuitC.png",
       "border": [
         0,
         0,
@@ -79,7 +79,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SuitS.png",
+      "path": "Assets/_Game/Art/Images/Ink/SuitS.png",
       "border": [
         0,
         0,
@@ -92,7 +92,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimary.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonPrimary.png",
       "border": [
         94,
         52,
@@ -105,7 +105,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondary.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonSecondary.png",
       "border": [
         94,
         52,
@@ -118,7 +118,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGold.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonGold.png",
       "border": [
         94,
         52,
@@ -131,7 +131,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PauseFace.png",
+      "path": "Assets/_Game/Art/Images/Ink/PauseFace.png",
       "border": [
         36,
         36,
@@ -144,7 +144,7 @@
       "height": 168
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/HudPanel.png",
+      "path": "Assets/_Game/Art/Images/Ink/HudPanel.png",
       "border": [
         48,
         48,
@@ -157,7 +157,7 @@
       "height": 260
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PopupBody.png",
+      "path": "Assets/_Game/Art/Images/Ink/PopupBody.png",
       "border": [
         72,
         72,
@@ -170,7 +170,7 @@
       "height": 900
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ProgressTrack.png",
+      "path": "Assets/_Game/Art/Images/Ink/ProgressTrack.png",
       "border": [
         24,
         24,
@@ -183,7 +183,7 @@
       "height": 48
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ProgressFill.png",
+      "path": "Assets/_Game/Art/Images/Ink/ProgressFill.png",
       "border": [
         24,
         24,
@@ -196,7 +196,7 @@
       "height": 48
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayValid.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlayValid.png",
       "border": [
         24,
         24,
@@ -209,7 +209,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayMerge.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlayMerge.png",
       "border": [
         24,
         24,
@@ -222,7 +222,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlaySpade.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlaySpade.png",
       "border": [
         24,
         24,
@@ -235,7 +235,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayClub.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlayClub.png",
       "border": [
         24,
         24,
@@ -248,7 +248,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayHint.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlayHint.png",
       "border": [
         24,
         24,
@@ -261,7 +261,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/OverlayInvalid.png",
+      "path": "Assets/_Game/Art/Images/Ink/OverlayInvalid.png",
       "border": [
         24,
         24,
@@ -274,7 +274,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/Ring.png",
+      "path": "Assets/_Game/Art/Images/Ink/Ring.png",
       "border": [
         0,
         0,
@@ -287,7 +287,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/Glow.png",
+      "path": "Assets/_Game/Art/Images/Ink/Glow.png",
       "border": [
         0,
         0,
@@ -300,7 +300,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/Spark.png",
+      "path": "Assets/_Game/Art/Images/Ink/Spark.png",
       "border": [
         0,
         0,
@@ -313,7 +313,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/Rays.png",
+      "path": "Assets/_Game/Art/Images/Ink/Rays.png",
       "border": [
         0,
         0,
@@ -326,7 +326,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CardFace.png",
+      "path": "Assets/_Game/Art/Images/Neon/CardFace.png",
       "border": [
         28,
         28,
@@ -339,7 +339,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/RoyalFace.png",
+      "path": "Assets/_Game/Art/Images/Neon/RoyalFace.png",
       "border": [
         28,
         28,
@@ -352,7 +352,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CardShadow.png",
+      "path": "Assets/_Game/Art/Images/Neon/CardShadow.png",
       "border": [
         28,
         28,
@@ -365,7 +365,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SuitH.png",
+      "path": "Assets/_Game/Art/Images/Neon/SuitH.png",
       "border": [
         0,
         0,
@@ -378,7 +378,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SuitD.png",
+      "path": "Assets/_Game/Art/Images/Neon/SuitD.png",
       "border": [
         0,
         0,
@@ -391,7 +391,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SuitC.png",
+      "path": "Assets/_Game/Art/Images/Neon/SuitC.png",
       "border": [
         0,
         0,
@@ -404,7 +404,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SuitS.png",
+      "path": "Assets/_Game/Art/Images/Neon/SuitS.png",
       "border": [
         0,
         0,
@@ -417,7 +417,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimary.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonPrimary.png",
       "border": [
         94,
         52,
@@ -430,7 +430,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondary.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonSecondary.png",
       "border": [
         94,
         52,
@@ -443,7 +443,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGold.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonGold.png",
       "border": [
         94,
         52,
@@ -456,7 +456,7 @@
       "height": 160
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PauseFace.png",
+      "path": "Assets/_Game/Art/Images/Neon/PauseFace.png",
       "border": [
         36,
         36,
@@ -469,7 +469,7 @@
       "height": 168
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/HudPanel.png",
+      "path": "Assets/_Game/Art/Images/Neon/HudPanel.png",
       "border": [
         48,
         48,
@@ -482,7 +482,7 @@
       "height": 260
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PopupBody.png",
+      "path": "Assets/_Game/Art/Images/Neon/PopupBody.png",
       "border": [
         72,
         72,
@@ -495,7 +495,7 @@
       "height": 900
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ProgressTrack.png",
+      "path": "Assets/_Game/Art/Images/Neon/ProgressTrack.png",
       "border": [
         24,
         24,
@@ -508,7 +508,7 @@
       "height": 48
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ProgressFill.png",
+      "path": "Assets/_Game/Art/Images/Neon/ProgressFill.png",
       "border": [
         24,
         24,
@@ -521,7 +521,7 @@
       "height": 48
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayValid.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlayValid.png",
       "border": [
         24,
         24,
@@ -534,7 +534,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayMerge.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlayMerge.png",
       "border": [
         24,
         24,
@@ -547,7 +547,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlaySpade.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlaySpade.png",
       "border": [
         24,
         24,
@@ -560,7 +560,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayClub.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlayClub.png",
       "border": [
         24,
         24,
@@ -573,7 +573,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayHint.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlayHint.png",
       "border": [
         24,
         24,
@@ -586,7 +586,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/OverlayInvalid.png",
+      "path": "Assets/_Game/Art/Images/Neon/OverlayInvalid.png",
       "border": [
         24,
         24,
@@ -599,7 +599,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/Ring.png",
+      "path": "Assets/_Game/Art/Images/Neon/Ring.png",
       "border": [
         0,
         0,
@@ -612,7 +612,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/Glow.png",
+      "path": "Assets/_Game/Art/Images/Neon/Glow.png",
       "border": [
         0,
         0,
@@ -625,7 +625,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/Spark.png",
+      "path": "Assets/_Game/Art/Images/Neon/Spark.png",
       "border": [
         0,
         0,
@@ -638,7 +638,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/Rays.png",
+      "path": "Assets/_Game/Art/Images/Neon/Rays.png",
       "border": [
         0,
         0,
@@ -651,7 +651,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BoardPanel.png",
+      "path": "Assets/_Game/Art/Images/Ink/BoardPanel.png",
       "border": [
         44,
         44,
@@ -664,7 +664,7 @@
       "height": 936
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BoardPanel.png",
+      "path": "Assets/_Game/Art/Images/Neon/BoardPanel.png",
       "border": [
         44,
         44,
@@ -677,7 +677,7 @@
       "height": 936
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CardFaceT2.png",
+      "path": "Assets/_Game/Art/Images/Ink/CardFaceT2.png",
       "border": [
         28,
         28,
@@ -690,7 +690,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CardFaceAce.png",
+      "path": "Assets/_Game/Art/Images/Ink/CardFaceAce.png",
       "border": [
         28,
         28,
@@ -703,7 +703,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CardFaceT2.png",
+      "path": "Assets/_Game/Art/Images/Neon/CardFaceT2.png",
       "border": [
         28,
         28,
@@ -716,7 +716,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CardFaceAce.png",
+      "path": "Assets/_Game/Art/Images/Neon/CardFaceAce.png",
       "border": [
         28,
         28,
@@ -729,7 +729,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/HandStation.png",
+      "path": "Assets/_Game/Art/Images/Ink/HandStation.png",
       "border": [
         48,
         48,
@@ -740,7 +740,7 @@
       "name": "HandStation"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/DockSurface.png",
+      "path": "Assets/_Game/Art/Images/Ink/DockSurface.png",
       "border": [
         36,
         36,
@@ -751,7 +751,7 @@
       "name": "DockSurface"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/HandStation.png",
+      "path": "Assets/_Game/Art/Images/Neon/HandStation.png",
       "border": [
         48,
         48,
@@ -762,7 +762,7 @@
       "name": "HandStation"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/DockSurface.png",
+      "path": "Assets/_Game/Art/Images/Neon/DockSurface.png",
       "border": [
         36,
         36,
@@ -773,7 +773,7 @@
       "name": "DockSurface"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTile.png",
+      "path": "Assets/_Game/Art/Images/Ink/BoosterTile.png",
       "border": [
         30,
         30,
@@ -784,7 +784,7 @@
       "name": "BoosterTile"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTilePressed.png",
+      "path": "Assets/_Game/Art/Images/Ink/BoosterTilePressed.png",
       "border": [
         30,
         30,
@@ -795,7 +795,7 @@
       "name": "BoosterTilePressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTileSelected.png",
+      "path": "Assets/_Game/Art/Images/Ink/BoosterTileSelected.png",
       "border": [
         30,
         30,
@@ -806,7 +806,7 @@
       "name": "BoosterTileSelected"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BoosterTileDisabled.png",
+      "path": "Assets/_Game/Art/Images/Ink/BoosterTileDisabled.png",
       "border": [
         30,
         30,
@@ -817,7 +817,7 @@
       "name": "BoosterTileDisabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTile.png",
+      "path": "Assets/_Game/Art/Images/Neon/BoosterTile.png",
       "border": [
         30,
         30,
@@ -828,7 +828,7 @@
       "name": "BoosterTile"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTilePressed.png",
+      "path": "Assets/_Game/Art/Images/Neon/BoosterTilePressed.png",
       "border": [
         30,
         30,
@@ -839,7 +839,7 @@
       "name": "BoosterTilePressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTileSelected.png",
+      "path": "Assets/_Game/Art/Images/Neon/BoosterTileSelected.png",
       "border": [
         30,
         30,
@@ -850,7 +850,7 @@
       "name": "BoosterTileSelected"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BoosterTileDisabled.png",
+      "path": "Assets/_Game/Art/Images/Neon/BoosterTileDisabled.png",
       "border": [
         30,
         30,
@@ -861,7 +861,7 @@
       "name": "BoosterTileDisabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryPressed.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonPrimaryPressed.png",
       "border": [
         94,
         52,
@@ -872,7 +872,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonPrimaryDisabled.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonPrimaryDisabled.png",
       "border": [
         94,
         52,
@@ -883,7 +883,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryPressed.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonSecondaryPressed.png",
       "border": [
         94,
         52,
@@ -894,7 +894,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonSecondaryDisabled.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonSecondaryDisabled.png",
       "border": [
         94,
         52,
@@ -905,7 +905,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldPressed.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonGoldPressed.png",
       "border": [
         94,
         52,
@@ -916,7 +916,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonGoldDisabled.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonGoldDisabled.png",
       "border": [
         94,
         52,
@@ -927,7 +927,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDanger.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonDanger.png",
       "border": [
         94,
         52,
@@ -938,7 +938,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerPressed.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonDangerPressed.png",
       "border": [
         94,
         52,
@@ -949,7 +949,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ButtonDangerDisabled.png",
+      "path": "Assets/_Game/Art/Images/Ink/ButtonDangerDisabled.png",
       "border": [
         94,
         52,
@@ -960,7 +960,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PillOn.png",
+      "path": "Assets/_Game/Art/Images/Ink/PillOn.png",
       "border": [
         34,
         0,
@@ -971,7 +971,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PillOff.png",
+      "path": "Assets/_Game/Art/Images/Ink/PillOff.png",
       "border": [
         34,
         0,
@@ -982,7 +982,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PopupRibbon.png",
+      "path": "Assets/_Game/Art/Images/Ink/PopupRibbon.png",
       "border": [
         116,
         0,
@@ -993,7 +993,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/LevelNodeDone.png",
+      "path": "Assets/_Game/Art/Images/Ink/LevelNodeDone.png",
       "border": [
         44,
         44,
@@ -1004,7 +1004,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/LevelNodeCurrent.png",
+      "path": "Assets/_Game/Art/Images/Ink/LevelNodeCurrent.png",
       "border": [
         44,
         44,
@@ -1015,7 +1015,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/LevelNodeOpen.png",
+      "path": "Assets/_Game/Art/Images/Ink/LevelNodeOpen.png",
       "border": [
         44,
         44,
@@ -1026,7 +1026,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/LevelNodeLocked.png",
+      "path": "Assets/_Game/Art/Images/Ink/LevelNodeLocked.png",
       "border": [
         44,
         44,
@@ -1037,7 +1037,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryPressed.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonPrimaryPressed.png",
       "border": [
         94,
         52,
@@ -1048,7 +1048,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonPrimaryDisabled.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonPrimaryDisabled.png",
       "border": [
         94,
         52,
@@ -1059,7 +1059,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryPressed.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonSecondaryPressed.png",
       "border": [
         94,
         52,
@@ -1070,7 +1070,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonSecondaryDisabled.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonSecondaryDisabled.png",
       "border": [
         94,
         52,
@@ -1081,7 +1081,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldPressed.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonGoldPressed.png",
       "border": [
         94,
         52,
@@ -1092,7 +1092,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonGoldDisabled.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonGoldDisabled.png",
       "border": [
         94,
         52,
@@ -1103,7 +1103,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDanger.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonDanger.png",
       "border": [
         94,
         52,
@@ -1114,7 +1114,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerPressed.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonDangerPressed.png",
       "border": [
         94,
         52,
@@ -1125,7 +1125,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ButtonDangerDisabled.png",
+      "path": "Assets/_Game/Art/Images/Neon/ButtonDangerDisabled.png",
       "border": [
         94,
         52,
@@ -1136,7 +1136,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PillOn.png",
+      "path": "Assets/_Game/Art/Images/Neon/PillOn.png",
       "border": [
         34,
         0,
@@ -1147,7 +1147,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PillOff.png",
+      "path": "Assets/_Game/Art/Images/Neon/PillOff.png",
       "border": [
         34,
         0,
@@ -1158,7 +1158,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PopupRibbon.png",
+      "path": "Assets/_Game/Art/Images/Neon/PopupRibbon.png",
       "border": [
         116,
         0,
@@ -1169,7 +1169,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/LevelNodeDone.png",
+      "path": "Assets/_Game/Art/Images/Neon/LevelNodeDone.png",
       "border": [
         44,
         44,
@@ -1180,7 +1180,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/LevelNodeCurrent.png",
+      "path": "Assets/_Game/Art/Images/Neon/LevelNodeCurrent.png",
       "border": [
         44,
         44,
@@ -1191,7 +1191,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/LevelNodeOpen.png",
+      "path": "Assets/_Game/Art/Images/Neon/LevelNodeOpen.png",
       "border": [
         44,
         44,
@@ -1202,7 +1202,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/LevelNodeLocked.png",
+      "path": "Assets/_Game/Art/Images/Neon/LevelNodeLocked.png",
       "border": [
         44,
         44,
@@ -1213,7 +1213,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ProfilePanel.png",
+      "path": "Assets/_Game/Art/Images/Ink/ProfilePanel.png",
       "border": [
         44,
         44,
@@ -1224,7 +1224,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/LevelCard.png",
+      "path": "Assets/_Game/Art/Images/Ink/LevelCard.png",
       "border": [
         50,
         50,
@@ -1235,7 +1235,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/NavBar.png",
+      "path": "Assets/_Game/Art/Images/Ink/NavBar.png",
       "border": [
         12,
         69,
@@ -1246,7 +1246,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ProfilePanel.png",
+      "path": "Assets/_Game/Art/Images/Neon/ProfilePanel.png",
       "border": [
         44,
         44,
@@ -1257,7 +1257,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/LevelCard.png",
+      "path": "Assets/_Game/Art/Images/Neon/LevelCard.png",
       "border": [
         50,
         50,
@@ -1268,7 +1268,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/NavBar.png",
+      "path": "Assets/_Game/Art/Images/Neon/NavBar.png",
       "border": [
         12,
         69,
@@ -1279,7 +1279,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/FxFlash.png",
+      "path": "Assets/_Game/Art/Images/Ink/FxFlash.png",
       "border": [
         64,
         64,
@@ -1290,7 +1290,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/FxEdgeGlow.png",
+      "path": "Assets/_Game/Art/Images/Ink/FxEdgeGlow.png",
       "border": [
         64,
         64,
@@ -1301,7 +1301,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxDiamond.png",
+      "path": "Assets/_Game/Art/Images/Ink/BadgeFxDiamond.png",
       "border": [
         68,
         0,
@@ -1312,7 +1312,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxHeart.png",
+      "path": "Assets/_Game/Art/Images/Ink/BadgeFxHeart.png",
       "border": [
         68,
         0,
@@ -1323,7 +1323,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxClub.png",
+      "path": "Assets/_Game/Art/Images/Ink/BadgeFxClub.png",
       "border": [
         68,
         0,
@@ -1334,7 +1334,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BadgeFxSpade.png",
+      "path": "Assets/_Game/Art/Images/Ink/BadgeFxSpade.png",
       "border": [
         68,
         0,
@@ -1345,7 +1345,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/AceBanner.png",
+      "path": "Assets/_Game/Art/Images/Ink/AceBanner.png",
       "border": [
         120,
         0,
@@ -1356,7 +1356,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/FxFlash.png",
+      "path": "Assets/_Game/Art/Images/Neon/FxFlash.png",
       "border": [
         64,
         64,
@@ -1367,7 +1367,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/FxEdgeGlow.png",
+      "path": "Assets/_Game/Art/Images/Neon/FxEdgeGlow.png",
       "border": [
         64,
         64,
@@ -1378,7 +1378,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxDiamond.png",
+      "path": "Assets/_Game/Art/Images/Neon/BadgeFxDiamond.png",
       "border": [
         68,
         0,
@@ -1389,7 +1389,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxHeart.png",
+      "path": "Assets/_Game/Art/Images/Neon/BadgeFxHeart.png",
       "border": [
         68,
         0,
@@ -1400,7 +1400,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxClub.png",
+      "path": "Assets/_Game/Art/Images/Neon/BadgeFxClub.png",
       "border": [
         68,
         0,
@@ -1411,7 +1411,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BadgeFxSpade.png",
+      "path": "Assets/_Game/Art/Images/Neon/BadgeFxSpade.png",
       "border": [
         68,
         0,
@@ -1422,7 +1422,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/AceBanner.png",
+      "path": "Assets/_Game/Art/Images/Neon/AceBanner.png",
       "border": [
         120,
         0,
@@ -1433,7 +1433,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PreviewFrame.png",
+      "path": "Assets/_Game/Art/Images/Ink/PreviewFrame.png",
       "border": [
         44,
         44,
@@ -1444,7 +1444,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ShopCard.png",
+      "path": "Assets/_Game/Art/Images/Ink/ShopCard.png",
       "border": [
         48,
         48,
@@ -1455,7 +1455,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CollectionTile.png",
+      "path": "Assets/_Game/Art/Images/Ink/CollectionTile.png",
       "border": [
         26,
         26,
@@ -1466,7 +1466,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/CollectionTileSelected.png",
+      "path": "Assets/_Game/Art/Images/Ink/CollectionTileSelected.png",
       "border": [
         26,
         26,
@@ -1477,7 +1477,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PreviewFrame.png",
+      "path": "Assets/_Game/Art/Images/Neon/PreviewFrame.png",
       "border": [
         44,
         44,
@@ -1488,7 +1488,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ShopCard.png",
+      "path": "Assets/_Game/Art/Images/Neon/ShopCard.png",
       "border": [
         48,
         48,
@@ -1499,7 +1499,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CollectionTile.png",
+      "path": "Assets/_Game/Art/Images/Neon/CollectionTile.png",
       "border": [
         26,
         26,
@@ -1510,7 +1510,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/CollectionTileSelected.png",
+      "path": "Assets/_Game/Art/Images/Neon/CollectionTileSelected.png",
       "border": [
         26,
         26,
@@ -1521,7 +1521,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PackCard.png",
+      "path": "Assets/_Game/Art/Images/Ink/PackCard.png",
       "border": [
         48,
         48,
@@ -1532,7 +1532,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/PackCardFeatured.png",
+      "path": "Assets/_Game/Art/Images/Ink/PackCardFeatured.png",
       "border": [
         56,
         56,
@@ -1543,7 +1543,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SectionRibbon.png",
+      "path": "Assets/_Game/Art/Images/Ink/SectionRibbon.png",
       "border": [
         40,
         0,
@@ -1554,7 +1554,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/TimerChip.png",
+      "path": "Assets/_Game/Art/Images/Ink/TimerChip.png",
       "border": [
         26,
         26,
@@ -1565,7 +1565,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PackCard.png",
+      "path": "Assets/_Game/Art/Images/Neon/PackCard.png",
       "border": [
         48,
         48,
@@ -1576,7 +1576,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/PackCardFeatured.png",
+      "path": "Assets/_Game/Art/Images/Neon/PackCardFeatured.png",
       "border": [
         56,
         56,
@@ -1587,7 +1587,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SectionRibbon.png",
+      "path": "Assets/_Game/Art/Images/Neon/SectionRibbon.png",
       "border": [
         40,
         0,
@@ -1598,7 +1598,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/TimerChip.png",
+      "path": "Assets/_Game/Art/Images/Neon/TimerChip.png",
       "border": [
         26,
         26,
@@ -1609,7 +1609,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/SettingsRow.png",
+      "path": "Assets/_Game/Art/Images/Ink/SettingsRow.png",
       "border": [
         48,
         48,
@@ -1620,7 +1620,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/TabOn.png",
+      "path": "Assets/_Game/Art/Images/Ink/TabOn.png",
       "border": [
         40,
         0,
@@ -1631,7 +1631,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/TabOff.png",
+      "path": "Assets/_Game/Art/Images/Ink/TabOff.png",
       "border": [
         40,
         0,
@@ -1642,7 +1642,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/BalancePill.png",
+      "path": "Assets/_Game/Art/Images/Ink/BalancePill.png",
       "border": [
         48,
         0,
@@ -1653,7 +1653,7 @@
       "theme": "Ink"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/SettingsRow.png",
+      "path": "Assets/_Game/Art/Images/Neon/SettingsRow.png",
       "border": [
         48,
         48,
@@ -1664,7 +1664,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/TabOn.png",
+      "path": "Assets/_Game/Art/Images/Neon/TabOn.png",
       "border": [
         40,
         0,
@@ -1675,7 +1675,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/TabOff.png",
+      "path": "Assets/_Game/Art/Images/Neon/TabOff.png",
       "border": [
         40,
         0,
@@ -1686,7 +1686,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/BalancePill.png",
+      "path": "Assets/_Game/Art/Images/Neon/BalancePill.png",
       "border": [
         48,
         0,
@@ -1697,7 +1697,7 @@
       "theme": "Neon"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/TutorialBubble.png",
+      "path": "Assets/_Game/Art/Images/Ink/TutorialBubble.png",
       "border": [
         48,
         48,
@@ -1710,7 +1710,7 @@
       "height": 232
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/TutorialBubble.png",
+      "path": "Assets/_Game/Art/Images/Neon/TutorialBubble.png",
       "border": [
         48,
         48,
@@ -1723,7 +1723,7 @@
       "height": 232
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ShopPackPanel_Normal.png",
+      "path": "Assets/_Game/Art/Images/Ink/ShopPackPanel_Normal.png",
       "border": [
         96,
         96,
@@ -1736,7 +1736,7 @@
       "height": 512
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ShopPackPanel_Featured.png",
+      "path": "Assets/_Game/Art/Images/Ink/ShopPackPanel_Featured.png",
       "border": [
         96,
         96,
@@ -1749,7 +1749,7 @@
       "height": 512
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Ink/ShopItemTray.png",
+      "path": "Assets/_Game/Art/Images/Ink/ShopItemTray.png",
       "border": [
         48,
         48,
@@ -1762,7 +1762,7 @@
       "height": 256
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ShopPackPanel_Normal.png",
+      "path": "Assets/_Game/Art/Images/Neon/ShopPackPanel_Normal.png",
       "border": [
         96,
         96,
@@ -1775,7 +1775,7 @@
       "height": 512
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ShopPackPanel_Featured.png",
+      "path": "Assets/_Game/Art/Images/Neon/ShopPackPanel_Featured.png",
       "border": [
         96,
         96,
@@ -1788,7 +1788,7 @@
       "height": 512
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Neon/ShopItemTray.png",
+      "path": "Assets/_Game/Art/Images/Neon/ShopItemTray.png",
       "border": [
         48,
         48,
@@ -1801,7 +1801,7 @@
       "height": 256
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonBuy_Disabled.png",
       "border": [
         56,
         72,
@@ -1812,7 +1812,7 @@
       "name": "ButtonBuy_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonBuy_Normal.png",
       "border": [
         56,
         72,
@@ -1823,7 +1823,7 @@
       "name": "ButtonBuy_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonBuy_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonBuy_Pressed.png",
       "border": [
         56,
         72,
@@ -1834,7 +1834,7 @@
       "name": "ButtonBuy_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonDanger_Disabled.png",
       "border": [
         56,
         64,
@@ -1845,7 +1845,7 @@
       "name": "ButtonDanger_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonDanger_Normal.png",
       "border": [
         56,
         64,
@@ -1856,7 +1856,7 @@
       "name": "ButtonDanger_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonDanger_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonDanger_Pressed.png",
       "border": [
         56,
         64,
@@ -1867,7 +1867,7 @@
       "name": "ButtonDanger_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonPlayXL_Normal.png",
       "border": [
         64,
         80,
@@ -1878,7 +1878,7 @@
       "name": "ButtonPlayXL_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPlayXL_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonPlayXL_Pressed.png",
       "border": [
         64,
         80,
@@ -1889,7 +1889,7 @@
       "name": "ButtonPlayXL_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonPrimary_Disabled.png",
       "border": [
         56,
         72,
@@ -1900,7 +1900,7 @@
       "name": "ButtonPrimary_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonPrimary_Normal.png",
       "border": [
         56,
         72,
@@ -1911,7 +1911,7 @@
       "name": "ButtonPrimary_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonPrimary_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonPrimary_Pressed.png",
       "border": [
         56,
         72,
@@ -1922,7 +1922,7 @@
       "name": "ButtonPrimary_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonSecondary_Disabled.png",
       "border": [
         44,
         52,
@@ -1933,7 +1933,7 @@
       "name": "ButtonSecondary_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonSecondary_Normal.png",
       "border": [
         44,
         52,
@@ -1944,7 +1944,7 @@
       "name": "ButtonSecondary_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/ButtonSecondary_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/ButtonSecondary_Pressed.png",
       "border": [
         44,
         52,
@@ -1955,7 +1955,7 @@
       "name": "ButtonSecondary_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Default.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Danger_Default.png",
       "border": [
         56,
         64,
@@ -1966,7 +1966,7 @@
       "name": "UIButton_Danger_Default"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Danger_Disabled.png",
       "border": [
         56,
         64,
@@ -1977,7 +1977,7 @@
       "name": "UIButton_Danger_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Danger_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Danger_Pressed.png",
       "border": [
         56,
         64,
@@ -1988,7 +1988,7 @@
       "name": "UIButton_Danger_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Default.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Gold_Default.png",
       "border": [
         56,
         64,
@@ -1999,7 +1999,7 @@
       "name": "UIButton_Gold_Default"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Gold_Disabled.png",
       "border": [
         56,
         64,
@@ -2010,7 +2010,7 @@
       "name": "UIButton_Gold_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Gold_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Gold_Pressed.png",
       "border": [
         56,
         64,
@@ -2021,7 +2021,7 @@
       "name": "UIButton_Gold_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Default.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Primary_Default.png",
       "border": [
         56,
         64,
@@ -2032,7 +2032,7 @@
       "name": "UIButton_Primary_Default"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Primary_Disabled.png",
       "border": [
         56,
         64,
@@ -2043,7 +2043,7 @@
       "name": "UIButton_Primary_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Primary_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Primary_Pressed.png",
       "border": [
         56,
         64,
@@ -2054,7 +2054,7 @@
       "name": "UIButton_Primary_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Default.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Secondary_Default.png",
       "border": [
         44,
         52,
@@ -2065,7 +2065,7 @@
       "name": "UIButton_Secondary_Default"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Disabled.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Secondary_Disabled.png",
       "border": [
         44,
         52,
@@ -2076,7 +2076,7 @@
       "name": "UIButton_Secondary_Disabled"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Button/UIButton_Secondary_Pressed.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Button/UIButton_Secondary_Pressed.png",
       "border": [
         44,
         52,
@@ -2087,7 +2087,7 @@
       "name": "UIButton_Secondary_Pressed"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Currency/CurrencyPill.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Currency/CurrencyPill.png",
       "border": [
         84,
         32,
@@ -2098,7 +2098,7 @@
       "name": "CurrencyPill"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameBoardPanel.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameBoardPanel.png",
       "border": [
         64,
         64,
@@ -2109,7 +2109,7 @@
       "name": "GameBoardPanel"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalBar_Fill.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameGoalBar_Fill.png",
       "border": [
         32,
         18,
@@ -2120,7 +2120,7 @@
       "name": "GameGoalBar_Fill"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalBar_Track.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameGoalBar_Track.png",
       "border": [
         32,
         18,
@@ -2131,7 +2131,7 @@
       "name": "GameGoalBar_Track"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHandStation.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameHandStation.png",
       "border": [
         78,
         56,
@@ -2142,7 +2142,7 @@
       "name": "GameHandStation"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHintBanner.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameHintBanner.png",
       "border": [
         246,
         42,
@@ -2153,7 +2153,7 @@
       "name": "GameHintBanner"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHudChip.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameHudChip.png",
       "border": [
         36,
         36,
@@ -2164,7 +2164,7 @@
       "name": "GameHudChip"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameHudPanel.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameHudPanel.png",
       "border": [
         56,
         56,
@@ -2175,7 +2175,7 @@
       "name": "GameHudPanel"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameNextSlot.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameNextSlot.png",
       "border": [
         40,
         40,
@@ -2186,7 +2186,7 @@
       "name": "GameNextSlot"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Home/HomeProfileCard.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Home/HomeProfileCard.png",
       "border": [
         76,
         38,
@@ -2197,7 +2197,7 @@
       "name": "HomeProfileCard"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Loading/LoadingFill.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Loading/LoadingFill.png",
       "border": [
         40,
         18,
@@ -2208,7 +2208,7 @@
       "name": "LoadingFill"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Loading/LoadingTrack.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Loading/LoadingTrack.png",
       "border": [
         40,
         18,
@@ -2219,7 +2219,7 @@
       "name": "LoadingTrack"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Nav/NavBar.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Nav/NavBar.png",
       "border": [
         84,
         46,
@@ -2230,7 +2230,7 @@
       "name": "NavBar"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFrame_Lose.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupFrame_Lose.png",
       "border": [
         112,
         112,
@@ -2241,7 +2241,7 @@
       "name": "PopupFrame_Lose"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFrame_Neutral.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupFrame_Neutral.png",
       "border": [
         112,
         112,
@@ -2252,7 +2252,7 @@
       "name": "PopupFrame_Neutral"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupInsetPanel.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupInsetPanel.png",
       "border": [
         48,
         48,
@@ -2263,7 +2263,7 @@
       "name": "PopupInsetPanel"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Lose.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupTitleBanner_Lose.png",
       "border": [
         322,
         52,
@@ -2274,7 +2274,7 @@
       "name": "PopupTitleBanner_Lose"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Neutral.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupTitleBanner_Neutral.png",
       "border": [
         322,
         52,
@@ -2285,7 +2285,7 @@
       "name": "PopupTitleBanner_Neutral"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupTitleBanner_Win.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupTitleBanner_Win.png",
       "border": [
         322,
         52,
@@ -2296,7 +2296,7 @@
       "name": "PopupTitleBanner_Win"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopItemTray.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopItemTray.png",
       "border": [
         48,
         48,
@@ -2307,7 +2307,7 @@
       "name": "ShopItemTray"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackPanel_Featured.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackPanel_Featured.png",
       "border": [
         96,
         96,
@@ -2318,7 +2318,7 @@
       "name": "ShopPackPanel_Featured"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackPanel_Normal.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackPanel_Normal.png",
       "border": [
         96,
         96,
@@ -2329,7 +2329,7 @@
       "name": "ShopPackPanel_Normal"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopThemeCoverFrame.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopThemeCoverFrame.png",
       "border": [
         48,
         48,
@@ -2340,7 +2340,7 @@
       "name": "ShopThemeCoverFrame"
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Nav/NavBarFull.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Nav/NavBarFull.png",
       "border": [
         24,
         24,
@@ -2353,7 +2353,7 @@
       "height": 212
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/UI/ScreenHeaderBand.png",
+      "path": "Assets/_Game/Art/Images/Velvet/UI/ScreenHeaderBand.png",
       "border": [
         24,
         40,
@@ -2366,7 +2366,7 @@
       "height": 228
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Home/HomeProfileCardV2.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Home/HomeProfileCardV2.png",
       "border": [
         68,
         67,
@@ -2379,7 +2379,7 @@
       "height": 136
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Currency/CurrencyPillV2.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Currency/CurrencyPillV2.png",
       "border": [
         44,
         43,
@@ -2392,7 +2392,7 @@
       "height": 88
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Popup/PopupFieldClean.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Popup/PopupFieldClean.png",
       "border": [
         40,
         40,
@@ -2405,7 +2405,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Game/GameGoalRowClean.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Game/GameGoalRowClean.png",
       "border": [
         40,
         40,
@@ -2418,7 +2418,7 @@
       "height": 200
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Frame.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackCardV2_Frame.png",
       "border": [
         64,
         64,
@@ -2431,7 +2431,7 @@
       "height": 524
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_FrameFeatured.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackCardV2_FrameFeatured.png",
       "border": [
         64,
         64,
@@ -2444,7 +2444,7 @@
       "height": 524
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Content.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackCardV2_Content.png",
       "border": [
         40,
         16,
@@ -2457,7 +2457,7 @@
       "height": 320
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopPackCardV2_Band.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopPackCardV2_Band.png",
       "border": [
         40,
         40,
@@ -2470,7 +2470,7 @@
       "height": 168
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Purple.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopSectionBandV2_Purple.png",
       "border": [
         64,
         32,
@@ -2483,7 +2483,7 @@
       "height": 128
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Red.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopSectionBandV2_Red.png",
       "border": [
         64,
         32,
@@ -2496,7 +2496,7 @@
       "height": 128
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Orange.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopSectionBandV2_Orange.png",
       "border": [
         64,
         32,
@@ -2509,7 +2509,7 @@
       "height": 128
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Blue.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopSectionBandV2_Blue.png",
       "border": [
         64,
         32,
@@ -2522,7 +2522,7 @@
       "height": 128
     },
     {
-      "path": "Assets/_Game/ArtV4/Images/Velvet/Shop/ShopSectionBandV2_Green.png",
+      "path": "Assets/_Game/Art/Images/Velvet/Shop/ShopSectionBandV2_Green.png",
       "border": [
         64,
         32,
