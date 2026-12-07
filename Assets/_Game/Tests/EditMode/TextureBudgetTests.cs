@@ -58,6 +58,19 @@ namespace SuitMerge.Tests
         }
 
         [Test]
+        public void CompressSource_SkipsAtlasMembers_NoDoubleCompression()
+        {
+            Assert.IsFalse(TextureBudget.CompressSource(R + "Ink/Button/Small.png", 256, 96), "ảnh trong atlas: atlas tự nén, giữ gốc");
+            Assert.IsFalse(TextureBudget.CompressSource(R + "Ink/DebrisStone2.png", 128, 128), "ảnh phẳng ở gốc theme vẫn vào atlas Ink");
+            Assert.IsTrue(TextureBudget.CompressSource(R + "Ink/Button/Big.png", 400, 120), "ảnh to ngoài atlas: nén");
+            Assert.IsTrue(TextureBudget.CompressSource(R + "Ink/Hero/HeroGift.png", 128, 128), "hero ngoài atlas: nén ASTC 6×6");
+            Assert.IsFalse(TextureBudget.CompressSource(R + "App/AppIcon.png", 1024, 1024), "icon app giữ gốc");
+
+            string menu = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Tools/BuildOptimizeMenu.cs");
+            StringAssert.Contains("bool raw = !TextureBudget.CompressSource(path, w, h);", menu, "T1 + bộ tự nhận ảnh mới dùng luật này");
+        }
+
+        [Test]
         public void Estimate_CompressedIsAtLeast4xSmaller()
         {
             long raw = TextureBudget.EstimateBytes(512, 512, TextureBudget.Kind.Ui, false);

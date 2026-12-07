@@ -47,7 +47,7 @@ namespace SuitMerge.App
             AsyncOperation op = SceneManager.LoadSceneAsync(scene);
             if (op == null)
             {
-                Debug.LogError($"[Suit Merge] Chưa có scene {scene} trong Build Settings — chạy menu Suit Merge › Khung › K1.");
+                Debug.LogError($"[Suit Merge] Chưa có scene {scene} trong Build Settings — chạy menu Suit Merge › Dựng scene › Dựng lại tất cả.");
                 yield break;
             }
             op.allowSceneActivation = false;

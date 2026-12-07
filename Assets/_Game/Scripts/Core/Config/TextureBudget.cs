@@ -45,6 +45,14 @@ namespace SuitMerge.Core.Config
             return slash > 0 ? rest.Substring(0, slash) : null;
         }
 
+        /// <summary>
+        /// Có ghi đè nén cho ảnh gốc không (T1). Ảnh đã gói vào Sprite Atlas (<see cref="AtlasGroup"/> ≠ null) để KHÔNG nén:
+        /// atlas tự nén ASTC / BC7 một lần (bản build chỉ chứa trang atlas) — nén cả ảnh gốc là nén 2 lần, ảnh mờ / lệch màu
+        /// và Unity cảnh báo "Source Texture … is using compressed format" (Claude 08/12, Đợt 3a). Icon app (Raw) cũng giữ gốc.
+        /// </summary>
+        public static bool CompressSource(string path, int width, int height) =>
+            Classify(path) != Kind.Raw && AtlasGroup(path, width, height) == null;
+
         /// <summary>Byte bộ nhớ ước tính: không nén 4 B/điểm, ASTC 4×4 / BC7 1 B, ASTC 6×6 ≈ 0,45 B.</summary>
         public static long EstimateBytes(int width, int height, Kind kind, bool compressed)
         {

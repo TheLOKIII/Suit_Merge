@@ -130,14 +130,14 @@ namespace SuitMerge.EditorTools
             foreach (string s in AppBuildInfo.Scenes)
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(s) == null) err.AppendLine("  · thiếu scene " + s);
             var reg = AssetDatabase.LoadAssetAtPath<ThemeRegistry>(RegistryPath);
-            if (reg == null || reg.themeIds == null) err.AppendLine("  · chưa có ThemeRegistry — chạy Velvet › Dựng lại tất cả");
+            if (reg == null || reg.themeIds == null) err.AppendLine("  · chưa có ThemeRegistry — chạy Dựng scene › Dựng lại tất cả");
             else
             {
                 if (reg.themeIds.Length != 3) err.AppendLine("  · ThemeRegistry cần đủ 3 theme");
                 // Docs 110 · T2: GameSkin nằm ở Resources/Skins/<id>.asset, nạp theo tên khi cần
                 GameSkin[] skins = reg.themeIds.Select(id => AssetDatabase.LoadAssetAtPath<GameSkin>(SkinDir + id + ".asset")).ToArray();
                 for (int i = 0; i < skins.Length; i++)
-                    if (skins[i] == null) err.AppendLine("  · thiếu " + SkinDir + reg.themeIds[i] + ".asset — chạy Velvet › Dựng lại tất cả");
+                    if (skins[i] == null) err.AppendLine("  · thiếu " + SkinDir + reg.themeIds[i] + ".asset — chạy Dựng scene › Dựng lại tất cả");
                 foreach (GameSkin s in skins.Where(s => s != null).Skip(1))
                     if (s.app == null) err.AppendLine("  · theme " + s.themeId + " thiếu AppSkin (ảnh toàn app)");
             }

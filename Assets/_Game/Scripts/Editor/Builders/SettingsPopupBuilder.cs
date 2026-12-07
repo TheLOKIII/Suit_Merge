@@ -46,7 +46,7 @@ namespace SuitMerge.EditorTools
             }
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null)
             {
-                EditorUtility.DisplayDialog("Velvet B4", "Chưa có scene Home — chạy menu Suit Merge › Khung › K1 trước.", "OK");
+                EditorUtility.DisplayDialog("Cài đặt", "Chưa có scene Home — chạy menu Suit Merge › Dựng scene › Dựng lại tất cả trước.", "OK");
                 UiBuildKit.LastFailed = true;
                 return;
             }

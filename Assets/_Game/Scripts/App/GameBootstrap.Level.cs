@@ -183,7 +183,7 @@ namespace SuitMerge.App
         {
             if (finishPopup == null)
             {
-                Debug.LogWarning("[Suit Merge] Chưa dựng popup hoàn thành — chạy Velvet › F4 hoặc Dựng lại tất cả.");
+                Debug.LogWarning("[Suit Merge] Chưa dựng popup hoàn thành — chạy Dựng scene › Hoàn thành 50 màn hoặc Dựng lại tất cả.");
                 return;
             }
             finishPopup.Show(_levels != null ? _levels.Count : 50);

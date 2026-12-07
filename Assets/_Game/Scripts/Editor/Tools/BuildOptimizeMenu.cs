@@ -57,13 +57,18 @@ namespace SuitMerge.EditorTools
 
         // ───────────── T1 ─────────────
 
-        /// <summary>Ghi đè Android / Standalone theo <see cref="TextureBudget"/>. Trả true nếu có đổi.</summary>
+        /// <summary>
+        /// Ghi đè Android / Standalone theo <see cref="TextureBudget"/>. Trả true nếu có đổi.
+        /// Ảnh thuộc Sprite Atlas: bỏ ghi đè (giữ gốc không nén) — atlas tự nén một lần (Đợt 3a, xem <see cref="TextureBudget.CompressSource"/>).
+        /// </summary>
         public static bool ApplyCompression(TextureImporter imp, string path)
         {
             TextureBudget.Kind kind = TextureBudget.Classify(path);
+            imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+            bool raw = !TextureBudget.CompressSource(path, w, h);
             bool changed = false;
-            changed |= SetPlatform(imp, "Android", kind == TextureBudget.Kind.Raw, kind == TextureBudget.Kind.Large ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4);
-            changed |= SetPlatform(imp, "Standalone", kind == TextureBudget.Kind.Raw, TextureImporterFormat.BC7);
+            changed |= SetPlatform(imp, "Android", raw, kind == TextureBudget.Kind.Large ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4);
+            changed |= SetPlatform(imp, "Standalone", raw, TextureImporterFormat.BC7);
             return changed;
         }
 
@@ -82,7 +87,7 @@ namespace SuitMerge.EditorTools
 
         public static string CompressTextures()
         {
-            int changed = 0, total = 0;
+            int changed = 0, total = 0, inAtlas = 0;
             var count = new Dictionary<TextureBudget.Kind, int>();
             long before = 0, after = 0;
             AssetDatabase.StartAssetEditing();
@@ -100,13 +105,15 @@ namespace SuitMerge.EditorTools
                     float scale = Mathf.Min(1f, (float)imp.maxTextureSize / Mathf.Max(w, h));
                     int sw = Mathf.RoundToInt(w * scale), sh = Mathf.RoundToInt(h * scale);
                     before += TextureBudget.EstimateBytes(sw, sh, kind, imp.textureCompression != TextureImporterCompression.Uncompressed);
-                    after += TextureBudget.EstimateBytes(sw, sh, kind, true);
+                    bool compress = TextureBudget.CompressSource(path, w, h);
+                    if (!compress && kind != TextureBudget.Kind.Raw) inAtlas++;
+                    else after += TextureBudget.EstimateBytes(sw, sh, kind, true); // ảnh trong atlas: tính ở trang atlas, không tính ảnh gốc
                     if (ApplyCompression(imp, path)) { dirty.Add(imp); changed++; }
                 }
             }
             finally { AssetDatabase.StopAssetEditing(); }
             foreach (TextureImporter imp in dirty) imp.SaveAndReimport();
-            return $"T1 · nén ảnh: {total} ảnh (UI {Get(count, TextureBudget.Kind.Ui)} · nền/hero {Get(count, TextureBudget.Kind.Large)} · icon giữ gốc {Get(count, TextureBudget.Kind.Raw)}), đổi {changed}. " +
+            return $"T1 · nén ảnh: {total} ảnh (UI {Get(count, TextureBudget.Kind.Ui)} · nền/hero {Get(count, TextureBudget.Kind.Large)} · icon giữ gốc {Get(count, TextureBudget.Kind.Raw)}; {inAtlas} ảnh trong atlas giữ gốc, atlas tự nén), đổi {changed}. " +
                    $"Bộ nhớ ảnh ước: {before / 1048576f:0} MB → {after / 1048576f:0} MB (Android/Windows; Editor giữ gốc).";
         }
 
