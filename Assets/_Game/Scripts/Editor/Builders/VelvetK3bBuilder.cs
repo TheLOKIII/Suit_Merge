@@ -192,7 +192,7 @@ namespace SuitMerge.EditorTools
                 skin.sigilGlow = AssetDatabase.LoadAssetAtPath<Sprite>(sigilDir + "SigilGlow.png");
                 if (skin.sigilGlyphs.Any(g => g == null) || skin.sigilDisc == null || skin.sigilGlow == null)
                     _log.AppendLine("  ! thiếu ảnh Common/Sigil (icon chất / đĩa / quầng sáng ô ấn)");
-                // Bước E5: huy hiệu bom — Velvet: bom tròn Claude cắt từ ảnh mẫu (số vẽ bằng chữ);
+                // Bước E5: huy hiệu bom — Velvet: bom tròn (số vẽ bằng chữ);
                 // Thủy Mặc / Neon: khung bom cả lá + ô số góc trên-phải (Theme.asset safeBombOverlay / bomb)
                 if (t == 0)
                 {

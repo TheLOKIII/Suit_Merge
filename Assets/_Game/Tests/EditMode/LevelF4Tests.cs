@@ -11,7 +11,7 @@ namespace SuitMerge.Tests
 {
     /// <summary>
     /// Bước F4: L41–L50 theo bảng spec 12.3, seed chọn bằng mô phỏng (Docs/75), cùng rương lớn L50 (bạn chốt 02/12: 60 + 300 coin).
-    /// Lệch spec (Claude tự chọn, bạn chốt từ F3):
+    /// Các điều chỉnh cân bằng đã chốt:
     /// - L42: 36 → 42 lá, 10.000 → 4.500 điểm.
     /// - L46: 40 → 46 lá, 12.000 → 5.500 điểm.
     /// - L43: hạng 7–J → 8–Q (giữ mục tiêu 2 lá K).

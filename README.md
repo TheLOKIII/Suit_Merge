@@ -1,34 +1,88 @@
 # Suit Merge
 
-Game giải đố ghép lá bài theo chất (♥ ♦ ♣ ♠) trên bàn ô vuông màn dọc: kéo lá đơn hoặc khối đôi thả xuống bàn, ghép 3 lá cùng hạng để lên hạng cao hơn và kích hoạt hiệu ứng chất, vượt qua 50 màn chơi (cùng chế độ Vô tận) với 3 chủ đề hình ảnh & âm thanh (**Velvet**, **Thủy Mặc**, **Neon**).
+![Unity](https://img.shields.io/badge/Unity-6000.3%20LTS-000000?logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-URP%202D-239120?logo=csharp&logoColor=white)
+![Levels](https://img.shields.io/badge/Levels-50%20%2B%20Endless-6A3DE8)
+![Themes](https://img.shields.io/badge/Themes-Velvet%20%7C%20Ink%20%7C%20Neon-E6A817)
+![Tests](https://img.shields.io/badge/EditMode%20Tests-637%20Passed-2EA44F)
+![Languages](https://img.shields.io/badge/Languages-VI%20%7C%20EN-0969DA)
 
-## Yêu cầu
-- **Unity 6000.3.15f1** (Unity 6.3 LTS), Universal Render Pipeline 2D.
-- Các gói Unity (gồm **Unity Ads 4.4.2**, **Unity IAP 5.1.2**, Input System, uGUI, TextMeshPro) tự tải theo `Packages/manifest.json` khi mở dự án.
+**Suit Merge** là tựa game giải đố ghép lá bài theo chất (**♥ Cơ · ♦ Rô · ♣ Chuồn · ♠ Bích**) trên bàn ô vuông màn hình dọc, phát triển bằng **Unity 6 (URP 2D)**. Người chơi kéo thả lá đơn hoặc khối đôi lên bàn, ghép 3 lá cùng hạng để thăng hạng tới lá Át, kích hoạt hiệu ứng chất đặc trưng và chinh phục **50 màn chơi** cùng chế độ **Vô tận (Endless)**.
 
-## Mở & chạy dự án
-1. Tải về: `git clone https://github.com/TheLOKIII/Suit_Merge.git`
-2. Mở Unity Hub → **Add** → chọn thư mục dự án → mở bằng **Unity 6000.3.15f1**.
-3. Mở scene `Assets/_Game/Scenes/Loading.unity` và bấm **Play**.
+---
 
-## Cấu trúc dự án (`Assets/_Game/`)
-Mọi nội dung của game nằm gọn trong **`Assets/_Game/`**, tách riêng từng nhóm chức năng rõ ràng:
+## Tính năng nổi bật
 
-| Thư mục | Nội dung |
+- **Cơ chế ghép bài & 4 hiệu ứng chất riêng biệt:**
+  - Ghép 3+ lá cùng hạng để thăng hạng và tạo chuỗi **Chain / Combo**; mở rộng chiến thuật với **khối đôi xoay 4 hướng**.
+  - Mỗi chất kích hoạt kỹ năng riêng khi ghép đồng chất: **♦ Rô** (nhân điểm), **♥ Cơ** (nhảy bậc), **♣ Chuồn** (lan tỏa), **♠ Bích** (nổ phép phá vật cản).
+- **50 màn chơi cân bằng bằng mô phỏng + Chế độ Vô tận:**
+  - Phân nhịp độ khó rõ ràng (Màn thường, Màn Khó ×2 coin, Màn Rất Khó ×3 coin với hiệu ứng & âm thanh riêng).
+  - **5 loại vật cản:** Đá nhiều máu, Lá úp, Băng 2 lớp, Ô Ấn kích hoạt chất và Bom đếm ngược.
+  - **4 Booster chiến thuật:** Hoàn tác (*Undo*), Đổi lá (*Swap*), Búa (*Hammer*), Lá vạn năng (*Joker*).
+- **3 Chủ đề toàn ứng dụng (Theme):**
+  - **Velvet** (mặc định), **Thủy Mặc** (*Ink*), **Midnight Neon** (*Neon*) — đổi đồng bộ toàn bộ hình ảnh, font số hạng lá bài, hiệu ứng FX, nhạc nền và 45 hiệu ứng âm thanh SFX.
+  - Tối ưu bộ nhớ bằng cơ chế **nạp lười theo theme** (`Resources/Skins`).
+- **Song ngữ Việt – Anh hoàn chỉnh:**
+  - Tự động đổi toàn bộ giao diện, hướng dẫn, định dạng dấu phân cách số và quy đổi giá Cửa hàng (**VNĐ ↔ USD chuẩn Google Play**).
+- **Tích hợp sẵn dịch vụ vận hành & tối ưu di động:**
+  - **Unity Ads 4.4.2** (Rewarded + Interstitial), **Unity IAP 5.1.2** (15 gói sản phẩm + Khôi phục giao dịch), **Firebase Analytics & Crashlytics**.
+  - Tối ưu dung lượng build: nén ảnh nền tảng **ASTC / BC7**, **4 Sprite Atlas V2** theo theme và nén **Vorbis 50%** cho 153 file SFX.
+
+---
+
+## Kiến trúc mã nguồn
+
+Dự án tách bạch rõ ràng theo kiến trúc 4 tầng để giữ phần luật chơi độc lập hoàn toàn với Unity Engine:
+
+```text
+SuitMerge.Core   (C# thuần, 0 phụ thuộc Unity — luật chơi, 50 màn, vật cản, booster, Shop, bot mô phỏng)
+       ▲
+SuitMerge.View   (Hiển thị UI, bàn chơi, lá bài, hoạt ảnh, HUD, 21 popup, Cửa hàng, đổi theme)
+       ▲
+SuitMerge.App    (Điều phối 3 scene Loading → Home → Game, lưu tiến độ, Ads, IAP, Firebase)
+
+SuitMerge.Editor (Bộ tự dựng 3 scene & công cụ cân bằng level, tối ưu tài nguyên, xuất build)
+SuitMerge.Tests  (637 EditMode Unit Tests kiểm tra tự động luật game, màn chơi và cấu trúc dự án)
+```
+
+---
+
+## Tổ chức thư mục (`Assets/_Game/`)
+
+Toàn bộ tài nguyên và mã nguồn nằm gọn trong **`Assets/_Game/`**, phân chia rành mạch theo từng nhóm chức năng:
+
+| Thư mục | Vai trò |
 |---|---|
-| `Assets/_Game/Art/` | **100% Hình ảnh & Atlas:** `Images/` (ảnh 3 theme Velvet, Ink, Neon, Common, App), `Effects/` (ảnh hiệu ứng & chất dùng chung), `Atlas/` (4 Sprite Atlas) |
-| `Assets/_Game/Audio/` | **100% Âm thanh:** 153 hiệu ứng SFX & 3 bản nhạc nền chia theo `Velvet/`, `Ink/`, `Neon/` |
-| `Assets/_Game/Data/` | **100% Dữ liệu & Cấu hình:** `Levels/` (50 màn L1–L50), `Localization/` (`strings.json` Việt/Anh), `Config/` (cấu hình quảng cáo mẫu), `Themes/` (skin, bảng âm, hiệu ứng & tài nguyên 3 theme) |
-| `Assets/_Game/Fonts/` | **100% Font & Material chữ:** font Baloo 2, material viền/bóng chữ theo `Velvet/`, `Ink/`, `Neon/` và font số hạng `Rank/` |
+| `Assets/_Game/Art/` | **Hình ảnh & Atlas:** `Images/` (ảnh 3 theme Velvet, Ink, Neon, Common, App), `Effects/` (ảnh hiệu ứng & chất dùng chung), `Atlas/` (4 Sprite Atlas) |
+| `Assets/_Game/Audio/` | **Âm thanh:** 153 hiệu ứng SFX & 3 bản nhạc nền chia riêng theo `Velvet/`, `Ink/`, `Neon/` |
+| `Assets/_Game/Data/` | **Dữ liệu & Cấu hình:** `Levels/` (50 màn L1–L50), `Localization/` (`strings.json` Việt/Anh), `Config/` (cấu hình mẫu), `Themes/` (dữ liệu skin, bảng âm, hiệu ứng 3 theme) |
+| `Assets/_Game/Fonts/` | **Font & Material chữ:** Baloo 2, material viền/bóng theo 3 theme và font số hạng `Rank/` |
 | `Assets/_Game/Prefabs/` | **Prefab dùng lặp lúc chơi:** lá bài (`Cards/`) và ô bàn chơi (`Velvet/Cell_Velvet`) |
 | `Assets/_Game/Scenes/` | **3 Scene chính:** `Loading.unity` → `Home.unity` → `Game.unity` |
-| `Assets/_Game/Scripts/Core/` | **Tầng Luật chơi** (C# thuần, không phụ thuộc Unity): bàn chơi, ghép 3, hiệu ứng chất, vật cản, booster, tiến trình, luật QC/IAP/Firebase, bot mô phỏng |
-| `Assets/_Game/Scripts/View/` | **Tầng Hiển thị:** bàn, lá bài, tay kéo lá, HUD, Cửa hàng, Bộ sưu tập, 21 popup, hoạt ảnh, đổi theme |
-| `Assets/_Game/Scripts/App/` | **Tầng Điều phối & Dịch vụ:** luồng Loading / Home / Game, lưu tiến trình, Unity Ads, Unity IAP 5, Firebase Analytics & Crashlytics |
-| `Assets/_Game/Scripts/Editor/` | **Công cụ Unity Editor (menu `Suit Merge`):** `Builders/` (21 script tự dựng toàn bộ scene & UI) và `Tools/` (kiểm tra level, mô phỏng, tối ưu, build, Firebase) |
-| `Assets/_Game/Tests/EditMode/` | **Bộ test tự động** (620+ bài test kiểm tra luật game, màn chơi và cấu trúc dự án) |
+| `Assets/_Game/Scripts/` | **Mã nguồn C#** chia 4 tầng `Core/`, `View/`, `App/` và `Editor/` (`Builders/`, `Tools/`) |
+| `Assets/_Game/Tests/` | **637 bài test tự động** (`EditMode/`) đảm bảo ổn định luật chơi & cân bằng màn |
 
-> **Lưu ý về Prefab:** Toàn bộ 21 popup, HUD và trang Cửa hàng/Home được hệ thống `Scripts/Editor/Builders/` dựng tự động vào 3 scene (qua menu **Suit Merge › Velvet › Dựng lại tất cả**) để đồng bộ giao diện 3 theme, nên `Prefabs/` chỉ giữ các đối tượng nhân bản lặp lại khi chơi (lá bài, ô bàn).
+> **Cơ chế dựng giao diện:** Toàn bộ 21 popup, HUD và các màn hình Home / Cửa hàng / Bộ sưu tập được hệ thống `Scripts/Editor/Builders/` tự dựng đồng bộ vào 3 scene (qua menu **Suit Merge › Velvet › Dựng lại tất cả**), giúp thay đổi bố cục và 3 theme luôn nhất quán.
 
-## Bản quyền
-- Font **Baloo 2** — SIL Open Font License (xem `Assets/_Game/Fonts/OFL.txt`).
+---
+
+## Hướng dẫn mở & chạy dự án
+
+### Yêu cầu
+- **Unity `6000.3.15f1`** (Unity 6.3 LTS), Universal Render Pipeline (URP 2D).
+- Các gói phụ thuộc (**Unity Ads 4.4.2**, **Unity IAP 5.1.2**, Input System, uGUI, TextMeshPro) tự động tải theo `Packages/manifest.json`.
+
+### Các bước chạy
+1. Tải mã nguồn về máy:
+   ```bash
+   git clone https://github.com/TheLOKIII/Suit_Merge.git
+   ```
+2. Mở **Unity Hub** → **Add** → chọn thư mục dự án → mở bằng **Unity `6000.3.15f1`**.
+3. Mở scene `Assets/_Game/Scenes/Loading.unity` và nhấn **Play**.
+
+---
+
+## Bản quyền tài nguyên
+- Font **Baloo 2** — SIL Open Font License (`Assets/_Game/Fonts/OFL.txt`).
+- Các font số hạng lá bài (`Abril Fatface`, `Kaisei Tokumin`, `Oxanium`) — SIL Open Font License (`Assets/_Game/Fonts/Rank/`).

@@ -12,7 +12,7 @@ namespace SuitMerge.Tests
     /// Bước F2 — L21–L30 theo bảng spec 12.3, seed chọn bằng mô phỏng (Docs/71). Lệch spec ghi rõ ở đây:
     /// L21 deck 26 → 28, L26 28 → 26 (bước E2 / E3); L23 32 → 38 lá + điểm 6.000 → 4.500, L28 34 → 40 lá + 7.000 → 4.500
     /// (bạn chốt: thêm ≤ 6 lá rồi mới hạ điểm); L27 tỉ lệ lá 10 = 35 %; L30 tỉ lệ lá K 5 %, bàn 5 hàng × 6 cột (bạn chốt).
-    /// L24 / L29 hạng 6–10 → 8–Q (giữ mục tiêu K), L25 ♠ 40 % → 55 % + 40 lá (giữ ♠ 4 lần): phương án A — bạn giao Claude chọn (02/12, Docs/71 mục 3).
+    /// L24 / L29 hạng 6–10 → 8–Q (giữ mục tiêu K), L25 ♠ 40 % → 55 % + 40 lá (giữ ♠ 4 lần): phương án A đã cân bằng.
     /// </summary>
     public class LevelF2Tests
     {

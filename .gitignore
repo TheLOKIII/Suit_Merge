@@ -51,8 +51,8 @@ Desktop.ini
 /Assets/_Recovery/
 /Assets/_Recovery.meta
 
-# Cài đặt riêng của máy (Claude Code)
-/.claude/settings.local.json
+# Cài đặt cục bộ công cụ phát triển
+/.claude/
 
 # Đồ thị tri thức Graphify: chứa nội dung Docs nên CHỈ lưu trên máy
 /graphify-out/

@@ -9,7 +9,7 @@ using SuitMerge.Core.Model;
 namespace SuitMerge.Tests
 {
     /// <summary>
-    /// Bước F3 — L31–L40 theo bảng spec 12.3, seed chọn bằng mô phỏng (Docs/73). Lệch spec (Claude tự chọn, bạn chốt 02/12):
+    /// Bước F3 — L31–L40 theo bảng thiết kế, seed chọn bằng mô phỏng. Các điều chỉnh cân bằng đã chốt:
     /// L32 34 → 40 lá + 8.000 → 5.500 điểm; L36 36 → 42 lá + 9.000 → 4.000; L38 38 → 44 lá + 9.000 → 6.500;
     /// L33 hạng 7–J → 8–Q (giữ mục tiêu 2 lá K, như L24); L34 tỉ lệ K 5 % + bỏ 1 bậc nhảy ♥ (spec quá dễ: 100 %);
     /// L40 tỉ lệ K 12 % (Very Hard 30–45 %).
