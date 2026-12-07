@@ -3,7 +3,7 @@ using System;
 namespace SuitMerge.Core.Config
 {
     /// <summary>
-    /// Docs 99 · T1 / T3 (bạn chốt 03/12): luật nén ảnh ArtV4 theo nền tảng.
+    /// Docs 99 · T1 / T3 (bạn chốt 03/12): luật nén ảnh Art theo nền tảng.
     ///   · Ui    — nút, khung, lá, icon, chữ vẽ: Android ASTC 4×4 (8 bit / điểm ảnh, giữ viền sắc), Windows BC7.
     ///   · Large — nền, hero, tia sáng, splash: Android ASTC 6×6, Windows BC7.
     ///   · Raw   — icon app (Player Settings tự lấy ảnh gốc): giữ không nén.

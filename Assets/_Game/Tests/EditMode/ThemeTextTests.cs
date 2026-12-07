@@ -25,18 +25,18 @@ namespace SuitMerge.Tests
                 string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
                 if (!string.IsNullOrEmpty(env)) roots.Add(env);
                 string r = roots.FirstOrDefault(x => Directory.Exists(Path.Combine(x, "Assets/_Game/Art")));
-                if (r == null) Assert.Inconclusive("Không thấy Assets/_Game/ArtV4.");
+                if (r == null) Assert.Inconclusive("Không thấy Assets/_Game/Art.");
                 return _root = Path.Combine(r, "Assets/_Game/").Replace('\\', '/');
             }
         }
 
-        private static string BuilderSource => File.ReadAllText(Root + "Scripts/Editor/Builders/VelvetK3bBuilder.cs");
+        private static string BuilderSource => File.ReadAllText(Root + "Scripts/Editor/Builders/ThemeSkinBuilder.cs");
 
         /// <summary>Màu chữ tím trong bảng của bộ dựng (đọc từ mã nguồn).</summary>
         private static int[] BuilderColors()
         {
             Match m = Regex.Match(BuilderSource, @"VelvetTextColors =\s*\{([^}]*)\}");
-            Assert.IsTrue(m.Success, "không thấy VelvetTextColors trong VelvetK3bBuilder");
+            Assert.IsTrue(m.Success, "không thấy VelvetTextColors trong ThemeSkinBuilder");
             return Regex.Matches(m.Groups[1].Value, @"0x([0-9A-Fa-f]{6})").Cast<Match>()
                 .Select(x => Convert.ToInt32(x.Groups[1].Value, 16)).ToArray();
         }
@@ -101,7 +101,7 @@ namespace SuitMerge.Tests
             string src = BuilderSource;
             StringAssert.Contains("GameSkinSlot.CellEmpty", src);
             StringAssert.Contains("GameSkinSlot.HintBanner", src);
-            StringAssert.Contains("GuideStonePath", File.ReadAllText(Root + "Scripts/Editor/Builders/VelvetD4Builder.cs"));
+            StringAssert.Contains("GuideStonePath", File.ReadAllText(Root + "Scripts/Editor/Builders/HammerJokerBuilder.cs"));
         }
 
         [Test]

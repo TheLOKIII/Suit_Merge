@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c4785da376d9734cb318a35df9b8698, type: 3}
   m_Name: Theme
-  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.ArtV4.ArtV4ThemeData
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Themes.ThemeArtData
   displayName: Midnight Neon
   coinPrice: 700
   cards: {fileID: 11400000, guid: 2fc86b5e091dadc4fb3c53e9f4a3cd02, type: 2}

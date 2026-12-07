@@ -63,7 +63,7 @@ Toàn bộ tài nguyên và mã nguồn nằm gọn trong **`Assets/_Game/`**, p
 | `Assets/_Game/Scripts/` | **Mã nguồn C#** chia 4 tầng `Core/`, `View/`, `App/` và `Editor/` (`Builders/`, `Tools/`) |
 | `Assets/_Game/Tests/` | **637 bài test tự động** (`EditMode/`) đảm bảo ổn định luật chơi & cân bằng màn |
 
-> **Cơ chế dựng giao diện:** Toàn bộ 21 popup, HUD và các màn hình Home / Cửa hàng / Bộ sưu tập được hệ thống `Scripts/Editor/Builders/` tự dựng đồng bộ vào 3 scene (qua menu **Suit Merge › Velvet › Dựng lại tất cả**), giúp thay đổi bố cục và 3 theme luôn nhất quán.
+> **Cơ chế dựng giao diện:** Toàn bộ 21 popup, HUD và các màn hình Home / Cửa hàng / Bộ sưu tập được hệ thống `Scripts/Editor/Builders/` tự dựng đồng bộ vào 3 scene (qua menu **Suit Merge › Dựng scene › Dựng lại tất cả**), giúp thay đổi bố cục và 3 theme luôn nhất quán.
 
 ---
 

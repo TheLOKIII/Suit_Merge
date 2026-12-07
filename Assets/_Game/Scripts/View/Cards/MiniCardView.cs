@@ -43,7 +43,7 @@ namespace SuitMerge.View.Cards
             bool jokerArt = card.IsJoker && Theme.jokerFace != null;
             rankText.text = jokerArt ? string.Empty : card.IsJoker ? "★" : card.Rank.ToLabel();
             rankText.color = Theme.GetRankColor(card.Suit);
-            if (V4) CardLayoutV4.ApplyCard(Theme, card, transform, background, rankText);
+            if (V4) CardLayout.ApplyCard(Theme, card, transform, background, rankText);
             else if (background != null && (jokerArt || (Theme.jokerFace != null && background.sprite == Theme.jokerFace)))
             {
                 // Bố cục cũ: chỉ đổi mặt lá khi là Joker (hoặc vừa thôi là Joker) — lá thường giữ ảnh của prefab
@@ -69,7 +69,7 @@ namespace SuitMerge.View.Cards
 
             if (V4)
             {
-                CardLayoutV4.Layout((RectTransform)transform, suitIcon, rankText);
+                CardLayout.Layout((RectTransform)transform, suitIcon, rankText);
                 return;
             }
 

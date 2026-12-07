@@ -6,8 +6,8 @@ namespace SuitMerge.View.Skins
 {
     /// <summary>
     /// Bước H (02/12): bảng đổi ảnh toàn app cho một theme — mỗi cặp là ảnh Velvet (bản gốc trong scene) và ảnh của theme
-    /// (cùng tên, cùng kích thước, cùng 9-slice; ArtV4/Images/&lt;Theme&gt;/&lt;Nhóm&gt;/&lt;Tên&gt;.png).
-    /// Velvet không có AppSkin (null = giữ nguyên). Bộ dựng K3b tạo ArtV4/Data/&lt;Theme&gt;/AppSkin.asset.
+    /// (cùng tên, cùng kích thước, cùng 9-slice; Art/Images/&lt;Theme&gt;/&lt;Nhóm&gt;/&lt;Tên&gt;.png).
+    /// Velvet không có AppSkin (null = giữ nguyên). Bộ dựng K3b tạo Data/Themes/&lt;Theme&gt;/AppSkin.asset.
     /// </summary>
     [CreateAssetMenu(menuName = "Suit Merge/App Skin", fileName = "AppSkin")]
     public class AppSkin : ScriptableObject

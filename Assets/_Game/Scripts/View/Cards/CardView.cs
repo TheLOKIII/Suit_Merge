@@ -53,7 +53,7 @@ namespace SuitMerge.View.Cards
             bool jokerArt = card.IsJoker && Theme.jokerFace != null;
             rankText.text = jokerArt ? string.Empty : card.IsJoker ? "★" : card.Rank.ToLabel();
             rankText.color = Theme.GetRankColor(card.Suit);
-            if (V4) CardLayoutV4.ApplyCard(Theme, card, transform, face, rankText);
+            if (V4) CardLayout.ApplyCard(Theme, card, transform, face, rankText);
             else if (face != null && (jokerArt || (Theme.jokerFace != null && face.sprite == Theme.jokerFace)))
             {
                 // Bố cục cũ: chỉ đổi mặt lá khi là Joker (hoặc vừa thôi là Joker) — lá thường giữ ảnh của prefab
@@ -230,8 +230,8 @@ namespace SuitMerge.View.Cards
 
         /// <summary>Bước B1: theme Velvet vẽ lá theo bố cục Figma v4.</summary>
         private bool V4 => Theme != null && Theme.v4Layout;
-        private float CurSuitInset => V4 ? CardLayoutV4.SuitInset : SuitInset;
-        private float CurSuitSize => V4 ? CardLayoutV4.SuitSize : SuitSize;
+        private float CurSuitInset => V4 ? CardLayout.SuitInset : SuitInset;
+        private float CurSuitSize => V4 ? CardLayout.SuitSize : SuitSize;
 
         /// <summary>Cho mặt lá nhận chạm/kéo (chỉ lá trên tay cần; lá trên bàn để false).</summary>
         public void SetRaycastTarget(bool value)
@@ -349,7 +349,7 @@ namespace SuitMerge.View.Cards
             LayoutBombText(); // bước E5
             if (V4)
             {
-                CardLayoutV4.Layout((RectTransform)transform, suitIcon, rankText);
+                CardLayout.Layout((RectTransform)transform, suitIcon, rankText);
                 LayoutSuitGlow();
                 LayoutShadow();
                 return;

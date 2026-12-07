@@ -77,7 +77,7 @@ namespace SuitMerge.View.Cards
             countdown <= BombDangerAt && bombDanger != null ? bombDanger : (bombNormal != null ? bombNormal : bombDanger);
 
         [Header("Bố cục Velvet (bước B1)")]
-        [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayoutV4). Tắt = bố cục cũ.")]
+        [Tooltip("Bật = lá vẽ theo Figma Card/Velvet: mặt lá theo bậc, số hạng font riêng (CardLayout). Tắt = bố cục cũ.")]
         public bool v4Layout;
 
         [Header("Chữ")]

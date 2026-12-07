@@ -5,7 +5,7 @@ namespace SuitMerge.View.Skins
 {
     /// <summary>
     /// Bước K3b: danh sách theme, đặt trong Resources để scene nào cũng lấy được (Home đổi nhạc, màn chơi đổi ảnh).
-    /// File: ArtV4/Data/Resources/ThemeRegistry.asset (bộ dựng K3b tạo).
+    /// File: Data/Themes/Resources/ThemeRegistry.asset (bộ dựng K3b tạo).
     /// Docs 110 · T2 (05/12): registry chỉ giữ TÊN theme, không trỏ thẳng GameSkin — trước đây trỏ thẳng nên vừa mở game Unity
     /// nạp cả 3 theme (ảnh + âm) vào RAM. Giờ GameSkin nằm ở Resources/Skins/&lt;id&gt;.asset, nạp khi cần và chỉ giữ theme
     /// đang dùng; theme cũ được nhả khi đổi (<see cref="ReleaseUnused"/>).

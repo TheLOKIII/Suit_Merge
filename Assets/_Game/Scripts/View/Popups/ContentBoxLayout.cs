@@ -6,7 +6,7 @@ namespace SuitMerge.View.Popups
     /// <summary>
     /// Docs 106 (04/12): khung nội dung popup giới thiệu — dòng chính (tối đa 2 dòng, tự co) ở trên, dòng phụ nằm ngay dưới
     /// phần chữ dòng chính thật sự chiếm và lấp phần còn lại của khung (đáy giữ nguyên). Câu dài không còn tràn ra ngoài khung.
-    /// Cả hai ô neo góc trên-trái (bộ dựng VelvetPopupKit.Place).
+    /// Cả hai ô neo góc trên-trái (bộ dựng UiBuildKit.Place).
     /// </summary>
     public class ContentBoxLayout : MonoBehaviour
     {

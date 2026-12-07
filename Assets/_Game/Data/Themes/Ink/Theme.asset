@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c4785da376d9734cb318a35df9b8698, type: 3}
   m_Name: Theme
-  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.ArtV4.ArtV4ThemeData
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Themes.ThemeArtData
   displayName: "Th\u1EE7y M\u1EB7c"
   coinPrice: 500
   cards: {fileID: 11400000, guid: 104835a2cf5c9d84fa0c54f8e25e3ae3, type: 2}

@@ -13,10 +13,10 @@ namespace SuitMerge.EditorTools
 {
     /// <summary>
     /// Docs 99 / 101 (bạn chốt 03/12) — tối ưu dung lượng:
-    ///   T1 · nén ảnh ArtV4 theo nền tảng (Android ASTC 4×4 UI / 6×6 nền-hero, Windows BC7). Editor giữ ảnh gốc không nén.
+    ///   T1 · nén ảnh Art theo nền tảng (Android ASTC 4×4 UI / 6×6 nền-hero, Windows BC7). Editor giữ ảnh gốc không nén.
     ///   T3 · Sprite Atlas V2 cho ảnh UI nhỏ (≤ 256 px) theo từng thư mục theme.
     ///   T5 · SFX (nạp khi mở) chất lượng Vorbis 100 % → 50 %; nhạc nền (stream) và kênh stereo giữ nguyên (không lệch độ to bước A).
-    /// Ảnh PNG mới thêm vào ArtV4/Images tự nhận luật T1 (bộ xử lý nhập bên dưới).
+    /// Ảnh PNG mới thêm vào Art/Images tự nhận luật T1 (bộ xử lý nhập bên dưới).
     /// </summary>
     public static class BuildOptimizeMenu
     {
@@ -112,7 +112,7 @@ namespace SuitMerge.EditorTools
 
         private static int Get(Dictionary<TextureBudget.Kind, int> d, TextureBudget.Kind k) => d.TryGetValue(k, out int v) ? v : 0;
 
-        /// <summary>Ảnh mới thêm vào ArtV4/Images: tự nhận luật nén (ảnh cũ chạy menu T1).</summary>
+        /// <summary>Ảnh mới thêm vào Art/Images: tự nhận luật nén (ảnh cũ chạy menu T1).</summary>
         private class Importer : AssetPostprocessor
         {
             private void OnPreprocessTexture()

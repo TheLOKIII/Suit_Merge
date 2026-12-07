@@ -30,7 +30,7 @@ namespace SuitMerge.View.Animation
 
     /// <summary>
     /// Bảng âm thanh (Animation phần 5): mỗi ô 1 file, ô trống = im lặng. Đổi âm chỉ cần thả file mới vào ô, không cần sửa code.
-    /// Bộ đang dùng: <c>ArtV4/Data/Velvet/Audio.asset</c> (âm v2 tạo bằng <c>Tools/audio</c>); Thủy Mặc / Neon có bảng riêng cùng dạng.
+    /// Bộ đang dùng: <c>Data/Themes/Velvet/Audio.asset</c> (âm v2 tạo bằng <c>Tools/audio</c>); Thủy Mặc / Neon có bảng riêng cùng dạng.
     /// </summary>
     [CreateAssetMenu(menuName = "Suit Merge/Sfx Theme", fileName = "SfxTheme")]
     public class SfxTheme : ScriptableObject

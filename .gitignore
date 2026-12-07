@@ -95,3 +95,7 @@ GoogleService-Info.plist.meta
 /Tools/audio/sfx_hard_level.py
 /Tools/audio/sfx_p2.py
 /*.docx
+
+# Kho thư viện Android do External Dependency Manager (Firebase) tự sinh lại khi build / Resolve
+/Assets/GeneratedLocalRepo/
+/Assets/GeneratedLocalRepo.meta

@@ -64,7 +64,7 @@ namespace SuitMerge.Tests
                 root = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, "..", "..", "..", "..", ".."));
 
             string overlayPath = Path.Combine(root, "Assets/_Game/Scripts/View/Tutorial/TutorialOverlay.cs");
-            string builderPath = Path.Combine(root, "Assets/_Game/Scripts/Editor/Builders/VelvetC2Builder.cs");
+            string builderPath = Path.Combine(root, "Assets/_Game/Scripts/Editor/Builders/TutorialBuilder.cs");
             if (!File.Exists(overlayPath) || !File.Exists(builderPath))
                 Assert.Ignore("Chạy ngoài thư mục dự án — bỏ qua kiểm tra mã nguồn.");
 

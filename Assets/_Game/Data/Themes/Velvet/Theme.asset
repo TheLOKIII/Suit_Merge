@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c4785da376d9734cb318a35df9b8698, type: 3}
   m_Name: Theme
-  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.ArtV4.ArtV4ThemeData
+  m_EditorClassIdentifier: SuitMerge.View::SuitMerge.View.Themes.ThemeArtData
   displayName: Velvet Night
   coinPrice: 0
   cards: {fileID: 11400000, guid: caa78003d94d9854095a9c5fe49db710, type: 2}

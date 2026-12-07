@@ -40,7 +40,7 @@ namespace SuitMerge.Tests
         public void Classify(string path, TextureBudget.Kind kind) => Assert.AreEqual(kind, TextureBudget.Classify(path));
 
         [Test]
-        public void InScope_OnlyArtV4Png()
+        public void InScope_OnlyArtPng()
         {
             Assert.IsTrue(TextureBudget.InScope(R + "Velvet/FX/VelvetDebrisIce1.png"));
             Assert.IsFalse(TextureBudget.InScope("Assets/_Game/Art/Shared/Old.png"));

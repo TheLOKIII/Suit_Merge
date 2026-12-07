@@ -86,7 +86,7 @@ namespace SuitMerge.Tests
         [Test]
         public void L12_SwapTryNow_WorksAfterHintedFirstCard()
         {
-            // Docs 108 (05/12): kịch bản mới — lá trên tay không gợi ý, lá cần ở KẾ TIẾP → Đổi dùng được ngay (chi tiết: IntroScriptDocs108Tests)
+            // Docs 108 (05/12): kịch bản mới — lá trên tay không gợi ý, lá cần ở KẾ TIẾP → Đổi dùng được ngay (chi tiết: IntroScriptTests)
             GameSession s = Start(12);
             Assert.IsFalse(s.CurrentPiece.HasHint, "L12 lượt 1: lá trên tay không phải lá cần → tay chạm ô Đổi");
             Assert.AreEqual(BoosterDenyReason.None, s.CanUse(BoosterType.Swap));
@@ -137,12 +137,12 @@ namespace SuitMerge.Tests
         [Test]
         public void Builders_DropLevelLine_AndBadHand()
         {
-            string d3 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetD3Builder.cs");
-            string e6 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetE6Builder.cs");
+            string d3 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/BoosterUnlockBuilder.cs");
+            string e6 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/BlockerIntroBuilder.cs");
             StringAssert.DoesNotContain("\"Màn · Booster mới\"", d3, "bỏ dòng Màn xx · Booster mới");
             StringAssert.DoesNotContain("\"Xuất hiện từ màn\"", e6, "bỏ dòng Xuất hiện từ màn xx");
             StringAssert.DoesNotContain("CommonUIHandPointerV2", e6, "bỏ tay V2 vẽ sai");
-            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/VelvetC2Builder.cs");
+            string c2 = File.ReadAllText(Root + "Assets/_Game/Scripts/Editor/Builders/TutorialBuilder.cs");
             StringAssert.DoesNotContain("LoadAssetAtPath<Sprite>(Img + \"Common/UI/CommonUIHandPointerV2", c2);
         }
     }
