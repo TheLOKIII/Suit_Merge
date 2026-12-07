@@ -3,15 +3,16 @@ using System.Collections.Generic;
 namespace SuitMerge.Core.Shop
 {
     /// <summary>
-    /// Đợt A (06/12): luật hiển thị quảng cáo xen kẽ (Interstitial) — thuần C#, có unit test.
-    /// Quy tắc bạn chốt (Q2-A, Q12-A, Q13-A): chỉ hiện từ màn 5 trở đi (và Vô tận), sau mỗi 2 màn kết thúc (thắng hoặc thua),
-    /// cách nhau tối thiểu 60 giây, miễn thêm 60 giây sau mỗi lần xem QC thưởng (Hồi sinh / Quà 30 coin);
-    /// thoát/chơi lại từ menu Tạm dừng không tính; TẮT HẲN khi đã mua gói Gỡ quảng cáo (<c>noAds</c>) hoặc ở màn thử.
+    /// Luật hiển thị quảng cáo xen kẽ (Interstitial) — thuần C#, có unit test.
+    /// Quy tắc: chỉ hiện từ màn 11 trở đi (và Vô tận — miễn hoàn toàn L1–L10 cho người chơi mới làm quen),
+    /// sau mỗi 2 màn kết thúc (thắng hoặc thua), cách nhau tối thiểu 60 giây, miễn thêm 60 giây sau mỗi lần
+    /// xem QC thưởng (Hồi sinh / Quà 30 coin); thoát/chơi lại từ menu Tạm dừng không tính;
+    /// TẮT HẲN khi đã mua gói Gỡ quảng cáo (<c>noAds</c>) hoặc ở màn thử.
     /// </summary>
     public static class AdRules
     {
-        /// <summary>Không hiện quảng cáo xen kẽ ở L1–L4 để bảo vệ trải nghiệm người chơi mới.</summary>
-        public const int InterstitialMinLevel = 5;
+        /// <summary>Không hiện quảng cáo xen kẽ ở L1–L10 để bảo vệ trải nghiệm làm quen của người chơi mới.</summary>
+        public const int InterstitialMinLevel = 11;
         /// <summary>Số ván hoàn thành giữa 2 lần hiện quảng cáo xen kẽ.</summary>
         public const int InterstitialEveryRounds = 2;
         /// <summary>Thời gian nghỉ tối thiểu giữa 2 quảng cáo xen kẽ (giây).</summary>
@@ -26,18 +27,24 @@ namespace SuitMerge.Core.Shop
             return levelId == 0 || levelId >= InterstitialMinLevel;
         }
 
-        /// <summary>Có đủ điều kiện hiện quảng cáo xen kẽ lúc rời màn vừa chơi xong hay không.</summary>
+        /// <summary>
+        /// Có đủ điều kiện hiện quảng cáo xen kẽ lúc rời màn vừa chơi xong hay không.
+        /// Lần đầu tiên từ L11 trở đi (<paramref name="hasShownInterstitial"/> = false): hiện ngay sau khi hoàn thành
+        /// 1 ván (vd xong L11 → hiện luôn); từ lần thứ 2 trở đi áp dụng chu kỳ 2 ván + nghỉ 60 giây + miễn 60 giây sau QC thưởng.
+        /// </summary>
         public static bool ShouldShowInterstitial(
             bool noAds,
             bool isDevOrTrial,
             int levelId,
             int roundsSinceLastAd,
             double secondsSinceLastAd,
-            double secondsSinceLastRewarded = double.PositiveInfinity)
+            double secondsSinceLastRewarded = double.PositiveInfinity,
+            bool hasShownInterstitial = true)
         {
             if (!CountsTowardInterstitial(noAds, isDevOrTrial, levelId)) return false;
-            if (roundsSinceLastAd < InterstitialEveryRounds) return false;
-            if (secondsSinceLastAd < InterstitialCooldownSeconds) return false;
+            int requiredRounds = hasShownInterstitial ? InterstitialEveryRounds : 1;
+            if (roundsSinceLastAd < requiredRounds) return false;
+            if (hasShownInterstitial && secondsSinceLastAd < InterstitialCooldownSeconds) return false;
             return secondsSinceLastRewarded >= RewardedGraceSeconds;
         }
     }

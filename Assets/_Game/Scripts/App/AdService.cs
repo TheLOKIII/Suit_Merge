@@ -23,6 +23,7 @@ namespace SuitMerge.App
 
         private static AdService _instance;
         private static int _roundsSinceInterstitial;
+        private static bool _hasShownInterstitial;
         private static double _lastInterstitialTime = -999d;
         private static double _lastRewardedTime = -999d;
 
@@ -31,6 +32,7 @@ namespace SuitMerge.App
         {
             _instance = null;
             _roundsSinceInterstitial = 0;
+            _hasShownInterstitial = false;
             _lastInterstitialTime = -999d;
             _lastRewardedTime = -999d;
         }
@@ -160,7 +162,7 @@ namespace SuitMerge.App
             double now = Time.realtimeSinceStartupAsDouble;
             double sinceInterstitial = now - _lastInterstitialTime;
             double sinceRewarded = now - _lastRewardedTime;
-            if (!AdRules.ShouldShowInterstitial(SaveData.NoAds, isDevOrTrial, levelId, _roundsSinceInterstitial, sinceInterstitial, sinceRewarded))
+            if (!AdRules.ShouldShowInterstitial(SaveData.NoAds, isDevOrTrial, levelId, _roundsSinceInterstitial, sinceInterstitial, sinceRewarded, _hasShownInterstitial))
             {
                 onClosed?.Invoke();
                 return;
@@ -175,6 +177,7 @@ namespace SuitMerge.App
             _showing = true;
             _interstitialLoaded = false;
             _roundsSinceInterstitial = 0;
+            _hasShownInterstitial = true;
             _lastInterstitialLevel = levelId;
             _lastInterstitialTime = Time.realtimeSinceStartupAsDouble;
             _pendingInterstitial = onClosed;

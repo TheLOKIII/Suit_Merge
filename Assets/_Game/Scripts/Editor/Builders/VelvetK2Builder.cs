@@ -794,7 +794,7 @@ namespace SuitMerge.EditorTools
             VelvetB4Builder.Widen(panel, 430f, new Rect(7, -14, 392, 97), new Rect(55, -4, 296, 51));
             var close = VelvetB4Builder.CloseButton(panel, 386, -10);
             var title = AutoTitle(panel);
-            var sub = CardText(panel, "Phụ đề", "Chào mừng bạn vượt qua màn 08!", 40, 100, 350, 30, 19, TextSub);
+            var sub = CardText(panel, "Phụ đề", "Chào mừng bạn vượt qua màn 10!", 40, 100, 350, 30, 19, Cream, mat: _matCard);
             // Docs 118: tia sáng xoay sau hình gói (vẽ trước → nằm dưới)
             var rays = NewImage("Tia sáng", panel, S("Common/Shop/CommonShopHeroRays"), 95, 92, 240, 240);
             rays.raycastTarget = false;

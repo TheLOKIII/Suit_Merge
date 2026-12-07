@@ -268,7 +268,8 @@ namespace SuitMerge.App
 
                 case BoosterTapAction.Use:
                     if (Pointing == type) PointAt(null);
-                    Use(type);
+                    bool free = Guiding == type;
+                    Use(type, free);
                     if (type == BoosterType.Undo || type == BoosterType.Swap) EndGuide(type); // Búa / Joker: còn bước chọn ô
                     break;
 
@@ -280,16 +281,19 @@ namespace SuitMerge.App
             }
         }
 
-        /// <summary>Trừ 1 lượt rồi dùng (Core từ chối thì không trừ). Búa: vào chế độ chọn mục tiêu, trừ khi đập trúng.</summary>
-        private void Use(BoosterType type)
+        /// <summary>Trừ 1 lượt rồi dùng (Core từ chối hoặc đang trong lượt dùng thử hướng dẫn mở khoá thì không trừ). Búa: vào chế độ chọn mục tiêu, trừ khi đập trúng.</summary>
+        private void Use(BoosterType type, bool free = false)
         {
             if (type == BoosterType.Hammer)
             {
-                game.BeginHammer(() => Consume(BoosterType.Hammer));
+                game.BeginHammer(() =>
+                {
+                    if (!free) Consume(BoosterType.Hammer);
+                });
                 return;
             }
             if (!game.UseBooster(type)) return;
-            Consume(type);
+            if (!free) Consume(type);
         }
 
         private static void Consume(BoosterType type)

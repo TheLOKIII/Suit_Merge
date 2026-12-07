@@ -265,11 +265,10 @@ namespace SuitMerge.View.Animation
             else Time.timeScale = fastForwardScale;
         }
 
-        /// <summary>Chạm khi đang phát: màn vào level → bỏ qua; lượt chơi → tua nhanh.</summary>
+        /// <summary>Chạm khi đang phát: màn vào level → bỏ qua; lượt chơi không tua nhanh hoạt ảnh.</summary>
         private void OnCatcherTapped()
         {
             if (_introRunning) _skipIntro = true;
-            else FastForward();
         }
 
         private void EndFastForward()

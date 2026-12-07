@@ -109,30 +109,30 @@ namespace SuitMerge.Tests
         // ------------------------------------------------------------------ Gói khởi đầu
 
         [Test]
-        public void Starter_LockedBeforeLevel8()
+        public void Starter_LockedBeforeLevel10()
         {
-            Assert.AreEqual(StarterState.Locked, ShopRules.Starter(7, false, null, Now));
+            Assert.AreEqual(StarterState.Locked, ShopRules.Starter(9, false, null, Now));
         }
 
         [Test]
-        public void Starter_AfterLevel8_NotStartedUntilShown()
+        public void Starter_AfterLevel10_NotStartedUntilShown()
         {
-            Assert.AreEqual(StarterState.NotStarted, ShopRules.Starter(8, false, null, Now));
+            Assert.AreEqual(StarterState.NotStarted, ShopRules.Starter(10, false, null, Now));
         }
 
         [Test]
         public void Starter_ActiveWithin48Hours_ThenExpired()
         {
             DateTime start = Now;
-            Assert.AreEqual(StarterState.Active, ShopRules.Starter(8, false, start, Now.AddHours(47.9)));
-            Assert.AreEqual(StarterState.Expired, ShopRules.Starter(8, false, start, Now.AddHours(48)));
+            Assert.AreEqual(StarterState.Active, ShopRules.Starter(10, false, start, Now.AddHours(47.9)));
+            Assert.AreEqual(StarterState.Expired, ShopRules.Starter(10, false, start, Now.AddHours(48)));
         }
 
         [Test]
         public void Starter_Bought_WinsOverEverything()
         {
             Assert.AreEqual(StarterState.Bought, ShopRules.Starter(2, true, null, Now));
-            Assert.AreEqual(StarterState.Bought, ShopRules.Starter(9, true, Now.AddDays(-5), Now));
+            Assert.AreEqual(StarterState.Bought, ShopRules.Starter(11, true, Now.AddDays(-5), Now));
         }
 
         [Test]

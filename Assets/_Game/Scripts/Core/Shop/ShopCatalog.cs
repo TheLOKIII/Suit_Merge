@@ -75,8 +75,8 @@ namespace SuitMerge.Core.Shop
     /// </summary>
     public static class ShopCatalog
     {
-        /// <summary>Gói khởi đầu mở sau khi thắng level này (quyết định đã chốt ở lộ trình v2).</summary>
-        public const int StarterAfterLevel = 8;
+        /// <summary>Gói khởi đầu mở sau khi thắng level này (sau khi hoàn thành 10 màn làm quen).</summary>
+        public const int StarterAfterLevel = 10;
         /// <summary>Thời gian mua gói khởi đầu tính từ lần đầu hiện.</summary>
         public const int StarterHours = 48;
         public const int DailyGiftCoins = 50;

@@ -979,22 +979,8 @@ namespace SuitMerge.App
             else
             {
                 handView.Interactable = true;
-                TryUndoHint();
                 UpdateHint();
             }
-        }
-
-        /// <summary>
-        /// Bước D3 — gợi ý Hoàn tác (spec 12.4: L4 lượt 5): lần chơi đầu L4, tới lượt 5 → bong bóng "Đặt nhầm? …" + bàn tay
-        /// chỉ ô Hoàn tác (tắt khi đặt lá tiếp / bấm ô). Chỉ khi Hoàn tác đang dùng được.
-        /// </summary>
-        private void TryUndoHint()
-        {
-            const BoosterType undo = BoosterType.Undo;
-            if (boosters == null || !IsLevel || CurrentLevel.Id != ShopCatalog.BoosterUnlockLevel(undo)) return;
-            if (_session.Turn != 4 || SaveData.BoosterHintSeen(undo) || _session.CanUse(undo) != BoosterDenyReason.None) return;
-            SaveData.SetBoosterHintSeen(undo, true);
-            boosters.ShowHint(undo, Loc.Get("booster.hint_undo"));
         }
 
         /// <summary>Ván kết thúc sau lượt vừa rồi: Level → popup Hoàn thành / Hết lá; Endless → Game Over như cũ.</summary>

@@ -63,7 +63,16 @@ namespace SuitMerge.View.Shop
             _productId = product.Id;
             titleText.text = title;
             if (heroSprite != null && hero != null) hero.sprite = heroSprite;
-            if (subText != null) subText.text = sub ?? "";
+            if (subText != null)
+            {
+                subText.text = sub ?? "";
+                if (!string.IsNullOrEmpty(sub))
+                {
+                    subText.color = new Color32(0xFF, 0xF8, 0xE7, 0xFF);
+                    if (discountText != null && discountText.fontSharedMaterial != null)
+                        subText.fontSharedMaterial = discountText.fontSharedMaterial;
+                }
+            }
             if (discountText != null)
             {
                 bool hasFull = product.FullPriceVnd > product.PriceVnd;

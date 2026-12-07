@@ -44,25 +44,29 @@ namespace SuitMerge.Tests
         [Test]
         public void AdRules_SkipsEarlyLevels_NoAds_AndDevTrial()
         {
+            Assert.AreEqual(11, AdRules.InterstitialMinLevel, "Miễn QC xen kẽ cho 10 màn làm quen (L1–L10), chỉ tính từ L11");
             for (int lv = 1; lv < AdRules.InterstitialMinLevel; lv++)
             {
                 Assert.IsFalse(AdRules.CountsTowardInterstitial(noAds: false, isDevOrTrial: false, levelId: lv), $"L{lv} không đếm QC xen kẽ");
                 Assert.IsFalse(AdRules.ShouldShowInterstitial(noAds: false, isDevOrTrial: false, levelId: lv, roundsSinceLastAd: 10, secondsSinceLastAd: 999));
             }
-            Assert.IsFalse(AdRules.ShouldShowInterstitial(noAds: true, isDevOrTrial: false, levelId: 10, roundsSinceLastAd: 10, secondsSinceLastAd: 999), "đã mua Gỡ QC → không hiện");
-            Assert.IsFalse(AdRules.ShouldShowInterstitial(noAds: false, isDevOrTrial: true, levelId: 10, roundsSinceLastAd: 10, secondsSinceLastAd: 999), "màn thử → không hiện");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(noAds: true, isDevOrTrial: false, levelId: 11, roundsSinceLastAd: 10, secondsSinceLastAd: 999), "đã mua Gỡ QC → không hiện");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(noAds: false, isDevOrTrial: true, levelId: 11, roundsSinceLastAd: 10, secondsSinceLastAd: 999), "màn thử → không hiện");
         }
 
         [Test]
-        public void AdRules_ShowsEvery2Rounds_FromLevel5AndEndless_WithCooldownAndRewardedGrace()
+        public void AdRules_ShowsImmediatelyAfterLevel11FirstTime_ThenEvery2RoundsWithCooldownAndRewardedGrace()
         {
-            Assert.AreEqual(60.0, AdRules.InterstitialCooldownSeconds, "Q12-A: nghỉ tối thiểu 60 giây giữa 2 QC xen kẽ");
-            Assert.AreEqual(60.0, AdRules.RewardedGraceSeconds, "Q12-A: miễn QC xen kẽ 60 giây sau QC thưởng");
-            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 5, 1, 100), "chưa đủ 2 ván");
-            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 5, 2, 45), "chưa hết thời gian nghỉ 60 giây");
-            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 5, 2, 100, secondsSinceLastRewarded: 30), "vừa xem QC thưởng → miễn QC xen kẽ");
-            Assert.IsTrue(AdRules.ShouldShowInterstitial(false, false, 5, 2, AdRules.InterstitialCooldownSeconds, AdRules.RewardedGraceSeconds), "L5 đủ 2 ván + đủ cooldown + hết grace");
-            Assert.IsTrue(AdRules.ShouldShowInterstitial(false, false, 0, 2, AdRules.InterstitialCooldownSeconds), "Vô tận đủ 2 ván + đủ cooldown");
+            Assert.AreEqual(60.0, AdRules.InterstitialCooldownSeconds, "Nghỉ tối thiểu 60 giây giữa 2 QC xen kẽ");
+            Assert.AreEqual(60.0, AdRules.RewardedGraceSeconds, "Miễn QC xen kẽ 60 giây sau QC thưởng");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 10, 1, 100, hasShownInterstitial: false), "L10 vẫn trong 10 màn làm quen");
+            Assert.IsTrue(AdRules.ShouldShowInterstitial(false, false, 11, 1, 10, hasShownInterstitial: false), "L11 lần đầu: chơi xong 1 ván là hiện QC xen kẽ ngay");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 11, 1, 10, secondsSinceLastRewarded: 30, hasShownInterstitial: false), "L11 lần đầu vẫn miễn nếu vừa xem QC thưởng");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 11, 1, 100, hasShownInterstitial: true), "từ lần 2 trở đi: chưa đủ 2 ván");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 11, 2, 45, hasShownInterstitial: true), "từ lần 2 trở đi: chưa hết thời gian nghỉ 60 giây");
+            Assert.IsFalse(AdRules.ShouldShowInterstitial(false, false, 11, 2, 100, secondsSinceLastRewarded: 30, hasShownInterstitial: true), "vừa xem QC thưởng → miễn QC xen kẽ");
+            Assert.IsTrue(AdRules.ShouldShowInterstitial(false, false, 11, 2, AdRules.InterstitialCooldownSeconds, AdRules.RewardedGraceSeconds, hasShownInterstitial: true), "L11+ đủ 2 ván + đủ cooldown + hết grace");
+            Assert.IsTrue(AdRules.ShouldShowInterstitial(false, false, 0, 2, AdRules.InterstitialCooldownSeconds, hasShownInterstitial: true), "Vô tận đủ 2 ván + đủ cooldown");
         }
 
         [Test]
