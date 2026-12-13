@@ -99,3 +99,6 @@ GoogleService-Info.plist.meta
 # Kho thư viện Android do External Dependency Manager (Firebase) tự sinh lại khi build / Resolve
 /Assets/GeneratedLocalRepo/
 /Assets/GeneratedLocalRepo.meta
+
+# Level Editor: bản sao lưu trước khi ghi đè file level (13/12)
+LevelBackups/
