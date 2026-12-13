@@ -95,6 +95,84 @@ namespace SuitMerge.Tests
         }
 
         [Test]
+        public void FlipHorizontal_MirrorsColumns()
+        {
+            var f = LevelBoardOps.FlipHorizontal(Grid("1H 2H 3H", "4H 5H 6H"));
+            Assert.AreEqual(new[] { "3H", "2H", "1H" }, f[0].ToArray());
+            Assert.AreEqual(new[] { "6H", "5H", "4H" }, f[1].ToArray());
+        }
+
+        [Test]
+        public void FlipVertical_MirrorsRows()
+        {
+            var f = LevelBoardOps.FlipVertical(Grid("1H 2H", "3H 4H", "5H 6H"));
+            Assert.AreEqual(new[] { "5H", "6H" }, f[0].ToArray());
+            Assert.AreEqual(new[] { "1H", "2H" }, f[2].ToArray());
+        }
+
+        [Test]
+        public void RotateClockwise_SwapsSize_AndFourTimesIsIdentity()
+        {
+            var b = Grid("1H 2H 3H", "4H 5H 6H");
+            var r = LevelBoardOps.RotateClockwise(b);
+            Assert.AreEqual(3, r.Count);
+            Assert.AreEqual(2, r[0].Count);
+            Assert.AreEqual(new[] { "4H", "1H" }, r[0].ToArray());
+            Assert.AreEqual(new[] { "6H", "3H" }, r[2].ToArray());
+            var back = LevelBoardOps.RotateClockwise(LevelBoardOps.RotateClockwise(LevelBoardOps.RotateClockwise(r)));
+            Assert.AreEqual(b.Select(x => string.Join(" ", x)), back.Select(x => string.Join(" ", x)));
+        }
+
+        [Test]
+        public void HasCellReferences_TutorialLevelYes_PlainLevelNo()
+        {
+            Assert.IsTrue(LevelBoardOps.HasCellReferences(LoadLevel(1)));
+            Assert.IsFalse(LevelBoardOps.HasCellReferences(new LevelData()));
+        }
+
+        [Test]
+        public void NextId_MaxPlusOne()
+        {
+            Assert.AreEqual(51, LevelTemplates.NextId(Enumerable.Range(1, 50)));
+            Assert.AreEqual(1, LevelTemplates.NextId(new int[0]));
+        }
+
+        [Test]
+        public void NewLevel_CopiesInfo_EmptyBoard_SavesAndLintsClean()
+        {
+            LevelData basis = LoadLevel(50);
+            LevelData n = LevelTemplates.NewLevel(51, basis);
+            Assert.AreEqual(51, n.Id);
+            Assert.AreEqual(basis.Type, n.Type);
+            Assert.AreEqual(basis.Difficulty, n.Difficulty);
+            Assert.AreEqual(5, n.Rows);
+            Assert.AreEqual(5, n.Cols);
+            Assert.IsEmpty(n.Tutorial);
+            Assert.IsEmpty(n.Deck.Script);
+            Assert.AreEqual(51001u, n.Deck.Random.Seed);
+            Assert.AreNotSame(basis.Deck.Random, n.Deck.Random);
+            LevelData back = RoundTrip(n);
+            Assert.IsEmpty(LevelLint.Check(back).Errors);
+            Assert.IsNotNull(RoundTrip(LevelTemplates.NewLevel(1, null)));
+        }
+
+        [Test]
+        public void Duplicate_KeepsBoardAndDeck_DropsTutorialAndBigChest()
+        {
+            LevelData src = LoadLevel(4);
+            LevelData d = LevelTemplates.Duplicate(src, 60);
+            Assert.AreEqual(60, d.Id);
+            Assert.IsEmpty(d.Tutorial);
+            Assert.IsFalse(d.TutorialOnce);
+            Assert.AreEqual(src.Deck.Script.Count, d.Deck.Script.Count);
+            Assert.AreEqual(src.Opening, d.Opening);
+            Assert.AreEqual(string.Join("|", src.BoardTokens.Select(r => string.Join(" ", r))), string.Join("|", d.BoardTokens.Select(r => string.Join(" ", r))));
+            Assert.IsFalse(LevelTemplates.Duplicate(LoadLevel(50), 61).Reward.BigChest);
+            Assert.AreEqual(4, src.Id); // gốc không đổi
+            RoundTrip(d);
+        }
+
+        [Test]
         public void EditBoardGoalsDeck_SurvivesSave_KeepsTutorialAndScript()
         {
             LevelData level = LoadLevel(4); // có tutorial + opening + script

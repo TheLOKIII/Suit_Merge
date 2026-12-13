@@ -97,6 +97,30 @@ namespace SuitMerge.EditorTools.LevelEditor
             return true;
         }
 
+        /// <summary>
+        /// Level Editor Đợt 3: ghi màn MỚI <c>level_NNN.json</c> (số màn = <see cref="LevelData.Id"/>). Không ghi đè file có sẵn.
+        /// </summary>
+        public static bool Create(LevelData level, out string path, out string message)
+        {
+            path = Folder + "/" + LevelWriter.FileName(level.Id);
+            if (File.Exists(path))
+            {
+                message = $"Đã có {System.IO.Path.GetFileName(path)} — không ghi đè.";
+                return false;
+            }
+            string json = LevelWriter.Write(level);
+            LevelLoadResult check = LevelLoader.Load(json, System.IO.Path.GetFileNameWithoutExtension(path));
+            if (!check.Ok)
+            {
+                message = "Không tạo được màn: " + string.Join("; ", check.Errors.Take(3));
+                return false;
+            }
+            File.WriteAllText(path, json, Utf8NoBom);
+            AssetDatabase.ImportAsset(path);
+            message = $"Đã tạo {System.IO.Path.GetFileName(path)}.";
+            return true;
+        }
+
         /// <summary>Chép file hiện tại sang LevelBackups/level_NNN_yyyyMMdd_HHmmss.json. Trả đường dẫn bản sao.</summary>
         public static string Backup(string path)
         {

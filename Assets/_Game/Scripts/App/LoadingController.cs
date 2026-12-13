@@ -40,10 +40,14 @@ namespace SuitMerge.App
             ThemeMemoryLog.Log("sau Loading"); // Docs 110 · T2.5: so RAM ảnh trước / sau T2
 
             // Docs 116 (bạn chốt): lần đầu mở game (người chơi mới) vào thẳng L1, các lần sau vào Home
-            bool intoLevel = ProgressRules.LaunchIntoLevel(SaveData.LaunchedBefore, SaveData.HighestLevelCleared);
-            SaveData.LaunchedBefore = true;
+            bool editorPlaytest = false;
+#if UNITY_EDITOR
+            editorPlaytest = SceneFlow.TryStartEditorPlaytest(); // Level Editor Đợt 3: chơi thử màn đang sửa
+#endif
+            bool intoLevel = !editorPlaytest && ProgressRules.LaunchIntoLevel(SaveData.LaunchedBefore, SaveData.HighestLevelCleared);
+            if (!editorPlaytest) SaveData.LaunchedBefore = true;
             if (intoLevel) SceneFlow.NoteFirstLaunch();
-            string scene = intoLevel ? SceneFlow.GameScene : SceneFlow.HomeScene;
+            string scene = intoLevel || editorPlaytest ? SceneFlow.GameScene : SceneFlow.HomeScene;
             if (intoLevel) Debug.Log("[Suit Merge] Người chơi mới → vào thẳng Level 1");
 
             AsyncOperation op = SceneManager.LoadSceneAsync(scene);

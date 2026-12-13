@@ -84,6 +84,39 @@ namespace SuitMerge.App
             Load(GameScene);
         }
 
+#if UNITY_EDITOR
+        // ------------------------------------------------------------------ Level Editor Đợt 3: chơi thử màn đang sửa
+
+        /// <summary>Cờ do Level Editor bật trước khi Play (SessionState sống qua lần nạp lại script khi vào Play).</summary>
+        public const string EditorPlaytestFlag = "SuitMerge.LevelEditor.PlaytestPending";
+        /// <summary>File màn đang sửa, Level Editor ghi trước khi Play (trong Library — không vào Assets, không vào git).</summary>
+        public const string EditorPlaytestFile = "Library/SuitMerge_LevelTest.json";
+
+        /// <summary>
+        /// Chỉ trong Editor: Level Editor vừa bấm "Chơi thử" → nạp màn từ <see cref="EditorPlaytestFile"/> làm màn thử
+        /// (đường DevLevel có sẵn: không ghi tiến trình, không cộng coin, không QC). Đọc 1 lần rồi xoá cờ.
+        /// Trả true nếu có màn thử — Loading sẽ vào thẳng scene Game.
+        /// </summary>
+        public static bool TryStartEditorPlaytest()
+        {
+            if (!UnityEditor.SessionState.GetBool(EditorPlaytestFlag, false)) return false;
+            UnityEditor.SessionState.EraseBool(EditorPlaytestFlag);
+            if (!System.IO.File.Exists(EditorPlaytestFile)) return false;
+            var result = SuitMerge.Core.Level.LevelLoader.Load(System.IO.File.ReadAllText(EditorPlaytestFile), "level_test");
+            if (!result.Ok)
+            {
+                Debug.LogError("[Suit Merge] Chơi thử: màn lỗi — " + string.Join("; ", result.Errors));
+                return false;
+            }
+            Mode = LaunchMode.Level;
+            LevelId = result.Level.Id;
+            TrialTheme = null;
+            DevLevel = result.Level;
+            Debug.Log($"[Suit Merge] Chơi thử màn {result.Level.Id} từ Level Editor (không ghi tiến trình).");
+            return true;
+        }
+#endif
+
         // ------------------------------------------------------------------ Bước K3b: chơi thử theme
 
         /// <summary>Theme đang chơi thử (1 ván Vô tận, không thưởng, không kỷ lục); null = không chơi thử.</summary>

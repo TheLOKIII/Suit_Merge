@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SuitMerge.Core.Deck;
 using SuitMerge.Core.Level;
 using SuitMerge.Core.Model;
 using UnityEditor;
@@ -265,9 +266,67 @@ namespace SuitMerge.EditorTools.LevelEditor
                 apply("Bật/tắt phần ngẫu nhiên", l => l.Deck.Random = wantRandom
                     ? new RandomDeckData { MinRank = Rank.Two, MaxRank = Rank.Seven, Seed = (uint)(l.Id * 1000 + 1) }
                     : null);
-            if (deck.Random == null) return;
+            if (deck.Random != null) DrawRandomRange(deck.Random, apply);
+            DrawPreview(level, apply);
+        }
 
-            RandomDeckData rnd = deck.Random;
+        private const int PreviewPieces = 15;
+
+        /// <summary>Đợt 3: 15 lượt rút đầu (đúng thứ tự game rút) + nút xúc xắc đổi dãy lá ngẫu nhiên.</summary>
+        private static void DrawPreview(LevelData level, Action<string, Action<LevelData>> apply)
+        {
+            EditorGUILayout.Space(4);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField(L($"{PreviewPieces} lượt rút đầu", "Đúng thứ tự người chơi sẽ rút. Viền xanh = lá sắp sẵn, không viền = lá ngẫu nhiên; 2 lá liền = khối đôi."), EditorStyles.miniBoldLabel);
+                using (new EditorGUI.DisabledScope(level.Deck.Random == null))
+                {
+                    if (GUILayout.Button(L("🎲 Đổi dãy lá", "Đổi mã xáo bài (seed) ngẫu nhiên → dãy lá ngẫu nhiên khác. Ctrl+Z để quay lại dãy cũ."), GUILayout.Width(100)))
+                    {
+                        uint seed = (uint)UnityEngine.Random.Range(1, int.MaxValue);
+                        apply("Đổi seed (xúc xắc)", l => l.Deck.Random.Seed = seed);
+                    }
+                }
+            }
+
+            IReadOnlyList<Piece> pieces;
+            try { pieces = LevelDeck.Preview(level.Deck); }
+            catch (Exception e)
+            {
+                EditorGUILayout.HelpBox("Không xem trước được bộ bài: " + e.Message, MessageType.Warning);
+                return;
+            }
+
+            const float cardW = 30f, cardH = 38f, gap = 4f;
+            const float width = 326f;
+            float x = 0, y = 0;
+            var places = new List<(Rect rect, Piece piece, bool scripted)>();
+            for (int i = 0; i < Math.Min(PreviewPieces, pieces.Count); i++)
+            {
+                float w = pieces[i].Count * cardW + (pieces[i].Count - 1) * 2f;
+                if (x + w > width) { x = 0; y += cardH + gap; }
+                places.Add((new Rect(x, y, w, cardH), pieces[i], i < level.Deck.Script.Count));
+                x += w + gap;
+            }
+            Rect area = GUILayoutUtility.GetRect(width, y + cardH + 2);
+            foreach (var (rect, piece, scripted) in places)
+            {
+                var r = new Rect(area.x + rect.x, area.y + rect.y, rect.width, rect.height);
+                if (scripted) EditorGUI.DrawRect(new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 4), new Color(0.3f, 0.8f, 0.45f, 0.9f));
+                for (int k = 0; k < piece.Count; k++)
+                {
+                    Card card = piece.Cards[k];
+                    var cr = new Rect(r.x + k * (cardW + 2f), r.y, cardW, cardH);
+                    LevelEditorArt.DrawCard(cr, card.Rank, card.Suit);
+                }
+            }
+            if (pieces.Count > PreviewPieces)
+                EditorGUILayout.LabelField($"… còn {pieces.Count - PreviewPieces} lượt nữa (tổng {pieces.Count} lượt rút).", EditorStyles.miniLabel);
+        }
+
+        private static void DrawRandomRange(RandomDeckData rnd, Action<string, Action<LevelData>> apply)
+        {
+
             GUIContent[] rankNames = DeckRanks.Select(r => new GUIContent(r.ToLabel())).ToArray();
             using (new EditorGUILayout.HorizontalScope())
             {
