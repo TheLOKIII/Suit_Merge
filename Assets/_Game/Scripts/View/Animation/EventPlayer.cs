@@ -82,6 +82,10 @@ namespace SuitMerge.View.Animation
         [SerializeField] private float createRingDuration = 0.3f;
         [Tooltip("Ace: lá K bay lên + tia sáng (trước khi nổ).")]
         [SerializeField] private float aceRiseDuration = 0.45f;
+        [Tooltip("Ace (13/12): lá K lật thành lá Át ở trên cao (tổng thời gian lật).")]
+        [SerializeField] private float aceFlipDuration = 0.26f;
+        [Tooltip("Ace (13/12): dừng cho thấy rõ lá Át trước khi nổ.")]
+        [SerializeField] private float aceHoldDuration = 0.45f;
         [Tooltip("Ace: khựng hình lúc nổ.")]
         [SerializeField] private float aceHitStop = 0.12f;
         [Tooltip("Ace: sau khi nổ — nền sáng lại, pháo giấy rơi.")]
@@ -307,6 +311,8 @@ namespace SuitMerge.View.Animation
             _turnSigils.Clear();
             _turnBombs.Clear();
             _turnDiamond = false;
+            _blockerAnims = 0;
+            _spadeStones.Clear();
             bool won = false;
 
             for (int i = 0; i < events.Count; i++)
@@ -363,7 +369,8 @@ namespace SuitMerge.View.Animation
 
                     case SpadeClearEvent spade:
                         _turnSuits.Add((Suit.Spade, spade.Center));
-                        yield return PlaySpadeClear(spade);
+                        yield return PlaySpadeClear(spade); // đá bị ♠ đánh vỡ đúng lúc nổ (xem _spadeStones)
+                        yield return WaitBlockers();
                         break;
 
                     case AceCreatedEvent ace:
@@ -373,8 +380,7 @@ namespace SuitMerge.View.Animation
 
                     case CardFlippedEvent flipped: // bước E2: lá úp lật (lá kề cùng lúc lật song song)
                         _turnFlips.Add((flipped.Cell, flipped.Card));
-                        if (i + 1 < events.Count && events[i + 1] is CardFlippedEvent) StartCoroutine(PlayFlip(flipped));
-                        else yield return PlayFlip(flipped);
+                        StartBlocker(PlayFlip(flipped));
                         break;
 
                     case BombDefusedEvent defused: // bước E5: gỡ bom (merge / ♠)
@@ -407,26 +413,23 @@ namespace SuitMerge.View.Animation
                     }
 
                     case IceCrackedEvent crack: // bước E3: băng nứt 1 lớp (còn băng)
-                        StartCoroutine(PlayIceCrack(crack));
-                        yield return Tween.Delay(Scaled(0.06f));
+                        StartBlocker(PlayIceCrack(crack));
                         break;
 
                     case IceThawedEvent thaw: // bước E3: tan hẳn → có thể merge nối tiếp ngay sau
                         _turnThaws.Add(thaw.Cell);
-                        if (i + 1 < events.Count && (events[i + 1] is IceThawedEvent || events[i + 1] is IceCrackedEvent))
-                            StartCoroutine(PlayIceThaw(thaw));
-                        else yield return PlayIceThaw(thaw);
+                        StartBlocker(PlayIceThaw(thaw));
                         break;
 
                     case StoneHitEvent stoneHit: // bước E1
-                        StartCoroutine(PlayStoneHit(stoneHit));
-                        yield return Tween.Delay(Scaled(0.06f));
+                        if (stoneHit.BySpade) _spadeStones.Add(PlayStoneHit(stoneHit)); // chờ ♠ nổ mới vỡ
+                        else StartBlocker(PlayStoneHit(stoneHit));
                         break;
 
                     case StoneBrokenEvent stoneBroken: // bước E1
                         _turnStones.Add(stoneBroken.Cell);
-                        StartCoroutine(PlayStoneBroken(stoneBroken));
-                        yield return Tween.Delay(Scaled(0.1f));
+                        if (stoneBroken.BySpade) _spadeStones.Add(PlayStoneBroken(stoneBroken));
+                        else StartBlocker(PlayStoneBroken(stoneBroken));
                         break;
 
                     case ScoreChangedEvent score:
@@ -448,7 +451,15 @@ namespace SuitMerge.View.Animation
 
                     // GameOverEvent: GameBootstrap xử lý (chờ GameOverDelay rồi hiện popup)
                 }
+
+                // 13/12 (bạn chốt "chất trước, vật cản sau"): đá / băng / lá úp quanh lá mới phản ứng CÙNG LÚC,
+                // và chờ cả đợt xong rồi mới sang sự kiện kế (điểm, bước ghép nối tiếp) — không còn chồng lên nhau.
+                if (IsBlockerReaction(e) && !(i + 1 < events.Count && IsBlockerReaction(events[i + 1])))
+                    yield return WaitBlockers();
             }
+
+            FlushSpadeStones(); // phòng hờ: đá ♠ chưa được phát (không có SpadeClearEvent theo sau)
+            yield return WaitBlockers();
 
             // Lượt thắng: chờ bản sao bay tới ô mục tiêu + dấu ✓ đóng xong rồi mới hiện popup Hoàn thành
             if (won && _goalFlights > 0)
@@ -472,6 +483,8 @@ namespace SuitMerge.View.Animation
         {
             FinishIntro();
             StopAllCoroutines();
+            _blockerAnims = 0;
+            _spadeStones.Clear();
             foreach (GameObject go in _spawned)
                 if (go != null) Destroy(go);
             _spawned.Clear();

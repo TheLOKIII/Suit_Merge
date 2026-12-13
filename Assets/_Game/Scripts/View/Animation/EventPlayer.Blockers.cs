@@ -20,6 +20,37 @@ namespace SuitMerge.View.Animation
     {
         // ------------------------------------------------------------------ Bước E2: Lá úp
 
+        // ---------- 13/12: đợt phản ứng vật cản (chất trước, vật cản sau) ----------
+
+        /// <summary>Số hiệu ứng vật cản đang chạy trong đợt hiện tại.</summary>
+        private int _blockerAnims;
+        /// <summary>Đá bị ♠ đánh: Core ghi trước SpadeClearEvent, nhưng phải vỡ đúng lúc ♠ nổ → giữ lại, PlaySpadeClear phát.</summary>
+        private readonly List<IEnumerator> _spadeStones = new List<IEnumerator>();
+
+        private static bool IsBlockerReaction(GameEvent e) =>
+            e is StoneHitEvent || e is StoneBrokenEvent || e is CardFlippedEvent || e is IceCrackedEvent || e is IceThawedEvent;
+
+        private void StartBlocker(IEnumerator routine) => StartCoroutine(TrackBlocker(routine));
+
+        private IEnumerator TrackBlocker(IEnumerator routine)
+        {
+            _blockerAnims++;
+            yield return routine;
+            _blockerAnims = Mathf.Max(0, _blockerAnims - 1);
+        }
+
+        private IEnumerator WaitBlockers()
+        {
+            while (_blockerAnims > 0) yield return null;
+        }
+
+        /// <summary>Phát các đá bị ♠ đánh (gọi đúng lúc ♠ nổ).</summary>
+        private void FlushSpadeStones()
+        {
+            foreach (IEnumerator r in _spadeStones) StartBlocker(r);
+            _spadeStones.Clear();
+        }
+
         /// <summary>
         /// Lật lá kiểu 3D: lá nhấc nhẹ + co ngang về 0 (thấy lưng) → đổi sang mặt thật → giãn ra, nảy 1.08 → về 1.
         /// Lấp lánh nhỏ lúc lộ mặt. Âm tạm (bước E7 làm âm lật riêng).

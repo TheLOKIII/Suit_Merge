@@ -250,7 +250,7 @@ namespace SuitMerge.View.Animation
             dim.rectTransform.sizeDelta = fxLayer.rect.size;
             Image rays = Fx.Spawn(fxTheme.rays, top, size * 4.5f, GoldColor, "AceRays");
             Image glow = fxTheme.glow != null ? Fx.Spawn(fxTheme.glow, top, size * 2.6f, GoldColor, "AceGlow") : null;
-            CardView king = SpawnCard(_lastMergeCard ?? new Card(Rank.King, Suit.Spade), center, size, shadow: true);
+            CardView king = SpawnCard(_lastMergeCard ?? new Card(Rank.King, Suit.Spade), center, size, shadow: true); // lá K bay lên, lật thành Át ở bước 1b
             var kingRt = (RectTransform)king.transform;
             float spin = 0f;
 
@@ -273,6 +273,30 @@ namespace SuitMerge.View.Animation
                 kingRt.position = Vector3.LerpUnclamped(center, top, Ease.OutCubic(k)) + fxLayer.TransformVector(new Vector3(jitter, 0f, 0f));
                 kingRt.localScale = Vector3.one * Mathf.LerpUnclamped(1f, 1.35f, Ease.OutBack(k));
             });
+
+            // 1b. (Bạn chốt 13/12) K lật thành lá Át rồi dừng lại cho thấy rõ — trước đây lá Át chưa hề hiện ra đã nổ.
+            if (king != null && kingRt != null)
+            {
+                Card last = _lastMergeCard;
+                Suit aceSuit = last != null && !last.IsJoker && last.Suit != Suit.None ? last.Suit : Suit.Spade;
+                Vector3 big = kingRt.localScale;
+                float half = Scaled(aceFlipDuration) * 0.5f;
+                yield return Tween.Run(half, k =>
+                {
+                    if (kingRt != null) kingRt.localScale = new Vector3(big.x * (1f - Ease.InCubic(k)), big.y, big.z);
+                });
+                if (king != null) king.SetCard(Card.CreateAceForDisplay(aceSuit));
+                AudioService.Play(SfxId.TierUp, vary: false);
+                yield return Tween.Run(half, k =>
+                {
+                    if (kingRt != null) kingRt.localScale = new Vector3(big.x * Ease.OutBack(k), big.y, big.z);
+                });
+                yield return Tween.Run(Scaled(aceHoldDuration), k =>
+                {
+                    Backdrop(1f);
+                    if (kingRt != null) kingRt.localScale = big * (1f + 0.08f * Mathf.Sin(k * Mathf.PI));
+                });
+            }
 
             // 2. NỔ
             PlaySuitSfx(SfxId.Stamp, fxTheme != null ? fxTheme.stamp : null);

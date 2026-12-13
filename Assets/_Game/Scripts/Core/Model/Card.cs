@@ -37,6 +37,13 @@ namespace SuitMerge.Core.Model
         /// <summary>Joker (booster, M5). Rank thật được chọn khi tìm nhóm.</summary>
         public static Card CreateJoker() => new Card(Rank.Two, Suit.None, true);
 
+        /// <summary>
+        /// Lá Át CHỈ ĐỂ HIỂN THỊ (hiệu ứng K lật thành Át trước khi nổ). Không bao giờ đặt lên bàn / tay /
+        /// bộ bài — luật vẫn coi Át không tồn tại dưới dạng lá.
+        /// </summary>
+        public static Card CreateAceForDisplay(Suit suit) =>
+            new Card(Rank.Ace, suit == Suit.None ? Suit.Spade : suit, false);
+
         /// <summary>Lá có tham gia nhóm merge được không (lá úp / còn băng thì không).</summary>
         public bool CanJoinGroup => !FaceDown && IceLayers == 0;
 

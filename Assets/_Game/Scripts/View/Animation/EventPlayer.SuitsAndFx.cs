@@ -426,6 +426,7 @@ namespace SuitMerge.View.Animation
             }
             Fx.Burst(SuitSprite(Suit.Spade), center, Color.white, Spray(10, 16f, 26f, 300f, 520f, 600f, 0.65f));
             if (screenShake) Shaker.Shake(shakeStrong, Scaled(shakeDuration * 1.2f));
+            FlushSpadeStones(); // 13/12: đá trong vùng ♠ vỡ đúng lúc nổ (trước đây vỡ trước khi ♠ kịp tụ lực)
 
             float flyTime = Scaled(spadeBlastDuration);
             Vector3 centerLocal = fxLayer.InverseTransformPoint(center);
