@@ -1,5 +1,6 @@
 using System.Collections;
 using SuitMerge.Core.Model;
+using SuitMerge.Core.Progress;
 using SuitMerge.View.Animation;
 using SuitMerge.View.Cards;
 using SuitMerge.View.Localization;
@@ -252,12 +253,19 @@ namespace SuitMerge.View.Hud
                 _recordShown = true;
                 StartCoroutine(RecordFlash());
             }
+            else if (_endlessVisible && !_nearShown && !_recordShown && isActiveAndEnabled && NearRecord.InRunGap(score, _runBest) > 0)
+            {
+                _nearShown = true; // 14/12 ý 5: sắp phá kỷ lục — nhắc 1 lần / ván
+                StartCoroutine(NearFlash(NearRecord.InRunGap(score, _runBest)));
+            }
         }
 
         // ------------------------------------------------------------------ Bước V3: phá kỷ lục trong ván Vô tận
 
         private int _runBest = -1;
         private bool _recordShown;
+        private bool _nearShown;
+        private TextMeshProUGUI _nearPop;
         private static readonly Color RecordGold = new Color32(0xFF, 0xD4, 0x4D, 0xFF);
 
         /// <summary>Ván Vô tận mới: nhớ kỷ lục lúc bắt đầu — vượt qua lần đầu trong ván thì ô KỶ LỤC nháy + chữ "KỶ LỤC MỚI!".</summary>
@@ -265,6 +273,7 @@ namespace SuitMerge.View.Hud
         {
             _runBest = savedBest;
             _recordShown = false;
+            _nearShown = false;
         }
 
         private IEnumerator RecordFlash()
@@ -275,15 +284,8 @@ namespace SuitMerge.View.Hud
             Color baseColor = bestText.color;
 
             // Chữ "KỶ LỤC MỚI!" nổi lên phía dưới ô kỷ lục rồi mờ dần
-            TextMeshProUGUI pop = Instantiate(bestText, best.parent);
-            pop.name = "Kỷ lục mới";
-            pop.text = Loc.Get("newbest.title");
-            pop.color = RecordGold;
-            pop.raycastTarget = false;
-            pop.enableAutoSizing = false;
-            pop.fontSize = bestText.fontSize * 0.8f;
-            pop.enableWordWrapping = false;
-            pop.overflowMode = TextOverflowModes.Overflow;
+            if (_nearPop != null) Destroy(_nearPop.gameObject); // đang nhắc "còn X" thì nhường chỗ
+            TextMeshProUGUI pop = MakePop("Kỷ lục mới", Loc.Get("newbest.title"), 0.8f);
             var popRt = (RectTransform)pop.transform;
             Vector2 popHome = ((RectTransform)best).anchoredPosition + new Vector2(0f, -46f);
 
@@ -303,6 +305,39 @@ namespace SuitMerge.View.Hud
             }, unscaled: true);
             best.localScale = Vector3.one;
             bestText.color = baseColor;
+            if (pop != null) Destroy(pop.gameObject);
+        }
+
+        /// <summary>Chữ nổi dưới ô kỷ lục (bản sao ô kỷ lục, màu vàng).</summary>
+        private TextMeshProUGUI MakePop(string name, string text, float sizeScale)
+        {
+            TextMeshProUGUI pop = Instantiate(bestText, bestText.transform.parent);
+            pop.name = name;
+            pop.text = text;
+            pop.color = RecordGold;
+            pop.raycastTarget = false;
+            pop.enableAutoSizing = false;
+            pop.fontSize = bestText.fontSize * sizeScale;
+            pop.enableWordWrapping = false;
+            pop.overflowMode = TextOverflowModes.Overflow;
+            pop.transform.localScale = Vector3.one;
+            return pop;
+        }
+
+        /// <summary>14/12 ý 5: "Còn X nữa là kỷ lục!" — nhẹ hơn chữ KỶ LỤC MỚI (không tiếng, không nảy ô kỷ lục), hiện ~2,2 s rồi mờ.</summary>
+        private IEnumerator NearFlash(int gap)
+        {
+            if (bestText == null) yield break;
+            TextMeshProUGUI pop = _nearPop = MakePop("Sắp kỷ lục", Loc.Format("hud.near_best", Loc.Number(gap)), 0.6f);
+            var popRt = (RectTransform)pop.transform;
+            Vector2 popHome = ((RectTransform)bestText.transform).anchoredPosition + new Vector2(0f, -40f);
+            yield return Tween.Run(2.2f, k =>
+            {
+                if (pop == null) return;
+                float rise = Ease.OutCubic(Mathf.Clamp01(k / 0.25f));
+                popRt.anchoredPosition = popHome + new Vector2(0f, -12f * rise);
+                pop.alpha = k < 0.15f ? k / 0.15f : k < 0.8f ? 1f : 1f - (k - 0.8f) / 0.2f;
+            }, unscaled: true);
             if (pop != null) Destroy(pop.gameObject);
         }
 

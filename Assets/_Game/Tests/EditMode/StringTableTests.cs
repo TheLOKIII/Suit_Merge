@@ -53,7 +53,7 @@ namespace SuitMerge.Tests
                 "leave.body_endless", "btn.stay", "btn.leave", "unlock.new", "unlock.sub", "btn.later",
                 "complete.level", "result.score", "result.reward", "btn.next_level", "fail.title_cards", "fail.title_space",
                 "fail.sub", "fail.body_cards", "fail.body_space", "goal.row_rank", "goal.row_ace", "goal.row_score", "goal.row_other",
-                "gameover.end", "gameover.sub", "newbest.title", "newbest.sub", "label.old_best", "hud.bar_goal",
+                "gameover.end", "gameover.sub", "newbest.title", "newbest.sub", "hud.near_best", "gameover.near_best", "label.old_best", "hud.bar_goal",
                 "settings.music_bg", "settings.vibrate", "settings.terms", "settings.version", "lang.title", "lang.button", "btn.done",
                 "loading.status", "app.version", "home.player", "home.guest", "home.play", "home.level", "home.endless", "nav.shop", "nav.home", "nav.collection", "page.coming", "prelevel.goals", "prelevel.boosters", "btn.start", "goal.sub_rank", "goal.sub_ace", "goal.sub_trigger", "profile.title", "profile.choose", "profile.name", "btn.change", "btn.save", "dev.levels",
                 "shop.sec_offer", "shop.sec_noads", "shop.sec_combo", "shop.sec_booster", "shop.sec_coin", "shop.sec_free",

@@ -113,6 +113,8 @@
   "gameover.sub":        { "vi": "Không còn ô để đặt bài", "en": "No space left to place a card" },
   "newbest.title":       { "vi": "KỶ LỤC MỚI!",         "en": "NEW BEST!" },
   "newbest.sub":         { "vi": "Bạn vừa vượt thành tích trước", "en": "You beat your previous best" },
+  "hud.near_best":       { "vi": "Còn {0} nữa là kỷ lục!", "en": "{0} more to beat your best!" },
+  "gameover.near_best":  { "vi": "Chỉ thiếu {0} điểm nữa là kỷ lục!", "en": "Only {0} points short of your best!" },
   "label.old_best":      { "vi": "Kỷ lục cũ",           "en": "Previous best" },
   "hud.bar_goal":        { "vi": "MỤC TIÊU ĐIỂM  {0}",  "en": "SCORE GOAL  {0}" },
   "settings.music_bg":   { "vi": "Nhạc nền",            "en": "Music" },

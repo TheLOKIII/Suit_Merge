@@ -1,4 +1,5 @@
 using System;
+using SuitMerge.Core.Progress;
 using SuitMerge.View.Localization;
 using TMPro;
 using UnityEngine;
@@ -54,7 +55,34 @@ namespace SuitMerge.View.Popups
             if (scoreShadowText != null) scoreShadowText.text = s;
             bestText.text = Loc.Number(showPreviousBest ? previousBest : best);
             if (newBestLabel != null) newBestLabel.SetActive(isNewBest);
+            ShowNearMiss(isNewBest ? 0 : NearRecord.LoseGap(score, previousBest));
             Open();
+        }
+
+        private LocalizedLabel _subLabel;
+        private bool _subSearched;
+
+        /// <summary>
+        /// 14/12 ý 5: thua sát kỷ lục → dòng phụ "Chỉ thiếu X điểm nữa là kỷ lục!" (thay "Không còn ô để đặt bài").
+        /// Dòng phụ là chữ có <see cref="LocalizedLabel"/> key <c>gameover.sub</c> (ResultScreenBuilder) — không cần dựng lại scene.
+        /// </summary>
+        private void ShowNearMiss(int gap)
+        {
+            if (!_subSearched)
+            {
+                _subSearched = true;
+                foreach (LocalizedLabel l in GetComponentsInChildren<LocalizedLabel>(true))
+                    if (l.Key == "gameover.sub") { _subLabel = l; break; }
+            }
+            if (_subLabel == null) return;
+            if (gap <= 0)
+            {
+                _subLabel.enabled = true;
+                _subLabel.Apply();
+                return;
+            }
+            _subLabel.enabled = false; // không để nhãn tự viết đè lúc popup bật
+            _subLabel.GetComponent<TMP_Text>().text = Loc.Format("gameover.near_best", Loc.Number(gap));
         }
     }
 }
