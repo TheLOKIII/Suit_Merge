@@ -284,6 +284,9 @@ namespace SuitMerge.App
         /// <summary>Bỏ ván (không tính thua; Vô tận vẫn tính kỷ lục) → Home, Cửa hàng mục Coin.</summary>
         private void LeaveForShop()
         {
+#if UNITY_EDITOR
+            EndMeasurement("Về cửa hàng");
+#endif
             if (!IsLevel) SubmitEndlessScore("Bỏ ván để mua coin");
             StopTurn();
             handView.Interactable = false;

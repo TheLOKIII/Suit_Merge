@@ -214,6 +214,9 @@ namespace SuitMerge.App
         private void AfterTurnEnded()
         {
             if (_session.Status == GameStatus.Playing) return;
+#if UNITY_EDITOR
+            EndMeasurement();
+#endif
             handView.Interactable = false;
             // M4.5: hết chỗ cho khối đôi → popup HẾT CHỖ! trước (M5 thêm nút Swap / Hammer cứu); bỏ cuộc mới tới popup thua
             if (_session.Status == GameStatus.Lost && _session.LoseReason == LoseReason.NoSpaceForPair && pairNoSpacePopup != null)

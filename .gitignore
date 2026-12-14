@@ -100,5 +100,7 @@ GoogleService-Info.plist.meta
 /Assets/GeneratedLocalRepo/
 /Assets/GeneratedLocalRepo.meta
 
+/PlaytestReports/
+
 # Level Editor: bản sao lưu trước khi ghi đè file level (13/12)
 LevelBackups/

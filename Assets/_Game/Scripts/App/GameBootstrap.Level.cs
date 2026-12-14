@@ -29,6 +29,9 @@ namespace SuitMerge.App
 
         private void StartLevel(int index, bool retry)
         {
+#if UNITY_EDITOR
+            EndMeasurement(retry ? "Chơi lại" : "Chuyển màn");
+#endif
             StopTurn();
             _introPending = true; // Docs 116
             _revivedThisRound = false;
@@ -49,6 +52,9 @@ namespace SuitMerge.App
                 return;
             }
             _levelIndex = index;
+#if UNITY_EDITOR
+            BeginMeasurement(retry);
+#endif
             SceneFlow.NoteLevel(level.Id);
             if (!IsDevLevel && !IsTrial)
             {

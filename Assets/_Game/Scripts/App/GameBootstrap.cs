@@ -219,6 +219,9 @@ namespace SuitMerge.App
 
         private void OnDisable()
         {
+#if UNITY_EDITOR
+            EndMeasurement();
+#endif
             handView.CardDragged -= OnCardDragged;
             handView.CardDropped -= OnCardDropped;
             handView.CardTapped -= OnHandTapped;
@@ -322,6 +325,9 @@ namespace SuitMerge.App
         /// <summary>Ván Endless mới với seed ngẫu nhiên (ghi ra Console để tái hiện khi có lỗi).</summary>
         public void StartNewGame()
         {
+#if UNITY_EDITOR
+            EndMeasurement("Chuyển Vô tận");
+#endif
             StopTurn();
             _introPending = true; // Docs 116
             _revivedThisRound = false;
@@ -380,6 +386,9 @@ namespace SuitMerge.App
 
         private void GoHome()
         {
+#if UNITY_EDITOR
+            EndMeasurement("Về Home");
+#endif
             StopTurn();
             handView.Interactable = false;
             ClearDragFeedback();
