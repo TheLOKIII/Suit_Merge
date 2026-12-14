@@ -98,9 +98,12 @@ namespace SuitMerge.Tests
             LevelData l4 = Load(LevelWriter.Write(LoadFile(Dir + "Data/Levels/level_004.json")));
             Assert.AreEqual(new CellPos(0, 0), l4.Opening);
 
-            LevelData l50 = Load(LevelWriter.Write(LoadFile(Dir + "Data/Levels/level_050.json")));
-            Assert.IsTrue(l50.Reward.BigChest);
-            StringAssert.Contains("\"chest\": \"big\"", LevelWriter.Write(l50));
+            // 14/12: màn thật không còn rương; vẫn kiểm Writer giữ cờ rương lớn (file cũ / màn tự tạo)
+            LevelData l50 = LoadFile(Dir + "Data/Levels/level_050.json");
+            l50.Reward.Chest = l50.Reward.BigChest = true;
+            LevelData again50 = Load(LevelWriter.Write(l50));
+            Assert.IsTrue(again50.Reward.BigChest);
+            StringAssert.Contains("\"chest\": \"big\"", LevelWriter.Write(again50));
         }
 
         [Test]

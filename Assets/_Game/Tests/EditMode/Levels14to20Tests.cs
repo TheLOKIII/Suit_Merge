@@ -44,7 +44,7 @@ namespace SuitMerge.Tests
                 { 17, (37, 17012, 1, "Relief", 20, false, 4) },
                 { 18, (30, 18036, 1, "Relief", 20, false, 2) },
                 { 19, (44, 19010, 2, "Buildup", 20, false, 5) },
-                { 20, (32, 20011, 1, "Peak", 40, true, 5) },
+                { 20, (32, 20011, 1, "Peak", 40, false, 5) },
             };
 
         [Test]

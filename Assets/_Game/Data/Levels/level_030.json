@@ -35,6 +35,6 @@
   "tutorial": [],
   "reward": {
     "coins": 60,
-    "chest": true
+    "chest": false
   }
 }

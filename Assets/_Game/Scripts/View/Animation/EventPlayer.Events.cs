@@ -298,17 +298,29 @@ namespace SuitMerge.View.Animation
                 });
             }
 
-            // 2. NỔ
-            PlaySuitSfx(SfxId.Stamp, fxTheme != null ? fxTheme.stamp : null);
+            // 2. NỔ — 14/12 (âm "Bom vàng rực"): file Át có AceSfxLead giây "hút lên" trước tiếng BOOM → phát ngay lúc
+            // khựng hình để BOOM rơi đúng lúc nổ; không khựng hình (tắt / GIẢM BỚT) thì bỏ đoạn hút lên.
+            // Bỏ tiếng Stamp trước đây phát trùng lúc nổ (làm đục tiếng BOOM).
+            bool stops = hitStop && aceHitStop > 0f && !FxSettings.Reduced;
+            AudioService.Play(SfxId.Ace, vary: false, startAt: stops ? Mathf.Max(0f, AceSfxLead - aceHitStop) : AceSfxLead);
             if (hitStop) yield return HitStop(aceHitStop);
             if (king != null) Despawn(king.gameObject);
-            AudioService.Play(SfxId.Ace, vary: false);
             Haptics.Pulse(); // bước B4: rung khi tạo lá Át
-            if (fxTheme.ring != null) StartCoroutine(Fx.Ring(fxTheme.ring, top, GoldColor, size, size * 4f, Scaled(0.45f)));
-            if (fxTheme.spark != null) Fx.Burst(fxTheme.spark, top, GoldColor, Spray(14, 18f, 34f, 300f, 560f, 250f, 0.7f));
+            // 14/12 (bạn chốt mức "Vừa"): giữ cấu trúc cũ, nổ dày hơn — 2 vòng sóng nối nhau, hạt vàng gấp ~2,5 lần
+            // (thêm 1 đợt hạt nhỏ bay xa), rung mạnh và lâu hơn.
+            if (fxTheme.ring != null)
+            {
+                StartCoroutine(Fx.Ring(fxTheme.ring, top, GoldColor, size, size * 4.5f, Scaled(0.45f)));
+                StartCoroutine(AceSecondRing(top, size));
+            }
+            if (fxTheme.spark != null)
+            {
+                Fx.Burst(fxTheme.spark, top, GoldColor, Spray(24, 18f, 38f, 320f, 640f, 250f, 0.75f));
+                Fx.Burst(fxTheme.spark, top, GoldColor, Spray(16, 10f, 20f, 520f, 900f, 180f, 0.6f));
+            }
             Confetti(top);
             BoardFlash(GoldColor);
-            if (screenShake) Shaker.Shake(shakeStrong * 0.75f, Scaled(shakeDuration * 1.2f));
+            if (screenShake) Shaker.Shake(shakeStrong, Scaled(shakeDuration * 1.5f));
             if (HasFigmaBadges)
                 StartCoroutine(Float(MakeAceBadge("+" + Loc.Number(ace.ScoreGained), top), Scaled(aceDuration) * 2f, popScale: 1.6f, startOffset: 0f));
             else
@@ -324,6 +336,14 @@ namespace SuitMerge.View.Animation
             Fx.Despawn(dim.gameObject);
             if (rays != null) Fx.Despawn(rays.gameObject);
             if (glow != null) Fx.Despawn(glow.gameObject);
+        }
+
+        /// <summary>14/12: vòng sóng thứ 2 của lúc nổ Át — chậm hơn vòng đầu một nhịp, loang rộng hơn.</summary>
+        private IEnumerator AceSecondRing(Vector3 at, float size)
+        {
+            yield return new WaitForSeconds(Scaled(0.09f));
+            if (fxTheme != null && fxTheme.ring != null)
+                yield return Fx.Ring(fxTheme.ring, at, GoldColor, size * 1.2f, size * 6f, Scaled(0.55f));
         }
 
         private static void SetAlpha(Image img, float a)
@@ -481,6 +501,7 @@ namespace SuitMerge.View.Animation
         {
             CellView cell = boardView.GetCell(ace.Cell);
             if (cell != null) cell.ShowCard(null);
+            AudioService.Play(SfxId.Ace, vary: false, startAt: AceSfxLead); // 14/12: bản rút gọn cũng có tiếng nổ Át
             // Bước 4.5: Figma "ACE!" vàng + "+100,000" trắng, có bóng chữ; FxTheme cũ → chữ cũ
             if (HasFigmaBadges)
             {

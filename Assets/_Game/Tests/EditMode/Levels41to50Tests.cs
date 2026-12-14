@@ -68,7 +68,7 @@ namespace SuitMerge.Tests
                 Assert.AreEqual(e.Value.goals, l.Goals.Count, $"L{e.Key} goals");
                 Assert.AreEqual(e.Value.type, l.Type.ToString(), $"L{e.Key} loại");
                 Assert.AreEqual(e.Value.coins, l.Reward.Coins, $"L{e.Key} xu");
-                Assert.AreEqual(e.Key == 50, l.Reward.Chest, $"L{e.Key} rương (chỉ L50)");
+                Assert.IsFalse(l.Reward.Chest, $"L{e.Key} không còn rương (14/12)");
                 Assert.AreEqual(0.2, l.Deck.Random.PairRatio, 1e-9, $"L{e.Key} khối đôi 20 %");
             }
         }
@@ -108,13 +108,14 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void BigChest_L50_Gives300PlusCoins()
+        public void L50_NoChest_RewardIsLevelCoinsOnly()
         {
+            // 14/12 (bạn chốt): bỏ thưởng rương — L50 chỉ còn coin màn (× RẤT KHÓ khi thắng trong game)
             RewardData r = Load(50).Reward;
-            Assert.IsTrue(r.BigChest);
-            Assert.AreEqual(60 + ProgressRules.BigChestCoins, ProgressRules.RewardCoins(r));
-            Assert.AreEqual(300, ProgressRules.BigChestCoins);
-            Assert.AreEqual(140, ProgressRules.RewardCoins(new RewardData { Coins = 40, Chest = true }), "rương thường giữ +100");
+            Assert.IsFalse(r.BigChest);
+            Assert.IsFalse(r.Chest);
+            Assert.AreEqual(60, ProgressRules.RewardCoins(r));
+            Assert.AreEqual(40, ProgressRules.RewardCoins(new RewardData { Coins = 40, Chest = true }), "cờ rương không cộng coin");
         }
 
         [Test]

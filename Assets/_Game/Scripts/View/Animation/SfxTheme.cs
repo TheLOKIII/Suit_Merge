@@ -252,8 +252,12 @@ namespace SuitMerge.View.Animation
             }
         }
 
-        /// <summary>Bước S6: lệch mức độ to so với nhóm (dB) — nhấc / rút lá lặp mỗi lượt nên nhỏ hơn đặt lá 4 dB.</summary>
-        public static float TargetOffsetDb(SfxId id) => id == SfxId.Pick || id == SfxId.Draw ? -4f : 0f;
+        /// <summary>
+        /// Bước S6: lệch mức độ to so với nhóm (dB) — nhấc / rút lá lặp mỗi lượt nên nhỏ hơn đặt lá 4 dB.
+        /// 14/12 (bạn chốt "Bom vàng rực"): tiếng nổ Át to hơn nhóm Big 3 dB (vẫn không vượt trần đỉnh −1 dBFS).
+        /// </summary>
+        public static float TargetOffsetDb(SfxId id) =>
+            id == SfxId.Pick || id == SfxId.Draw ? -4f : id == SfxId.Ace ? 3f : 0f;
 
         /// <summary>Âm quan trọng: không bị âm khác cắt ngang khi hết kênh phát.</summary>
         public static bool IsPriority(SfxId id) => id == SfxId.Win || id == SfxId.Lose || id == SfxId.Ace || id == SfxId.Unlock;

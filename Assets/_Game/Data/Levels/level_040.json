@@ -21,5 +21,5 @@
     "random": { "rankRange": ["9", "K"], "rankWeights": { "K": 0.12 }, "suitWeights": null, "pairRatio": 0.2, "seed": 40021 }
   },
   "tutorial": [],
-  "reward": { "coins": 60, "chest": true }
+  "reward": { "coins": 60, "chest": false }
 }

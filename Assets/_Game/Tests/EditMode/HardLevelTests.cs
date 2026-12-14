@@ -83,10 +83,11 @@ namespace SuitMerge.Tests
             Assert.AreEqual(40, ProgressRules.RewardCoins(plain, Hardness.Normal));
             Assert.AreEqual(80, ProgressRules.RewardCoins(plain, Hardness.Hard));
             Assert.AreEqual(120, ProgressRules.RewardCoins(plain, Hardness.VeryHard));
+            // 14/12 (bạn chốt): bỏ thưởng rương — cờ rương không cộng coin nữa
             var chest = new RewardData { Coins = 60, Chest = true };
-            Assert.AreEqual(60 * 3 + ProgressRules.ChestCoins, ProgressRules.RewardCoins(chest, Hardness.VeryHard), "rương giữ nguyên");
+            Assert.AreEqual(60 * 3, ProgressRules.RewardCoins(chest, Hardness.VeryHard), "rương không cộng coin");
             var big = new RewardData { Coins = 60, BigChest = true };
-            Assert.AreEqual(60 * 3 + ProgressRules.BigChestCoins, ProgressRules.RewardCoins(big, Hardness.VeryHard));
+            Assert.AreEqual(60 * 3, ProgressRules.RewardCoins(big, Hardness.VeryHard), "rương lớn không cộng coin");
             Assert.AreEqual(0, ProgressRules.RewardCoins(null, Hardness.VeryHard));
         }
 

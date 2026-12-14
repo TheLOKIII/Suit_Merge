@@ -153,6 +153,9 @@ namespace SuitMerge.View.Animation
         [SerializeField] private float spadeChargeDuration = 0.16f;
         /// <summary>Bước S9: đoạn gom lực trong file âm ♠ (tiếng BÙM ở giây này) — khớp sfx_cc0.py SPADE_BOOM.</summary>
         private const float SpadeSfxLead = 0.16f;
+
+        /// <summary>14/12: đoạn "hút lên" ở đầu file âm Át trước tiếng BOOM (khớp Tools/audio/sfx_ace.py LEAD).</summary>
+        private const float AceSfxLead = 0.12f;
         [Tooltip("Bước S9b: phát âm ♠ sớm hơn bấy nhiêu giây (bù độ trễ phát âm của máy) để tiếng BÙM trùng lúc nổ. Còn trễ thì tăng, sớm thì giảm.")]
         [SerializeField, Range(0f, 0.12f)] private float spadeSfxEarly = 0.05f;
         [SerializeField] private float spadeBlastDuration = 0.36f;

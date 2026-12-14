@@ -77,7 +77,7 @@ namespace SuitMerge.Tests
             }
             Assert.AreEqual(1001u, Load(1).Deck.Random.Seed);
             Assert.AreEqual(40, Load(11).Reward.Coins);
-            Assert.IsTrue(Load(11).Reward.Chest);
+            Assert.IsFalse(Load(11).Reward.Chest); // 14/12: bỏ thưởng rương
             Assert.IsFalse(Load(10).Reward.Chest);
         }
 

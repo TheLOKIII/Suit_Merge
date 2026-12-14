@@ -81,7 +81,7 @@ MonoBehaviour:
   - id: 8
     gainDb: 0.7
   - id: 9
-    gainDb: -0.1
+    gainDb: 0.7
   - id: 10
     gainDb: 0.1
   - id: 11

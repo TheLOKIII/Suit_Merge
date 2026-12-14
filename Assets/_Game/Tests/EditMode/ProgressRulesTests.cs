@@ -68,7 +68,7 @@ namespace SuitMerge.Tests
         public void RewardCoins_NormalAndChest()
         {
             Assert.AreEqual(20, ProgressRules.RewardCoins(new RewardData { Coins = 20 }));
-            Assert.AreEqual(140, ProgressRules.RewardCoins(new RewardData { Coins = 40, Chest = true }));
+            Assert.AreEqual(40, ProgressRules.RewardCoins(new RewardData { Coins = 40, Chest = true }), "14/12: rương không cộng coin");
             Assert.AreEqual(0, ProgressRules.RewardCoins(null));
         }
     }

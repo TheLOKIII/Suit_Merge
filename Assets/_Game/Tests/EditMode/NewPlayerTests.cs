@@ -63,7 +63,7 @@ namespace SuitMerge.Tests
             Assert.IsEmpty(l10.Tutorial);
             Assert.AreEqual("5H", new GameSession().Also(s => s.StartLevel(l11)).CurrentPiece.ToString());
             CollectionAssert.Contains(l11.EnabledSuitEffects, Suit.Heart);
-            Assert.IsTrue(l11.Reward.Chest);
+            Assert.IsFalse(l11.Reward.Chest); // 14/12: bỏ thưởng rương
             Assert.AreEqual(Rank.Eight, l11.Goals[0].Rank);
             Assert.AreEqual(11, CheatShortcuts.Heart);
             Assert.AreEqual(11, CheatShortcuts.Chest);
