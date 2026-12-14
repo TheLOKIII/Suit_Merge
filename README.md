@@ -1,5 +1,7 @@
 # Suit Merge
 
+[Hồ sơ thiết kế 50 màn và kết quả mô phỏng](Docs/LevelDesign/README.md) · [Bản in 20 trang](Docs/LevelDesign/SuitMerge-LevelDesign.pdf)
+
 ![Unity](https://img.shields.io/badge/Unity-6000.3%20LTS-000000?logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-URP%202D-239120?logo=csharp&logoColor=white)
 ![Levels](https://img.shields.io/badge/Levels-50%20%2B%20Endless-6A3DE8)
