@@ -2,7 +2,7 @@
   "id": 44,
   "phase": 5,
   "type": "Buildup",
-  "difficulty": 4,
+  "difficulty": 3,
   "goals": [
     { "type": "CLEAR_BLOCKER", "blocker": "BOMB", "count": 3 }
   ],

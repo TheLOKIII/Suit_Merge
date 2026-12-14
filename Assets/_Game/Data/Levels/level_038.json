@@ -4,7 +4,7 @@
   "type": "Relief",
   "difficulty": 3,
   "goals": [
-    { "type": "SCORE", "score": 6500 }
+    { "type": "SCORE", "score": 4600 }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],

@@ -2,7 +2,7 @@
   "id": 49,
   "phase": 5,
   "type": "Buildup",
-  "difficulty": 4,
+  "difficulty": 3,
   "goals": [
     {
       "type": "ACE",
@@ -29,7 +29,7 @@
       "rankWeights": null,
       "suitWeights": null,
       "pairRatio": 0.2,
-      "seed": 49003
+      "seed": 49027
     }
   },
   "tutorial": [],

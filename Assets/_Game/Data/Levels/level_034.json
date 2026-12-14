@@ -2,7 +2,7 @@
   "id": 34,
   "phase": 4,
   "type": "Buildup",
-  "difficulty": 4,
+  "difficulty": 3,
   "goals": [
     { "type": "ACE", "count": 1 }
   ],

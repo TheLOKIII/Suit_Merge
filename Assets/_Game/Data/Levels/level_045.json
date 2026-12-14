@@ -2,7 +2,7 @@
   "id": 45,
   "phase": 5,
   "type": "Peak",
-  "difficulty": 5,
+  "difficulty": 4,
   "goals": [
     {
       "type": "ACE",
@@ -19,7 +19,7 @@
     [".", "QC", ".", "QD", "."]
   ],
   "deck": {
-    "size": 46,
+    "size": 43,
     "random": {
       "rankRange": ["8", "K"],
       "rankWeights": {
@@ -27,7 +27,7 @@
       },
       "suitWeights": null,
       "pairRatio": 0.2,
-      "seed": 45002
+      "seed": 45021
     },
     "script": [
       "10H", "QD", "JC", "10H", "9C", "JS", "10H", "9C"

@@ -2,7 +2,7 @@
   "id": 39,
   "phase": 4,
   "type": "Buildup",
-  "difficulty": 4,
+  "difficulty": 3,
   "goals": [
     {
       "type": "CREATE_RANK",
