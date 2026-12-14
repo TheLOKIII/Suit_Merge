@@ -239,6 +239,18 @@ namespace SuitMerge.Tests
         }
 
         [Test]
+        public void Lint_WarnsForRectangularFrameAndPartialClear()
+        {
+            string board = "[['ST1','.','.','.','.'],['.','.','.','.','.'],['.','.','.','.','.'],['.','.','.','.','ST1']]";
+            var level = Load(Minimal(board, "[{ 'type': 'CLEAR_BLOCKER', 'blocker': 'STONE', 'count': 1 }]"));
+            var result = LevelLint.Check(level);
+            Assert.IsTrue(result.Warnings.Any(w => w.Contains("khung vuông")));
+            Assert.IsTrue(result.Warnings.Any(w => w.Contains("còn 1")));
+            level.Goals[0].Count = 2;
+            Assert.IsFalse(LevelLint.Check(level).Warnings.Any(w => w.Contains("còn 1")));
+        }
+
+        [Test]
         public void Lint_BlockerBeforeIntroLevel_IsWarning()
         {
             string board = "[['ST1','.','.','.'],['.','.','.','.'],['.','.','.','.'],['.','.','.','.']]";

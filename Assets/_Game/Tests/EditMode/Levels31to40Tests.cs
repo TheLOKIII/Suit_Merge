@@ -38,7 +38,7 @@ namespace SuitMerge.Tests
                 { 33, (34, 33011, 1, "Relief", 20, false) },
                 { 34, (38, 34005, 1, "Buildup", 40, false) },
                 { 35, (43, 35008, 2, "Peak", 40, false) },
-                { 36, (42, 36004, 1, "Relief", 20, false) },
+                { 36, (42, 36004, 2, "Relief", 20, false) },
                 { 37, (42, 37006, 1, "Relief", 20, false) },
                 { 38, (44, 38002, 1, "Relief", 20, false) },
                 { 39, (42, 39001, 1, "Buildup", 40, false) },
@@ -72,14 +72,15 @@ namespace SuitMerge.Tests
             Assert.AreEqual(22, Cells(Load(35).CreateBoard()), "L35 hai đảo + cầu 22 ô");
             Assert.AreEqual(24, Cells(Load(40).CreateBoard()), "L40 vòng 24 ô");
             Board b39 = Load(39).CreateBoard();
-            Assert.AreEqual(6, b39.Rows, "L39: 6 hàng");
+            Assert.AreEqual(5, b39.Rows, "L39: 5 hàng");
             Assert.AreEqual(5, b39.Cols, "L39: 5 cột");
             Assert.IsTrue(Count(b39, c => c.HasStone) > 0 && Count(b39, c => c.Card != null && c.Card.FaceDown) > 0
                           && Count(b39, c => c.Card != null && c.Card.IceLayers > 0) > 0 && Count(b39, c => c.Sigil != Suit.None) > 0,
                 "L39 Final Exam bản nhẹ: đủ đá, lá úp, băng, ấn");
-            Assert.AreEqual(8, Count(Load(35).CreateBoard(), c => c.HasStone), "L35 Phá 8 Đá");
+            Assert.AreEqual(6, Count(Load(35).CreateBoard(), c => c.HasStone), "L35 Phá 6 Đá");
             Assert.AreEqual(10, Count(Load(40).CreateBoard(), c => c.HasStone), "L40 Phá 10 Đá");
-            Assert.AreEqual(8, Count(Load(37).CreateBoard(), c => c.Card != null && c.Card.IceLayers > 0), "L37 Phá 8 Băng");
+            Assert.AreEqual(6, Count(Load(37).CreateBoard(), c => c.Card != null && c.Card.IceLayers > 0), "L37 có 6 Băng");
+            Assert.AreEqual(6, Load(37).Goals[0].Count);
             Assert.IsTrue(Count(Load(38).CreateBoard(), c => c.Card != null && c.Card.FaceDown && c.Sigil != Suit.None) > 0, "L38 lá úp trên ô ấn");
             Assert.AreEqual(Rank.King, Load(33).Goals[0].Rank, "L33 giữ mục tiêu K");
             Assert.AreEqual(2, Load(33).Goals[0].Count);

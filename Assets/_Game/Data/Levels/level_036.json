@@ -4,21 +4,67 @@
   "type": "Relief",
   "difficulty": 3,
   "goals": [
-    { "type": "SCORE", "score": 4000 }
+    {
+      "type": "SCORE",
+      "score": 4000
+    },
+    {
+      "type": "CLEAR_BLOCKER",
+      "blocker": "STONE",
+      "count": 1
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
   "board": [
     [".", ".", ".", ".", "."],
-    [".", ".", ".", ".", "."],
-    [".", ".", ".", ".", "."],
-    [".", ".", ".", ".", "."],
+    [".", "6D", ".", "6C", "."],
+    [".", ".", "ST2", ".", "."],
+    [".", "7D", ".", "7D", "."],
     [".", ".", ".", ".", "."]
   ],
   "deck": {
     "size": 42,
-    "random": { "rankRange": ["6", "10"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 36004 }
+    "random": {
+      "rankRange": ["6", "10"],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 36004
+    },
+    "script": [
+      {
+        "card": "6S",
+        "hint": [1,2]
+      },
+      "7D",
+      "8C",
+      "7C",
+      "8D",
+      "7D",
+      "8H",
+      "7S",
+      "9D",
+      "8D",
+      "9D",
+      "8D",
+      "9C",
+      "8D",
+      "9D"
+    ]
   },
-  "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "tutorial": [
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Đá hai lớp cần hai lần ghép sát bên. Thử phá lớp đầu!",
+        "en": "Merge next to this stone twice. Break the first layer!"
+      },
+      "handPointer": [1,2]
+    }
+  ],
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

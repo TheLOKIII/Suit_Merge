@@ -40,6 +40,8 @@ namespace SuitMerge.Core.Level
 
             if (level.Rows < MinBoardSize || level.Rows > MaxBoardSize || level.Cols < MinBoardSize || level.Cols > MaxBoardSize)
                 result.Warnings.Add($"Bàn {level.Cols}×{level.Rows} ngoài cỡ hỗ trợ {MinBoardSize}×{MinBoardSize} – {MaxBoardSize}×{MaxBoardSize}: ô có thể quá to / quá nhỏ trên điện thoại.");
+            if (level.Rows != level.Cols)
+                result.Warnings.Add($"Bàn {level.Rows} hàng × {level.Cols} cột sẽ dư lề trong khung vuông.");
             if (!KnownTypes.Contains(level.Type))
                 result.Warnings.Add($"Loại màn \"{level.Type}\" không thuộc {string.Join(" / ", KnownTypes)} — mô phỏng sẽ không có dải độ khó để so.");
             if (level.Difficulty < MinDifficulty || level.Difficulty > MaxDifficulty)
@@ -95,6 +97,7 @@ namespace SuitMerge.Core.Level
                             : g.Blocker == BlockerType.Bomb ? bombs : 0;
                         if (have == 0) result.Errors.Add($"{name}: bàn không có {BlockerName(g.Blocker)} nào.");
                         else if (have < g.Count) result.Errors.Add($"{name}: bàn chỉ có {have} {BlockerName(g.Blocker)}, cần phá {g.Count}.");
+                        else if (have > g.Count) result.Warnings.Add($"{name}: bàn có {have} {BlockerName(g.Blocker)}. Có thể thắng khi còn {have - g.Count} trên bàn.");
                         break;
                     case GoalType.SigilTrigger:
                         if (sigils.Count == 0) result.Errors.Add($"{name}: bàn không có Ô ấn nào.");

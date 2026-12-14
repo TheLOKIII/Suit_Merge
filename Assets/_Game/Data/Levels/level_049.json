@@ -4,23 +4,37 @@
   "type": "Buildup",
   "difficulty": 4,
   "goals": [
-    { "type": "ACE", "count": 2 },
-    { "type": "SCORE", "score": 15000 }
+    {
+      "type": "ACE",
+      "count": 2
+    },
+    {
+      "type": "SIGIL_TRIGGER",
+      "count": 2
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
   "board": [
     [".", "FD:KH", ".", "FD:KC", "."],
     [".", ".", "@D", ".", "."],
-    ["ST1", ".", "BOMB12:QS", ".", "ST1"],
+    ["ST1", "@C", "BOMB12:QS", "@H", "ST1"],
     [".", "ICE1:QD", ".", "ICE1:QH", "."],
-    [".", ".", ".", ".", "."],
     [".", ".", "ST1", ".", "."]
   ],
   "deck": {
     "size": 48,
-    "random": { "rankRange": ["9", "K"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 49003 }
+    "random": {
+      "rankRange": ["9", "K"],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 49003
+    }
   },
   "tutorial": [],
-  "reward": { "coins": 40, "chest": false }
+  "reward": {
+    "coins": 40,
+    "chest": false
+  }
 }

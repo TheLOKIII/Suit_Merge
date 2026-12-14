@@ -16,7 +16,7 @@ namespace SuitMerge.Tests
     /// - L46: 40 → 46 lá, 12.000 → 5.500 điểm.
     /// - L43: hạng 7–J → 8–Q (giữ mục tiêu 2 lá K).
     /// - L45: tỉ lệ K 5 %.
-    /// - L48: 12 lá băng cho mục tiêu Phá 10.
+    /// - L48: dọn đủ 6 lá băng.
     /// - L50: tỉ lệ K 8 %.
     /// Vô tận vẫn mở sẵn từ đầu (bạn chốt, khác spec).
     /// </summary>
@@ -89,13 +89,20 @@ namespace SuitMerge.Tests
             foreach (int id in new[] { 45, 49 })
             {
                 Board b = Load(id).CreateBoard();
-                Assert.AreEqual(6, b.Rows, $"L{id}: 6 hàng");
+                Assert.AreEqual(5, b.Rows, $"L{id}: 5 hàng");
                 Assert.AreEqual(5, b.Cols, $"L{id}: 5 cột");
             }
             Assert.AreEqual(3, Count(Load(44).CreateBoard(), c => c.Card != null && c.Card.BombCountdown.HasValue), "L44 Gỡ 3 Bom");
-            Assert.GreaterOrEqual(Count(Load(48).CreateBoard(), c => c.Card != null && c.Card.IceLayers > 0), 10, "L48 Phá 10 Băng");
+            Assert.AreEqual(6, Count(Load(48).CreateBoard(), c => c.Card != null && c.Card.IceLayers > 0));
+            Assert.AreEqual(6, Load(48).Goals[0].Count);
+            Assert.AreEqual(2, Count(Load(42).CreateBoard(), c => c.Card?.BombCountdown == 11));
             Assert.AreEqual(Rank.King, Load(43).Goals[0].Rank, "L43 giữ mục tiêu K");
-            Assert.AreEqual(15000, Load(49).Goals[1].Score, "L49 giữ 15.000 điểm (tạo Át đã +100.000)");
+            LevelData l49 = Load(49);
+            Assert.AreEqual(GoalType.Ace, l49.Goals[0].Type);
+            Assert.AreEqual(2, l49.Goals[0].Count);
+            Assert.AreEqual(GoalType.SigilTrigger, l49.Goals[1].Type);
+            Assert.AreEqual(2, l49.Goals[1].Count);
+            Assert.AreEqual(3, Count(l49.CreateBoard(), c => c.Sigil != Suit.None));
             foreach (int id in new[] { 42, 43, 45, 47, 49 })
                 Assert.Greater(Count(Load(id).CreateBoard(), c => c.Card != null && c.Card.BombCountdown.HasValue), 0, $"L{id}: có bom (P6 Ticking)");
         }
@@ -125,7 +132,7 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void MainList_Is1To50_NoIntroFolderLeft()
+        public void MainList_CoversFirst50_AndMatchesBothScenes()
         {
             var roots = new List<string> { Directory.GetCurrentDirectory() };
             string env = Environment.GetEnvironmentVariable("SUITMERGE_PROJECT");
@@ -134,7 +141,18 @@ namespace SuitMerge.Tests
             if (dir == null) Assert.Inconclusive("Không tìm thấy Data/Levels.");
             int[] ids = Directory.GetFiles(dir, "level_*.json", SearchOption.AllDirectories)
                 .Select(p => int.Parse(Path.GetFileNameWithoutExtension(p).Substring(6))).OrderBy(i => i).ToArray();
-            CollectionAssert.AreEqual(Enumerable.Range(1, 50).ToArray(), ids, "đủ L1 → L50, không trùng, không hở");
+            Assert.GreaterOrEqual(ids.Length, 50, "Thiếu màn trong bộ 50 màn đầu");
+            CollectionAssert.AreEqual(Enumerable.Range(1, ids.Length).ToArray(), ids, "Không trùng, không hở");
+            var guids = ids.Select(id => File.ReadLines(Path.Combine(dir, $"level_{id:000}.json.meta"))
+                .Single(line => line.StartsWith("guid: ")).Substring(6).Trim()).ToArray();
+            foreach (string scene in new[] { "Home", "Game" })
+            {
+                string path = Path.Combine(dir, "..", "..", "Scenes", scene + ".unity");
+                var refs = File.ReadLines(path).SkipWhile(line => line.Trim() != "levelFiles:").Skip(1)
+                    .TakeWhile(line => line.TrimStart().StartsWith("- "))
+                    .Select(line => System.Text.RegularExpressions.Regex.Match(line, @"guid: ([a-f0-9]+)").Groups[1].Value);
+                CollectionAssert.AreEqual(guids, refs.ToArray(), scene + " phải trỏ đúng danh sách màn theo thứ tự");
+            }
             Assert.IsFalse(Directory.Exists(Path.Combine(dir, "VatCan")), "level giới thiệu đã vào hết danh sách chính");
         }
     }
