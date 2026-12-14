@@ -4,21 +4,58 @@
   "type": "Relief",
   "difficulty": 2,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 5 }
+    {
+      "type": "CLEAR_BLOCKER",
+      "blocker": "STONE",
+      "count": 4
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
-    ["ST1", ".", "ST1", ".", "ST1"],
     [".", ".", ".", ".", "."],
-    [".", ".", ".", ".", "."],
-    [".", ".", ".", ".", "."],
-    ["ST1", ".", "ST1", ".", "ST1"]
+    [".", ".", "ST1", ".", "."],
+    [".", "ST1", ".", "ST1", "."],
+    [".", ".", "ST1", ".", "."],
+    [".", ".", ".", ".", "."]
   ],
   "deck": {
     "size": 37,
-    "random": { "rankRange": ["4", "6"], "rankWeights": null, "suitWeights": { "S": 0.35 }, "pairRatio": 0.2, "seed": 17012 }
+    "random": {
+      "rankRange": ["4", "6"],
+      "rankWeights": null,
+      "suitWeights": {
+        "S": 0.35
+      },
+      "pairRatio": 0.2,
+      "seed": 17012
+    },
+    "script": [
+      "5S",
+      "4D",
+      "5S",
+      "4C",
+      "5S",
+      "4H",
+      "6C",
+      "5D",
+      "6C",
+      "5D",
+      "6C",
+      "5C",
+      {
+        "pair": ["5S", "6H"],
+        "orientation": "H_AB"
+      },
+      "5S",
+      "6C",
+      "5S",
+      "4D"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

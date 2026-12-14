@@ -71,7 +71,7 @@ namespace SuitMerge.Tests
                 if (h == Hardness.Hard) hard.Add(id);
                 if (h == Hardness.VeryHard) veryHard.Add(id);
             }
-            CollectionAssert.AreEqual(new[] { 15, 20, 25, 34, 35, 39, 44, 49 }, hard, "KHÓ");
+            CollectionAssert.AreEqual(new[] { 10, 15, 20, 25, 34, 35, 39, 44, 49 }, hard, "KHÓ");
             CollectionAssert.AreEqual(new[] { 30, 40, 45, 50 }, veryHard, "RẤT KHÓ");
         }
 

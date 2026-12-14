@@ -1,24 +1,61 @@
 {
   "id": 11,
   "phase": 2,
-  "type": "Peak",
-  "difficulty": 3,
+  "type": "Onboarding",
+  "difficulty": 1,
   "goals": [
-    { "type": "CREATE_RANK", "rank": "J", "count": 1 }
+    {
+      "type": "CREATE_RANK",
+      "rank": "8",
+      "count": 2
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO"],
   "board": [
-    [".",   ".",   ".",   ".",   "."],
-    [".",   ".",   "8D",  ".",   "."],
-    [".",   "10H", ".",   "10S", "."],
-    [".",   ".",   "8C",  ".",   "."],
-    [".",   ".",   ".",   ".",   "."]
+    [".", ".", ".", "."],
+    [".", "5H", ".", "5H"],
+    [".", ".", ".", "."],
+    ["5H", ".", "5H", "."]
   ],
   "deck": {
-    "size": 26,
-    "random": { "rankRange": ["6", "9"], "rankWeights": null, "suitWeights": { "C": 0.2, "H": 0.15 }, "pairRatio": 0, "seed": 26 }
+    "size": 18,
+    "script": [
+      {
+        "card": "5H",
+        "hint": [1,2]
+      },
+      "3D",
+      "4C",
+      "3D",
+      "4C",
+      "5H",
+      "3S",
+      "5H",
+      "4C",
+      "5H",
+      "5H",
+      "3D",
+      "5H",
+      "4C",
+      "5H",
+      "5H",
+      "5H",
+      "4C"
+    ]
   },
-  "tutorial": [],
-  "reward": { "coins": 40, "chest": true }
+  "tutorial": [
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Ba lá 5♥ tăng 3 bậc thành 8♥ (Cơ chỉ nhảy tối đa tới K). Hãy tạo hai lá 8!",
+        "en": "Three 5♥ cards jump 3 ranks to 8♥ (Hearts stop at K). Make two 8s!"
+      },
+      "handPointer": [1,2]
+    }
+  ],
+  "reward": {
+    "coins": 40,
+    "chest": true
+  }
 }

@@ -7,7 +7,7 @@ namespace SuitMerge.Core.Shop
     /// <summary>Bước D2: ván đang chơi thuộc loại nào (quyết định mở booster).</summary>
     public enum BoosterContext
     {
-        /// <summary>Level: booster mở theo số màn (L4 / L12 / L18 / L23).</summary>
+        /// <summary>Level: booster mở theo lịch của ShopCatalog.</summary>
         Level,
         /// <summary>Vô tận: mở cả 4 (quyết định 30/11).</summary>
         Endless,

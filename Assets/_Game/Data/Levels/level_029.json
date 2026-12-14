@@ -4,22 +4,46 @@
   "type": "Buildup",
   "difficulty": 3,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "ICE", "count": 7 },
-    { "type": "CREATE_RANK", "rank": "K", "count": 1 }
+    {
+      "type": "CLEAR_BLOCKER",
+      "blocker": "ICE",
+      "count": 6
+    },
+    {
+      "type": "CREATE_RANK",
+      "rank": "K",
+      "count": 1
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
   "board": [
-    [".", "ICE1:8C", ".", "ICE1:8H", "."],
-    ["ICE1:9S", ".", ".", ".", "ICE1:9D"],
-    ["ST1", "ST1", ".", "ST1", "ST1"],
-    ["ICE1:9C", ".", ".", ".", "ICE1:9H"],
-    [".", "ICE1:8D", ".", "ICE1:8S", "."]
+    [".", ".", ".", ".", "."],
+    ["ICE1:8C", "7S", ".", "6S", "ICE1:9H"],
+    ["ICE1:9D", ".", "ST1", ".", "ICE1:8S"],
+    ["ICE1:8D", "7S", ".", "6S", "ICE1:9C"],
+    [".", ".", ".", ".", "."]
   ],
   "deck": {
-    "size": 39,
-    "random": { "rankRange": ["8", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 29008 }
+    "size": 34,
+    "random": {
+      "rankRange": ["7", "Q"],
+      "rankWeights": {
+        "Q": 0.1
+      },
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 29008
+    },
+    "script": [
+      "7S", "8D", "9H", "6S", "8D", "7S", "9C", "8S",
+      "6S", "9D", "7S", "6S", "10H", "9H", "10H", "8C",
+      "10H", "7S", "8S", "6S"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

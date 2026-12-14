@@ -4,21 +4,69 @@
   "type": "Onboarding",
   "difficulty": 2,
   "goals": [
-    { "type": "CLEAR_BLOCKER", "blocker": "STONE", "count": 3 }
+    {
+      "type": "CLEAR_BLOCKER",
+      "blocker": "STONE",
+      "count": 3
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
-    [".",   ".",   "ST1", ".",   "."  ],
-    [".",   ".",   ".",   ".",   "."  ],
-    ["ST1", ".",   ".",   ".",   "ST1"],
-    [".",   ".",   ".",   ".",   "."  ],
-    [".",   ".",   "ST1", ".",   "."  ]
+    [".", "ST1", ".", "."],
+    ["4D", ".", "4C", "."],
+    ["ST1", ".", ".", "ST1"],
+    [".", "4H", "4C", "."]
   ],
   "deck": {
     "size": 32,
-    "random": { "rankRange": ["4", "6"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 16003 }
+    "random": {
+      "rankRange": ["4", "6"],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 16003
+    },
+    "script": [
+      {
+        "card": "4S",
+        "hint": [1,1]
+      },
+      "4D",
+      "4S",
+      "4D",
+      "5H",
+      "4C",
+      "5C",
+      "4H",
+      "5D",
+      "5D",
+      "4S",
+      "5C",
+      "4S",
+      "5S",
+      "4D",
+      "5S",
+      "4C",
+      "5S",
+      "5C",
+      "4H",
+      "4H",
+      "5S"
+    ]
   },
-  "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "tutorial": [
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Ghép cạnh Đá để phá một viên. Tự phá hai viên còn lại nhé!",
+        "en": "Merge next to a stone to break it. Then clear the other two!"
+      },
+      "handPointer": [1,1]
+    }
+  ],
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

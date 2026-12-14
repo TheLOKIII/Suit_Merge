@@ -41,32 +41,14 @@
   "deck": {
     "size": 12,
     "script": [
-      {
-        "card": "2S",
-        "hint": [
-          0,
-          2
-        ]
-      },
-      {
-        "card": "3H",
-        "hint": [
-          1,
-          2
-        ]
-      },
-      "2D",
-      "2C",
-      "3S",
-      "2H",
-      "3C",
-      "2D",
-      "3H",
-      "2S"
+      {"card": "2S", "hint": [0, 2]},
+      {"card": "3H", "hint": [1, 2]},
+      "3C", "2H", "3S", "3D", "3H", "3C", "3S", "3H",
+      "3C"
     ],
     "random": {
       "rankRange": [
-        "2",
+        "3",
         "3"
       ],
       "rankWeights": null,
@@ -79,8 +61,8 @@
     {
       "turn": 1,
       "text": {
-        "vi": "Ghép 3 lá giống nhau! Kéo lá trên tay vào ô sáng.",
-        "en": "Match 3 same cards! Drag the card in your hand to the glowing cell."
+        "vi": "Ghép 3 lá cùng hạng, khác chất vẫn được! Kéo lá vào ô sáng.",
+        "en": "Match 3 of the same rank, any suit! Drag to the glowing cell."
       },
       "handPointer": [0, 2],
       "focus": [[0, 0], [0, 2]],

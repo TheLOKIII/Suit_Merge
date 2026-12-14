@@ -1,24 +1,44 @@
 {
   "id": 5,
   "phase": 1,
-  "type": "Buildup",
-  "difficulty": 2,
+  "type": "Peak",
+  "difficulty": 3,
   "goals": [
-    { "type": "SCORE", "score": 1500 }
+    {
+      "type": "SCORE",
+      "score": 1950
+    }
   ],
   "enabledSuitEffects": ["D"],
   "unlockedBoosters": ["UNDO"],
   "board": [
-    [".",   ".",   ".",   ".",   "."],
-    [".",   "7S",  ".",   "6H",  "."],
-    [".",   ".",   "5C",  ".",   "."],
-    [".",   "6D",  ".",   "7C",  "."],
-    [".",   ".",   ".",   ".",   "."]
+    [".", ".", "5D", ".", "."],
+    [".", "4D", ".", "4D", "."],
+    [".", ".", "5D", ".", "."],
+    [".", "6H", ".", "6S", "."],
+    [".", ".", ".", ".", "."]
   ],
   "deck": {
     "size": 26,
-    "random": { "rankRange": ["2", "5"], "rankWeights": null, "suitWeights": { "D": 0.35 }, "pairRatio": 0, "seed": 5003 }
+    "script": [
+      "4C", "4D", "5D", "5H", "4D", "3D", "4D", "4D",
+      "3D", "3D", "4D", "4D", "4D", "4D", "4D", "4D",
+      "4D", "4D", "4D", "4D", "4D", "4D", "4D", "4D",
+      "4D"
+    ],
+    "random": {
+      "rankRange": ["2", "5"],
+      "rankWeights": null,
+      "suitWeights": {
+        "D": 0.35
+      },
+      "pairRatio": 0,
+      "seed": 5059
+    }
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

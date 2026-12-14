@@ -42,7 +42,7 @@ namespace SuitMerge.Core.Progress
         public static bool IsUnlocked(IReadOnlyList<int> sortedIds, int highestCleared, int levelId) =>
             levelId <= highestCleared || levelId == CurrentLevelId(sortedIds, highestCleared);
 
-        // Docs 116 (05/12, bạn chốt): người chơi mới học đủ 4 chất (♥ Cơ ở L10) rồi mới được tự do.
+        // Mở Home và Vô tận sau cao trào L10. Cơ được dạy riêng ở L11.
         /// <summary>Màn mốc: xong màn này mới có VỀ HOME ở popup thắng / thua và mở Vô tận.</summary>
         public const int TutorialLevel = 10;
 

@@ -11,7 +11,7 @@ namespace SuitMerge.Tests
 {
     /// <summary>
     /// Docs 108 (05/12): kịch bản hướng dẫn mới — chơi đúng theo bàn tay thì ra đúng kết quả cần dạy.
-    /// L12 Đổi → 6♥ lên tay (lá thiếu giữa 2 lá 6♥) → 6♥ ×3 nhảy 9♥ → ghép 9♣ 9♠ ra 10 · L13 xoay khối đôi rồi đặt → lá mới ở ô ① rồi chain · L26 3 băng tan ·
+    /// L23 Đổi → 6♥ lên tay (lá thiếu giữa 2 lá 6♥) → 6♥ ×3 nhảy 9♥ → ghép 9♣ 9♠ ra 10 · L13 xoay khối đôi rồi đặt → lá mới ở ô ① rồi chain · L26 3 băng tan ·
     /// L31 kích ô ấn Rô · L41 gỡ bom.
     /// </summary>
     public class IntroScriptTests
@@ -52,9 +52,9 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void L12_SwapBringsNeededSix_ThenFunnelsToTen()
+        public void L23_SwapBringsNeededSix_ThenFunnelsToTen()
         {
-            GameSession s = Start(12);
+            GameSession s = Start(23);
             Assert.IsFalse(s.CurrentPiece.HasHint, "lá trên tay (5♦) không phải lá cần");
             Assert.AreEqual("5D", s.CurrentCard.ToString());
             Assert.IsTrue(s.NextPiece.HasHint, "KẾ TIẾP là 6♥ có ô gợi ý");
@@ -69,7 +69,7 @@ namespace SuitMerge.Tests
             TurnResult r = PlaceHint(s);
             Assert.GreaterOrEqual(r.Events.OfType<MergeStartedEvent>().Count(), 2, "6♥ ×3 → 9♥, ghép tiếp 9♣ 9♠");
             Assert.AreEqual(Rank.Ten, s.Board.GetCard(new CellPos(2, 2))?.Rank, "ra lá 10 ở ô vừa đặt");
-            Assert.AreEqual(1, s.Goals[0].Current, "mục tiêu Tạo 10: 1/2");
+            Assert.AreEqual(r.ScoreGained, s.Goals[0].Current);
         }
 
         [Test]
@@ -88,11 +88,11 @@ namespace SuitMerge.Tests
 
             TurnResult r = PlaceHint(s);
             Assert.GreaterOrEqual(r.Events.OfType<MergeStartedEvent>().Count(), 2, "5 ghép ra 6, rồi 6 chain với 6♠ 6♣");
-            Card made = s.Board.GetCard(new CellPos(2, 2));
-            Assert.IsNotNull(made, "lá mới nằm ở ô lá ① (2,2)");
+            Card made = s.Board.GetCard(new CellPos(2, 1));
+            Assert.IsNotNull(made, "lá mới nằm ở ô lá ① (2,1)");
             Assert.AreEqual(Rank.Seven, made.Rank, "chain ra 7 ngay ô ①");
-            Assert.IsNull(s.Board.GetCard(new CellPos(2, 3)), "lá ② bị gom vào chain");
-            Assert.IsNull(s.Board.GetCard(new CellPos(2, 4)));
+            Assert.IsNull(s.Board.GetCard(new CellPos(2, 2)), "lá ② bị gom vào chain");
+            Assert.IsNull(s.Board.GetCard(new CellPos(2, 3)));
         }
 
         [Test]

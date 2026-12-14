@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using System.Text;
 using SuitMerge.App;
+using SuitMerge.Core.Level;
+using SuitMerge.Core.Shop;
 using SuitMerge.View.Boosters;
 using TMPro;
 using UnityEditor;
@@ -123,7 +125,8 @@ namespace SuitMerge.EditorTools
                 count.fontStyle = FontStyles.Bold;
                 var lockBadge = NewImage("Khoá", tile.transform, S("Velvet/Game/GameBadgeLock"), 75, 2, 28, 28);
                 // Tên "Mở ở …" để bộ dựng K3b (nếu chạy lại) nhận ra chữ nằm trên nền
-                var level = NewText("Mở ở L" + new[] { 4, 12, 18, 23 }[i], tile.transform, "L" + new[] { 4, 12, 18, 23 }[i], 0, 70, 102, 30, 20, Color.white);
+                int unlock = ShopCatalog.BoosterUnlockLevel((BoosterType)i);
+                var level = NewText("Mở ở L" + unlock, tile.transform, "L" + unlock, 0, 70, 102, 30, 20, Color.white);
                 if (shadow != null) level.fontSharedMaterial = shadow;
 
                 var view = tile.gameObject.AddComponent<BoosterTileView>();

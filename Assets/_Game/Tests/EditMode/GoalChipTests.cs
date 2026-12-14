@@ -8,7 +8,7 @@ using SuitMerge.Core.Level;
 namespace SuitMerge.Tests
 {
     /// <summary>
-    /// Docs 128 (06/12, bạn chốt): ô MỤC TIÊU có 2 mục tiêu (L24, 25, 29, 35, 40, 48) tràn khỏi khung → bản gọn xếp ngang
+    /// Docs 128 (06/12, bạn chốt): ô MỤC TIÊU có 2 mục tiêu (L24, 25, 29, 35, 40, 48, 49) tràn khỏi khung → bản gọn xếp ngang
     /// (icon 28, "0/4" cỡ 19) + cả hàng tự thu cho vừa; chữ KẾ TIẾP kem 16 có viền + bóng đậm.
     /// </summary>
     public class GoalChipTests
@@ -38,7 +38,7 @@ namespace SuitMerge.Tests
                 foreach (GoalData g in r.Level.Goals) if (g.Type != GoalType.Score) n++;
                 if (n >= 2) two.Add(id);
             }
-            CollectionAssert.AreEqual(new[] { 24, 25, 29, 35, 40, 48 }, two);
+            CollectionAssert.AreEqual(new[] { 24, 25, 29, 35, 40, 48, 49 }, two);
         }
 
         [Test]

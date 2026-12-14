@@ -4,24 +4,69 @@
   "type": "Onboarding",
   "difficulty": 2,
   "goals": [
-    { "type": "SUIT_TRIGGER", "suit": "S", "count": 2 }
+    {
+      "type": "SUIT_TRIGGER",
+      "suit": "S",
+      "count": 3
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S"],
   "unlockedBoosters": ["UNDO"],
   "board": [
-    ["2H",  "5D",  "3C",  "7H",  "4S"],
-    ["6C",  "3H",  "4D",  "2C",  "."],
-    [".",   "6S",  ".",   "6S",  "."],
-    [".",   "5H",  "2D",  "3S",  "7D"],
-    ["4C",  ".",   ".",   "5S",  "2H"]
+    ["2H", "5S", "3C", "7H", "4S"],
+    ["6C", "3H", "4D", "2C", "."],
+    [".", "6S", ".", "6S", "."],
+    [".", "5H", "2D", "3S", "7D"],
+    ["4C", ".", ".", "5S", "2H"]
   ],
   "deck": {
     "size": 20,
     "script": [
-      { "card": "6S", "hint": [2, 2] }
+      {
+        "card": "6S",
+        "hint": [2,2]
+      },
+      "4D",
+      "3S",
+      "5S",
+      "4S",
+      "5S",
+      "4D",
+      "5S",
+      "6S",
+      "5S",
+      "6S",
+      "5S",
+      "6S",
+      "5S",
+      "5S",
+      "6S",
+      "5S",
+      "6S",
+      "5S"
     ],
-    "random": { "rankRange": ["2", "7"], "rankWeights": null, "suitWeights": { "S": 0.45 }, "pairRatio": 0, "seed": 8003 }
+    "random": {
+      "rankRange": ["2", "7"],
+      "rankWeights": null,
+      "suitWeights": {
+        "S": 0.45
+      },
+      "pairRatio": 0,
+      "seed": 8003
+    }
   },
-  "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "tutorial": [
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Ghép ba lá 6♠ để dọn các ô xung quanh.",
+        "en": "Merge three 6♠ cards to clear the surrounding cells."
+      },
+      "handPointer": [2,2]
+    }
+  ],
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

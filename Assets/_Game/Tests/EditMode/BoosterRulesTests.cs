@@ -16,10 +16,11 @@ namespace SuitMerge.Tests
         {
             Assert.IsFalse(BoosterRules.IsUnlocked(BoosterType.Undo, BoosterContext.Level, 3));
             Assert.IsTrue(BoosterRules.IsUnlocked(BoosterType.Undo, BoosterContext.Level, 4));
-            Assert.IsFalse(BoosterRules.IsUnlocked(BoosterType.Swap, BoosterContext.Level, 11));
-            Assert.IsTrue(BoosterRules.IsUnlocked(BoosterType.Swap, BoosterContext.Level, 12));
+            Assert.IsFalse(BoosterRules.IsUnlocked(BoosterType.Swap, BoosterContext.Level, 22));
+            Assert.IsTrue(BoosterRules.IsUnlocked(BoosterType.Swap, BoosterContext.Level, 23));
             Assert.IsFalse(BoosterRules.IsUnlocked(BoosterType.Hammer, BoosterContext.Level, 13));
-            Assert.IsTrue(BoosterRules.IsUnlocked(BoosterType.Joker, BoosterContext.Level, 23));
+            Assert.IsFalse(BoosterRules.IsUnlocked(BoosterType.Joker, BoosterContext.Level, 27));
+            Assert.IsTrue(BoosterRules.IsUnlocked(BoosterType.Joker, BoosterContext.Level, 28));
             foreach (BoosterType t in new[] { BoosterType.Undo, BoosterType.Swap, BoosterType.Hammer, BoosterType.Joker })
             {
                 Assert.IsTrue(BoosterRules.IsUnlocked(t, BoosterContext.Endless, 0), $"{t}: Vô tận mở cả 4");
@@ -86,8 +87,8 @@ namespace SuitMerge.Tests
             Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 4, false));
             Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 9, false), "Đã qua L4 trước bản này → vẫn nhận 1 lần");
             Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Undo, 4, true), "Chỉ 1 lần");
-            Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 11, false));
-            Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 12, false));
+            Assert.IsFalse(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 22, false));
+            Assert.IsTrue(BoosterRules.ShouldOfferUnlock(BoosterType.Swap, 23, false));
         }
     }
 }

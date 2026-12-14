@@ -10,7 +10,7 @@ namespace SuitMerge.Core.Level
 
     /// <summary>
     /// Docs 124 (06/12, bạn chốt): phân loại theo "difficulty" trong file level —
-    /// 4 = KHÓ (15, 20, 25, 34, 35, 39, 44, 49), 5 = RẤT KHÓ (30, 40, 45, 50), còn lại thường.
+    /// 4 = KHÓ (10, 20, 25, 34, 35, 39, 44, 49), 5 = RẤT KHÓ (30, 40, 45, 50), còn lại thường.
     /// Thắng màn KHÓ nhận coin thưởng ×2, RẤT KHÓ ×3 (rương giữ nguyên).
     /// </summary>
     public static class HardnessRules

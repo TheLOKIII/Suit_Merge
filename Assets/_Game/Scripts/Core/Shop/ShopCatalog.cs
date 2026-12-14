@@ -142,15 +142,15 @@ namespace SuitMerge.Core.Shop
             }
         }
 
-        /// <summary>Level mở booster (spec 12.3): Undo 4, Swap 12, Hammer 18, Joker 23.</summary>
+        /// <summary>Mốc mở booster cho người chơi mới.</summary>
         public static int BoosterUnlockLevel(BoosterType type)
         {
             switch (type)
             {
                 case BoosterType.Undo: return 4;
-                case BoosterType.Swap: return 12;
+                case BoosterType.Swap: return 23;
                 case BoosterType.Hammer: return 18;
-                default: return 23;
+                default: return 28;
             }
         }
     }

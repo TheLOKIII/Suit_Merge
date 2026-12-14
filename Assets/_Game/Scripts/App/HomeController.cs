@@ -177,7 +177,7 @@ namespace SuitMerge.App
                 Debug.LogError("[Suit Merge] Chưa gán file level cho HomeController — chạy lại menu K1.");
                 return;
             }
-            if (preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts());
+            if (preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts(), SaveData.HasPreviousUnlock);
             else SceneFlow.PlayLevel(level.Id);
         }
 
@@ -191,7 +191,7 @@ namespace SuitMerge.App
         {
             Debug.Log($"[Suit Merge] (Thử) chọn Level {levelId}");
             LevelData level = _levels.ById(levelId);
-            if (level != null && preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts());
+            if (level != null && preLevelPopup != null) preLevelPopup.Show(level, SaveData.BoosterCounts(), SaveData.HasPreviousUnlock);
             else SceneFlow.PlayLevel(levelId);
         }
 

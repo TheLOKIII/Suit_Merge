@@ -12,7 +12,7 @@ namespace SuitMerge.Tests
 {
     /// <summary>
     /// Docs 104 (04/12): rà mọi màn có hướng dẫn / lá gợi ý / booster mới — bàn tay chỉ phải đúng.
-    /// B7 ô gợi ý còn trống và đặt được · B4 Đổi ở L12 · gợi ý ô cho Búa / Joker · dấu *từ khoá* trong chuỗi.
+    /// B7 ô gợi ý còn trống và đặt được · B4 Đổi ở L23 · gợi ý ô cho Búa / Joker · dấu *từ khoá* trong chuỗi.
     /// </summary>
     public class TutorialHintTests
     {
@@ -65,7 +65,7 @@ namespace SuitMerge.Tests
                     foreach (TutorialStep step in level.Tutorial.Where(t => t.Turn == s.Turn + 1 && t.HandPointer.HasValue))
                         Assert.IsTrue(s.CurrentPiece.HasHint || s.Board.IsPlaceable(step.HandPointer.Value),
                             $"{at}: bước hướng dẫn chỉ ô {step.HandPointer} không trống");
-                    // Docs 108 (L12): lá cần ở KẾ TIẾP → bàn tay chạm Đổi trước
+                    // Docs 108 (L23): lá cần ở KẾ TIẾP → bàn tay chạm Đổi trước
                     if (!s.CurrentPiece.HasHint && s.NextPiece != null && s.NextPiece.HasHint &&
                         s.CanUse(BoosterType.Swap) == BoosterDenyReason.None) s.UseSwap();
                     if (!s.CurrentPiece.HasHint) break;
@@ -79,16 +79,16 @@ namespace SuitMerge.Tests
                     hints++;
                 }
             }
-            Assert.GreaterOrEqual(checkedLevels, 6, "L1, 2, 3, 4, 6, 8, 11, 12… có gợi ý");
+            Assert.GreaterOrEqual(checkedLevels, 6, "L1, 2, 3, 4, 6, 8, 11, 23… có gợi ý");
             Assert.GreaterOrEqual(hints, 12, "9 lá gợi ý (04/12) + L26 / L31 / L41 (Docs 108)");
         }
 
         [Test]
-        public void L12_SwapTryNow_WorksAfterHintedFirstCard()
+        public void L23_SwapTryNow_WorksAfterHintedFirstCard()
         {
             // Docs 108 (05/12): kịch bản mới — lá trên tay không gợi ý, lá cần ở KẾ TIẾP → Đổi dùng được ngay (chi tiết: IntroScriptTests)
-            GameSession s = Start(12);
-            Assert.IsFalse(s.CurrentPiece.HasHint, "L12 lượt 1: lá trên tay không phải lá cần → tay chạm ô Đổi");
+            GameSession s = Start(23);
+            Assert.IsFalse(s.CurrentPiece.HasHint, "L23 lượt 1: lá trên tay không phải lá cần → tay chạm ô Đổi");
             Assert.AreEqual(BoosterDenyReason.None, s.CanUse(BoosterType.Swap));
             Assert.IsNotNull(s.UseSwap());
             Assert.IsTrue(s.CurrentPiece.HasHint, "sau Đổi: lá gợi ý lên tay → tay kéo vào ô ghép");

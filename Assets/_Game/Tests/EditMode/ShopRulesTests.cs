@@ -54,7 +54,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual(60, ShopCatalog.BoosterPrice(BoosterType.Undo));
             Assert.AreEqual(80, ShopCatalog.BoosterPrice(BoosterType.Swap));
             Assert.AreEqual(120, ShopCatalog.BoosterPrice(BoosterType.Hammer));
-            Assert.AreEqual(new[] { 4, 12, 18, 23 },
+            Assert.AreEqual(new[] { 4, 23, 18, 28 },
                 new[] { BoosterType.Undo, BoosterType.Swap, BoosterType.Hammer, BoosterType.Joker }.Select(ShopCatalog.BoosterUnlockLevel).ToArray());
         }
 

@@ -179,7 +179,7 @@ namespace SuitMerge.App
             page.SetCoins(SaveData.Coins, animate);
             page.SetPrices(StoreService.GetLocalizedPrice);
             page.SetNoAdsOwned(SaveData.NoAds);
-            page.SetBoostersUnlocked(t => ShopRules.IsBoosterUnlocked(t, _currentLevel));
+            page.SetBoostersUnlocked(CanBuyBooster);
             List<string> owned = SaveData.OwnedThemes;
             page.SetThemes(id => ThemeRules.IsOwned(id, owned), SaveData.EquippedTheme, ThemeRules.AllThemesForSale(owned));
             RefreshTimers();
@@ -402,9 +402,12 @@ namespace SuitMerge.App
 
         private void OnBooster(BoosterType type)
         {
-            if (!ShopRules.IsBoosterUnlocked(type, _currentLevel)) return;
+            if (!CanBuyBooster(type)) return;
             boosterPopup.Show(type, Loc.Get(BoosterKeys[(int)type]), ShopCatalog.BoosterPrice(type), SaveData.Coins);
         }
+
+        private bool CanBuyBooster(BoosterType type) => ShopRules.IsBoosterUnlocked(type, _currentLevel)
+            || SaveData.HasPreviousUnlock(type, _currentLevel);
 
         private void OnBoosterBuy(BoosterType type)
         {

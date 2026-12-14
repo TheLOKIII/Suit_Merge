@@ -30,7 +30,10 @@ namespace SuitMerge.Tests
         {
             CollectionAssert.AreEqual(new[] { 0, 0, 0, 0 }, BoosterBot.DefaultBudget(Load(3)));
             CollectionAssert.AreEqual(new[] { 3, 0, 0, 0 }, BoosterBot.DefaultBudget(Load(4)), "L4: Hoàn tác ×3");
-            CollectionAssert.AreEqual(new[] { 3, 1, 0, 0 }, BoosterBot.DefaultBudget(Load(13)), "L12+: + Đổi lá ×1");
+            CollectionAssert.AreEqual(new[] { 3, 0, 0, 0 }, BoosterBot.DefaultBudget(Load(13)));
+            CollectionAssert.AreEqual(new[] { 3, 0, 1, 0 }, BoosterBot.DefaultBudget(Load(18)));
+            CollectionAssert.AreEqual(new[] { 3, 1, 1, 0 }, BoosterBot.DefaultBudget(Load(23)));
+            CollectionAssert.AreEqual(new[] { 3, 1, 1, 1 }, BoosterBot.DefaultBudget(Load(28)));
         }
 
         [Test]

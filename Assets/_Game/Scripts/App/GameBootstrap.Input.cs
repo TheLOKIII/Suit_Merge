@@ -159,7 +159,7 @@ namespace SuitMerge.App
                 return;
             }
 
-            if (SwapGuideLocked) // Docs 108 (L12): đang dạy Đổi — lá trên tay chưa được đặt, phải bấm Đổi trước
+            if (SwapGuideLocked) // Đang dạy Đổi lá, phải bấm Đổi trước khi đặt.
             {
                 AudioService.Play(SfxId.BoosterDenied);
                 UpdateHint();

@@ -85,6 +85,7 @@ namespace SuitMerge.App
 
         private bool Unlocked(BoosterType type) =>
             BoosterRules.IsUnlocked(type, game.BoosterContext, game.LevelId)
+            || (game.BoosterContext == BoosterContext.Level && SaveData.HasPreviousUnlock(type, game.LevelId))
             || (DevUnlockAll && game.BoosterContext == BoosterContext.Level);
 
         /// <summary>Booster đã có cách dùng trong màn (bước D4: cả 4).</summary>

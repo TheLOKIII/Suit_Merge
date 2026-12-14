@@ -1,24 +1,48 @@
 {
   "id": 7,
   "phase": 1,
-  "type": "Relief",
+  "type": "Buildup",
   "difficulty": 2,
   "goals": [
-    { "type": "CREATE_RANK", "rank": "8", "count": 1 }
+    {
+      "type": "CREATE_RANK",
+      "rank": "8",
+      "count": 2
+    }
   ],
   "enabledSuitEffects": ["D", "C"],
   "unlockedBoosters": ["UNDO"],
   "board": [
-    ["7D",  ".",   ".",   ".",   "."],
-    [".",   ".",   ".",   ".",   "."],
-    [".",   ".",   ".",   ".",   "."],
-    [".",   ".",   ".",   ".",   "."],
-    [".",   ".",   ".",   ".",   "7S"]
+    [".", ".", ".", ".", "."],
+    [".", "6C", ".", "6C", "."],
+    [".", ".", ".", ".", "."],
+    [".", ".", "7D", ".", "."],
+    [".", ".", ".", ".", "."]
   ],
   "deck": {
     "size": 30,
-    "random": { "rankRange": ["4", "7"], "rankWeights": { "7": 0.1 }, "suitWeights": { "C": 0.35, "D": 0.3 }, "pairRatio": 0, "seed": 7001 }
+    "script": [
+      "5H", "6C", "4D", "5C", "4C", "5S", "4H", "7H",
+      "6C", "6C", "7C", "7D", "7C", "7S", "7H", "7D",
+      "7C", "7S", "7D", "7H", "7D", "7C", "7C", "7C",
+      "7D", "7H", "7D", "7S", "7C"
+    ],
+    "random": {
+      "rankRange": ["4", "7"],
+      "rankWeights": {
+        "7": 0.1
+      },
+      "suitWeights": {
+        "C": 0.35,
+        "D": 0.3
+      },
+      "pairRatio": 0,
+      "seed": 7001
+    }
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

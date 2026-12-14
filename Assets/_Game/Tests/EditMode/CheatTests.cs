@@ -94,7 +94,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual(16, all.Count);
             CollectionAssert.AreEqual(all.Select(e => e.Level).OrderBy(x => x).ToList(), all.Select(e => e.Level).ToList());
             Assert.IsTrue(all.All(e => e.Level >= 1 && e.Level <= 50));
-            CollectionAssert.IsSubsetOf(new[] { 3, 4, 6, 8, 10, 11, 12, 13, 16, 18, 21, 23, 26, 31, 41, 50 }, all.Select(e => e.Level).ToList());
+            CollectionAssert.AreEqual(new[] { 3, 4, 6, 8, 11, 11, 13, 16, 18, 21, 23, 26, 28, 31, 41, 50 }, all.Select(e => e.Level).ToList());
             Assert.IsTrue(CheatShortcuts.SeenBefore(16, 20));
             Assert.IsFalse(CheatShortcuts.SeenBefore(16, 16), "vào đúng level mở → chưa xem, popup giới thiệu hiện");
         }

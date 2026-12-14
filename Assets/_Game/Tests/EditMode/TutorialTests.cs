@@ -94,7 +94,7 @@ namespace SuitMerge.Tests
             Assert.AreEqual(new CellPos(0, 0), s1.FocusFrom);
             Assert.AreEqual(new CellPos(0, 2), s1.FocusTo);
             Assert.IsTrue(s1.FocusHand && s1.Path && !s1.TapToContinue);
-            StringAssert.StartsWith("Ghép 3 lá giống nhau!", s1.Text.Get("vi"));
+            StringAssert.StartsWith("Ghép 3 lá cùng hạng", s1.Text.Get("vi"));
 
             Assert.AreEqual(2, s2.Turn);
             Assert.AreEqual(new CellPos(1, 2), s2.HandPointer);

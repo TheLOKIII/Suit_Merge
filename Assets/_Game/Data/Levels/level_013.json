@@ -6,83 +6,54 @@
   "goals": [
     {
       "type": "SCORE",
-      "score": 3000
+      "score": 1500
     }
   ],
-  "enabledSuitEffects": [
-    "D",
-    "C",
-    "S",
-    "H"
-  ],
-  "unlockedBoosters": [
-    "UNDO",
-    "SWAP"
-  ],
+  "enabledSuitEffects": ["D", "C", "S", "H"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      "5D",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "6C"
-    ],
-    [
-      ".",
-      ".",
-      "5C",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ]
+    [".", ".", ".", "."],
+    [".", "5D", ".", "."],
+    [".", ".", ".", "6C"],
+    [".", "5C", ".", "."]
   ],
   "deck": {
-    "size": 36,
+    "size": 24,
     "script": [
       {
-        "pair": [
-          "5H",
-          "6S"
-        ],
+        "pair": ["5H", "6S"],
         "orientation": "V_BA",
         "hintOrientation": "H_AB",
         "hint": [
-          [
-            2,
-            2
-          ],
-          [
-            2,
-            3
-          ]
+          [2,1],
+          [2,2]
         ]
-      }
+      },
+      "6D",
+      "5C",
+      {
+        "pair": ["6D", "5H"],
+        "orientation": "H_AB"
+      },
+      "6D",
+      "5C",
+      "7D",
+      "6H",
+      "7C",
+      {
+        "pair": ["7D", "6C"],
+        "orientation": "H_AB"
+      },
+      "7D",
+      "6S",
+      "7D",
+      "7C",
+      "6H",
+      "7S",
+      "7D"
     ],
     "random": {
-      "rankRange": [
-        "4",
-        "8"
-      ],
+      "rankRange": ["4", "8"],
       "rankWeights": null,
       "suitWeights": null,
       "pairRatio": 0.2,
@@ -96,10 +67,7 @@
         "vi": "Chạm khối đôi để xoay ngang, rồi kéo vào 2 ô sáng. Lá mới ghép ra nằm ở ô của lá ghép được.",
         "en": "Tap the pair to turn it sideways, then drag it onto the glowing cells. The new card appears where the matched card was."
       },
-      "handPointer": [
-        2,
-        2
-      ]
+      "handPointer": [2,1]
     }
   ],
   "reward": {

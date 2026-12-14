@@ -38,12 +38,12 @@ namespace SuitMerge.Tests
         private static readonly Dictionary<int, (int deck, uint seed, int goals, string type, int coins, bool chest, int stones)> Table =
             new Dictionary<int, (int, uint, int, string, int, bool, int)>
             {
-                { 14, (30, 14071, 1, "Buildup", 20, false, 0) },
-                { 15, (28, 15011, 1, "Peak", 40, false, 0) },
-                { 16, (32, 16003, 1, "Onboarding", 20, false, 4) },
-                { 17, (37, 17012, 1, "Relief", 20, false, 6) },
+                { 14, (30, 14071, 2, "Buildup", 20, false, 0) },
+                { 15, (22, 15011, 2, "Peak", 40, false, 0) },
+                { 16, (32, 16003, 1, "Onboarding", 20, false, 3) },
+                { 17, (37, 17012, 1, "Relief", 20, false, 4) },
                 { 18, (30, 18036, 1, "Relief", 20, false, 2) },
-                { 19, (44, 19010, 2, "Buildup", 20, false, 8) },
+                { 19, (44, 19010, 2, "Buildup", 20, false, 5) },
                 { 20, (32, 20011, 1, "Peak", 40, true, 5) },
             };
 
@@ -74,14 +74,14 @@ namespace SuitMerge.Tests
         public void Goals_FollowSpec()
         {
             Assert.AreEqual(Rank.Queen, Load(14).Level.Goals[0].Rank);
-            Assert.AreEqual(GoalType.Ace, Load(15).Level.Goals[0].Type);
-            Assert.AreEqual(5, Load(17).Level.Goals[0].Count, "E8: Phá 6 → 5 Đá (luật kề ô ra lá mới)");
+            Assert.AreEqual(Rank.Queen, Load(15).Level.Goals[0].Rank);
+            Assert.AreEqual(4, Load(17).Level.Goals[0].Count);
             Assert.AreEqual(2, Load(18).Level.Goals[0].Count);
             Assert.AreEqual(Rank.Jack, Load(18).Level.Goals[0].Rank);
             LevelData l19 = Load(19).Level;
             Assert.AreEqual(BlockerType.Stone, l19.Goals[0].Blocker);
-            Assert.AreEqual(7, l19.Goals[0].Count, "E8: Phá 8 → 7 Đá");
-            Assert.AreEqual(4500, l19.Goals[1].Score, "L19 giữ đúng 4.500 điểm của spec (thêm 6 lá)");
+            Assert.AreEqual(5, l19.Goals[0].Count);
+            Assert.AreEqual(2900, l19.Goals[1].Score);
             Assert.AreEqual(GoalType.Ace, Load(20).Level.Goals[0].Type);
         }
 

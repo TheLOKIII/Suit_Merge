@@ -4,21 +4,63 @@
   "type": "Peak",
   "difficulty": 4,
   "goals": [
-    { "type": "ACE", "count": 1 }
+    {
+      "type": "CREATE_RANK",
+      "rank": "Q",
+      "count": 1
+    },
+    {
+      "type": "SCORE",
+      "score": 2500
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
     [".", ".", ".", ".", "."],
-    [".", "QC", ".", "QH", "."],
-    ["KS", ".", ".", ".", "KD"],
-    [".", "QD", ".", "QS", "."],
+    [".", "8H", ".", "8H", "."],
+    [".", "10D", ".", "10D", "."],
+    [".", "8H", ".", "8H", "."],
     [".", ".", ".", ".", "."]
   ],
   "deck": {
-    "size": 28,
-    "random": { "rankRange": ["9", "Q"], "rankWeights": null, "suitWeights": null, "pairRatio": 0.2, "seed": 15011 }
+    "size": 22,
+    "random": {
+      "rankRange": ["8", "J"],
+      "rankWeights": null,
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 15011
+    },
+    "script": [
+      {
+        "pair": ["8H", "7D"],
+        "orientation": "H_AB"
+      },
+      "7C",
+      "8H",
+      "8D",
+      "7D",
+      "8C",
+      {
+        "pair": ["9H", "8C"],
+        "orientation": "H_AB"
+      },
+      "9D",
+      "9H",
+      "7C",
+      "8D",
+      "9C",
+      "8H",
+      "9H",
+      "7D",
+      "9H",
+      "10D"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 40, "chest": false }
+  "reward": {
+    "coins": 40,
+    "chest": false
+  }
 }

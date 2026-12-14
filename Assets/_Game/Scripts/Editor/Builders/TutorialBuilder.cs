@@ -108,7 +108,7 @@ namespace SuitMerge.EditorTools
             var bubbleImg = NewImage("Bong bóng", root, S("Velvet/UI/UITutorialBubble_Down"), 70, 72, 360, 140);
             bubbleImg.preserveAspect = false;
             CenterPivot(bubbleImg.rectTransform);
-            var text = NewText("Chữ", bubbleImg.transform, "Ghép 3 lá giống nhau! Kéo lá trên tay vào ô sáng.", 20, 14, 320, 88, 19, TextBubble);
+            var text = NewText("Chữ", bubbleImg.transform, "Ghép 3 lá cùng hạng, khác chất vẫn được! Kéo lá vào ô sáng.", 20, 14, 320, 88, 19, TextBubble);
             text.textWrappingMode = TextWrappingModes.Normal;
             text.enableAutoSizing = true;
             text.fontSizeMin = 12f;

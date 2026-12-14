@@ -33,11 +33,10 @@ namespace SuitMerge.Tests
         private static string At(GameSession s, int r, int c) => s.Board.GetCard(new CellPos(r, c))?.ToString() ?? ".";
 
         [Test]
-        public void L10_HeartLeapTutorial_5HeartsMake8()
+        public void L11_HeartLeapTutorial_5HeartsMake8()
         {
-            // Docs 116 (05/12, bạn chốt): màn mở ♥ đổi chỗ L11 → L10 (mốc học đủ 4 chất)
-            LevelData l = Load(10);
-            CollectionAssert.Contains(l.EnabledSuitEffects, Suit.Heart, "L10 mở ♥ (spec 4.7, Docs 116)");
+            LevelData l = Load(11);
+            CollectionAssert.Contains(l.EnabledSuitEffects, Suit.Heart, "L11 mở ♥");
             Assert.AreEqual(1, l.Tutorial.Count);
             Assert.AreEqual(new CellPos(1, 2), l.Tutorial[0].HandPointer);
             Assert.IsFalse(l.Tutorial[0].HasSpotlight, "Bong bóng kiểu L3, không lớp tối");
@@ -50,14 +49,14 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void L12_FunnelTutorial_Makes10OnTurnOne()
+        public void L12_IndependentHeartPractice_Makes10OnTurnOne()
         {
             LevelData l = Load(12);
             var s = new GameSession();
             s.StartLevel(l);
-            // Docs 108 (05/12): kịch bản Đổi lá mới — trên tay 5♦, KẾ TIẾP 6♥ (lá thiếu giữa 2 lá 6♥) → Đổi rồi đặt
-            Assert.AreEqual("5D", s.CurrentPiece.ToString());
-            Assert.IsNotNull(s.UseSwap());
+            CollectionAssert.DoesNotContain(l.UnlockedBoosters, BoosterType.Swap);
+            Assert.IsFalse(s.CurrentPiece.HasHint);
+            Assert.IsFalse(s.NextPiece.HasHint);
             Assert.AreEqual("6H", s.CurrentPiece.ToString());
             Assert.IsTrue(s.PlacePiece(new CellPos(2, 2)).Accepted);
             Assert.AreEqual("10H", At(s, 2, 2), "6♥ ×3 → 9♥, ghép tiếp 9♣ 9♠ → 10");
@@ -79,12 +78,14 @@ namespace SuitMerge.Tests
         [Test]
         public void Simulator_Revive_CountsSeparately()
         {
-            LevelData l5 = Load(5);
-            LevelSimulationResult off = LevelSimulator.Run(l5, BotKind.Greedy, 10, GameConfig.Default);
-            LevelSimulationResult on = LevelSimulator.Run(l5, BotKind.Greedy, 10, GameConfig.Default, revive: true);
+            LevelData challenge = Load(25);
+            // Tạo tình huống chắc chắn thua để kiểm tra hồi sinh độc lập với cân bằng màn.
+            challenge.Goals[0].Count = 100;
+            LevelSimulationResult off = LevelSimulator.Run(challenge, BotKind.Greedy, 10, GameConfig.Default);
+            LevelSimulationResult on = LevelSimulator.Run(challenge, BotKind.Greedy, 10, GameConfig.Default, revive: true);
             Assert.AreEqual(off.WinRate, on.WinRate, 1e-9, "Thắng không hồi sinh giống nhau (trước lần thua đầu, 2 ván y hệt)");
             Assert.AreEqual(0, off.ReviveRate);
-            Assert.Greater(on.ReviveRate, 0, "L5 hay hết bài → bot phải hồi sinh");
+            Assert.Greater(on.ReviveRate, 0, "Mục tiêu vượt số lượt → bot phải hồi sinh");
             Assert.GreaterOrEqual(on.WinRateWithRevive, on.WinRate);
         }
     }

@@ -4,10 +4,14 @@
   "type": "Relief",
   "difficulty": 3,
   "goals": [
-    { "type": "CREATE_RANK", "rank": "Q", "count": 2 }
+    {
+      "type": "CREATE_RANK",
+      "rank": "Q",
+      "count": 2
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
+  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER"],
   "board": [
     [".", ".", ".", ".", "."],
     [".", "ICE1:JH", ".", "ICE1:JC", "."],
@@ -17,8 +21,26 @@
   ],
   "deck": {
     "size": 32,
-    "random": { "rankRange": ["6", "10"], "rankWeights": { "10": 0.35 }, "suitWeights": { "H": 0.35 }, "pairRatio": 0.2, "seed": 27005 }
+    "random": {
+      "rankRange": ["6", "10"],
+      "rankWeights": {
+        "10": 0.35
+      },
+      "suitWeights": {
+        "H": 0.35
+      },
+      "pairRatio": 0.2,
+      "seed": 27005
+    },
+    "script": [
+      "8C", "9H", "8D", "10C", "8S", "9C", "10D", "9H",
+      "9D", "10C", "9H", "8H", "9H", "9H", "10D", "9H",
+      "10H", "9H", "9H", "10H"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

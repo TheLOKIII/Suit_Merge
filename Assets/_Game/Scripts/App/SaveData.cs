@@ -119,11 +119,17 @@ namespace SuitMerge.App
         private static string GuideSeenKey(BoosterType type) => BoosterKeyPrefix + "guide_seen." + type.ToString().ToLowerInvariant();
 
         /// <summary>Đã hiện popup MỞ KHÓA (Figma 28) + nhận quà của booster này (chỉ 1 lần).</summary>
-        public static bool BoosterUnlockSeen(BoosterType type) => PlayerPrefs.GetInt(UnlockSeenKey(type), 0) == 1;
+        public static bool BoosterUnlockSeen(BoosterType type) => PlayerPrefs.GetInt(UnlockSeenKey(type), 0) > 0;
+
+        // Existing saves wrote 1. New unlocks use 2 so replaying an earlier level
+        // does not grant the old schedule to a new player.
+        public static bool HasPreviousUnlock(BoosterType type, int level) =>
+            ((type == BoosterType.Swap && level >= 12) || (type == BoosterType.Joker && level >= 23))
+            && PlayerPrefs.GetInt(UnlockSeenKey(type), 0) == 1;
 
         public static void SetBoosterUnlockSeen(BoosterType type, bool seen)
         {
-            PlayerPrefs.SetInt(UnlockSeenKey(type), seen ? 1 : 0);
+            PlayerPrefs.SetInt(UnlockSeenKey(type), seen ? 2 : 0);
             PlayerPrefs.Save();
         }
 

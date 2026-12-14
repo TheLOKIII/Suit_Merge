@@ -4,7 +4,10 @@
   "type": "Relief",
   "difficulty": 3,
   "goals": [
-    { "type": "SCORE", "score": 4500 }
+    {
+      "type": "SCORE",
+      "score": 3200
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
   "unlockedBoosters": ["UNDO", "SWAP", "HAMMER", "JOKER"],
@@ -17,8 +20,23 @@
   ],
   "deck": {
     "size": 40,
-    "random": { "rankRange": ["5", "10"], "rankWeights": null, "suitWeights": { "D": 0.35 }, "pairRatio": 0.2, "seed": 28008 }
+    "random": {
+      "rankRange": ["5", "10"],
+      "rankWeights": null,
+      "suitWeights": {
+        "D": 0.35
+      },
+      "pairRatio": 0.2,
+      "seed": 28008
+    },
+    "script": [
+      "7D", "8D", "7C", "9D", "7D", "8D", "9C", "8D",
+      "7D", "9D", "8D", "9H"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

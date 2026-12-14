@@ -56,16 +56,16 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void HeartMovedToL10_ChestPeakToL11()
+        public void HeartIntroducedAfterFirstPeak()
         {
-            LevelData l10 = Load(10), l11 = Load(11), l9 = Load(9);
-            CollectionAssert.DoesNotContain(l9.EnabledSuitEffects, Suit.Heart);
-            CollectionAssert.Contains(l10.EnabledSuitEffects, Suit.Heart, "♥ mở ở L10 (màn mốc)");
-            Assert.AreEqual("5H", new GameSession().Also(s => s.StartLevel(l10)).CurrentPiece.ToString(), "L10 dạy ♥: 5♥ gợi ý");
-            CollectionAssert.Contains(l11.EnabledSuitEffects, Suit.Heart, "L11 đã học ♥ → bật");
-            Assert.IsTrue(l11.Reward.Chest, "Rương theo màn Đỉnh sang L11");
-            Assert.AreEqual(Rank.Jack, l11.Goals[0].Rank);
-            Assert.AreEqual(10, CheatShortcuts.Heart);
+            LevelData l10 = Load(10), l11 = Load(11);
+            CollectionAssert.DoesNotContain(l10.EnabledSuitEffects, Suit.Heart);
+            Assert.IsEmpty(l10.Tutorial);
+            Assert.AreEqual("5H", new GameSession().Also(s => s.StartLevel(l11)).CurrentPiece.ToString());
+            CollectionAssert.Contains(l11.EnabledSuitEffects, Suit.Heart);
+            Assert.IsTrue(l11.Reward.Chest);
+            Assert.AreEqual(Rank.Eight, l11.Goals[0].Rank);
+            Assert.AreEqual(11, CheatShortcuts.Heart);
             Assert.AreEqual(11, CheatShortcuts.Chest);
         }
 

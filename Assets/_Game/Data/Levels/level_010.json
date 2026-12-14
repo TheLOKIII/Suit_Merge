@@ -1,100 +1,39 @@
 {
   "id": 10,
   "phase": 1,
-  "type": "Onboarding",
-  "difficulty": 2,
+  "type": "Peak",
+  "difficulty": 4,
   "goals": [
     {
       "type": "CREATE_RANK",
       "rank": "9",
-      "count": 1
+      "count": 3
+    },
+    {
+      "type": "SCORE",
+      "score": 3200
     }
   ],
-  "enabledSuitEffects": [
-    "D",
-    "C",
-    "S",
-    "H"
-  ],
-  "unlockedBoosters": [
-    "UNDO"
-  ],
+  "enabledSuitEffects": ["D", "C", "S"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      "5H",
-      ".",
-      "5H",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      ".",
-      ".",
-      "."
-    ],
-    [
-      ".",
-      "6H",
-      ".",
-      "6H",
-      "."
-    ],
-    [
-      ".",
-      ".",
-      "4C",
-      ".",
-      "."
-    ]
+    [".", "8D", ".", "8D", "."],
+    [".", "5S", ".", "5S", "."],
+    [".", "7D", ".", "7D", "."],
+    [".", "7D", ".", "7D", "."],
+    [".", "6C", ".", "6C", "."]
   ],
   "deck": {
-    "size": 22,
+    "size": 24,
     "script": [
-      {
-        "card": "5H",
-        "hint": [
-          1,
-          2
-        ]
-      }
-    ],
-    "random": {
-      "rankRange": [
-        "4",
-        "6"
-      ],
-      "rankWeights": null,
-      "suitWeights": {
-        "H": 0.5
-      },
-      "pairRatio": 0,
-      "seed": 11023
-    }
+      "5S", "6C", "7D", "7D", "7D", "7D", "8D", "7D",
+      "7D", "7D", "8D", "7D", "8D", "7D", "8D", "7D",
+      "8D", "8D", "8D", "7D", "8D", "8D", "8D", "8D"
+    ]
   },
-  "tutorial": [
-    {
-      "turn": 1,
-      "text": {
-        "vi": "3 lá cùng chất Cơ: lá mới nhảy thêm 3 hạng! (5 → 8)",
-        "en": "3 Heart cards: the new card jumps 3 ranks! (5 → 8)"
-      },
-      "handPointer": [
-        1,
-        2
-      ]
-    }
-  ],
+  "tutorial": [],
   "reward": {
-    "coins": 20,
+    "coins": 40,
     "chest": false
   }
 }

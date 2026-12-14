@@ -4,21 +4,60 @@
   "type": "Peak",
   "difficulty": 4,
   "goals": [
-    { "type": "ACE", "count": 1 }
+    {
+      "type": "ACE",
+      "count": 1
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP", "HAMMER"],
+  "unlockedBoosters": ["UNDO", "HAMMER"],
   "board": [
     [".", ".", ".", ".", "."],
     [".", ".", ".", ".", "."],
-    ["ST1", "ST2", "ST2", "ST2", "ST1"],
+    ["ST1", "ST1", "ST1", "ST1", "ST1"],
     [".", ".", ".", ".", "."],
     [".", ".", ".", ".", "."]
   ],
   "deck": {
     "size": 32,
-    "random": { "rankRange": ["9", "K"], "rankWeights": { "K": 0.05 }, "suitWeights": null, "pairRatio": 0.2, "seed": 20011 }
+    "random": {
+      "rankRange": ["9", "K"],
+      "rankWeights": {
+        "K": 0.05
+      },
+      "suitWeights": null,
+      "pairRatio": 0.2,
+      "seed": 20011
+    },
+    "script": [
+      {
+        "pair": ["10H", "9D"],
+        "orientation": "H_AB"
+      },
+      "9H",
+      "JD",
+      "10H",
+      "9S",
+      "10H",
+      "JD",
+      {
+        "pair": ["JC", "9D"],
+        "orientation": "H_AB"
+      },
+      "QH",
+      "10C",
+      "JS",
+      "QH",
+      "JD",
+      "10H",
+      "QD",
+      "JH",
+      "10S"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 40, "chest": true }
+  "reward": {
+    "coins": 40,
+    "chest": true
+  }
 }

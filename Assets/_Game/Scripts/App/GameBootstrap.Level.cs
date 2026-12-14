@@ -43,7 +43,10 @@ namespace SuitMerge.App
             _hammerFollowCell = null; // 14/12: bước "đặt lá vào ô vừa đập" không mang sang màn khác
             try
             {
-                _session.StartLevel(level, hints: !tutorialDone);
+                // The second card has a forced cell only for the first, gifted Swap.
+                bool swapReplay = level.Id == ShopCatalog.BoosterUnlockLevel(BoosterType.Swap)
+                    && (boosters == null || SaveData.BoosterUnlockSeen(BoosterType.Swap));
+                _session.StartLevel(level, hints: !tutorialDone && !swapReplay);
             }
             catch (System.NotSupportedException e)
             {
@@ -398,7 +401,7 @@ namespace SuitMerge.App
         }
 
         /// <summary>
-        /// Docs 108 (L12, bạn chốt): sau MỞ KHÓA ĐỔI LÁ, lá KẾ TIẾP là lá hướng dẫn (có ô gợi ý), lá trên tay thì không →
+        /// Sau MỞ KHÓA ĐỔI LÁ, lá KẾ TIẾP là lá hướng dẫn (có ô gợi ý), lá trên tay thì không →
         /// khoá đặt lá trên tay tới khi bấm Đổi (tay chạm ô Đổi), để người chơi thử Đổi rồi kéo lá vừa lên tay vào ô ghép.
         /// </summary>
         private bool SwapGuideLocked =>

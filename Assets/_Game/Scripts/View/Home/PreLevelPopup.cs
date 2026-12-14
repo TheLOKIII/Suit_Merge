@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SuitMerge.Core.Level;
+using SuitMerge.Core.Shop;
 using SuitMerge.View.Localization;
 using SuitMerge.View.Popups;
 using TMPro;
@@ -36,8 +37,7 @@ namespace SuitMerge.View.Home
         [SerializeField] private Button startButton;
         [SerializeField] private Button closeButton;
 
-        /// <summary>Level mở từng booster (spec 12.3): Undo L4, Swap L12, Hammer L18, Joker L23.</summary>
-        private static readonly int[] BoosterUnlockLevels = { 4, 12, 18, 23 };
+        private Func<BoosterType, int, bool> _previousUnlock;
         private static readonly BoosterType[] Boosters = { BoosterType.Undo, BoosterType.Swap, BoosterType.Hammer, BoosterType.Joker };
 
         /// <summary>Bấm BẮT ĐẦU (id level).</summary>
@@ -71,9 +71,10 @@ namespace SuitMerge.View.Home
         }
 
         /// <param name="boosterCounts">Bước K2: số lượt đang có theo thứ tự Undo, Swap, Hammer, Joker (null = không hiện số).</param>
-        public void Show(LevelData level, int[] boosterCounts = null)
+        public void Show(LevelData level, int[] boosterCounts = null, Func<BoosterType, int, bool> previousUnlock = null)
         {
             Init();
+            _previousUnlock = previousUnlock;
             _level = level;
             _counts = boosterCounts;
             Refresh();
@@ -97,14 +98,16 @@ namespace SuitMerge.View.Home
 
             for (int i = 0; i < Boosters.Length && i < boosterTiles.Length; i++)
             {
-                bool open = Contains(_level.UnlockedBoosters, Boosters[i]) || _level.Id >= BoosterUnlockLevels[i];
+                int unlockLevel = ShopCatalog.BoosterUnlockLevel(Boosters[i]);
+                bool open = Contains(_level.UnlockedBoosters, Boosters[i]) || _level.Id >= unlockLevel
+                    || _previousUnlock?.Invoke(Boosters[i], _level.Id) == true;
                 boosterTiles[i].sprite = open ? tileNormal : tileDisabled;
                 if (i < boosterIcons.Length) boosterIcons[i].color = new Color(1f, 1f, 1f, open ? 1f : 0.5f);
                 if (i < boosterLocks.Length) boosterLocks[i].SetActive(!open);
                 if (i < boosterLevelTexts.Length)
                 {
                     boosterLevelTexts[i].gameObject.SetActive(!open);
-                    boosterLevelTexts[i].text = "L" + BoosterUnlockLevels[i];
+                    boosterLevelTexts[i].text = "L" + unlockLevel;
                 }
                 int count = _counts != null && i < _counts.Length ? _counts[i] : 0;
                 bool badge = open && count > 0;

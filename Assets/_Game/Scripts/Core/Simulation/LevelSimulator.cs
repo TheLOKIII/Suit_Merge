@@ -107,7 +107,7 @@ namespace SuitMerge.Core.Simulation
                 }
                 if (session.Status != GameStatus.Playing) break;
 
-                // Docs 108 (L12 dạy Đổi): lá trên tay bị khoá tới khi Đổi — như người chơi, bot Đổi để lá hướng dẫn lên tay
+                // Khi học Đổi, bot đưa lá hướng dẫn từ KẾ TIẾP lên tay.
                 if (!session.CurrentPiece.HasHint && session.NextPiece != null && session.NextPiece.HasHint &&
                     session.CanUse(BoosterType.Swap) == BoosterDenyReason.None)
                     session.UseSwap();

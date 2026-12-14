@@ -56,14 +56,11 @@ namespace SuitMerge.Tests
         [Test]
         public void AllTenLevels_LoadClean_AndMatchRoadmap()
         {
-            // spec 12.3: (deck, số mục tiêu, chất mở). Bước C3 (bạn chọn sau mô phỏng): L5 deck 22 → 26 (+ 1.500 điểm),
-            // L13 deck 30 → 36 (+ 3.000 điểm) — spec ghi deck L13+ có khối đôi "cần tính lại".
-            // Docs 100 (03/12, mô phỏng lại 50 màn): L9 deck 28 → 25 (seed 9001 → 9006, 95 % → 72 %, mức Buildup 50–80); L8 chỉ đổi seed 8001 → 8003.
             var expected = new Dictionary<int, (int deck, int goals, string suits)>
             {
-                { 1, (12, 1, "") }, { 2, (14, 1, "") }, { 3, (18, 1, "D") }, { 4, (24, 1, "D") }, { 5, (26, 1, "D") },
-                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (25, 2, "DCS") }, { 10, (22, 1, "DCSH") },
-                { 11, (26, 1, "DCSH") }, { 12, (26, 1, "DCSH") }, { 13, (36, 1, "DCSH") }
+                { 1, (12, 1, "") }, { 2, (14, 1, "") }, { 3, (20, 1, "D") }, { 4, (24, 1, "D") }, { 5, (26, 1, "D") },
+                { 6, (20, 1, "DC") }, { 7, (30, 1, "DC") }, { 8, (20, 1, "DCS") }, { 9, (25, 2, "DCS") }, { 10, (24, 2, "DCS") },
+                { 11, (18, 1, "DCSH") }, { 12, (26, 1, "DCSH") }, { 13, (24, 1, "DCSH") }
             };
             foreach (KeyValuePair<int, (int deck, int goals, string suits)> e in expected)
             {
@@ -79,7 +76,6 @@ namespace SuitMerge.Tests
                 Assert.AreEqual(e.Key >= 4, r.Level.UnlockedBoosters.Contains(BoosterType.Undo), $"L{e.Key} Undo mở từ L4");
             }
             Assert.AreEqual(1001u, Load(1).Deck.Random.Seed);
-            // Docs 116: đổi chỗ L10 ↔ L11 — ♥ ở L10, màn Đỉnh Tạo J + Rương ở L11
             Assert.AreEqual(40, Load(11).Reward.Coins);
             Assert.IsTrue(Load(11).Reward.Chest);
             Assert.IsFalse(Load(10).Reward.Chest);
@@ -125,6 +121,42 @@ namespace SuitMerge.Tests
         }
 
         [Test]
+        public void L5_SaveDiamondsForNextTurn_TriplesTheChain()
+        {
+            GameSession now = Start(5);
+            Assert.AreEqual(1950, now.Goals[0].Target);
+            Assert.AreEqual(150 + 270, Place(now, 1, 2).ScoreGained);
+            GameSession wait = Start(5);
+            Place(wait, 0, 0);
+            Assert.AreEqual(450 + 810, Place(wait, 1, 2).ScoreGained);
+        }
+
+        [Test]
+        public void L7_ClubSpawnAndBridge_WithoutHints()
+        {
+            GameSession s = Start(7);
+            Assert.IsFalse(LevelDeck.Preview(Load(7).Deck).Any(p => p.HasHint));
+            Place(s, 4, 0);
+            Assert.AreEqual(1, Place(s, 1, 2).SuitActivations(Suit.Club));
+            Assert.AreEqual("7C", At(s, 0, 2));
+            Assert.AreEqual("7C", At(s, 1, 2));
+            Place(s, 0, 0);
+            Place(s, 4, 4);
+            Place(s, 0, 4);
+            Place(s, 2, 0);
+            Place(s, 2, 4);
+            Place(s, 2, 2);
+            Assert.AreEqual("8H", At(s, 2, 2));
+            Assert.AreEqual(1, s.Goals[0].Current);
+            Place(s, 3, 0);
+            Place(s, 3, 4);
+            Place(s, 0, 1);
+            Place(s, 0, 2);
+            Place(s, 0, 3);
+            Assert.IsTrue(s.IsWon);
+        }
+
+        [Test]
         public void L6_Script_ClubSpawn_ThenSeven()
         {
             GameSession s = Start(6);
@@ -151,14 +183,14 @@ namespace SuitMerge.Tests
             Assert.AreEqual(6, clear.ClearedCells.Count, "Xoá 6 lá quanh");
             Assert.AreEqual(190, clear.Bonus, "(3+4+2+5+2+3) × 10");
             Assert.AreEqual(210 + 190, t.ScoreGained);
-            Assert.AreEqual(1, s.Goals[0].Current, "Kích hoạt ♠ 1/2");
+            Assert.AreEqual(1, s.Goals[0].Current, "Kích hoạt ♠ 1/3");
         }
 
         [Test]
         public void L9_RouteB_ClubChain_ThenNine_1050()
         {
             GameSession s = Start(9);
-            s.SetHand(Card.Parse("6C"), Card.Parse("8S"));
+            Place(s, 4, 4); // Giữ tâm cho 6♣ bằng cách đặt 7♠ ra góc.
 
             TurnResult t1 = Place(s, 2, 2);
             Assert.AreEqual(2, t1.MergeCount);
@@ -171,7 +203,8 @@ namespace SuitMerge.Tests
             Assert.AreEqual(360, t2.ScoreGained);
             Assert.AreEqual(1050, s.Score, "spec: 210 + 480 + 360 = 1,050");
             Assert.IsTrue(s.Goals[0].IsDone, "Tạo 1 lá 9 ✓");
-            Assert.IsFalse(s.Goals[1].IsDone, "Đạt 2,800 điểm chưa");
+            Assert.AreEqual(2750, s.Goals[1].Target);
+            Assert.IsFalse(s.Goals[1].IsDone);
             Assert.AreEqual(GameStatus.Playing, s.Status);
         }
 
@@ -179,7 +212,7 @@ namespace SuitMerge.Tests
         public void L9_RouteA_SpadeClear_NoNineYet()
         {
             GameSession s = Start(9);
-            s.SetHand(Card.Parse("7S"), Card.Parse("2H"));
+            Assert.AreEqual("7S", s.CurrentPiece.ToString());
             TurnResult t = Place(s, 2, 2);
             Assert.AreEqual("8S", At(s, 2, 2));
             Assert.AreEqual(1, t.Events.OfType<SpadeClearEvent>().Count());
@@ -187,33 +220,181 @@ namespace SuitMerge.Tests
         }
 
         [Test]
-        public void L11_Seed_FirstFourAre8899_AndSolutionMakesJack()
+        public void L10_FreeOpeningCombinesAllThreeSuits()
         {
-            LevelData level = Load(11); // Docs 116: màn Tạo J (L10 cũ) giờ là L11
-            List<Rank> first4 = LevelDeck.Preview(level.Deck).Take(4).Select(p => p.First.Rank).ToList();
-            CollectionAssert.AreEqual(new[] { Rank.Eight, Rank.Eight, Rank.Nine, Rank.Nine }, first4,
-                "Seed L10 phải cho 4 lá đầu 8, 8, 9, 9 (quyết định 18/10/2026)");
-
-            var s = new GameSession();
-            s.StartLevel(level);
+            GameSession s = Start(10);
+            Assert.AreEqual(3, s.Goals[0].Target);
+            Assert.AreEqual(3200, s.Goals[1].Target);
+            Assert.IsFalse(LevelDeck.Preview(Load(10).Deck).Any(p => p.HasHint));
+            Assert.AreEqual(1, Place(s, 1, 2).SuitActivations(Suit.Spade));
+            Assert.AreEqual(".", At(s, 0, 1));
+            Assert.AreEqual(".", At(s, 0, 3));
+            TurnResult bridge = Place(s, 4, 2);
+            Assert.AreEqual(1, bridge.SuitActivations(Suit.Club));
+            Assert.AreEqual(2, bridge.MergeCount);
+            Place(s, 0, 0);
             Place(s, 0, 1);
-            Place(s, 0, 2);
-            Assert.AreEqual(Rank.Nine, s.Board.GetCard(new CellPos(0, 2)).Rank, "8 8 + 8♦ → 9 tại (0,2)");
-            Place(s, 1, 2);
-            Place(s, 2, 2);                                    // 9 9 9 → 10 → chain 10♥ 10 10♠ → J
-            Assert.AreEqual(Rank.Jack, s.Board.GetCard(new CellPos(2, 2)).Rank);
-            Assert.AreEqual(GameStatus.Won, s.Status);
+            Assert.AreEqual(1, Place(s, 0, 2).SuitActivations(Suit.Diamond));
+            Assert.AreEqual(GameStatus.Playing, s.Status);
         }
 
         [Test]
-        public void L11_Trap_NineStuckInCenter()
+        public void L10_SaveTopDiamondsForAnEarlyNine()
+        {
+            GameSession s = Start(10);
+            Place(s, 4, 4);
+            Place(s, 4, 2);
+            Place(s, 2, 0);
+            Place(s, 2, 4);
+            Place(s, 4, 0);
+            Place(s, 0, 4);
+            Assert.AreEqual("8D", s.CurrentPiece.ToString());
+            Assert.AreEqual(1, Place(s, 0, 2).SuitActivations(Suit.Diamond));
+            Assert.AreEqual("9D", At(s, 0, 2));
+            Assert.AreEqual(1, s.Goals[0].Current);
+            Assert.AreEqual(GameStatus.Playing, s.Status);
+        }
+
+        [Test]
+        public void FirstTenLevels_NoReviveNeededForGreedyPlay()
+        {
+            for (int id = 1; id <= 10; id++)
+            {
+                var report = LevelSimulator.Run(Load(id), BotKind.Greedy, 20, null);
+                Assert.AreEqual(1d, report.WinRate, $"L{id}");
+            }
+        }
+
+        [Test]
+        public void L11_RepeatHeartLeapWithoutPointer()
         {
             GameSession s = Start(11);
-            s.SetHand(Card.Parse("8H"), Card.Parse("8S"));
-            Place(s, 2, 2);                                    // 8♦ 8 8♣ cột → 9 chiếm ô giữa
-            Assert.AreEqual(Rank.Nine, s.Board.GetCard(new CellPos(2, 2)).Rank);
-            Assert.AreEqual("10H", At(s, 2, 1));
-            Assert.AreEqual("10S", At(s, 2, 3));
+            Place(s, 1, 2);
+            Assert.AreEqual(1, s.Goals[0].Current);
+            Place(s, 0, 0);
+            Place(s, 0, 3);
+            Place(s, 2, 0);
+            Place(s, 2, 3);
+            Assert.IsFalse(s.CurrentPiece.HasHint);
+            Assert.AreEqual(1, Place(s, 3, 1).SuitActivations(Suit.Heart));
+            Assert.IsTrue(s.IsWon);
+        }
+
+        [Test]
+        public void L14_PracticeEndsBeforeL15Peak()
+        {
+            var practice = LevelSimulator.Run(Load(14), BotKind.Greedy, 30, null);
+            var peak = LevelSimulator.Run(Load(15), BotKind.Greedy, 30, null);
+            Assert.GreaterOrEqual(practice.WinRate, 0.95);
+            Assert.That(peak.WinRate, Is.InRange(0.65, 0.92));
+            Assert.Greater(peak.AverageTurns, practice.AverageTurns + 2);
+        }
+
+        [Test]
+        public void L15_TwoHeartLeapsSetUpTheDiamondFinish()
+        {
+            GameSession s = Start(15);
+            for (int i = 0; i < 3; i++) s.RotateCurrentPiece();
+            Place(s, 0, 2);
+            Place(s, 0, 1);
+            Place(s, 3, 2);
+            Assert.AreEqual("JH", At(s, 1, 2));
+            Assert.AreEqual("JH", At(s, 3, 2));
+
+            // Keep the centre free and resolve the side groups away from the two diamonds.
+            Place(s, 4, 0);
+            Place(s, 0, 0);
+            Place(s, 4, 1);
+            Place(s, 4, 3);
+            Place(s, 4, 2);
+            Place(s, 3, 4);
+            Place(s, 1, 0);
+            Place(s, 0, 1);
+            Place(s, 0, 4);
+            Place(s, 0, 2);
+            Place(s, 0, 3);
+            Place(s, 1, 4);
+            Place(s, 2, 0);
+            Assert.AreEqual("10D", s.CurrentPiece.ToString());
+            TurnResult finish = Place(s, 2, 2);
+            Assert.AreEqual(1, finish.SuitActivations(Suit.Diamond));
+            Assert.AreEqual(2, finish.MergeCount);
+            Assert.AreEqual(Rank.Queen, s.Board.GetCard(new CellPos(2, 2)).Rank);
+            Assert.IsTrue(s.IsWon);
+        }
+
+        [Test]
+        public void L16_OneGuidedStoneThenTwoIndependentBreaks()
+        {
+            GameSession s = Start(16);
+            Assert.IsTrue(s.CurrentPiece.HasHint);
+            Place(s, 1, 1);
+            Assert.AreEqual(1, s.Goals[0].Current);
+            Assert.IsFalse(s.CurrentPiece.HasHint);
+            Place(s, 3, 0);
+            Assert.AreEqual(2, s.Goals[0].Current);
+            Place(s, 0, 0);
+            Place(s, 0, 1);
+            Place(s, 1, 2);
+            Place(s, 3, 3);
+            Place(s, 1, 3);
+            Assert.AreEqual(3, s.Goals[0].Current);
+            Assert.IsTrue(s.IsWon);
+        }
+
+        [Test]
+        public void TeachingBoardsAndUnlocksMatchTheCampaign()
+        {
+            for (int id = 1; id <= 50; id++)
+            {
+                LevelData level = Load(id);
+                foreach (BoosterType type in Enum.GetValues(typeof(BoosterType)))
+                    Assert.AreEqual(id >= SuitMerge.Core.Shop.ShopCatalog.BoosterUnlockLevel(type),
+                        level.UnlockedBoosters.Contains(type), $"L{id} {type}");
+                if (id < 20) Assert.IsFalse(level.Goals.Any(g => g.Type == GoalType.Ace), $"L{id}");
+                if (id < 36) Assert.IsFalse(level.BoardTokens.SelectMany(row => row).Any(c => c.StartsWith("ST2")), $"L{id}");
+                Assert.AreEqual(level.Rows, level.Cols, $"L{id} phải vừa khung vuông");
+                if (new[] { 3, 6, 11, 13, 16, 41 }.Contains(id))
+                    Assert.AreEqual((4, 4), (level.Rows, level.Cols), $"L{id}");
+                if (new[] { 21, 30, 31, 39, 45, 49 }.Contains(id))
+                    Assert.AreEqual((5, 5), (level.Rows, level.Cols), $"L{id}");
+            }
+        }
+
+        [Test]
+        public void ClearGoalsRequireEveryBlockerOfTheSpecifiedType()
+        {
+            for (int id = 1; id <= 50; id++)
+            {
+                LevelData level = Load(id);
+                Board board = level.CreateBoard();
+                var cells = board.AllPositions().Select(p => board[p]).Where(c => c.Exists).ToList();
+                foreach (var g in level.Goals.Where(g => g.Type == GoalType.ClearBlocker))
+                {
+                    int count = g.Blocker switch
+                    {
+                        BlockerType.Stone => cells.Count(c => c.HasStone),
+                        BlockerType.FaceDown => cells.Count(c => c.Card?.FaceDown == true),
+                        BlockerType.Ice => cells.Count(c => c.Card?.IceLayers > 0),
+                        BlockerType.Bomb => cells.Count(c => c.Card?.BombCountdown.HasValue == true),
+                        _ => throw new ArgumentOutOfRangeException()
+                    };
+                    Assert.AreEqual(count, g.Count, $"L{id} {g.Blocker}");
+                }
+            }
+        }
+
+        [Test]
+        public void L36_FirstMergeCracksStone_SecondBreaksIt()
+        {
+            GameSession s = Start(36);
+            var stone = new CellPos(2, 2);
+            Assert.AreEqual(2, s.Board[stone].StoneHp);
+            Place(s, 1, 2);
+            Assert.AreEqual(1, s.Board[stone].StoneHp);
+            Place(s, 3, 2);
+            Assert.IsFalse(s.Board[stone].HasStone);
+            Assert.IsTrue(s.Goals[1].IsDone);
         }
 
         // ------------------------------------------------------------------ Mô phỏng Level
@@ -241,7 +422,7 @@ namespace SuitMerge.Tests
         public void Simulator_WithDeckSeed_DoesNotChangeOriginal()
         {
             LevelData level = Load(5);
-            uint original = level.Deck.Random.Seed; // bước C3: L5 đổi seed 5001 → 5003 (phương án bạn chọn)
+            uint original = level.Deck.Random.Seed;
             LevelData alt = LevelSimulator.WithDeckSeed(level, 12345);
             Assert.AreEqual(original, level.Deck.Random.Seed);
             Assert.AreNotEqual(12345u, original);

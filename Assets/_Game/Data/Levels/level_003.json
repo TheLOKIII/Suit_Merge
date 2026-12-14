@@ -4,26 +4,67 @@
   "type": "Onboarding",
   "difficulty": 1,
   "goals": [
-    { "type": "SCORE", "score": 1200 }
+    {
+      "type": "SCORE",
+      "score": 900
+    }
   ],
   "enabledSuitEffects": ["D"],
   "unlockedBoosters": [],
   "board": [
-    ["3C",  "3S",  ".",   ".",   "."],
-    [".",   ".",   ".",   ".",   "."],
-    [".",   "4D",  ".",   "4D",  "."],
-    [".",   ".",   ".",   ".",   "."],
-    [".",   ".",   ".",   "2H",  "2D"]
+    ["3C", "3S", ".", "."],
+    [".", ".", ".", "."],
+    [".", "4D", ".", "4D"],
+    [".", ".", "2H", "2D"]
   ],
   "deck": {
-    "size": 18,
+    "size": 20,
     "script": [
-      { "card": "4D", "hint": [2, 2] }
+      {
+        "card": "4D",
+        "hint": [2,2]
+      },
+      "3D",
+      "2D",
+      "3D",
+      "4D",
+      "2D",
+      "4D",
+      "3D",
+      "4D",
+      "4D",
+      "3D",
+      "4D",
+      "2D",
+      "4D",
+      "3D",
+      "3D",
+      "4D",
+      "4D",
+      "3D"
     ],
-    "random": { "rankRange": ["2", "4"], "rankWeights": null, "suitWeights": { "D": 0.5 }, "pairRatio": 0, "seed": 3001 }
+    "random": {
+      "rankRange": ["2", "4"],
+      "rankWeights": null,
+      "suitWeights": {
+        "D": 0.5
+      },
+      "pairRatio": 0,
+      "seed": 3001
+    }
   },
   "tutorial": [
-    { "turn": 1, "text": { "vi": "3 lá cùng chất Rô = x3 điểm", "en": "3 Diamond cards = x3 points" }, "handPointer": [2, 2] }
+    {
+      "turn": 1,
+      "text": {
+        "vi": "Ghép ba lá 4 Rô để nhân 3 điểm (150 × 3 = 450)",
+        "en": "Match three 4s of Diamonds for triple points (150 × 3 = 450)"
+      },
+      "handPointer": [2,2]
+    }
   ],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

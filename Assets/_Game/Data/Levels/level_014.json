@@ -4,10 +4,18 @@
   "type": "Buildup",
   "difficulty": 3,
   "goals": [
-    { "type": "CREATE_RANK", "rank": "Q", "count": 1 }
+    {
+      "type": "CREATE_RANK",
+      "rank": "Q",
+      "count": 1
+    },
+    {
+      "type": "SCORE",
+      "score": 1250
+    }
   ],
   "enabledSuitEffects": ["D", "C", "S", "H"],
-  "unlockedBoosters": ["UNDO", "SWAP"],
+  "unlockedBoosters": ["UNDO"],
   "board": [
     [".", ".", "JC", ".", "."],
     [".", "8H", ".", "8H", "."],
@@ -17,8 +25,44 @@
   ],
   "deck": {
     "size": 30,
-    "random": { "rankRange": ["6", "9"], "rankWeights": null, "suitWeights": { "H": 0.3, "C": 0.3 }, "pairRatio": 0.2, "seed": 14071 }
+    "random": {
+      "rankRange": ["6", "9"],
+      "rankWeights": null,
+      "suitWeights": {
+        "H": 0.3,
+        "C": 0.3
+      },
+      "pairRatio": 0.2,
+      "seed": 14071
+    },
+    "script": [
+      {
+        "pair": ["7D", "8C"],
+        "orientation": "H_AB"
+      },
+      "7C",
+      "8H",
+      "7S",
+      {
+        "pair": ["8H", "9D"],
+        "orientation": "H_AB"
+      },
+      "9H",
+      "8C",
+      "9D",
+      "9H",
+      "9S",
+      "9H",
+      "9H",
+      "JC",
+      "JD",
+      "JS",
+      "JC"
+    ]
   },
   "tutorial": [],
-  "reward": { "coins": 20, "chest": false }
+  "reward": {
+    "coins": 20,
+    "chest": false
+  }
 }

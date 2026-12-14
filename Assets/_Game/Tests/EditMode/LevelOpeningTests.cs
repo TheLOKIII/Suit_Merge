@@ -87,8 +87,11 @@ namespace SuitMerge.Tests
             StringAssert.Contains("\"opening\": [0, 0]", l4);
             Assert.IsFalse(LevelLoader.Load(l4.Replace("\"opening\": [0, 0]", "\"opening\": [2, 2]"), "level_004").Ok, "ô đã có lá 4♥");
             Assert.IsFalse(LevelLoader.Load(l4.Replace("\"opening\": [0, 0]", "\"opening\": [9, 9]"), "level_004").Ok, "ngoài bàn");
-            string noScript = l4.Replace("\"script\": [{ \"card\": \"4S\", \"hint\": [2, 1] }],", "");
-            Assert.AreNotEqual(l4, noScript);
+            int script = l4.IndexOf("\"script\"", System.StringComparison.Ordinal);
+            int random = l4.IndexOf("\"random\"", System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(script, 0);
+            Assert.Greater(random, script);
+            string noScript = l4.Remove(script, random - script);
             Assert.IsFalse(LevelLoader.Load(noScript, "level_004").Ok, "cần deck.script");
             Assert.IsTrue(LevelLoader.Load(noScript.Replace("\"opening\": [0, 0],", ""), "level_004").Ok, "bỏ cả hai vẫn là màn hợp lệ");
         }
