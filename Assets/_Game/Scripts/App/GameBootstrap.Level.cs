@@ -37,6 +37,7 @@ namespace SuitMerge.App
             bool tutorialDone = level.TutorialOnce && SaveData.TutorialSeen(level.Id);
             _tutorialOn = level.Tutorial.Count > 0 && !tutorialDone;
             _tutorialDismissedTurn = -1;
+            _hammerFollowCell = null; // 14/12: bước "đặt lá vào ô vừa đập" không mang sang màn khác
             try
             {
                 _session.StartLevel(level, hints: !tutorialDone);
@@ -355,6 +356,13 @@ namespace SuitMerge.App
                 foreach (TutorialStep t in CurrentLevel.Tutorial)
                     if (t.Turn == _session.Turn + 1) step = t;
             if (step != null && step.TapToContinue && _tutorialDismissedTurn == _session.Turn) step = null;
+            // 14/12 (dạy Búa L18): vừa đập thử → soi ô vừa trống, bàn tay kéo lá trên tay vào đó (thay bước của level nếu có)
+            TutorialStep hammerFollow = playing ? HammerFollowStep() : null;
+            if (hammerFollow != null)
+            {
+                step = hammerFollow;
+                boardView.SetHints(new[] { hammerFollow.HandPointer.Value });
+            }
             ShowTutorial(playing ? step : null);
             if (hintPointer == null) return;
             // Bước C2: chữ hướng dẫn nằm trong bong bóng; chưa dựng lớp hướng dẫn thì vẫn hiện ở dòng dưới khay như trước

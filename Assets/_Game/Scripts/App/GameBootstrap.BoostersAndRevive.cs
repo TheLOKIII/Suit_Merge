@@ -173,6 +173,38 @@ namespace SuitMerge.App
             boardView.SetHints(null);
         }
 
+        /// <summary>
+        /// 14/12 (dạy Búa L18): ô vừa đập trong lần "dùng thử" Búa. Còn giá trị (và đặt lá trên tay vào đó ghép được) →
+        /// lớp hướng dẫn soi ô này + bàn tay kéo từ lá trên tay tới; đặt lá xong / vào màn mới thì xoá.
+        /// </summary>
+        private CellPos? _hammerFollowCell;
+
+        /// <summary>Bước hướng dẫn tạm (không nằm trong file level) cho <see cref="_hammerFollowCell"/>; null = không hiện.</summary>
+        private TutorialStep _hammerFollowStep;
+
+        private TutorialStep HammerFollowStep()
+        {
+            if (!(_hammerFollowCell is CellPos cell)) return _hammerFollowStep = null;
+            if (!_session.Board.IsPlaceable(cell) || _session.CurrentPiece == null || _session.SuggestPlacement() != cell)
+            {
+                _hammerFollowCell = null; // lá trên tay không ghép được ở đó → thôi chỉ
+                return _hammerFollowStep = null;
+            }
+            // giữ nguyên 1 đối tượng: lớp hướng dẫn chỉ dựng lại khi bước đổi (không chớp mỗi lần UpdateHint)
+            if (_hammerFollowStep != null && _hammerFollowStep.HandPointer == cell) return _hammerFollowStep;
+            string text = Loc.Get("tutorial.hammer_follow");
+            return _hammerFollowStep = new TutorialStep
+            {
+                Turn = _session.Turn + 1,
+                Text = new LocalizedText { Vi = text, En = text },
+                HandPointer = cell,
+                FocusFrom = cell,
+                FocusTo = cell,
+                FocusHand = true,
+                Path = true,
+            };
+        }
+
         private void OnHammerTap(Vector2 screenPoint)
         {
             if (!_hammerMode) return;
@@ -184,7 +216,10 @@ namespace SuitMerge.App
                 return;
             }
             System.Action onHit = _onHammerHit;
+            bool guided = boosters != null && boosters.Guiding == BoosterType.Hammer;
             HammerEvent hit = _session.UseHammer(cell.Pos);
+            // 14/12 (dạy Búa L18): đập thử xong → chỉ tiếp từ lá trên tay vào ô vừa trống (nếu đặt đó ghép được)
+            _hammerFollowCell = guided && hit != null ? cell.Pos : (CellPos?)null;
             EndHammer();
             if (hit == null)
             {

@@ -173,6 +173,7 @@ namespace SuitMerge.App
             }
             handView.ClaimDrop(); // Animation phần 2: lá đứng yên chỗ thả → EventPlayer cho trượt vào ô
             if (boosters != null) boosters.OnTurnPlayed(); // bước D3: gợi ý 1 lượt (L4) tắt khi đặt lá
+            _hammerFollowCell = null; // 14/12: bước "đặt lá vào ô vừa đập" xong
             ShowTutorial(null);   // bước C2: đặt xong → tắt lớp hướng dẫn trong lúc diễn lượt
 
             if (eventPlayer != null) _turnRoutine = StartCoroutine(PlayTurn(result));

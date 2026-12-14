@@ -299,12 +299,29 @@ namespace SuitMerge.View.Board
             {
                 _stone = CreateOverlay("Stone", sprite, Color.white, 1f);
                 _stone.preserveAspect = true;
+                FitStoneToCard();
             }
             _stone.transform.SetSiblingIndex(UnderCardBaseIndex());
             _stone.sprite = sprite;
             _stone.color = Color.white;
             _stone.rectTransform.localScale = Vector3.one;
             _stone.gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// Docs 14/12: ảnh đá (ô vuông bo góc, cùng khuôn ảnh Lá úp / Băng 336×352) đặt đúng khung LÁ BÀI trong ô —
+        /// thêm 5 % chiều cao phía dưới cho phần đáy dày, giống ảnh lưng lá (<c>CardView</c> "Back").
+        /// </summary>
+        private void FitStoneToCard()
+        {
+            if (_stone == null || cardView == null) return;
+            var card = (RectTransform)cardView.transform;
+            Vector2 min = card.anchorMin, max = card.anchorMax;
+            float h = max.y - min.y;
+            RectTransform rt = _stone.rectTransform;
+            rt.anchorMin = new Vector2(min.x, min.y - 0.05f * h);
+            rt.anchorMax = max;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
         }
 
         /// <summary>Ảnh đá đang hiện (cho hiệu ứng rung / vỡ); null nếu ô không có đá.</summary>

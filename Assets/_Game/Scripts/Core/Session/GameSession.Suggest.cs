@@ -41,15 +41,20 @@ namespace SuitMerge.Core.Session
         public CellPos? SuggestHammerTarget()
         {
             CellPos? best = null;
-            int bestRank = int.MaxValue;
+            int bestRank = int.MaxValue, bestNeighbours = -1;
             foreach (CellPos p in Board.AllPositions())
             {
                 if (CanUse(BoosterType.Hammer, p) != BoosterDenyReason.None) continue;
                 Cell cell = Board[p];
                 int rank = cell.HasStone ? 0 : cell.Card != null && cell.Card.IceLayers > 0 ? 1 : cell.Card != null && cell.Card.FaceDown ? 2 : 3;
-                if (rank >= bestRank) continue;
+                // 14/12 (dạy Búa L18): cùng loại vật cản → ưu tiên ô có nhiều lá kề nhất (đá giữa cụm: đập xong ghép được ngay)
+                int neighbours = 0;
+                foreach (CellPos n in p.Neighbors4())
+                    if (Board.InBounds(n) && Board[n].Card != null) neighbours++;
+                if (rank > bestRank || (rank == bestRank && neighbours <= bestNeighbours)) continue;
                 best = p;
                 bestRank = rank;
+                bestNeighbours = neighbours;
             }
             return best;
         }

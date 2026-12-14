@@ -299,6 +299,7 @@
 
   "_ghiChu_C2": "Bước C2: hướng dẫn lần đầu L1 (Figma 65–67). Chữ từng bước nằm trong file level.",
   "tutorial.step":       { "vi": "{0} / {1}",           "en": "{0} / {1}" },
+  "tutorial.hammer_follow": { "vi": "Đá vỡ, ô giữa đã trống! Đặt lá vào đây để *ghép cả cụm*.", "en": "The stone is gone! Drop your card here to *merge the whole cluster*." },
   "tutorial.tap_continue": { "vi": "Chạm để chơi tiếp", "en": "Tap to continue" },
 
   "_ghiChu_K3b": "Bước K3b: mở bán Thủy Mặc + Midnight Neon (Figma 06, 09–14, 56).",
